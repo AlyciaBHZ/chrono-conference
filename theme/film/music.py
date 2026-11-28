@@ -1,6 +1,6 @@
-"""Render the deterministic 48 kHz stereo score to <film dir>/out/music_bed.wav.
+"""Render a prerecorded or procedural 48 kHz stereo score to <film dir>/out/music_bed.wav.
 
-script.json music settings select bpm, progression and style (dual-polarity, minimalist or legacy).
+script.json music settings select bpm, progression and style (cinema-keynote, dual-polarity, minimalist or legacy).
 Each scene can set polarity, the five existing pad/bass/motif/kick/hat levels, and line-timed cues.
 Usage: python3 theme/film/music.py <film dir>
 
@@ -9,11 +9,13 @@ Adapted from trureturing-film films/*/music.py (Apache-2.0, the-omega-institute)
 
 from __future__ import annotations
 
+import io
 import math
 import os
+import subprocess
 import sys
 
-from common import fail, film_dir_arg, load, out_dir, timeline
+from common import fail, ffmpeg, film_dir_arg, load, out_dir, tfilm, timeline
 
 SR = 48000
 PROGRESSIONS = {  # (root midi, chord tones), one chord per bar
@@ -33,31 +35,120 @@ MID_LEVELS = ((0.9, 0.7, 0.8, 0.5, 0.4), (1.0, 0.6, 0.7, 0.4, 0.3))
 END_LEVEL = (1.0, 0.8, 0.7, 0.5, 0.4)
 
 
+def write_score(film_dir, bed, bpm, style, progression, write_audio):
+    import numpy as np
+
+    rms = np.sqrt(np.einsum("ij,ij->", bed, bed, dtype=np.float64) / bed.size)
+    peak = max(float(bed.max()), -float(bed.min()), 1e-12)
+    target_gain = 10 ** (-19 / 20) / max(rms, 1e-12)
+    if style == "prerecorded-score":
+        # Apply a single gain to retain the studio dynamics and leave headroom for narration.
+        peak_ceiling = np.nextafter(np.float32(0.85), np.float32(0))
+        gain = min(target_gain, np.float64(peak_ceiling) / peak)
+        audio_options = {"subtype": "FLOAT"}
+    else:
+        # Preserve intentionally quiet procedural arrangements.
+        gain = min(target_gain, 1.6, 0.8 / peak)
+        audio_options = {}
+    bed *= gain
+    out = out_dir(film_dir) / "music_bed.wav"
+    write_audio(str(out), bed, SR, **audio_options)
+    db = 20 * np.log10(max(rms * gain, 1e-12))
+    print(f"film: score {len(bed)/SR:.1f} s at {bpm:g} bpm ({style}, {progression}), rms {db:.1f} dB → {out}")
+
+
+def prerecorded_bed(source, target_samples):
+    import numpy as np
+    import soundfile as sf
+
+    try:
+        result = subprocess.run(
+            [ffmpeg(), "-xerror", "-nostdin", "-hide_banner", "-loglevel", "warning", "-f", "mp3", "-i", str(source),
+             "-ac", "2", "-ar", str(SR), "-c:a", "pcm_f32le", "-f", "wav", "pipe:1"],
+            capture_output=True, check=True,
+        )
+    except subprocess.CalledProcessError as exc:
+        fail(f"{source}: ffmpeg could not decode the MP3\n{exc.stderr.decode(errors='replace').strip()}")
+    except OSError as exc:
+        fail(f"{source}: could not run ffmpeg: {exc}")
+    # The MP3 demuxer can report a truncated file as a warning even with -xerror.
+    if b"filesize and duration do not match" in result.stderr:
+        fail(f"{source}: truncated MP3 (file size and duration do not match)")
+    try:
+        bed, rate = sf.read(io.BytesIO(result.stdout), dtype="float32", always_2d=True)
+    except sf.LibsndfileError as exc:
+        fail(f"{source}: could not read decoded audio: {exc}")
+    if not len(bed):
+        fail(f"{source}: MP3 has no decoded audio")
+    if rate != SR or bed.shape[1] != 2:
+        fail(f"{source}: expected {SR} Hz stereo from ffmpeg")
+
+    missing = target_samples - len(bed)
+    if missing > 15 * SR:
+        fail(f"{source}: soundtrack is {missing / SR:.1f} s shorter than the target (maximum 15 s)")
+
+    def fade_in(samples):
+        phase = np.linspace(0, np.pi, samples, dtype=np.float32)
+        return 0.5 * (1 - np.cos(phase[:, None]))
+
+    if missing < 0:
+        bed = bed[:target_samples]
+        opening = min(len(bed), round(0.35 * SR))
+        bed[:opening] *= fade_in(opening)
+        ending = min(len(bed), 3 * SR)
+        bed[-ending:] *= fade_in(ending)[::-1]
+    elif missing > 0:
+        ending = min(len(bed), 2 * SR)
+        bed[-ending:] *= fade_in(ending)[::-1]
+        bed = np.pad(bed, ((0, missing), (0, 0)))
+    return bed
+
+
 def main(argv: list[str]) -> int:
     try:
         import numpy as np
         import soundfile as sf
-        from scipy.signal import butter, sosfilt
     except ImportError as exc:
         fail(f"{exc.name} is not installed; run theme/film/setup.sh")
     film_dir = film_dir_arg(argv)
     film = load(film_dir)
+    music_dir = film_dir / "music"
+    problems = tfilm.music_errors(music_dir)
+    if problems:
+        fail("music/:\n  " + "\n  ".join(problems))
     tl, provisional = timeline(film, allow_provisional=os.environ.get("FILM_STRICT") != "1")
     if provisional:
         print("film: warning: scoring against provisional timing; rerun after tts", file=sys.stderr)
     script = film.script or {}
     settings = script.get("music") or {}
     style = settings.get("style", "dual-polarity")
-    if style not in ("dual-polarity", "minimalist", "legacy"):
-        fail("script.json: music.style must be dual-polarity, minimalist or legacy")
-    progression = settings.get("progression", "a-minor")
+    cinema = style == "cinema-keynote"
+    if not cinema and style not in ("dual-polarity", "minimalist", "legacy"):
+        fail("script.json: music.style must be cinema-keynote, dual-polarity, minimalist or legacy")
+    progression = settings.get("progression", "daylight-warm" if cinema else "a-minor")
     if progression not in PROGRESSIONS:
         fail(f"script.json: music.progression must be one of {', '.join(PROGRESSIONS)}")
     chords = PROGRESSIONS[progression]
-    bpm = float(settings.get("bpm", 80))
+    bpm = float(settings.get("bpm", 116 if cinema else 80))
     if not 40 <= bpm <= 200:
         fail("script.json: music.bpm must be between 40 and 200")
+    if (source := film.music_file) is not None:
+        bed = prerecorded_bed(source, int((tl["duration"] + 0.5) * SR))
+        write_score(film_dir, bed, bpm, "prerecorded-score", progression, sf.write)
+        return 0
+
+    try:
+        from scipy.signal import butter, sosfilt
+    except ImportError as exc:
+        fail(f"{exc.name} is not installed; run theme/film/setup.sh")
     beat = 60.0 / bpm
+    if cinema:
+        from cinema_score import render
+
+        bed = render(tl, script["scenes"], beat, chords)
+        write_score(film_dir, bed, bpm, style, progression, sf.write)
+        return 0
+
     bar = 4 * beat
     duration = tl["duration"] + 0.5
     bed = np.zeros((int(duration * SR), 2), dtype=np.float32)
@@ -221,15 +312,7 @@ def main(argv: list[str]) -> int:
 
     fade(1.5, True)
     fade(3.5, False)
-    # Leave headroom over narration and preserve intentionally quiet arrangements.
-    rms = np.sqrt(np.einsum("ij,ij->", bed, bed, dtype=np.float64) / bed.size)
-    peak = max(float(bed.max()), -float(bed.min()), 1e-12)
-    gain = min(10 ** (-19 / 20) / max(rms, 1e-12), 1.6, 0.8 / peak)
-    bed *= gain
-    out = out_dir(film_dir) / "music_bed.wav"
-    sf.write(str(out), bed, SR)
-    db = 20 * np.log10(max(rms * gain, 1e-12))
-    print(f"film: score {duration:.1f} s at {bpm:g} bpm ({style}, {progression}), rms {db:.1f} dB → {out}")
+    write_score(film_dir, bed, bpm, style, progression, sf.write)
     return 0
 
 

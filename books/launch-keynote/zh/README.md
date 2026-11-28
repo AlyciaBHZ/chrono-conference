@@ -6,10 +6,10 @@
 
 这不是一场由外包制片厂搭建的舞台秀，也没有一台摄影机、一个租来的酒店宴会厅或一份事后删改的公关通稿。整场发布会本身——包括这座能容纳 1,108 位观众的虚拟前厅、18 块花篮垫位、前台值守的 AI 礼宾 **Donna**、花店助手 **小花（Blossom）**、一部完整发布会全片与五部专题讲解短片、四套双语演示文稿、七座交互实验台、二十七张程序化静图，以及你眼前这套四卷双语出版物——都是在人类建筑师划定的边界与审校下，由运行在 ChronoAI 自己基础设施上的智能体协同生成、自动检验并公开托管于代码仓库。
 
-如果你希望一次性看完这场发布会的完整叙事——从阳光街角前厅推镜潜入 `live.trureturing.org` 深空玻璃观测站，逐条核验 Lean 4 冻结定理与红色开放边界，再回到白昼掀开五层整车底盘与九个独立 AI 员工岗位（六核心 82/99、九岗合计 102/120）的实测覆盖——请先看下方这支完整线上发布会影片。
+如果你希望一次性看完这场发布会的完整叙事——从新加坡 14 楼办公室穿破玻璃幕墙进入街角会场，实机拆解 `NyxID` 零密钥代理、五层整车底盘与九个独立 AI 员工岗位（六核心 82/99、九岗合计 102/120），再以 “One more thing” 跃迁至独立科研机构 The Omega Institute 的 `live.trureturing.org` 深空观测站核验 Lean 4 冻结定理与红色开放边界，最后在滨海湾与螺旋星系左右分屏双境合一中收官——请先看下方这支完整线上发布会影片。
 
 ::: {.film src="virtual-launch-2026"}
-**面向未来的造物 · 2026 线上发布会全片（六幕十景，昼夜双极）。** 页面内嵌播放器运行轻量级确定性静帧画布版（采用实拍采集的街角前厅与 `live.trureturing.org` 三维主图）；完整影院母带（随 1080p 与 720p MP4 Release 附件在本书「影片」页面播放器旁提供下载）搭载连续四阶段实时三维 WebGL 拉镜（新加坡 14 楼办公室 LED 墙画中画 → 悬浮 `星潮` 4 看台 × 8 排 `1,108` 座虚拟场馆 → 滨海湾金沙 `252.8m` 空中巨幕 → `5,307km` 近地轨道行星大屏）与 `live.trureturing.org` 8 座太空站直潜 8 座旋涡星系（`19,022` 节点）实时穿行。全片呈现所钉提交 `548388cd`（`223,231` 条冻结 Lean 4 定理）上的 `#print axioms` 核验清单（`jointKernel_antitone`、`lowersEscape_iff_not_mem_semanticClosureWithout` 与 `FredkinEntanglingPowerRefutation.result`；本书第五章另补充蓝色零公理定理 `d2_eq_zero_iff`）、五层整车架构与九个独立 AI 员工岗位（`102/120`；六核心 `82/99`）流程账本。
+**面向未来的造物 · 2026 线上发布会全片（六幕十景，全片黑曜石影院画框）。** 页面内嵌播放器运行轻量级确定性静帧画布版（采用实拍采集的街角前厅、真实产品与交互实验台界面及 `live.trureturing.org` 三维主图）；完整 7 分 54 秒影院母带（随 1080p 与 720p MP4 Release 附件在本书「影片」页面播放器旁提供下载）采用书库原生女声旁白（`af_heart`）与五乐章 120 BPM 交响电子原声（`music/score.mp3`），将两座实时三维 WebGL 世界（新加坡 14 楼办公室 LED 墙画中画、Donna 前厅与 18 块花篮垫 → 穿幕进入悬浮 `星潮` 4 看台 × 8 排 `1,108` 座虚拟场馆 → 滨海湾金沙与昼夜天际线 → `5,307km` 轨道星际跃迁 → 独立机构 The Omega Institute `live.trureturing.org` 8 座太空站与 500 条跨部门接力直潜 8 座旋涡星系、`矩阵` 与 `曜白` 极性桥接，以及终幕左右分屏双境合一）、全线实机产品（`NyxID v0.78.0` 零密钥代理与一键吊销、`Ornn`、`CMA`、`heca`、`chrono-harness`、`trureturing` Lean 4 `#print axioms` 核验与 `Mathesis`）及核心交互实验台（`NYXID//VAULT`、`VEHICLE//STACK`、`HARNESS//DELTA`、`OPS//LEDGER`、`LAUNCH//ARENA`、`TRUTH//DAG`）一气呵成串联呈现。全片呈现所钉提交 `548388cd`（`223,231` 条冻结 Lean 4 定理）上的三条冻结声明（`jointKernel_antitone`、`lowersEscape_iff_not_mem_semanticClosureWithout` 与 `FredkinEntanglingPowerRefutation.result`；本书第五章另补充蓝色零公理定理 `d2_eq_zero_iff`）、五层整车架构与九个独立 AI 员工岗位（`102/120`；六核心 `82/99`）运营实景。
 :::
 
 如果只有 70 秒，也可以先看下方这支凝练版开场短片（1:10），一口气把四个核心命题亮在台面上。
