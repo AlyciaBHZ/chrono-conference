@@ -6,7 +6,7 @@
     "h": 1080
   },
   "loop": "once",
-  "fade_frames": 6,
+  "fade_frames": 0,
   "scenes": {
     "s01_the_shift": "s01_the_shift.mp4",
     "s02_through_the_glass": "s02_through_the_glass.mp4",
@@ -20,15 +20,15 @@
     "s10_build_for_what_comes_next": "s10_build_for_what_comes_next.mp4"
   },
   "sha256": {
-    "s01_the_shift.mp4": "29a953fabc944f4299d8fecc375dd28145fea97c991a9da5ed5f2918e1cec35d",
-    "s02_through_the_glass.mp4": "5811d6e90788b234c47ad25543148f249aec32228c8356a34c6a4b702221ff0b",
-    "s03_nyxid_zero_secret.mp4": "4b14626eee57b9124cc70b9a3e610c6ef4e5b2c95189c91f1d33369df1f43ebb",
-    "s04_skills_and_workspaces.mp4": "b58e6dc330335cb0d1cc02bc083b563115d0e2129449a3891691810f74ca9202",
-    "s05_judges_and_physical_world.mp4": "e1fbeaca936f021dacedda6b8d0cef159f1af727b740614400d00c0e4eca97d9",
-    "s06_ai_employees_live.mp4": "867723e9b288f123e9800a73b0c28e22f6ea0f41a5a0506fc150a760710cdd0a",
-    "s07_arena_and_donna.mp4": "956f4d03087ef40fdd23c5186ed88e3d9dd310350f754237890731833d67fd30",
-    "s08_one_more_thing_omega.mp4": "0c9e7cd65df0f85fa50fed5f62683a44504c8eb33e16ec56c8284dfe2b3efb54",
-    "s09_proof_on_blackboard.mp4": "849c9bfa02a8bdc874f1726aac64d41640e7a9af57d16c782c008a2fa453f200",
-    "s10_build_for_what_comes_next.mp4": "a4bb6fe1337fb203414bdf4b040b2f58bca691e2bfd497b8033dbb2569e74186"
+    "s01_the_shift.mp4": "e4310c4d7a2bf0a05c646bf172d3fc4109ebd580a74a795b8078937150486195",
+    "s02_through_the_glass.mp4": "bfddc6529fccff0e43a06d43261d6de5615cc76df5a586d4f71f9b46857fe328",
+    "s03_nyxid_zero_secret.mp4": "7cca9171675034ebb590efcd799adfd6f102911484bf9c9acfab68f53cee1cdf",
+    "s04_skills_and_workspaces.mp4": "96a4abf5a0e50bf1aae871051ec490e3ae22eb903750be4d01c4b641a0cb8661",
+    "s05_judges_and_physical_world.mp4": "41b834985dbac1e5da0458bf3a1629921890d61b0617a97d37185c427ea062db",
+    "s06_ai_employees_live.mp4": "3277a6c531142f1c03180a970462ffa8d808f8acab4cf26b5e982556999277e8",
+    "s07_arena_and_donna.mp4": "00805fa4838cb3fdfcfb4e8974e79fac7e0bfc55e74856946ba42d535428ccec",
+    "s08_one_more_thing_omega.mp4": "f9f832e44206f07010aedee0248784cfc49639e3c1d09d12a19ce55197563abe",
+    "s09_proof_on_blackboard.mp4": "e2a3cbda3cee207aac2f9dd71ace319f0525ebd3437d74d33301f09ee4af541e",
+    "s10_build_for_what_comes_next.mp4": "3c27394d3d4a7e7062fb0d939cada765415b822a50837442ed34e0d81453d2ab"
   }
 }

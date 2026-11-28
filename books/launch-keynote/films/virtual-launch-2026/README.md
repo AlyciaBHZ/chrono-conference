@@ -6,13 +6,13 @@
 
 A phone scan of the Singapore lobby grows into Tide Arena over Marina Bay. ChronoAI’s teammates revoke a lease, pair devices through heca, and check what they can see at the dinner table. The independent Omega Institute replays eight departments’ handoffs and honors its agents’ contributions. The story runs across six chapters in [script.json](script.json).
 
-The film pipeline synthesizes the English narration with `af_heart` at 1.08×. Each cue has one English row and one Chinese row. The three green theorem badges cite the frozen declarations in [film.json](film.json).
+The film pipeline synthesizes the English narration with `af_heart` at 1.12×. Each cue has one English row and one Chinese row. The three green theorem badges cite the frozen declarations in [film.json](film.json).
 
 ## Capture and verification
 
 Stage the ten forward-only 1920×1080 H.264 masters in `out/clips/`. Each includes at least half a second of moving picture beyond its scene. Use the measured `out/timeline.json` for sound cues. The MP4s include editing handles. [Clip filenames and SHA-256 digests](clips.json)
 
-The scan replay, Docker sessions, dining observations, orbital station and medal citations have typography in the captures. The chapter pills and theorem badges occupy separate bands around them. The still player uses one [1920×818 plate per scene](assets/). The poster uses the diagonal phone-scan and Tide Arena plate.
+The scan replay, Docker sessions, dining observations, orbital station and medal citations have typography in the captures. The chapter pills and theorem badges occupy separate bands around them. The still player uses [1920×818 plates](assets/) and changes the medal image as each citation begins. The poster uses the diagonal phone-scan and Tide Arena plate.
 
 From the repository root, synthesize the timeline for scoring. After fitting the score, render both narrated editions and the full-resolution cover.
 
