@@ -10,12 +10,41 @@ from types import SimpleNamespace
 from test_newbook import Repo, write
 from test_figure import SCRIPT
 from test_buildcache import Scratch
-from tbook import artifacts, buildcache, config, figure, model, paths, stats
+from tbook import artifacts, buildcache, config, figure, film, model, paths, stats
 
 MIGRATION = paths.ROOT / "tools/migrations/v1.0.0.py"
 
 
 class SourceOnlyTests(unittest.TestCase):
+    def test_prerecorded_score_is_a_hashed_film_source(self):
+        with Repo() as repo:
+            book = repo.book()
+            created = film.scaffold(book, "studio", "配乐", "Studio")
+            d = created[0].parent
+            item = film.load_film(book, d)
+            site = config.load_site()
+            subprocess.run(["git", "-C", str(repo.root), "init", "-q"], check=True)
+
+            def unit():
+                buildcache._clear_memos()
+                return film.video_unit(site, item)
+
+            before = unit()
+            score = write(d / "music/score.mp3", "studio master")
+            label = paths.rel(score)
+            after = unit()
+            self.assertEqual([part for part in after.inputs.parts if part[0] == label],
+                             [(label, buildcache.file_digest(score))])
+            self.assertNotEqual(after.key, before.key)
+            score.write_bytes(b"revised studio master")
+            self.assertNotEqual(unit().key, after.key)
+            subprocess.run(["git", "-C", str(repo.root), "add", "--", label], check=True)
+            tracked = subprocess.check_output(["git", "-C", str(repo.root), "ls-files", "--", label], text=True)
+            self.assertEqual(tracked.strip(), label)
+            self.assertEqual(artifacts.tracked([book]), [])
+            score.unlink()
+            self.assertEqual(unit().key, before.key)
+
     def test_export_keys_follow_figure_sources_after_rendered_copies_are_ignored(self):
         from tbook import slides
         with Scratch(git_repo=True) as repo, \

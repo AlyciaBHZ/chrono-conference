@@ -1,8 +1,8 @@
 """Tests for tbook.film (book-local films) and the pipeline in theme/film/.
 
 Run: PYTHONPATH=tools .venv/bin/python -m unittest discover -s tools/tests -p 'test_film.py'
-Node-dependent tests are skipped when ``node`` is not on PATH. The prerecorded narration test
-requires ffmpeg, numpy and soundfile. See theme/film/film.sh for rendering and Kokoro synthesis.
+Node-dependent tests are skipped when ``node`` is not on PATH. The prerecorded audio tests
+require ffmpeg, numpy and soundfile. See theme/film/film.sh for rendering and Kokoro synthesis.
 """
 
 from __future__ import annotations
@@ -12,6 +12,7 @@ import io
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -217,6 +218,54 @@ class ValidationTest(unittest.TestCase):
         voice.unlink()
         voice.touch()
         self.assertIn("voice must be a directory", errors(film.check_film(item, fake_lock())))
+
+    def test_prerecorded_music_requires_a_single_nonempty_score(self):
+        created = film.scaffold(self.book, "studio", "录音", "Studio")
+        item = film.load_film(self.book, created[0].parent)
+        music = item.dir / "music"
+        self.assertFalse(item.has_music)
+        self.assertIsNone(item.music_file)
+        self.assertEqual(film.music_errors(music), [])
+
+        music.mkdir()
+        self.assertEqual(film.music_errors(music), ["missing file: score.mp3"])
+        self.assertIn("missing file: score.mp3", errors(film.check(self.book)))
+        score = music / "score.mp3"
+        score.touch()
+        self.assertEqual(film.music_errors(music), ["score.mp3 must be a non-empty regular file"])
+        score.unlink()
+        score.mkdir()
+        self.assertEqual(film.music_errors(music), ["score.mp3 must be a non-empty regular file"])
+        score.rmdir()
+        score.symlink_to("absent.mp3")
+        self.assertEqual(film.music_errors(music), ["score.mp3 must be a non-empty regular file"])
+        score.unlink()
+        score.write_bytes(b"studio master")
+        self.assertTrue(item.has_music)
+        self.assertEqual(item.music_file, score)
+        self.assertEqual(film.music_errors(music), [])
+        self.assertFalse(any(issue.path == music for issue in film.check(self.book)))
+
+        for name in ("other.mp3", "score.wav", ".DS_Store", "tracks"):
+            with self.subTest(name=name):
+                extra = music / name
+                if name == "tracks":
+                    extra.mkdir()
+                else:
+                    extra.touch()
+                self.assertEqual(film.music_errors(music), [f"unexpected entries: {name}"])
+                if extra.is_dir():
+                    extra.rmdir()
+                else:
+                    extra.unlink()
+
+    def test_prerecorded_music_path_must_be_a_directory(self):
+        music = self.book.films_dir / "music"
+        music.symlink_to("absent-directory", target_is_directory=True)
+        self.assertEqual(film.music_errors(music), ["music must be a directory"])
+        music.unlink()
+        music.touch()
+        self.assertEqual(film.music_errors(music), ["music must be a directory"])
 
     @needs_example
     def test_copied_example_is_valid(self):
@@ -1636,7 +1685,7 @@ class ScaffoldTest(unittest.TestCase):
 
 
 class PipelineTest(unittest.TestCase):
-    """Film tokens, page assembly, JavaScript syntax and prerecorded narration."""
+    """Film tokens, page assembly, JavaScript syntax and prerecorded audio."""
 
     @classmethod
     def setUpClass(cls):
@@ -1651,10 +1700,7 @@ class PipelineTest(unittest.TestCase):
         finally:
             sys.path.remove(str(THEME_FILM))
 
-    def test_prerecorded_narration_without_kokoro(self):
-        import subprocess
-        import wave
-
+    def audio_tools(self):
         decoder = film.ffmpeg_path()
         if not decoder:
             self.skipTest("ffmpeg not available")
@@ -1662,7 +1708,12 @@ class PipelineTest(unittest.TestCase):
         probe = subprocess.run([python, "-c", "import numpy, soundfile"], capture_output=True, timeout=15)
         if probe.returncode:
             self.skipTest("numpy or soundfile not available to the film Python")
+        return decoder, python
 
+    def test_prerecorded_narration_without_kokoro(self):
+        import wave
+
+        decoder, python = self.audio_tools()
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             book = temp_book(root)
@@ -1709,6 +1760,105 @@ class PipelineTest(unittest.TestCase):
                 self.assertEqual((audio.getframerate(), audio.getnchannels()), (48000, 1))
                 self.assertAlmostEqual(audio.getnframes() / 48000, timeline["duration"] + 1, delta=0.001)
                 self.assertTrue(any(audio.readframes(audio.getnframes())))
+
+    def score_fixture(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        book = temp_book(Path(tmp.name))
+        created = film.scaffold(book, "studio", "配乐", "Studio")
+        d = created[0].parent
+        script_path = d / "script.json"
+        script = json.loads(script_path.read_text(encoding="utf-8"))
+        script["music"] = {"style": "cinema-keynote"}
+        script_path.write_text(json.dumps(script), encoding="utf-8")
+        (d / "music").mkdir()
+        (d / "out").mkdir()
+        return d, film.provisional_timeline(script)
+
+    def generate_score(self, decoder, source, duration):
+        subprocess.run(
+            [decoder, "-nostdin", "-hide_banner", "-loglevel", "error", "-y",
+             "-f", "lavfi", "-i", f"aevalsrc=0.24*cos(2*PI*440*t)|0.12*cos(2*PI*330*t):s=44100:d={duration}",
+             "-c:a", "libmp3lame", str(source)],
+            check=True, capture_output=True, timeout=15,
+        )
+
+    def run_score(self, python, d, timeline, duration):
+        timeline["duration"] = duration
+        (d / "out/timeline.json").write_text(json.dumps(timeline), encoding="utf-8")
+        run = """
+import json, sys
+import numpy as np
+import soundfile as sf
+from pathlib import Path
+
+sys.path.insert(0, sys.argv[1])
+sys.modules["cinema_score"] = None
+sys.modules["scipy"] = None
+import music
+
+music.main(sys.argv[2:])
+path = Path(sys.argv[2]) / "out/music_bed.wav"
+bed, rate = sf.read(path, dtype="float32", always_2d=True)
+print(json.dumps({
+    "shape": bed.shape, "rate": rate, "subtype": sf.info(path).subtype,
+    "rms": float(np.sqrt(np.mean(bed ** 2))), "peak": float(np.abs(bed).max()),
+    "open_rms": float(np.sqrt(np.mean(bed[:rate // 10] ** 2))),
+    "full_rms": float(np.sqrt(np.mean(bed[rate:rate + rate // 10] ** 2))),
+    "fade_rms": float(np.sqrt(np.mean(bed[2 * rate + rate // 2:3 * rate] ** 2))),
+    "tail_peak": float(np.abs(bed[3 * rate:]).max()),
+    "last": bed[-1].tolist(), "channel_ratio": float(np.linalg.norm(bed[:, 0]) / np.linalg.norm(bed[:, 1])),
+}))
+"""
+        return subprocess.run([python, "-c", run, str(THEME_FILM), str(d)], capture_output=True, text=True,
+                              env=dict(os.environ, FILM_STRICT="1"), timeout=30)
+
+    def test_prerecorded_score_fits_timeline_without_synthesis(self):
+        decoder, python = self.audio_tools()
+        d, timeline = self.score_fixture()
+        for seconds in (3, 6):
+            with self.subTest(source_seconds=seconds):
+                self.generate_score(decoder, d / "music/score.mp3", seconds)
+                result = self.run_score(python, d, timeline, 4)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("prerecorded-score", result.stdout)
+                audio = json.loads(result.stdout.splitlines()[-1])
+                self.assertEqual(audio["shape"], [216000, 2])
+                self.assertEqual((audio["rate"], audio["subtype"]), (48000, "FLOAT"))
+                self.assertAlmostEqual(audio["rms"], 10 ** (-19 / 20), places=6)
+                self.assertLessEqual(audio["peak"], 0.85)
+                self.assertAlmostEqual(audio["channel_ratio"], 2, delta=0.05)
+                self.assertLess(audio["fade_rms"], audio["full_rms"])
+                self.assertEqual(audio["last"], [0, 0])
+                if seconds == 3:
+                    self.assertEqual(audio["tail_peak"], 0)
+                else:
+                    self.assertLess(audio["open_rms"], 0.1 * audio["full_rms"])
+
+    def test_prerecorded_score_rejects_invalid_or_truncated_audio(self):
+        decoder, python = self.audio_tools()
+        d, timeline = self.score_fixture()
+        source = d / "music/score.mp3"
+        self.generate_score(decoder, source, 3)
+        mp3 = source.read_bytes()
+        for data, duration, message in (
+            (b"invalid MP3 data", 4, "could not decode the MP3"),
+            (mp3[:len(mp3) // 2], 4, "truncated MP3"),
+            (mp3, 18, "shorter than the target (maximum 15 s)"),
+        ):
+            with self.subTest(message=message):
+                source.write_bytes(data)
+                result = self.run_score(python, d, timeline, duration)
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn(message, result.stderr)
+                self.assertFalse((d / "out/music_bed.wav").exists())
+
+    def test_prerecorded_score_rejects_an_invalid_music_directory(self):
+        _, python = self.audio_tools()
+        d, timeline = self.score_fixture()
+        result = self.run_score(python, d, timeline, 4)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("missing file: score.mp3", result.stderr)
 
     def test_tokens_from_generated_mjs(self):
         tok = self.build.film_tokens()
