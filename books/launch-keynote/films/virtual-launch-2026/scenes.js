@@ -102,7 +102,7 @@ SCENES.s05_judges_and_physical_world = S => {
   frame(S, 'chrono-harness / physical spaces');
   card(Q(S, 0, 'chrono-harness', 8.5), 'L4   CHRONO-HARNESS', ['21 RUST JUDGES'], { ...stackCard, layer: 4 });
   card(Q(S, 2, '540 Verus-verified Rust files', 6.4), 'SOURCE INVENTORY', ['540 VERUS-VERIFIED RUST FILES'], stackCard);
-  card(Q(S, 4, 'Layer five', 7), 'L5   PHYSICAL SPACES', ['CHRONO-METAVERSE', 'CHRONO-CD'], stackCard);
+  card(Q(S, 4, 'Layer five', 7), 'L5 · LIVE SURFACES', ['CHRONO-METAVERSE', 'CHRONO-CD'], stackCard);
 };
 
 SCENES.s06_ai_employees_live = S => {
@@ -129,7 +129,7 @@ SCENES.s08_one_more_thing_omega = S => {
   }
   card(Q(S, 3, 'Deorbit', 4.68), 'live.trureturing.org', ['THE OMEGA INSTITUTE', '(INDEPENDENT)']);
   card(Q(S, 4, 'Radar', 4), 'ORBITAL RADAR', ['8 ORBITAL DEPARTMENTS · 500 RELAY HANDOFFS'], { size: 37 });
-  card(Q(S, 5, 'eight spirals', 8), 'VOICE GUIDE · ALEXANDRA', ['8 SPIRAL GALAXIES · 17 PUBLIC REPOS', '19,022 VERIFIED NODES · 28,774 DEPENDENCY EDGES'], { ...productCard, size: 33 });
+  card(Q(S, 5, 'eight spirals', 8), 'VOICE GUIDE · ALEXANDRA', ['8 SPIRAL GALAXIES · 17 PUBLIC REPOS', '19,022 TRUTH NODES · 28,774 DEPENDENCY EDGES'], { ...productCard, size: 33 });
   card(Q(S, 6, '223,231', 5.65), '6.02M LINES', ['223,231 FROZEN', 'LEAN 4 THEOREMS']);
   card(Q(S, 8, '2,278 problems', 6), '720 HOURS', ['2,278 LITERATURE PROBLEMS', '684 FROM JOURNALS'], { size: 44 });
 };
