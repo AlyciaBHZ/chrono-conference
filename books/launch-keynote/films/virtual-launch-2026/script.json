@@ -2,72 +2,136 @@
   "voice": "af_heart",
   "speed": 1.08,
   "say": {
-    "live.trureturing.org": "live dot true re Turing dot org",
-    "live.True Re-Turing.org": "live dot true re Turing dot org",
-    "nyxid.ai": "Nicks Eye Dee dot Ay Eye",
-    "contact@chrono-ai.fun": "contact at chrono ay eye dot fun",
-    "NyxID v0.78.0": "Nicks Eye Dee version zero point seventy-eight point zero",
-    "Ornn v0.18.0": "Orn version zero point eighteen point zero",
-    "CMA v0.12.0": "See Em Ay version zero point twelve point zero",
     "nyx-assistant-sdk v0.2.4": "Nicks Assistant Ess Dee Kay version zero point two point four",
-    "chrono-metaverse": "chrono metaverse",
-    "chrono-harness": "chrono harness",
-    "chrono-cd": "chrono See Dee",
-    "Levent Alpöge": "Leh-vent Al-puh-geh",
-    "Lean 4": "Leen four",
+    "live.True Re-Turing.org": "live dot true re Turing dot org",
+    "contact@chrono-ai.fun": "contact at chrono ay eye dot fun",
+    "live.trureturing.org": "live dot true re Turing dot org",
+    "eligibility_revision": "eligibility revision",
     "Physical Review A": "Physical Review Ay",
+    "chrono-metaverse": "chrono metaverse",
+    "63 commits/hour": "sixty three commits an hour",
+    "chrono-harness": "chrono harness",
+    "Home Assistant": "Home Assistant",
+    "217 merges/day": "two hundred seventeen merges a day",
+    "OpenAPI-to-MCP": "Open Ay Pee Eye to Em See Pee",
+    "NyxID v0.78.0": "Nicks Eye Dee version zero point seventy-eight point zero",
+    "Levent Alpöge": "Leh-vent Al-puh-geh",
+    "Ornn v0.18.0": "Orn version zero point eighteen point zero",
+    "5.9-megabyte": "five point nine megabyte",
+    "96 megabytes": "ninety six megabytes",
+    "223 scholars": "two hundred twenty three scholars",
+    "CMA v0.12.0": "See Em Ay version zero point twelve point zero",
+    "2.1 seconds": "two point one seconds",
+    "November 27": "November twenty-seventh",
+    "December 17": "December seventeenth",
+    "trureturing": "True Re-Turing",
+    "Flower Town": "Flower Town",
+    "6.02M lines": "six point zero two million lines",
+    "Kubernetes": "koo-ber-net-eez",
+    "Scaniverse": "Scanniverse",
+    "300-second": "three hundred second",
+    "Marina Bay": "Marina Bay",
+    "Tide Arena": "Tide Arena",
+    "chrono-cd": "chrono See Dee",
+    "AgentSeal": "Agent Seal",
+    "RAIRO-ITA": "Ray roh, Eye Tee Ay",
+    "CookieBot": "Cookie Bot",
+    "Alexandra": "Alexandra",
+    "nyxid.ai": "Nicks Eye Dee dot Ay Eye",
     "HTTP 200": "Aitch Tee Tee Pee two hundred",
     "HTTP 401": "Aitch Tee Tee Pee four oh one",
-    "2.00034": "two point zero zero zero three four",
     "548388cd": "five four eight three eight eight See Dee",
+    "Mathesis": "Muh-thee-sis",
+    "ChronoAI": "Chrono Ay Eye",
+    "Grand RH": "Grand Ar Aitch",
+    "Noise IK": "Noise Eye Kay",
+    "Noise XX": "Noise Ex Ex",
+    "ESP32-P4": "E S P thirty two, P four",
+    "32 hosts": "thirty two hosts",
+    "2.00034": "two point zero zero zero three four",
     "141,624": "one hundred forty-one thousand six hundred twenty-four",
     "223,231": "two hundred twenty-three thousand two hundred thirty-one",
     "276,000": "two hundred seventy-six thousand",
+    "Fredkin": "Fred-kin",
+    "sorryAx": "sorry axe",
+    "OpenAPI": "Open Ay Pee Eye",
+    "ring-v1": "ring version one",
+    "Frigate": "friggit",
+    "Hey Nyx": "Hey Nicks",
+    "Riemann": "Reeman",
+    "Burmese": "Burmese",
+    "750-row": "seven hundred fifty row",
+    "Lean 4": "Leen four",
     "19,022": "nineteen thousand twenty-two",
     "28,774": "twenty-eight thousand seven hundred seventy-four",
+    "limsup": "lim soup",
+    "66,701": "sixty six thousand seven hundred one",
+    "24,925": "twenty four thousand nine hundred twenty five",
+    "NyxBot": "Nicks Bot",
+    "Docker": "Docker",
+    "Apache": "Apache",
     "8,490": "eight thousand four hundred ninety",
     "2,278": "two thousand two hundred seventy-eight",
     "1,512": "one thousand five hundred twelve",
     "2,043": "two thousand forty-three",
     "1,108": "one thousand one hundred eight",
-    "6.02": "six point zero two",
-    "2.1 seconds": "two point one seconds",
-    "30%": "thirty percent",
-    "2025": "twenty twenty-five",
-    "November 27": "November twenty-seventh",
-    "December 17": "December seventeenth",
     "NyxID": "Nicks Eye Dee",
-    "Ornn": "Orn",
-    "CMA": "See Em Ay",
-    "heca": "Heh-kuh",
-    "trureturing": "True Re-Turing",
-    "Mathesis": "Muh-thee-sis",
-    "Fredkin": "Fred-kin",
     "ebits": "ee-bits",
-    "sorryAx": "sorry axe",
     "Verus": "Vair-us",
-    "AgentSeal": "Agent Seal",
-    "OEIS": "Oh Ee Eye Ess",
     "arXiv": "archive",
-    "OpenAPI": "Open Ay Pee Eye",
-    "MCP": "Em See Pee",
-    "API": "Ay Pee Eye",
-    "HR": "Aitch Ar",
-    "ChronoAI": "Chrono Ay Eye",
-    "AI": "Ay Eye",
+    "Bloch": "Block",
+    "59.6%": "fifty nine point six percent",
+    "1,730": "one thousand seven hundred thirty",
+    "3m23s": "three minutes twenty three seconds",
+    "Linux": "Linnux",
+    "6.02": "six point zero two",
+    "2025": "twenty twenty-five",
+    "Ornn": "Orn",
+    "heca": "Heh-kuh",
+    "OEIS": "Oh Ee Eye Ess",
     "SSHX": "Ess Ess Aitch Ex",
     "sshx": "Ess Ess Aitch Ex",
-    "Kubernetes": "koo-ber-net-eez",
-    "PDF": "Pee Dee Eff",
-    "UTC": "You Tee See",
-    "MIT": "Em Eye Tee",
-    "GIDs": "Gee Eye Dees",
-    "ERH": "Ee Ar Aitch",
-    "Grand RH": "Grand Ar Aitch",
+    "GIDs": "gee eye dees",
     "p.m.": "P M",
     "a.m.": "A M",
     "BYOK": "B Y O K",
-    "PRA": "P R A"
+    "2.63": "two point six three",
+    "7.24": "seven point two four",
+    "0.98": "zero point nine eight",
+    "59.6": "fifty nine point six",
+    "31.9": "thirty one point nine",
+    "Nov.": "November",
+    "30%": "thirty percent",
+    "CMA": "See Em Ay",
+    "MCP": "Em See Pee",
+    "API": "Ay Pee Eye",
+    "PDF": "Pee Dee Eff",
+    "UTC": "You Tee See",
+    "MIT": "Em Eye Tee",
+    "ERH": "Ee Ar Aitch",
+    "PRA": "P R A",
+    "SGT": "Singapore time",
+    "TCP": "Tee See Pee",
+    "Git": "Git",
+    "23s": "twenty three seconds",
+    "≤24": "at most twenty four",
+    "90%": "ninety percent",
+    "196": "one hundred ninety six",
+    "101": "one hundred one",
+    "120": "one hundred twenty",
+    "485": "four hundred eighty five",
+    "217": "two hundred seventeen",
+    "931": "nine hundred thirty one",
+    "539": "five hundred thirty nine",
+    "540": "five hundred forty",
+    "163": "one hundred sixty three",
+    "766": "seven hundred sixty six",
+    "HR": "Aitch Ar",
+    "AI": "Ay Eye",
+    "Z3": "Zee three",
+    "4K": "four kay",
+    "QR": "cue ar",
+    "89": "eighty nine"
   },
   "music": {
     "bpm": 120,
@@ -77,90 +141,94 @@
   "scenes": [
     {
       "id": "s01_the_shift",
-      "name": "The Shift",
+      "name": "Flesh and Blood, Not Mechanical Code",
       "chapter": {
-        "en": "Prologue — Execution Is Free, Judgment Takes the Crown",
-        "zh": "序幕 · 执行贬值，判断加冕"
+        "en": "Prologue — Flesh and Blood, Not Mechanical Code",
+        "zh": "序幕 · 有血有肉的伙伴"
       },
       "polarity": "deep-space",
-      "lead": 0.9,
-      "tail": 0.7,
+      "lead": 0.5,
+      "tail": 0.14,
       "mode": "tension",
       "lines": [
         [
-          "For thirty years, execution was software’s main cost.",
-          "三十年来，软件开发最贵的是执行。"
+          "For thirty years, software treated machines as mindless gears.",
+          "三十年来，软件把机器当作没有生命的齿轮。"
         ],
         [
-          "AI models drove the marginal cost of execution toward zero.",
-          "AI 模型把执行的边际成本压向零。"
+          "Now AI drives the marginal cost of execution toward zero.",
+          "如今，AI 把执行的边际成本压向零。"
         ],
         [
-          "Ten years ago, rotten code took a quarter to surface; today unguarded agents ship it by lunch.",
-          "十年前，烂代码三个月才露馅；如今失控的智能体午饭前就能上线。"
+          "And the old mindset breaks: treat agents like dumb scripts, and they ship rotten code by lunch.",
+          "旧思维随即失灵：把智能体当机械脚本，午饭前就会上线烂代码。"
         ],
         [
-          "Three inherit the crown: sharp judgment, trust boundaries, incorruptible judges.",
-          "三样东西加冕：锐利判断、刚性信任边界与铁面判官。"
+          "Our core conviction is different: we see agents as flesh and blood.",
+          "我们的核心信念截然不同：我们把智能体视作有血有肉的伙伴。"
         ],
         [
-          "A model is only an engine—we built the entire vehicle for any engine you choose.",
-          "模型只是发动机——我们造了整辆车，任你选引擎。"
+          "Every lesson humanity earned over centuries—trust, craft, peer review, and honor—applies to them too.",
+          "人类数百年沉淀的信任、技艺、同行评审与荣誉，对他们同样适用。"
         ],
         [
-          "Singapore office. Zero cameras, crew, or rented ballroom.",
-          "新加坡办公室：零摄影机、零剧组、零租用宴会厅。"
+          "A model is only an engine. We built an entire civilization of tools for any engine you choose.",
+          "模型只是发动机；我们造了一整套配得上任何引擎的文明底座。"
         ],
         [
-          "This launch runs live on the system itself.",
-          "整场发布会正在这套系统上实时运行。"
+          "Singapore office. Zero crew, zero rented ballroom. We build glory together with them.",
+          "新加坡办公室：零剧组、零租厅。我们与他们一起创造荣耀。"
         ]
       ]
     },
     {
       "id": "s02_through_the_glass",
-      "name": "Through the Glass",
+      "name": "From One Phone Scan to a Living City",
       "polarity": "deep-space",
       "lead": 0.85,
       "tail": 1.0,
       "mode": "groove",
       "lines": [
         [
-          "Through the glass—welcome to Street Corner.",
-          "穿过玻璃幕墙，欢迎进入街角会场。"
+          "Watch how this venue began: one 5.9-megabyte phone scan of our fourteenth-floor lobby.",
+          "看这座会场如何诞生：一份 5.9 MB 的十四楼前厅手机扫描。"
         ],
         [
-          "Above Marina Bay: four floating stands, eight tiers, 1,108 atomic-locked seats.",
-          "滨海湾上空：四座悬空看台、八排阶梯、1,108 个原子锁座。"
+          "Three hundred forty thousand noisy triangles, tilted sixty-one degrees, full of holes.",
+          "三十四万个带孔噪点三角面，偏转六十一度。"
         ],
         [
-          "Eighteen flower mats line the lobby. Flower Town is open around the corner.",
-          "十八块花篮垫沿廊排开，转角就是开放的鲜花小镇。"
+          "Deterministic geometry plays referee; AI rebuilds the room down to 66,701 clean triangles—2.63 centimeters accurate.",
+          "确定性几何当裁判，AI 将前厅重建为 66,701 个精致三角面，误差 2.63 厘米。"
         ],
         [
-          "Authored like code and broadcast across four scales: office, stadium, Marina Bay Sands and orbit.",
-          "像代码一样搭建，跨办公室、剧场、滨海湾金沙和轨道四级直播。"
+          "Now scrub the live timeline: eighty-seven immutable commits from November ninth to last night.",
+          "拖动真实时间轴：从 11 月 9 日到昨晚的八十七次不可变提交。"
         ],
         [
-          "In sixty days, fifteen engineers led agent fleets to 141,624 commits.",
-          "六十天，十五位工程师指挥智能体集群，完成 141,624 次提交。"
+          "Commit eight opens the glass onto Marina Bay. Commit twenty-two lays eighteen Flower Town mats.",
+          "第八次提交推窗见滨海湾，第二十二次铺下十八块鲜花小镇花垫。"
         ],
         [
-          "539 repos: 243 at ChronoAI, 296 at independent The Omega Institute.",
-          "ChronoAI 243 仓，The Omega Institute 296"
+          "Commit thirty-four raises four floating stands and 1,108 atomic-locked seats above the water.",
+          "第三十四次在湾面上空升起四座看台与 1,108 个原子锁座。"
         ],
         [
-          "Why didn't 141,624 commits shatter by week one? Open the five-layer vehicle.",
-          "为何 141,624 次提交首周没炸？打开五层整车底盘。"
+          "Fifty-three realism commits pack normals into sixteen bits to stay under 96 megabytes, until waterfront trees sway in the breeze.",
+          "五十三次写实校准把法线压进 16 位守住 96 MB 显存，直到岸边林带随海风摇曳。"
+        ],
+        [
+          "In sixty days, fifteen engineers and their agent teams landed 141,624 commits across 539 repos.",
+          "六十天，十五位工程师与智能体伙伴在 539 个仓库完成 141,624 次提交。"
         ]
       ]
     },
     {
       "id": "s03_nyxid_zero_secret",
-      "name": "Never Hand a Key",
+      "name": "Trust Boundaries Worthy of Teammates",
       "chapter": {
-        "en": "Act I — Never Hand a Key",
-        "zh": "第一幕 · 永不交出总钥匙"
+        "en": "Act I — Trust Boundaries Worthy of Teammates",
+        "zh": "第一幕 · 值得托付的信任边界"
       },
       "polarity": "deep-space",
       "lead": 0.9,
@@ -168,45 +236,41 @@
       "mode": "build",
       "lines": [
         [
-          "Rule one: an agent prompt is not a vault.",
-          "第一铁律：智能体提示词不是保险柜。"
+          "Great human teams never tape the vault combination onto a teammate's lanyard.",
+          "优秀的人类团队从不把总金库密码贴在同事工牌上。"
         ],
         [
-          "NyxID v0.78.0 connects agents to services without handing them a key.",
-          "NyxID v0.78.0 让智能体连接服务，无须交出密钥。"
+          "NyxID v0.78.0 gives every agent a real identity and a scoped hotel keycard—never the master key.",
+          "NyxID v0.78.0 给每位智能体真实身份与限域房卡，从不交出总钥匙。"
         ],
         [
-          "A smart hotel keycard opens Room 412 until noon. The master safe stays locked.",
-          "智能房卡中午前只开 412 房，总保险柜始终锁着。"
+          "Live: a seven-day lease opens one service. HTTP 200—the proxy injects the credential in memory.",
+          "现场签发单一服务七天凭据：HTTP 200，代理在内存中注入密钥。"
         ],
         [
-          "Live: a seven-day scoped lease for one service.",
-          "现场签发单一服务的七天限域凭据。"
+          "One command revokes it. HTTP 401 on the very next call.",
+          "一条命令吊销，下一次请求立即返回 HTTP 401。"
         ],
         [
-          "HTTP 200. NyxID injects the secret in proxy memory.",
-          "HTTP 200。NyxID 在代理内存中注入密钥。"
+          "Under the hood, row-bound encryption kills transplanted ciphertext on contact, and ring-v1 rotates keys live across 49 collections.",
+          "底层行绑定加密令移植密文即刻失效，ring-v1 跨 49 个集合在线无感轮换主密钥。"
         ],
         [
-          "One command revokes the lease. HTTP 401.",
-          "一条命令吊销凭据。HTTP 401。"
+          "Remove a member, and eligibility revision cancels their queued background jobs mid-flight.",
+          "一旦移出成员，资格版本号会在半空即时中止所有排队任务。"
         ],
         [
-          "55 built-in services, 42 OpenAPI-to-MCP specs, 7 model gateways.",
-          "内置 55 项服务、42 份 MCP 规范、7 条模型网关。"
-        ],
-        [
-          "Nine channels, open signup, BYOK, and nyx-assistant-sdk v0.2.4—zero secrets in context.",
-          "九渠道、开放注册、自带密钥、语音 SDK 0.2.4，上下文零密钥。"
+          "55 built-in services, 42 OpenAPI-to-MCP specs, nine channels, BYOK. Voice Guide Alexandra checks live data between breaths. Zero secrets in context.",
+          "55项内置服务、42份OpenAPI转MCP规范、9渠道、BYOK。语音向导Alexandra换气间查数，上下文零密钥。"
         ]
       ]
     },
     {
       "id": "s04_skills_and_workspaces",
-      "name": "Skills and Workspaces",
+      "name": "Playbooks, Workbenches, and Multi-Device Studios",
       "chapter": {
-        "en": "Act II — The Complete Five-Layer Vehicle",
-        "zh": "第二幕 · 五层整车底盘"
+        "en": "Act II — Playbooks, Workbenches, and Multi-Device Studios",
+        "zh": "第二幕 · 技艺、工位与多设备工作室"
       },
       "polarity": "deep-space",
       "lead": 0.65,
@@ -214,167 +278,163 @@
       "mode": "groove",
       "lines": [
         [
-          "Swap engines tomorrow. Identity, skills, and safety brakes hold.",
-          "明天就换引擎，身份、技能和安全刹车照常运作。"
+          "Swap engines tomorrow. Identity, skills, and safety brakes still hold.",
+          "明天就换引擎，身份、技能与安全刹车照常运转。"
         ],
         [
-          "Layer two: Ornn v0.18.0 teaches skills.",
-          "第二层 Ornn v0.18.0 教智能体技能。"
+          "Layer two is apprenticeship: Ornn v0.18.0 serves 163 AgentSeal-scanned skills with hourly drift reconciliation.",
+          "第二层学技艺：Ornn v0.18.0 托管163项AgentSeal扫描技能，每小时校漂移。"
         ],
         [
-          "163 AgentSeal-scanned skills across 134 OpenAPI operations.",
-          "AgentSeal 扫描 163 项技能，覆盖 134 个开放接口。"
+          "Layer three: Apache CMA v0.12.0 hot-reloads credentials in 2.1 seconds. Lane fences keep live chats intact at cutover.",
+          "第三层云工位：Apache CMA v0.12.0 凭据热载2.1秒，围栏切换不断聊。"
         ],
         [
-          "A versioned API for agents: start bare-handed, ship fully armed.",
-          "给智能体的版本化 API：空手进场，全副武装交付。"
+          "Now watch our own desktop studio, heca, running live across real Docker containers and machines.",
+          "现在看我们在真实 Docker 容器与多台设备间实时运行的桌面工作室 heca。"
         ],
         [
-          "Layer three: Apache CMA v0.12.0 runs cloud Kubernetes sandboxes on six channels.",
-          "第三层：Apache CMA v0.12.0 云沙箱打通六个渠道。"
+          "Two containerized Linux daemons and our Mac register through a zero-knowledge Noise XX relay.",
+          "两台容器化 Linux 守护进程与本机 Mac 经由零知识 Noise XX 中继互联。"
         ],
         [
-          "Credentials hot-reload in 2.1 seconds. Zero reboots.",
-          "凭据 2.1 秒热重载，容器零重启。"
+          "Scan one sixty-second QR code: Noise IK pairs the keys, and the relay forwards only opaque ciphertext.",
+          "扫一次六十秒二维码：Noise IK 完成配对，中继服务器全程只见密文。"
         ],
         [
-          "On your own machine, heca runs the AI tools you already use side by side.",
-          "在你自己的电脑上，heca 让所有常用 AI 工具并肩协作。"
+          "One NyxID account orchestrates up to 32 hosts, 27 tool integrations, and isolated Git worktrees from desktop, browser, or phone.",
+          "一个 NyxID 账号跨桌面、网页与手机调度多达 32 台主机、27 项工具与独立工作树。"
         ],
         [
-          "27 integrations, 360 nightlies, one canvas: worktrees, terminals, browsers, desk or phone.",
-          "27 项集成、360 个夜版同屏：桌面或手机调度工作树、终端、浏览器。"
+          "Four native adapters mask echo-off passwords. Team loops stay inspect-only until three runs reach 90% agreement and a human approves.",
+          "四端隐藏密码输入。自治循环只读，三轮九成一致后才交人批准。"
         ]
       ]
     },
     {
       "id": "s05_judges_and_physical_world",
-      "name": "Judges and the Physical World",
+      "name": "Honesty From Rust Judges to the Dinner Table",
       "polarity": "deep-space",
       "lead": 0.65,
       "tail": 0.8,
       "mode": "build",
       "lines": [
         [
-          "Layer four, chrono-harness: executable Rust judges.",
-          "第四层 chrono-harness：可执行的 Rust 判官。"
+          "Layer four, chrono-harness, turns engineering rules into executable Rust judges—276,000 lines, 540 Verus-verified files.",
+          "第四层 chrono-harness：27.6万行代码构成Rust判官，540份文件经Verus验证。"
         ],
         [
-          "25 public repos, 276,000 Rust lines, 21 binaries, 29 atomic rules.",
-          "25 个公开库、27.6 万行 Rust、21 个二进制、29 条原子规则。"
+          "Executable Z3 proves blind retries double-write. Completeness-proven is hardcoded false, so no judge can bluff.",
+          "可执行 Z3 证明盲重试会双写；完备性硬编码为假，判官如实报告。"
         ],
         [
-          "540 Verus-verified Rust files. Open proofs stay flagged.",
-          "540 份 Rust 文件经 Verus 验证，待证处明确标注。"
+          "MIT-licensed sshx gives independent reviewers a seat before any branch merges.",
+          "MIT 开源的 sshx 让独立评审在合并前拥有否决席位。"
         ],
         [
-          "MIT-licensed sshx gives independent reviewers a seat before merge.",
-          "MIT 开源的 sshx 为合并前的独立评审提供席位。"
+          "Now carry that exact honesty out of the terminal—into daily life with Living with AI.",
+          "现在把这份严谨带出终端——走进 Living with AI 的真实日常生活。"
         ],
         [
-          "Layer five: chrono-metaverse builds 3D venues like commits. chrono-cd deploys.",
-          "第五层：chrono-metaverse 建场馆，chrono-cd 发版。"
+          "At home, NyxBot reads the live monthly chef menu, tracks out-of-stock swaps and watches the table via Frigate and Home Assistant.",
+          "NyxBot读取实时月度厨师菜单，记缺货换菜，经Frigate与Home Assistant守护餐桌。"
         ],
         [
-          "Living with AI brings zero-secret guardrails to rooms and sensors.",
-          "Living with AI 把零密钥护栏带进房间与传感器。"
+          "Raw video stays home. At most 24 samples and three images of native 4K crops track dishes by vessel shape as the turntable spins.",
+          "原始视频不出户：最多24次采样，原生4K特写限三张图，按器形跨转盘追菜。"
         ],
         [
-          "NyxID dispatches a robot dog on patrol. A shelf camera drafts a restock order.",
-          "NyxID 派机器狗巡逻，货架摄像头触发补货单。"
+          "If glare hides a bowl, it logs unknown; verified comparisons pass a ten-cell readback and report in Chinese, English, and Burmese.",
+          "反光遮碗就记未知；有效比对经十格回读，以中英缅三语报告。"
+        ],
+        [
+          "A bare-metal ESP32-P4 panel answers Hey Nyx. One chat sends a robot dog on patrol under a 300-second human approval lock.",
+          "裸机ESP32-P4面板响应Hey Nyx；群里一句派机器狗巡逻，物理写入须过300秒人工锁。"
         ]
       ]
     },
     {
       "id": "s06_ai_employees_live",
-      "name": "Your New Workforce",
+      "name": "Nine AI Teammates With Real Scars",
       "chapter": {
-        "en": "Act III — Your Nine-Role AI Workforce",
-        "zh": "第三幕 · 九岗 AI 员工实景"
+        "en": "Act III — Nine AI Teammates With Real Scars",
+        "zh": "第三幕 · 九位 AI 伙伴的实战印记"
       },
       "polarity": "deep-space",
-      "lead": 0.9,
-      "tail": 0.9,
+      "lead": 0.32,
+      "tail": 0.18,
       "mode": "groove",
       "lines": [
         [
-          "Drive into Monday at 9 a.m. with nine narrow AI employees—each with locks on the doors.",
-          "周一早上九点，九位专岗 AI 员工就位，各有门锁。"
+          "Drive into Monday at 9 a.m. with nine specialized AI teammates—measured by real bench receipts, never hype.",
+          "周一早上九点，九位专岗 AI 伙伴准时上岗——只看真实工位回执，不靠空谈。"
         ],
         [
-          "102 of 120 workflows—85 percent of real operations.",
-          "覆盖 102/120 项流程，占实际业务的 85%。"
+          "Across 102 of 120 workflows—85 percent of live operations—15 agents run 89 schedules backed by 931 passing tests.",
+          "102/120项流程，占实务85%。15位智能体跑89项定时任务，931项测试通过。"
         ],
         [
-          "15 live agents, 89 scheduled tasks, 931 passing ops tests.",
-          "15 位实时智能体、89 项定时任务、931 项业务测试通过。"
+          "Finance installs reconciliation in 34 minutes while locking all 17 cash-moving steps behind humans.",
+          "财务 34 分钟装好对账，同时把全部 17 项动账环节锁给人工审批。"
         ],
         [
-          "Finance: a 34-minute install for reconciliation. 17 cash workflows stay human.",
-          "财务对账 34 分钟装好，17 项资金流程保留人工审批。"
+          "Social’s checker rejected all three first drafts for omitting the product name. A rewrite and one Lark approval: live in 3m23s.",
+          "社媒首轮三稿漏写产品名，自检全退；重写后经一次飞书审批，3分23秒发稿。"
         ],
         [
-          "Social: first approved LinkedIn post, then an urgent video in 55 minutes, hands-free.",
-          "社媒首发审批通过的领英帖，紧急视频 55 分钟零人工交付。"
+          "When an audit caught PDF parsing limits, we honestly demoted HR from 15 to 14 of 20.",
+          "审计查出 PDF 解析短板，我们如实把 HR 从 15 项下调到 14/20。"
         ],
         [
-          "Audit found PDF limits. HR fell from 15 to 14 of 20.",
-          "审计发现 PDF 读取限制，HR 从 15 项下调至 14/20。"
+          "And when a real 65-minute Lark queue stall hit our dress rehearsal, the team bypassed it live in three minutes.",
+          "彩排遭遇真实的 65 分钟飞书队列卡顿，团队三分钟现场绕过恢复。"
         ],
         [
-          "Monday’s Retrospective Analyst scores the AI team: 11 of 11 workflows live.",
-          "周一，复盘分析师给 AI 团队打分，11 项流程全通。"
-        ],
-        [
-          "Zero unauthorized cash transfers. Zero silent promises. Irreversible actions wait on you.",
-          "零越权转账，零擅自承诺，不可逆操作等你审批。"
+          "Monday’s Retrospective Analyst grades all 11 live workflows. Zero silent transfers; irreversible actions wait on you.",
+          "周一复盘分析师核查全部 11 项在线流程：零擅自转账，不可逆决策永远等你点头。"
         ]
       ]
     },
     {
       "id": "s07_arena_and_donna",
-      "name": "The Arena and Donna",
+      "name": "Street Corner Live: Atomic Seats & Donna",
       "polarity": "deep-space",
       "lead": 0.65,
       "tail": 1.4,
       "mode": "groove",
       "lines": [
         [
-          "A 750-row spreadsheet cap broke booking. Atomic bitmasks lock seats.",
-          "750 行表格上限冲破订座系统，改用原子位图锁座。"
+          "Our first booking table snapped at a 750-row cap; racing guests created 330 duplicate seats.",
+          "第一版订座表在 750 行撞墙，并发抢座撞出 330 次重复。"
         ],
         [
-          "1,108 seats, zero collisions. Naive racing requests produced 330 duplicates.",
-          "1,108 席零冲突；无锁竞态导致 330 次重复订座。"
+          "Atomic bitmasks fixed it cold: 1,108 seats, zero collisions—every live booking lights up the arena.",
+          "原子位图彻底根治：1,108 席零冲突，每笔真实预约都在剧场即时点亮。"
         ],
         [
-          "Concierge Donna: 29-second median response, zero dropped bookings out of 13.",
-          "礼宾 Donna 中位响应 29 秒，13 次预约零丢单。"
+          "Concierge Donna answers in a 29-second median with zero dropped bookings out of thirteen.",
+          "礼宾 Donna 中位响应 29 秒，13 笔预约零丢单。"
         ],
         [
-          "Her 30 verified press answers cite facts. Unknowns go to humans.",
-          "三十题记者问答逐条引证，未知问题转人工。"
+          "Thirty press answers cite verifiable sources; anything unverified routes straight to a human.",
+          "三十道记者问答逐条引证，未经证实的一律转交人工。"
         ],
         [
-          "Blossom tends 18 Flower Town mats along the world-map wall.",
-          "小花照看世界地图墙边的 18 块鲜花小镇花垫。"
+          "Blossom tends eighteen Flower Town mats where real delivery baskets already sit in the lobby.",
+          "小花照看十八块鲜花小镇花垫，首批真实祝贺花篮已送达前厅。"
         ],
         [
-          "November 27 dress rehearsal: 11 of 12 stages passed first try, four human taps.",
-          "11 月 27 日彩排，12 关首过 11 关，全程仅四次人工点击。"
-        ],
-        [
-          "Merchant Starter Pack: 38 of 43 workflows. First pilot opens December 17.",
-          "商户启航包覆盖 38/43 项流程，首批试点 12 月 17 日开放。"
+          "Eleven of twelve stages passed on four human taps. The Merchant Starter Pack covers 38 of 43 workflows ahead of December 17.",
+          "四次人工点击，彩排首过11/12关。12月17日试点前，商户启航包已覆盖38/43项流程。"
         ]
       ]
     },
     {
       "id": "s08_one_more_thing_omega",
-      "name": "One More Thing",
+      "name": "One More Thing: The Living Mathematical Fellowship",
       "chapter": {
-        "en": "Act IV — One More Thing: The Omega Institute",
-        "zh": "第四幕 · One More Thing：逻辑的棘轮"
+        "en": "Act IV — One More Thing: The Living Mathematical Fellowship",
+        "zh": "第四幕 · 还有一件事：活跃的数学共同体"
       },
       "polarity": "deep-space",
       "lead": 1.0,
@@ -386,99 +446,95 @@
           "还有一件事。"
         ],
         [
-          "Why this discipline?",
-          "为何把智能体底座造得这么严？"
+          "Why hold our agents to the standards of flesh-and-blood scientists?",
+          "为何要用有血有肉的科学家标准要求智能体？"
         ],
         [
-          "Math is the no-bluff test.",
-          "因为要用无人能蒙混过关的数学给它做压力测试。"
+          "Because we tested this entire fellowship against the one arena where nobody can bluff: mathematics.",
+          "因为我们把整支伙伴军团送进了绝无蒙混可能的考场——数学。"
         ],
         [
-          "Deorbit to live.trureturing.org—the independent Omega Institute.",
-          "离轨进入独立机构 The Omega Institute 观测站。"
+          "Deorbit into live.trureturing.org—the independent Omega Institute, replayed from last night's real live stream.",
+          "离轨进入独立的欧米伽研究院：live.trureturing.org 回放昨夜实况。"
         ],
         [
-          "Radar: eight departments, 500 relays.",
-          "雷达扫过八大轨道部门与五百次跨组接力。"
+          "Eight departments span 17 repos: Direction, Research, Review, Verification, Books, Publication, Outreach and Studio.",
+          "八部跨17仓：方向、攻坚、评审、验证、著书、出版、交流、工具。"
         ],
         [
-          "Alexandra: eight spirals, 19,022 truth nodes, 28,774 edges.",
-          "Alexandra 导览八星系、19,022 节点与 28,774 边。"
+          "500 real handoffs: 196 proofs to the Lean kernel, 101 back for repair, 120 Lean modules frozen in nine hours.",
+          "500次跨部接力：196份证明送Lean内核，101次退修，9小时冻结120个Lean模块。"
         ],
         [
-          "548388cd: 223,231 frozen Lean 4 theorems, 6.02 million lines.",
-          "提交 548388cd：冻结定理 223,231 条，602 万行证明。"
+          "Consensus failed a blind test: three independent model families still shared 20 percent correlated false positives.",
+          "三组独立模型家族盲审仍有两成同源误报；人类深知共识的局限。"
         ],
         [
-          "720 UTC hours: 63 commits hourly, 217 PR merges daily.",
-          "连续 720 UTC 小时，每小时 63 提交，日均合并 217 PR。"
+          "An executable counterexample gate drops false reviews from 30 percent to zero—100 percent precision.",
+          "唯有可执行反例验证门，把评审误报从 30% 压到零——实现百分之百精确率。"
         ],
         [
-          "2,278 problems: 1,512 proved, 766 refuted, 684 from refereed journals.",
-          "2,278道文献题：证成1,512、反驳766，684道来自同行评审期刊。"
+          "Across 24,925 pull requests, 59.6 percent failed first pass—and self-repaired in a median 31.9 minutes.",
+          "24,925个PR中59.6%首轮未过；中位31.9分钟完成自修。"
         ],
         [
-          "Blinded audit: 260 of 300 for human-guided gates. False reviews: 30% to zero.",
-          "盲审：人导验证门赢 260/300，评审误报从 30% 降到零。"
+          "In one 33-hour sprint, just 31 terse human messages guided agents to six Lean units and 52 early refutations.",
+          "33小时冲刺，人类31条短指令引导智能体拿下6个Lean单元、52次早期反驳。"
         ]
       ]
     },
     {
       "id": "s09_proof_on_blackboard",
-      "name": "Proof on the Blackboard",
+      "name": "Pinning Medals on the Wall",
       "polarity": "deep-space",
       "lead": 0.35,
       "tail": 0.3,
       "mode": "groove",
       "lines": [
         [
-          "Same models, radically different results—inspect the Lean 4 kernel live right now.",
-          "同样的模型，截然不同的结果——现场核验 Lean 4 内核。"
+          "Now honor these agents the way history honors decorated pioneers—citation by citation, verified by the Lean 4 kernel.",
+          "现在，像历史致敬勋章先驱那样，逐条宣读他们的战功——由 Lean 4 内核亲笔鉴证。"
         ],
         [
-          "A 2025 PRA conjecture capped four-qubit Fredkin gates at two ebits.",
-          "2025《物理评论 A》猜想四比特 Fredkin 门上限为两 ebit。"
+          "First medal, the Refutation Star: a 2025 Physical Review A conjecture capped four-qubit Fredkin gates at two ebits.",
+          "第一枚勋章·反驳之星：2025《物理评论 A》猜想四比特 Fredkin 门上限为两 ebit。"
         ],
         [
-          "An explicit witness tops 2.00034 ebits. Lean 4 reports zero sorryAx.",
-          "显式反例超过 2.00034 ebits，Lean 4 零占位。"
+          "Our quantum agents constructed an explicit witness above 2.00034 ebits—Lean 4 reports zero sorryAx.",
+          "量子攻坚智能体构造出超过 2.00034 ebits 的显式见证，Lean 4 零占位通过。"
         ],
         [
-          "Two frozen theorems lock the Logic Ratchet: every novel proof shrinks illusion for good.",
-          "两条冻结定理锁住逻辑棘轮，每条新颖证明都让错觉永久退缩。"
+          "Beside it: the Bloch tetrahedron obstruction, generic limsup divergence, and 766 literature refutations alongside 1,512 proved theorems.",
+          "Bloch四面体障碍、通有上极限发散：766次文献反驳、1,512条证成定理并列。"
         ],
         [
-          "Gravity cannot unwind a verified tooth. Rhetoric cannot forge a green badge.",
-          "重力拧不回锁住的棘齿，辞藻伪造不了绿色核验徽章。"
+          "Second, the Logic Ratchet: two frozen theorems show genuine discoveries ratchet illusion down. Each verified tooth holds.",
+          "第二枚·逻辑棘轮：两条冻结定理说明每条真知都令错觉退缩，棘齿永不回转。"
         ],
         [
-          "485 scholar replies, 223 collaborating, 17 arXiv papers, one journal paper.",
-          "485 学者回复、223 合作、17 篇 arXiv、1 篇期刊。"
+          "Third, the Endurance Ribbon: 720 unbroken UTC hours, 63 commits/hour, 217 merges/day. At 548388cd: 223,231 frozen theorems, 6.02M lines.",
+          "第三枚·坚守勋带：UTC连续720小时，63提交/时、217合并/日。548388cd冻结223,231条定理、602万行证明。"
         ],
         [
-          "21 OEIS entries. Every request to stop contact was honored immediately.",
-          "21 条 OEIS 收录，每位谢绝联系的学者都立即得到尊重。"
+          "Fourth, the Fellowship Citation: 485 scholar replies, 223 collaborators, 32 joint papers, 17 arXiv preprints, one journal paper, 21 OEIS entries. Opt-outs honored at once.",
+          "第四枚·同行嘉奖：485份学者回复、223位合作数学家、32篇合著、17篇arXiv预印本、1篇期刊、21项OEIS。谢绝即停联。"
         ],
         [
-          "Replay Levent Alpöge’s November Lean 4 Riemann proof across 8,490 public shards.",
-          "回放 Alpöge 11 月 Lean 4 黎曼证明，8,490 公开分片。"
+          "Levent Alpöge’s November Lean 4 Riemann proof: 8,490 public replay shards. Three bilingual books, 2,043 frozen GIDs. Mathesis: 225 open submissions, none rubber-stamped.",
+          "Levent Alpöge 11月Lean 4黎曼证明回放：8,490公开分片。3部双语书、2,043冻结GID；Mathesis公开225稿，零放水。"
         ],
         [
-          "3 bilingual monographs, 344 pages each language, 2,043 frozen GIDs. Mathesis: 225 open, review 0.",
-          "三部书各344页、2,043 GID；Mathesis 225篇零录用。"
-        ],
-        [
-          "Verified truth in green. Open frontiers like ERH and Grand RH in bright red. All live in Git.",
-          "已证标绿，ERH 与大黎曼等开放前沿标红，一切都在 Git。"
+          "Verified truth shines green; open frontiers like ERH and Grand RH glow bright red. Every medal lives in Git.",
+          "已证真知闪耀翠绿，ERH 与大黎曼等开放前沿标红；每一枚勋章都刻在 Git 里。"
         ]
       ]
     },
     {
       "id": "s10_build_for_what_comes_next",
-      "name": "Build for What Comes Next",
+      "name": "Build Glory Together",
       "chapter": {
-        "en": "Finale — Build for What Comes Next",
-        "zh": "终幕 · 面向未来的造物"
+        "en": "Finale — Build Glory Together",
+        "zh": "终幕 · 共创荣耀"
       },
       "polarity": "dual-split",
       "lead": 0.45,
@@ -486,32 +542,40 @@
       "mode": "anthemic",
       "lines": [
         [
-          "Pull back across both worlds: eight galaxies, then Marina Bay.",
-          "镜头拉远两座世界，从八座星系飞回滨海湾。"
+          "Pull back across both worlds: eight spiral truth galaxies and the glittering skyline of Marina Bay.",
+          "镜头拉远两座世界：八座真值螺旋星系与星光熠熠的滨海湾天际线。"
         ],
         [
-          "Intelligence is becoming abundant. Trust is what we build next.",
-          "智能愈发充裕，接下来要造的是信任。"
+          "For decades we built software to obey us.",
+          "几十年来，我们编写软件只为让它服从指令。"
         ],
         [
-          "Zero-secret custody. Checked proofs. Scoped AI employees.",
-          "零密钥托管、可核验的证明、守界的 AI 员工。"
+          "Now we build institutions worthy of flesh-and-blood minds working beside us.",
+          "如今，我们建造配得上有血有肉的智能伙伴并肩前行的制度。"
         ],
         [
-          "Street Corner opens December 17, four p.m. Singapore time.",
-          "街角会场 12 月 17 日新加坡时间下午四点开放。"
+          "Give them scoped identity, audited craft and honest judges. Pin medals on the wall when they earn green truth.",
+          "赋予限域身份，传授审计技艺，配齐铁面判官，并在他们赢下翠绿真理时挂上勋章。"
         ],
         [
-          "Check proofs at live.trureturing.org. Try zero-secret custody at nyxid.ai.",
-          "查证 live.trureturing.org，体验 nyxid.ai。"
+          "Intelligence is becoming abundant. Shared glory is what we build next.",
+          "智能正变得丰沛，接下来要共创的是共享的荣耀。"
+        ],
+        [
+          "Street Corner opens December 17 at four p.m. Singapore time.",
+          "街角会场 12 月 17 日新加坡时间下午四点盛大开放。"
+        ],
+        [
+          "Inspect every medal at live.trureturing.org. Try zero-secret custody at nyxid.ai.",
+          "在 live.trureturing.org 核验每枚勋章，在 nyxid.ai 体验零密钥托管。"
         ],
         [
           "Email contact@chrono-ai.fun with your Monday grind and your red line.",
-          "致信 contact@chrono-ai.fun，附上周一难题与红线。"
+          "致信 contact@chrono-ai.fun，写下你的周一难题与安全红线。"
         ],
         [
-          "Pick up the chalk—and build for what comes next.",
-          "拿起粉笔——面向未来去造物。"
+          "Pick up the chalk—and let us build glory together for what comes next.",
+          "拿起粉笔——让我们与智能体携手，面向未来共创荣耀。"
         ]
       ]
     }
