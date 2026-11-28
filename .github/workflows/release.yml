@@ -320,6 +320,8 @@ jobs:
       matrix: ${{ fromJSON(needs.plan.outputs.film_matrix) }}
     env:
       TBOOK_TRURETURING_SHA: ${{ needs.plan.outputs.trureturing_sha }}
+      # Release runners have the committed still plates but no staged 3D captures.
+      FILM_ALLOW_STILL_FALLBACK: '1'
     steps:
       - name: Check out
         uses: actions/checkout@v7
@@ -394,6 +396,8 @@ jobs:
       pages: read
     env:
       TBOOK_TRURETURING_SHA: ${{ needs.plan.outputs.trureturing_sha }}
+      # Use the same film cache keys as the shards when collecting assets and exporting the cache.
+      FILM_ALLOW_STILL_FALLBACK: '1'
     steps:
       - name: Check out
         uses: actions/checkout@v7
