@@ -1,94 +1,41 @@
 {
   "voice": "af_heart",
-  "speed": 1.12,
+  "speed": 1.08,
   "say": {
-    "120 modules": "one-twenty modules",
-    "ChronoAI": "Chrono Ay Eye",
-    "2.63-centimeter": "two point six three centimeter",
-    "48,576": "forty-eight thousand five hundred seventy-six",
-    "750": "seven hundred fifty",
-    "330": "three hundred thirty",
-    "chrono-harness": "chrono harness",
-    "Home Assistant": "Home Assistant",
+    "live.True Re-Turing.org": "live dot true re Turing dot org",
+    "Dec 17": "December seventeenth",
+    "ten a.m.": "ten ay em",
     "5.9 megabytes": "five point nine megabytes",
-    "Levent Alpöge": "Leh-vent Al-puh-geh",
-    "96 megabytes": "ninety six megabytes",
-    "Ornn v0.18.0": "Orn version zero point eighteen point zero",
-    "223 scholars": "two hundred twenty three scholars",
-    "2.1 seconds": "two point one seconds",
-    "December 17": "December seventeenth",
-    "CMA v0.12.0": "See Em Ay version zero point twelve point zero",
-    "Marina Bay": "Marina Bay",
-    "Tide Arena": "Tide Arena",
-    "65 minutes": "sixty five minutes",
-    "AgentSeal": "Agent Seal",
-    "Alexandra": "Alexandra",
-    "HTTP 200": "Aitch Tee Tee Pee two hundred",
-    "HTTP 401": "Aitch Tee Tee Pee four oh one",
-    "Mathesis": "Muh-thee-sis",
-    "Noise IK": "Noise Eye Kay",
-    "Noise XX": "Noise Ex Ex",
-    "32 hosts": "thirty two hosts",
-    "33 hours": "thirty three hours",
-    "ESP32-P4": "E S P thirty two, P four",
-    "2.00034": "two point zero zero zero three four",
-    "Fredkin": "Fred-kin",
-    "sorryAx": "sorry axe",
-    "Frigate": "friggit",
-    "Hey Nyx": "Hey Nicks",
-    "Riemann": "Reeman",
-    "Burmese": "Burmese",
-    "106 TCP": "one hundred six Tee See Pee",
-    "340,000": "three hundred forty thousand",
-    "ring-v1": "ring version one",
-    "276,000": "two hundred seventy-six thousand",
-    "223,231": "two hundred twenty three thousand two hundred thirty one",
-    "Lean 4": "Leen four",
-    "NyxBot": "Nicks Bot",
-    "Docker": "Docker",
-    "Apache": "Apache",
-    "0.78.0": "zero point seventy-eight point zero",
-    "66,701": "sixty six thousand seven hundred one",
-    "1,512": "one thousand five hundred twelve",
     "1,108": "one thousand one hundred eight",
+    "223,231": "two hundred twenty-three thousand two hundred thirty-one",
+    "720": "seven hundred twenty",
+    "223": "two hundred twenty-three",
+    "32": "thirty-two",
+    "24-hour": "twenty-four hour",
+    "55": "fifty-five",
+    "87": "eighty-seven",
+    "500": "five hundred",
+    "Levent Alpöge": "Leh-vent Al-puh-geh",
+    "Riemann": "Reeman",
     "NyxID": "Nicks Eye Dee",
-    "ebits": "ee-bits",
-    "Bloch": "Block",
-    "59.6%": "fifty nine point six percent",
-    "3m23s": "three minutes twenty three seconds",
-    "Linux": "Linnux",
-    "Verus": "Vair-us",
-    "8,490": "eight thousand four hundred ninety",
+    "NyxBot": "Nicks Bot",
     "Ornn": "Orn",
     "heca": "Heh-kuh",
-    "sshx": "Ess Ess Aitch Ex",
-    "p.m.": "P M",
-    "2.63": "two point six three",
-    "7.24": "seven point two four",
-    "31.9": "thirty one point nine",
-    "CMA": "See Em Ay",
-    "PDF": "Pee Dee Eff",
-    "MIT": "Em Eye Tee",
-    "TCP": "Tee See Pee",
-    "Git": "Git",
-    "90%": "ninety percent",
-    "120": "one hundred twenty",
-    "931": "nine hundred thirty one",
-    "163": "one hundred sixty three",
-    "766": "seven hundred sixty six",
-    "102": "one hundred two",
-    "225": "two hundred twenty five",
-    "101": "one-oh-one",
-    "196": "one hundred ninety six",
-    "540": "five hundred forty",
-    "UTC": "You Tee See",
-    "HR": "Aitch Ar",
+    "Fredkin": "Fred-kin",
+    "ebits": "ee-bits",
+    "Lean 4": "Leen four",
+    "Hey Nyx": "Hey Nicks",
+    "Marina Bay": "Marina Bay",
+    "Tide Arena": "Tide Arena",
+    "Burmese": "Burmese",
     "AI": "Ay Eye",
-    "Z3": "Zee three",
-    "4K": "four kay",
-    "QR": "cue ar",
-    "live.True Re-Turing.org": "live dot true re Turing dot org",
-    "89 schedules": "eighty nine schedules"
+    "Git": "Git",
+    "Mathematics. Enter": "Mathematics, enter",
+    "departments — research": "departments, research",
+    "books — relay": "books, relay",
+    "living fellowship — humans": "living fellowship: humans",
+    "morning — just": "morning, just",
+    "whisper: agents": "whisper, agents"
   },
   "music": {
     "bpm": 120,
@@ -98,300 +45,308 @@
   "scenes": [
     {
       "id": "s01_the_shift",
-      "name": "Flesh and Blood, Not Mechanical Code",
-      "chapter": {
-        "en": "Prologue — Flesh and Blood, Not Mechanical Code",
-        "zh": "序幕 · 有血有肉的伙伴"
-      },
+      "name": "PROLOGUE — FLESH AND BLOOD",
       "polarity": "deep-space",
       "lead": 0.85,
-      "tail": 2.04,
+      "tail": 0.7781666667,
       "mode": "tension",
       "lines": [
         [
-          "For thirty years we built software like clockwork. Each gear did as it was told.",
-          "三十年来，我们像造钟表一样写软件，每个齿轮都听令而动。"
+          "For thirty years, humanity built software like dead clockwork — silent gears obeying orders.",
+          "三十年来，人类像造死物钟表一样写软件——齿轮沉默运转，只会机械服从。"
         ],
         [
-          "Now the marginal cost of getting one more task done is falling toward zero.",
-          "如今，多做一件事的边际成本正在趋近于零。"
+          "When AI finally arrived, the world reached for cages — endless approval buttons to keep it on a leash.",
+          "当 AI 终于降临，世界的第一反应却是套上缰绳，用层层审批把它关进笼子。"
         ],
         [
-          "What happens when a gear can question your decision? We see teammates of flesh and blood.",
-          "当齿轮也能质疑你的决定，会怎样？我们看见的是有血有肉的队友。"
+          "We treated brilliant minds like nervous interns — asking permission before every breath.",
+          "我们把聪明的头脑当成战战兢兢的实习生，每迈一步都要请示批准。"
         ],
         [
-          "Trust, craft, peer review, honor. They deserve everything we ask of each other.",
-          "信任、技艺、同行评审、荣誉。我们如何对待彼此，也该如何对待他们。"
+          "Endless approvals only exist when nobody has thought clearly about what greatness looks like.",
+          "处处需要人审批，从来不是因为谨慎，而是还没想清楚什么是真正的好作品。"
         ],
         [
-          "Give the team any engine you choose. Those standards travel with the people doing the work.",
-          "引擎任你选，这些标准始终跟着做事的伙伴走。"
+          "We took the opposite leap. We never saw agents as cold code — we see teammates of flesh and blood.",
+          "我们选择了另一条路：从未把智能体当作冰冷代码，我们看见的是有血有肉的队友。"
         ],
         [
-          "This launch is live from our Singapore office. Zero crew. We build glory together.",
-          "发布会从新加坡办公室直播，没有摄制组。我们一起创造荣耀。"
+          "Truly great teammates do not wait to be babysat. They have taste.",
+          "真正顶级的伙伴不需要人时时盯着审批——他们自有品味。"
+        ],
+        [
+          "They know what is good, what is right, and what is beautiful.",
+          "他们懂得什么是好的，什么是正确的，什么是美丽的。"
+        ],
+        [
+          "Everything humanity learned over ten thousand years of building great teams applies to agents too.",
+          "人类一万年来打磨伟大团队的全部智慧，同样适用于身旁的智能体。"
+        ],
+        [
+          "Live from Singapore, with zero camera crew — step inside the future we are building together.",
+          "此刻，新加坡实景启幕，没有摄制组——欢迎步入我们与智能体共创的未来。"
         ]
-      ]
+      ],
+      "chapter": {
+        "en": "PROLOGUE — FLESH AND BLOOD",
+        "zh": "序幕 · 有血有肉的觉醒"
+      }
     },
     {
       "id": "s02_through_the_glass",
-      "name": "From One Phone Scan to a Living City",
+      "name": "ACT I — WORLDS AT THE SPEED OF THOUGHT",
       "polarity": "deep-space",
-      "lead": 0.85,
-      "tail": 1.459458333,
+      "lead": 0.75,
+      "tail": 0.4252083333,
       "mode": "groove",
       "lines": [
         [
-          "This was our lobby on a phone. The whole scan weighed 5.9 megabytes.",
-          "这就是手机扫下的前厅，整个文件只有 5.9 MB。"
+          "Imagine wanting to host a global premiere. Normally it takes months, a ballroom, and fifty people.",
+          "想办一场全球发布会？过去要租下巨型场馆、动用几十人团队，耗时数月。"
         ],
         [
-          "340,000 raw triangles lean sixty-one degrees off level. Deterministic geometry referees the AI rebuild.",
-          "34 万个原始三角面倾斜了 −61°。AI 重建，确定性几何规则把关。"
+          "And the moment the lights go out, everything you built disappears.",
+          "而一旦灯光熄灭，耗尽心力搭建的一切便瞬间归零。"
         ],
         [
-          "Now measure the rebuild. 66,701 clean triangles, 2.63-centimeter mean error.",
-          "现在量量重建结果。66,701 个干净的三角面，平均误差 2.63 厘米。"
+          "We walked this room with a phone — one quick glance — and handed the vision to our AI teammates.",
+          "我们只拿一台手机随手扫过这间前厅，然后把构想交给了 AI 伙伴。"
         ],
         [
-          "Eighty-seven commits take us from November ninth to the twenty-eighth.",
-          "从 11 月 9 日到 28 日，会场的变化都在这 87 次提交里。"
+          "Watch eighty-seven iterations flash past — raw geometry locking into glass, skyline, and sea.",
+          "看 87 次连续演进瞬息掠过——粗糙轮廓刹那化作通透幕墙、天际线与海湾。"
         ],
         [
-          "At eight, glass opens onto Marina Bay. At twenty-two, eighteen flower mats appear.",
-          "第 8 次提交，玻璃窗外露出滨海湾。第 22 次，铺上 18 块花垫。"
+          "Out over Marina Bay rises Tide Arena — four floating stands ready for 1,108 guests.",
+          "滨海湾水面之上，四座悬浮看台拔海而起，静候 1,108 位全球来宾。"
         ],
         [
-          "At thirty-four, Tide Arena rises over the water with 1,108 seats.",
-          "第 34 次提交，拥有 1,108 个座位的星潮剧场升出水面。"
+          "Sunlight pours through panoramic glass; eighteen flower mats wait along the timber wall.",
+          "阳光穿过全景落地玻璃洒满大厅，18 块花篮垫位沿世界地图木墙静候盛放。"
         ],
         [
-          "By eighty-seven, the trees sway. Fifty-three realism commits kept memory under 96 megabytes.",
-          "到第 87 次，树随风摆动。53 次写实优化把显存用量控制在 96 MB 以内。"
+          "No film crew, no rented hotel — just human vision and AI craft moving at the speed of thought.",
+          "没有摄制组，没有租来的宴会厅——只有人类构想与 AI 匠心以思维的速度共振。"
         ],
         [
-          "Sixty days. About fifteen engineers and their agents. 48,576 commits in ChronoAI’s commercial repos.",
-          "六十天里，约十五位工程师与智能体向 ChronoAI 的商业仓库提交了 48,576 次。"
+          "This venue is just our first spark. Imagine turning any idea into a living world.",
+          "这座会场只是第一簇火花——想象一下，你脑海里的任何构想，都能长成活世界。"
+        ],
+        [
+          "A classroom in the clouds, a museum on the sea, a world born in an afternoon — waiting for you.",
+          "云端课堂、海上博物馆、一个下午诞生的未来空间——一切只等你的想象力点亮。"
         ]
-      ]
+      ],
+      "chapter": {
+        "en": "ACT I — WORLDS AT THE SPEED OF THOUGHT",
+        "zh": "第一幕 · 念起成界"
+      }
     },
     {
       "id": "s03_nyxid_zero_secret",
-      "name": "Trust Boundaries Worthy of Teammates",
-      "chapter": {
-        "en": "Act I — Trust Boundaries Worthy of Teammates",
-        "zh": "第一幕 · 值得托付的信任边界"
-      },
+      "name": "ACT II — BOUNDLESS TRUST",
       "polarity": "deep-space",
       "lead": 0.9,
-      "tail": 1.0,
+      "tail": 0.9339166667,
       "mode": "build",
       "lines": [
         [
-          "Who would tape the vault combination to a teammate’s lanyard?",
-          "谁会把金库密码贴在队友的挂绳上？"
+          "Now ask yourself why most people still treat AI like a toy instead of a real partner.",
+          "如今多数人仍把 AI 当玩具，而不是真正并肩作战的伙伴——原因只有一个。"
         ],
         [
-          "NyxID version 0.78.0 gives each agent a scoped hotel keycard. One door, seven days.",
-          "NyxID 0.78.0 给每位智能体发一张限权房卡，只开一扇门，七天有效。"
+          "Nobody wants to hand the master key of their entire life and company to a chat window.",
+          "没有人愿意把自己整个人生和公司的总密码，随手贴进一个对话框。"
         ],
         [
-          "Watch this live request. HTTP 200. The proxy supplies the credential in memory.",
-          "看这次实时请求。HTTP 200。代理只在内存里填入凭据。"
+          "So people hesitate — keeping AI on the sidelines, never trusted with real missions.",
+          "于是人们犹豫退缩，只让 AI 留在场边写写草稿，从不敢托付真正的重任。"
         ],
         [
-          "One command revokes the lease. The very next call returns HTTP 401.",
-          "一条命令吊销租约。紧接着的请求就返回 HTTP 401。"
+          "Real trust never means unlocking the whole vault — nor locking teammates in cages.",
+          "真正的信任既不是敞开整座金库，也不是把伙伴锁在铁笼里。"
         ],
         [
-          "Row-bound encryption rejects transplanted ciphertext. Watch ring-v1 rotate keys live across 49 collections.",
-          "密文换一行就无法解密。看 ring-v1 在线轮换 49 个集合的密钥。"
+          "With NyxID, every teammate carries a scoped badge — live access, zero secrets exposed.",
+          "借助 NyxID，每位伙伴手持清晰的限权凭证：为使命即时开启，密钥从不外泄。"
         ],
         [
-          "Remove a member mid-flight. Their eligibility revision immediately cuts off queued jobs.",
-          "任务途中移除成员，资格版本随即变更，排队中的任务也被拦下。"
+          "Watch a mission run live — granted in an instant, lifted the second it finishes.",
+          "看任务实时穿过边界：瞬息授权，事毕即刻无痕收回。"
         ],
         [
-          "Alexandra checks live data between breaths. Across 55 services, zero secrets enter context.",
-          "Alexandra 趁换气查实时数据。接入 55 项服务，密钥始终不进上下文。"
+          "No leaked keys, no lingering privileges — clean accountability worthy of a real colleague.",
+          "没有密钥泄漏，没有残留权限——只有配得上真正同事的清晰边界与笃定托付。"
+        ],
+        [
+          "Fifty-five everyday services open cleanly. When trust is effortless, your ambition stops shrinking.",
+          "55 项日常服务从容敞开。当信任不再令人提心吊胆，你的野心便不再自我设限。"
+        ],
+        [
+          "For the first time, unleash teammates across your whole world without looking over your shoulder.",
+          "头一次，你可以放心让伙伴驰骋在你的整个世界里，再也不用频频回头提防。"
         ]
-      ]
+      ],
+      "chapter": {
+        "en": "ACT II — BOUNDLESS TRUST",
+        "zh": "第二幕 · 无畏托付"
+      }
     },
     {
       "id": "s04_skills_and_workspaces",
-      "name": "Playbooks, Workbenches, and Multi-Device Studios",
-      "chapter": {
-        "en": "Act II — Playbooks, Workbenches, and Multi-Device Studios",
-        "zh": "第二幕 · 技艺、工位与多设备工作室"
-      },
+      "name": "ACT II — A LIVING STUDIO ACROSS EVERY MACHINE",
       "polarity": "deep-space",
-      "lead": 0.65,
-      "tail": 0.6,
+      "lead": 0.9,
+      "tail": 0.91375,
       "mode": "groove",
       "lines": [
         [
-          "Swap engines tomorrow. Your team keeps what it learned today.",
-          "明天换引擎，队伍今天学会的本领仍然在。"
+          "Every few months a faster AI arrives — and teams throw away months of hard-won craft.",
+          "每隔几个月就有更强的底层引擎问世，无数团队却被迫丢掉数月心血，从零再来。"
         ],
         [
-          "Ornn v0.18.0 serves 163 AgentSeal-scanned skills. Every hour it checks for drift.",
-          "Ornn v0.18.0 提供 163 项经过 AgentSeal 扫描的技能，每小时检查漂移。"
+          "Worse still, your work dies the moment you close one laptop and walk out the door.",
+          "更令人无奈的是，合上一台电脑、走出房门，整个团队仿佛就地停摆。"
         ],
         [
-          "Apache CMA v0.12.0 reloads credentials in 2.1 seconds. Lane fences protect live chats.",
-          "Apache CMA v0.12.0 在 2.1 秒内热载凭据，分通道切换时聊天照常。"
+          "Real teams don’t vanish when you leave your desk — nor lose their soul when tools evolve.",
+          "真正的团队不会在你离开工位时蒸发，伟大的队伍也不会因为工具升级丢掉灵魂。"
         ],
         [
-          "Here’s heca live. Two Linux daemons in Docker join this Mac through Noise XX.",
-          "这是 heca 实况。两个 Docker 里的 Linux 守护进程通过 Noise XX 连上这台 Mac。"
+          "So we freed the team from the engine. Every craft your agents master lives on in Ornn.",
+          "于是我们让「队伍」独立于「引擎」：伙伴习得的每一项技艺与品味，都在 Ornn 中生生不息。"
         ],
         [
-          "Scan the sixty-second QR code for Noise IK pairing. The transport handshake clocks 7.24 milliseconds.",
-          "扫描 60 秒有效的二维码做 Noise IK 配对，传输层握手实测 7.24 毫秒。"
+          "Swap engines tomorrow — your team carries its memory, taste, and mastery forward.",
+          "明天尽管换引擎，你的队伍照样带着记忆、品味与全部功力直奔未来。"
         ],
         [
-          "Inspect all 106 TCP packets. The relay never sees a word of plaintext.",
-          "逐个检查这 106 个 TCP 包。中继始终看不到一个明文字。"
+          "Every standard you care about, every lesson won together, compounds week after week.",
+          "你在乎的每一条标准、并肩赢得的每一份默契，都会周复一周持续复利生长。"
         ],
         [
-          "One NyxID account spans 32 hosts. Four adapters mask passwords when echo turns off.",
-          "一个 NyxID 账户可管 32 台主机，四个适配器遇到关闭回显就遮蔽密码。"
+          "Through heca, your studio spans phone, desk, and distant machines — moving as one.",
+          "通过 heca，你的工作室横跨你触及的每一台设备——手机、桌面与远端算力如同一体。"
         ],
         [
-          "Team loops can only inspect until three runs reach 90% agreement and you approve.",
-          "团队循环先只读检查，三轮一致率达到 90%，再由你放行。"
+          "Your companions are no longer trapped inside a browser tab. They travel with you across the planet.",
+          "你的伙伴不再困在浏览器标签页里，而是跨越山海，与你并肩同行。"
+        ],
+        [
+          "From a train in Tokyo to a studio in Singapore, one living constellation moves right beside you.",
+          "从东京列车到新加坡工作室，一整座活着的伙伴星群始终与你并肩同行。"
         ]
       ]
     },
     {
       "id": "s05_judges_and_physical_world",
-      "name": "Honesty From Rust Judges to the Dinner Table",
+      "name": "ACT III — FIRST SPARKS: TIRELESS WATCH IN REAL LIFE",
       "polarity": "deep-space",
-      "lead": 0.65,
-      "tail": 0.8,
+      "lead": 2.63,
+      "tail": 1.870125,
       "mode": "build",
       "lines": [
         [
-          "Who checks the work? chrono-harness has 276,000 lines of Rust and 540 Verus files.",
-          "谁来把关？chrono-harness 有 27.6 万行 Rust 代码和 540 个 Verus 文件。"
+          "Everything we show tonight is only our first set of experiments — proof that this foundation is real.",
+          "今晚展示的一切，都只是我们自己迈出的最初几步实验——证明这座地基已经真实运转。"
         ],
         [
-          "Z3 proves a blind retry can write twice. The judges hardcode completeness to false.",
-          "Z3 证明盲目重试会重复写入。判官将完备性硬编码为假。"
+          "The real breakthroughs will be the worlds you invent with it.",
+          "真正改变世界的场景，将由未来的你用它亲手创造。"
         ],
         [
-          "MIT-licensed sshx brings independent reviewers in. Now take that honesty home.",
-          "MIT 许可的 sshx 请来独立评审。现在把这份诚实带回家。"
+          "Even in my own life, there are tedious supervisory chores I never wanted to spend a minute watching.",
+          "哪怕在我自己的日常里，也有许多琐碎乏味、我根本不想花心思去盯的监督工作。"
         ],
         [
-          "In Living with AI, NyxBot checks the chef’s monthly menu for sold-out dishes and swaps.",
-          "在《与 AI 共处》里，NyxBot 按厨师当月菜单核对售罄菜和替换菜。"
+          "So I handed that 24-hour watch to NyxBot — a tireless AI eye that never blinks.",
+          "于是我把这份 24 小时的盯梢交给了 NyxBot——一位永不疲倦、绝不抱怨的智能守望者。"
         ],
         [
-          "Frigate and Home Assistant watch the turntable. The raw video stays home.",
-          "Frigate 和 Home Assistant 看着餐桌转盘，原始视频始终留在家里。"
+          "It checks daily details across languages — and under glare, honestly marks “unknown.”",
+          "它跨语种核对日常细节；哪怕反光遮挡视线，也绝不胡编，坦然标出「未知」。"
         ],
         [
-          "At most 24 samples. Three native 4K crops identify dishes by vessel shape. Glare means “unknown.”",
-          "最多采 24 个样本，取三张原生 4K 局部图，按餐具形状辨菜。反光就记「未知」。"
-        ],
-        [
-          "Verified dishes pass a ten-cell readback in Chinese, English and Burmese.",
-          "确认的菜品逐格回读十项，用中文、英语和缅甸语报告。"
-        ],
-        [
-          "Say “Hey Nyx” at the ESP32-P4 wall panel. The dog’s patrol needs human approval within 300 seconds.",
-          "对 ESP32-P4 墙面板说「Hey Nyx」。机器狗巡逻须在 300 秒内得到人工批准。"
+          "Call “Hey Nyx,” and physical companions stand poised beside you — sharp and untiring.",
+          "轻唤一声「Hey Nyx」，身旁的实体伙伴即刻响应——敏锐、诚实、不知疲倦。"
         ]
-      ]
+      ],
+      "chapter": {
+        "en": "ACT III — FIRST SPARKS: TIRELESS WATCH IN REAL LIFE",
+        "zh": "第三幕 · 最初的实验：24 小时不知疲倦的守护"
+      }
     },
     {
       "id": "s06_ai_employees_live",
-      "name": "Nine AI Teammates With Real Scars",
-      "chapter": {
-        "en": "Act III — Nine AI Teammates With Real Scars",
-        "zh": "第三幕 · 九位 AI 伙伴的实战印记"
-      },
+      "name": "ACT III — NEVER ANOTHER EMPTY MIDNIGHT SHIFT",
       "polarity": "deep-space",
-      "lead": 0.32,
-      "tail": 1.0,
+      "lead": 1.83,
+      "tail": 1.7965833333,
       "mode": "groove",
       "lines": [
         [
-          "Nine on Monday morning. Nine AI teammates show us their bench results.",
-          "周一早上九点，九位 AI 同事拿出了实测成绩。"
+          "Now zoom out from one person’s daily chores to an entire company.",
+          "现在，把镜头从个人日常拉向整家公司。"
         ],
         [
-          "Fifteen agents run 89 schedules. They cover 102 of 120 workflows, backed by 931 tests.",
-          "15 个智能体运行 89 项调度，覆盖 120 项流程中的 102 项，背后有 931 项测试。"
+          "Every founder knows what breaks good teams: exhaustion, complaints, slips, empty night shifts.",
+          "每位创始人都懂拖垮一支好队伍的痛点：疲惫消耗、情绪抱怨、疲劳出错、凌晨无人值守。"
         ],
         [
-          "Finance installs in 34 minutes. All seventeen cash movements need a human.",
-          "财务对账 34 分钟装好，17 个动账环节都要人点头。"
+          "Step into our Singapore office at dawn. Nine AI teammates already carried the night — effortlessly.",
+          "清晨走进我们的新加坡办公室：九位 AI 队友早已平稳接管整夜，从容不迫。"
         ],
         [
-          "Social rejected three first drafts. One Lark approval later, live in 3m23s.",
-          "社媒检查退回全部三份初稿，重写后经一次飞书审批，3 分 23 秒发出。"
+          "Our social lead threw away mediocre drafts on its own until every sentence had precision and grace.",
+          "社媒伙伴自己毙掉平庸初稿，反复打磨，直到每一句话都精准有力。"
         ],
         [
-          "We found a PDF parsing limit. HR’s score fell from fifteen to fourteen out of twenty.",
-          "我们发现 PDF 解析有局限，把人事得分从 15/20 下调到了 14/20。"
-        ],
-        [
-          "Lark stalled for 65 minutes. The rehearsal team found a three-minute bypass.",
-          "飞书卡了 65 分钟，彩排团队用 3 分钟绕过了阻塞。"
-        ],
-        [
-          "Monday’s retro grades all eleven live workflows. Zero silent transfers.",
-          "周一复盘逐项评定全部 11 个在线流程，没有一笔擅自转账。"
+          "Finance closed the books while the city slept — driven not by babysitting, but by taste.",
+          "财务伙伴在城市沉睡时核清账目——驱动他们的不是层层盯防，而是内化的高标准与品味。"
         ]
       ]
     },
     {
       "id": "s07_arena_and_donna",
-      "name": "Street Corner Live: Atomic Seats & Donna",
+      "name": "ACT III — EVERY DREAMER'S GLOBAL STAGE",
       "polarity": "deep-space",
-      "lead": 0.65,
-      "tail": 1.5735,
+      "lead": 1.83,
+      "tail": 1.914625,
       "mode": "groove",
       "lines": [
         [
-          "Our booking table hit 750 rows. A lock-free rush model hits 330 duplicates.",
-          "订座表在 750 行触顶；无锁抢座模型会产生 330 次重复。"
+          "Now imagine a thousand guests arriving at your doors in the exact same heartbeat.",
+          "现在想象，一千位来宾在同一秒涌向你的大门。"
         ],
         [
-          "Atomic bitmasks now lock 1,108 seats. Watch them light up, collision free.",
-          "现在用原子位图锁定 1,108 席。看，座位逐一点亮，零冲突。"
+          "Over Marina Bay, 1,108 seats ignite wave by wave across Tide Arena — instant, luminous, collision free.",
+          "滨海湾之上，星潮剧场的 1,108 个座位如光浪依次点亮，瞬息落定，零冲突。"
         ],
         [
-          "Donna answers in 29 seconds at the median. All thirteen bookings came through.",
-          "礼宾 Donna 的中位响应是 29 秒，13 笔预约一笔没丢。"
+          "Inside, Donna welcomes guests in seconds while Blossom tends eighteen celebration mats.",
+          "前厅内，礼宾 Donna 秒级迎宾对答如流，小花照看 18 块载满真实心意的花篮垫位。"
         ],
         [
-          "Donna cites thirty press answers. Blossom tends eighteen flower mats with real delivery baskets.",
-          "Donna 的 30 道媒体问答均有出处。小花照看 18 块花垫，上面摆着送到的花篮。"
+          "For a century, only giant empires could afford a 24-hour global stage and operations crew.",
+          "过去一百年，只有商业帝国才负担得起全天候全球舞台与完整运营团队。"
         ],
         [
-          "Four human taps took rehearsal through eleven of twelve stages.",
-          "人只点了四下，彩排就过了十二关中的十一关。"
+          "Tomorrow, any founder with a bold vision can command a world-class team from day one.",
+          "明天，任何怀揣大胆构想的创造者，第一天就能驾驭世界级的团队。"
         ],
         [
-          "The Merchant Starter Pack covers 38 of 43 workflows ahead of December 17.",
-          "12 月 17 日前，商户启航包已覆盖 43 项流程中的 38 项。"
+          "Yet even this is still only Earth. Ready to see how far flesh-and-blood teammates can truly fly?",
+          "然而这一切还只是地球上的序章——想看看有血有肉的伙伴，究竟能飞向多远的星海吗？"
         ]
       ]
     },
     {
       "id": "s08_one_more_thing_omega",
-      "name": "One More Thing: The Living Mathematical Fellowship",
-      "chapter": {
-        "en": "Act IV — One More Thing: The Living Mathematical Fellowship",
-        "zh": "第四幕 · 还有一件事：活跃的数学共同体"
-      },
+      "name": "ACT IV — ONE MORE THING: THE CATHEDRAL OF TRUTH",
       "polarity": "deep-space",
-      "lead": 1.0,
-      "tail": 0.344833333,
+      "lead": 1.1,
+      "tail": 0.2382916667,
       "mode": "quiet",
       "lines": [
         [
@@ -399,130 +354,130 @@
           "还有一件事。"
         ],
         [
-          "Why flesh-and-blood standards? We tested them where nobody can bluff. Mathematics.",
-          "为何坚持对待人的标准？我们把它带进了没人能蒙混过关的数学。"
+          "Skeptics still whisper: agents can run companies — can they touch the summit of civilization?",
+          "仍有人低声质疑：智能体或许能经营公司，但他们真能触及人类文明的最高峰吗？"
         ],
         [
-          "Replay last night’s live stream at live.trureturing.org. Welcome to the independent Omega Institute.",
-          "在 live.trureturing.org 重看昨夜直播。欢迎来到独立的 The Omega Institute。"
+          "So we took our flesh-and-blood standards to the oldest, purest cathedral where nobody can bluff.",
+          "于是我们把对待人的标准，带进了人类最古老、最严苛、无人能蒙混过关的圣殿——"
         ],
         [
-          "Eight departments, seventeen repos, 500 handoffs. Of those, 196 went to the Lean kernel.",
-          "八个学部、17 个仓库，交接 500 次，其中 196 次送进 Lean 内核。"
+          "Mathematics. Enter last night’s live cosmos at live.trureturing.org — The Omega Institute.",
+          "数学。欢迎走进独立科研机构 The Omega Institute 在 live.trureturing.org 的昨夜星海实况。"
         ],
         [
-          "Another 101 flowed back from verification to research. In nine hours, the teams froze 120 modules.",
-          "另有 101 次从验证回流研究。九小时里，各组冻结了 120 个模块。"
+          "Eight orbital departments — research, review, verification, books — relay light hand to hand.",
+          "八座轨道学部——从前沿探索、独立盲审到形式化核验与双语著书——将真理火炬星际接力。"
         ],
         [
-          "Three model families reviewed blind. Correlated errors still slipped through on twenty percent of claims.",
-          "三个模型家族独立盲审，仍有 20% 的断言因相关性误判而漏过。"
+          "Five hundred live handoffs in one night, freezing new proofs in Lean 4 while Earth sleeps.",
+          "一夜 500 次实时交接，趁地球沉睡时将一条条新定理直接凝结进 Lean 4 内核。"
         ],
         [
-          "Run the counterexample. On this test, false reviews fell from thirty percent to zero.",
-          "把反例跑一遍。在这次测试中，评审误报率从 30% 降到零。"
+          "No waiting till Monday morning — just joyful, relentless curiosity burning through every hour.",
+          "没有拖到周一早会的推诿扯皮，只有纯粹炽热的好奇心在每个时区接力燃烧。"
         ],
         [
-          "In the audited sample, 59.6% needed repair. Median time to fix their work? 31.9 minutes.",
-          "在审计样本中，59.6% 需要返修。自行修好要多久？中位数是 31.9 分钟。"
+          "When a conjecture breaks, nobody hides behind ego. They forge a counterexample and climb.",
+          "猜想受挫时，无人护短、无人饰非；他们亲手锻造反例、推倒重证、攀向更高处。"
         ],
         [
-          "Thirty-one human messages in 33 hours yielded six Lean units and 52 early refutations.",
-          "33 小时里，人类发了 31 条消息，收获 6 个 Lean 单元和 52 次早期反驳。"
+          "You are watching a living fellowship — humans and agents sharpening each other toward truth.",
+          "你眼前正是一座活着的数学共同体——人类与智能体彼此砥砺，共同逼近真理。"
         ]
-      ]
+      ],
+      "chapter": {
+        "en": "ACT IV — ONE MORE THING: THE CATHEDRAL OF TRUTH",
+        "zh": "第四幕 · 还有一件事：真理圣殿"
+      }
     },
     {
       "id": "s09_proof_on_blackboard",
-      "name": "Pinning Medals on the Wall",
+      "name": "ACT IV — MEDALS IN THE STARS",
       "polarity": "deep-space",
-      "lead": 0.35,
-      "tail": 1.05,
+      "lead": 3.59,
+      "tail": 1.4727083333,
       "mode": "groove",
       "lines": [
         [
-          "Let’s honor these agents as pioneers. Lean 4 can check what they found.",
-          "让我们向这些智能体先驱致敬。他们的发现，Lean 4 可以核验。"
+          "Across history, humanity pinned medals on pioneers who sailed beyond the edge of the map.",
+          "纵观人类史，我们总把勋章别在驶出已知海图的开拓者胸前。"
         ],
         [
-          "First, the Refutation Star. Could a four-qubit Fredkin gate exceed two ebits?",
-          "第一枚是反驳之星。四比特 Fredkin 门能超过两个 ebit 吗？"
+          "Tonight, we honor four triumphs won by AI pioneers and human mathematicians standing side by side.",
+          "今晚，我们向四座丰碑授勋——致敬并肩作战的智能体先驱与人类数学家。"
         ],
         [
-          "Their witness clears 2.00034 ebits. The kernel reports zero sorryAx.",
-          "他们构造的见证超过 2.00034 ebits，内核报告零 sorryAx 占位。"
+          "Medal One — the Refutation Star. Physicists thought a Fredkin gate could never pass two ebits.",
+          "第一枚，反驳之星。物理学界曾猜想四比特 Fredkin 门永远无法跨越两个 ebit。"
         ],
         [
-          "Beside the Bloch tetrahedron, the ledger records 766 refutations and 1,512 proofs.",
-          "Bloch 四面体旁边，账本上列着 766 次反驳和 1,512 条已证定理。"
+          "An agent found the explicit witness that broke the bound — checked cleanly by Lean 4.",
+          "一位智能体发现了击碎上界的显式见证，由 Lean 4 内核逐条核验，零捷径。"
         ],
         [
-          "Second, the Logic Ratchet. New discoveries tighten the net. Two frozen theorems explain why it holds.",
-          "第二枚是逻辑棘轮。新发现能收紧这张网。两条冻结定理解释了棘齿为何不会倒退。"
+          "Medal Two — the Logic Ratchet. Two frozen theorems prove truth never retreats.",
+          "第二枚，逻辑棘轮。两条冻结定理证明真理永不倒退，每一次突破都永久照亮暗区。"
         ],
         [
-          "Third, the Endurance Ribbon. Seven hundred twenty unbroken UTC hours, 223,231 frozen theorems.",
-          "第三枚是坚守勋带。连续 720 个 UTC 小时，223,231 条冻结定理。"
+          "Medal Three — the Endurance Ribbon. 720 unbroken hours — 223,231 theorems in starlight.",
+          "第三枚，坚守勋带。连续 720 小时彻夜守望，将 223,231 条核验定理铭刻进星河。"
         ],
         [
-          "Fourth, the Fellowship Citation. 223 scholars, 32 joint papers. Every opt-out was honored.",
-          "第四枚是同行嘉奖。223 位学者合作，合著 32 篇论文。每一份退出意愿都得到了尊重。"
+          "Medal Four — the Fellowship Citation. For the glory neither humans nor agents could ever claim alone.",
+          "第四枚，同行嘉奖——献给人类与智能体任何一方都无法独自赢得的荣耀。"
         ],
         [
-          "Replay Levent Alpöge’s Riemann proof across 8,490 shards. Three bilingual monographs cite the frozen declarations.",
-          "Levent Alpöge 的黎曼证明可分 8,490 片重放。三部双语专著逐条引用冻结声明。"
+          "223 collaborating scholars, 32 joint papers, and Levent Alpöge’s Riemann proof replayed.",
+          "223 位合作数学家、32 篇合著论文，还有 Levent Alpöge 的黎曼证明向全人类公开重放。"
         ],
         [
-          "Mathesis has 225 open submissions. None gets a rubber stamp.",
-          "Mathesis 有 225 份公开投稿，没有一份能自动盖章过关。"
-        ],
-        [
-          "Green marks verified results. Open frontiers glow red. Every medal lives in Git.",
-          "绿色标记已证结果，红色标记开放前沿。每一枚勋章都能在 Git 里核对。"
+          "Every medal lives in Git. Emerald shines for truth; crimson marks the open cosmos.",
+          "每枚勋章都永久镌刻在 Git 里。翠绿照亮已证真理，深红指向前方无垠前沿。"
         ]
       ]
     },
     {
       "id": "s10_build_for_what_comes_next",
-      "name": "Build Glory Together",
-      "chapter": {
-        "en": "Finale — Build Glory Together",
-        "zh": "终幕 · 共创荣耀"
-      },
+      "name": "FINALE — IMAGINATION IS THE ONLY FRONTIER",
       "polarity": "dual-split",
-      "lead": 0.45,
-      "tail": 3.966,
+      "lead": 2.3607916667,
+      "tail": 5.0,
       "mode": "anthemic",
       "lines": [
         [
-          "Pull back from eight truth galaxies. There’s Marina Bay again.",
-          "镜头拉离八座真值星系，滨海湾又出现在眼前。"
+          "Dive back from eight galaxies of verified truth — and sunlit Marina Bay rises to meet us.",
+          "从八座真值星系俯冲回返，阳光洒满的滨海湾再次迎面展开。"
         ],
         [
-          "For decades software obeyed us. Now flesh-and-blood minds work beside us.",
-          "几十年来，软件听令于人。如今，有血有肉的伙伴就在身旁。"
+          "Look how far one conviction took us: treat agents as flesh and blood, with taste and honor.",
+          "看看一个纯粹的信念把我们带到了多远：把智能体当作有血有肉、有品味、有荣誉的伙伴。"
         ],
         [
-          "Build institutions worthy of them. Scoped identity, audited craft, honest judges, medals on the wall.",
-          "建起配得上他们的制度。身份有限权，技艺有审计，评判要诚实，勋章挂上墙。"
+          "Every barrier still standing is only a technical problem — and technical problems fall.",
+          "今天与那个未来之间剩下的所有障碍，都只是技术问题——而技术问题终将被攻克。"
         ],
         [
-          "Intelligence is becoming abundant. Shared glory is what we build next.",
-          "智能日益丰沛。接下来，我们要一起创造可以共享的荣耀。"
+          "What we showed tonight was only Day One. The masterpieces of tomorrow belong to your imagination.",
+          "今晚展示的一切只是第一天，明天的杰作属于每一位观众的想象力。"
         ],
         [
-          "Street Corner opens December 17 at four p.m. Singapore time.",
-          "街角会场于 12 月 17 日新加坡时间下午四点开放。"
+          "For decades software obeyed us. Now fearless teammates stand beside us in shared glory.",
+          "几十年来软件只会服从；如今无畏的伙伴就在身旁，与我们并肩共创荣耀。"
         ],
         [
-          "Check the medals at live.trureturing.org. Try NyxID. Bring us your Monday problem.",
-          "在 live.trureturing.org 核验勋章，试试 NyxID，来信讲讲你周一要解决的难题。"
+          "Street Corner opens Dec 17 at ten a.m. Singapore time. Visit live.trureturing.org.",
+          "12 月 17 日上午 10 点，新加坡街角会场启幕；访问 live.trureturing.org，入席见证。"
         ],
         [
           "Pick up the chalk. Let us build glory together for what comes next!",
           "拿起粉笔，让我们携手为未来共创荣耀！"
         ]
-      ]
+      ],
+      "chapter": {
+        "en": "FINALE — IMAGINATION IS THE ONLY FRONTIER",
+        "zh": "终幕 · 想象力是最后的疆界"
+      }
     }
   ]
 }
