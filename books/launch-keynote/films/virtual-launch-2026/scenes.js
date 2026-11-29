@@ -44,23 +44,26 @@ function evidence(S, cue, label, kind, x = 64) {
   return pill(x, 884, label, { a: envelope(S.u, l.s, l.e), kind, size: 18, h: 31 });
 }
 
-// The chapter player samples the same office, slides and orbit as the live cut.
-SCENES.s01_the_shift = S => frame(S);
+// The still player follows the same screen and deck changes as the moving cut.
+SCENES.s01_the_shift = S => frame(S, 0,
+  S.u < 22 ? undefined : S.u < 36 ? 'manifesto-deck.jpg' : S.u < 42 ? 'office.jpg' :
+  S.u < 48 ? 'companions.jpg' : 'tide-arena.jpg');
 SCENES.s02_through_the_glass = S => frame(S, 0,
-  S.u < 5 || S.u >= 27 ? 'tide-arena.jpg' : S.u < 13 ? 'phone-scan.jpg' : undefined);
+  S.u < 5 ? 'office-bay.jpg' : S.u < 7.5 ? 'phone-scan.jpg' : S.u < 13 ? 'rebuild.jpg' :
+  S.u < 27 ? undefined : S.u < 41 ? 'arena-spatial.jpg' : 'tide-arena.jpg');
 SCENES.s03_nyxid_zero_secret = S => frame(S, 0,
-  S.u >= 15.5 && S.u < 39.5 ? 'nyxid-deck.jpg' : undefined);
+  S.u < 16 ? undefined : S.u < lineAt(S, 6).s ? 'nyxid-deck.jpg' :
+  S.u < 41.5 ? 'nyxid-revoked-deck.jpg' : 'nyxid-revoked.jpg');
 SCENES.s04_skills_and_workspaces = S => frame(S, 0,
-  S.u < 10.5 ? 'office.jpg' : S.u >= 34.5 ? 'studio-wall.jpg' : undefined);
+  S.u < 13.5 || S.u >= 37.5 ? 'studio-wall.jpg' : undefined);
 SCENES.s05_judges_and_physical_world = S => frame(S, 0,
-  S.u < 9.5 || S.u >= 29.5 ? 'companions.jpg' : undefined);
-SCENES.s06_ai_employees_live = S => frame(S, 0, S.u >= 10.5 ? 'operations-deck.jpg' : undefined);
+  S.u < 7.5 ? 'companions.jpg' : S.u < 21.5 ? 'nyxbot-deck.jpg' : undefined);
+SCENES.s06_ai_employees_live = S => frame(S, 0, S.u < 14 ? undefined : 'operations-deck.jpg');
 SCENES.s07_arena_and_donna = S => frame(S, 0,
-  S.u < 15.5 ? 'tide-arena.jpg' : S.u < 26 ? 'office.jpg' : S.u < 36 ? undefined : 'nebula.jpg');
-
-SCENES.s08_one_more_thing_omega = S => {
-  frame(S, 2.8, S.u < 6 ? 'nebula.jpg' : S.u < 22 || S.u >= 38 ? 'station.jpg' : undefined);
-};
+  S.u < 7 ? 'office.jpg' : S.u < 15.5 ? 'tide-arena.jpg' : S.u < 26 ? 'office-bay.jpg' :
+  S.u < 36 ? undefined : 'nebula.jpg');
+SCENES.s08_one_more_thing_omega = S => frame(S, 2.8,
+  S.u < 5.5 ? 'nebula.jpg' : S.u < 21.5 ? undefined : S.u < 35.5 || S.u >= 49 ? 'station.jpg' : 'omega-deck.jpg');
 
 const fredkinGid = 'D5/S3/Quantum/Entanglement/FredkinEntanglingPowerRefutation.result';
 const kernelGid = 'D5/S3/ConceptDynamics/InformationEscape/CatalogKernel.jointKernel_antitone';
@@ -89,8 +92,8 @@ SCENES.s09_proof_on_blackboard = S => {
   frozen(S, 3, fredkinGid, 64);
   const kernelWidth = frozen(S, 4, kernelGid, 64);
   frozen(S, 4, noveltyGid, 64 + kernelWidth + 20);
-  evidence(S, 7, 'Levent Alpöge · Riemann proof replay');
-  evidence(S, 8, 'OPEN · ERH / Grand RH', 'open');
+  evidence(S, 7, '127 decade-old problems · oldest 47 yrs');
+  evidence(S, 8, 'OPEN · Unsolved frontier problems', 'open');
 };
 
 SCENES.s10_build_for_what_comes_next = S => {
@@ -111,9 +114,5 @@ window.renderAt = t => {
 };
 
 FILM.poster = () => {
-  fillBox(0, 0, W, H, obsidian, 1);
-  plate('plate-s01_the_shift.jpg', aperture, { zoomTo: 1, vignette: 0 });
-  txt("ChronoAI  /  SINGAPORE  ·  DIRECTOR'S CUT", 68, 38, { fam: F.mono, size: 20, w: 600, c: night.dim, ls: 1.5 });
-  txt('THE AGE OF SHARED GLORY', 65, 973, { fam: F.disp, size: 65, w: 700, c: night.ink });
-  txt('与智能体共创荣耀', 69, 1032, { fam: F.zh, size: 31, w: 600, c: night.dim });
+  plate('cover-horizon.jpg', { x: 0, y: 0, w: W, h: H }, { zoomTo: 1, vignette: 0 });
 };

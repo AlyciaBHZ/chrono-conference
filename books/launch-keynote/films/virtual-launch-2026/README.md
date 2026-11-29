@@ -1,10 +1,10 @@
-# THE AGE OF SHARED GLORY (Director's Cut)
+# THE AGE OF SHARED GLORY (Four-Screen Director's Cut)
 
-> 与智能体共创荣耀（导演剪辑版） · December 17, 2026, 10:00 a.m. SGT
+> 与智能体共创荣耀（四屏导演剪辑版） · December 17, 2026, 10:00 a.m. SGT
 
 Street Corner opens at 10:00 a.m. Singapore time. The closing invitation lists live.trureturing.org, nyxid.ai and contact@chrono-ai.fun.
 
-The camera enters the Singapore office through the flower-mat doorway and settles on the ChronoAI logo wall. Six keynote decks follow the team's work from a 5.9 MB lobby scan to a 1,108-seat arena. NyxID, Ornn and heca, and the nine-role operating team appear on the physical office LED wall as well as on the full screen. The flight from the office to Earth and the nebula introduces The Omega Institute. Four medal citations follow, including the public replay of Levent Alpöge’s Riemann proof.
+The camera enters through the flower-mat doorway with the lobby LED wall already lit. The manifesto opens on that screen, then NyxID, Ornn and heca return to it. The 1,108-seat Tide Arena projects the spatial rebuild and the nine teammates’ work. NyxBot moves the watch to Marina Bay’s 253-metre waterfront screen. The unbroken flight out of Singapore reveals Earth before The Omega Institute appears on the 5,306-kilometre orbital screen. The fourth medal celebrates 223 collaborating scholars, 32 joint papers and the resolution of 127 problems that had been open for at least a decade. The oldest had stood for 47 years.
 
 ## Picture and sound
 
@@ -14,16 +14,14 @@ The public build synthesizes the 78 English cues at 1.18× to fit the recorded s
 
 ## Local mastering
 
-Place the clips listed in the manifest under `out/clips/` and the 78 locally mastered narration takes under `voice/`. Measure the narration and run the clip compositor with self-hosted fonts.
+Place the clips listed in the manifest under `out/clips/`. Use the verified director’s timeline in `out/timeline.json` and its matching narration mix for both resolutions. Render with self-hosted fonts.
 
 ```sh
 film=books/launch-keynote/films/virtual-launch-2026
 export FILM_REQUIRE_CLIPS=1 FILM_STRICT=1
-theme/film/film.sh "$film" tts
 theme/film/film.sh "$film" frames
-theme/film/film.sh "$film" cover
 ```
 
-For the director's audio master, import the recorded score with the music step. Restore the recorded coda in the imported bed at the same gain from 475 seconds to the picture cut, then run the mix step. Mux both resolutions with the same level-checked 48 kHz AAC track. The closing invitation holds through frame 14,399.
+Stream-copy the verified director’s AAC and chapter marks into both masters. The D-major coda runs from 475 to 480 seconds, and the closing invitation holds through frame 14,399. The web poster and the full-resolution cover use the *Horizon* artwork. The Canvas poster draws the full-bleed artwork, including its original lettering.
 
 The Earth pull-out includes the Cosmic Reef image by NASA, ESA and STScI. Singapore regional imagery is credited to Esri, Vantor, Earthstar Geographics and the GIS User Community. [Cosmic Reef image](https://esahubble.org/images/heic2007a/) · [Terrestrial and cloud textures](https://github.com/turban/webgl-earth)

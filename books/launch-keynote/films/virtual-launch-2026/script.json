@@ -9,12 +9,10 @@
     "1,108": "one thousand one hundred eight",
     "223,231": "two hundred twenty-three thousand two hundred thirty-one",
     "2.00034-ebit": "two point zero zero zero three four ee bit",
-    "8,490": "eight thousand four hundred ninety",
     "1,512": "one thousand five hundred twelve",
     "HTTP 200": "H T T P two hundred",
     "HTTP 401": "H T T P four oh one",
     "24/7": "twenty-four seven",
-    "Levent Alpöge": "Leh-vent Al-puh-geh",
     "NyxID": "Nicks Eye Dee",
     "NyxBot": "Nicks Bot",
     "Hey Nyx": "Hey Nicks",
@@ -23,7 +21,9 @@
     "Fredkin": "Fred-kin",
     "ebits": "ee-bits",
     "Lean 4": "Leen four",
-    "AI": "Ay Eye"
+    "AI": "Ay Eye",
+    "127": "one hundred twenty-seven",
+    "47": "forty-seven"
   },
   "music": {
     "bpm": 120,
@@ -416,8 +416,8 @@
           "第四枚，同行嘉奖——献给人类与智能体任何一方都无法独自赢得的荣耀。"
         ],
         [
-          "223 scholars, 32 joint papers, and Levent Alpöge’s Riemann proof replayed across 8,490 shards.",
-          "223 位合作数学家、32 篇合著论文，Levent Alpöge 黎曼证明分 8,490 片公开重放。"
+          "223 scholars, 32 joint papers — cracking 127 decade-old problems, the oldest open for 47 years.",
+          "223 位合作数学家、32 篇合著论文——攻克 127 道悬置十年以上的难题，最久长达 47 年。"
         ],
         [
           "Every medal lives in Git. Emerald shines for truth; crimson marks the infinite cosmos ahead.",
