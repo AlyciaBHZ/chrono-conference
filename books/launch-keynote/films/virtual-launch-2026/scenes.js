@@ -44,18 +44,26 @@ function evidence(S, cue, label, kind, x = 64) {
   return pill(x, 884, label, { a: envelope(S.u, l.s, l.e), kind, size: 18, h: 31 });
 }
 
-// These flights carry their own light and spatial typography.
-SCENES.s01_the_shift = S => frame(S);
-SCENES.s02_through_the_glass = S => frame(S);
-SCENES.s03_nyxid_zero_secret = S => frame(S);
-SCENES.s04_skills_and_workspaces = S => frame(S);
-SCENES.s05_judges_and_physical_world = S => frame(S);
-SCENES.s06_ai_employees_live = S => frame(S);
-SCENES.s07_arena_and_donna = S => frame(S);
-
-SCENES.s08_one_more_thing_omega = S => {
-  frame(S, 2.8);
-};
+// The still player follows the same screen and deck changes as the moving cut.
+SCENES.s01_the_shift = S => frame(S, 0,
+  S.u < 22 ? undefined : S.u < 36 ? 'manifesto-deck.jpg' : S.u < 42 ? 'office.jpg' :
+  S.u < 48 ? 'companions.jpg' : 'tide-arena.jpg');
+SCENES.s02_through_the_glass = S => frame(S, 0,
+  S.u < 5 ? 'office-bay.jpg' : S.u < 7.5 ? 'phone-scan.jpg' : S.u < 13 ? 'rebuild.jpg' :
+  S.u < 27 ? undefined : S.u < 41 ? 'arena-spatial.jpg' : 'tide-arena.jpg');
+SCENES.s03_nyxid_zero_secret = S => frame(S, 0,
+  S.u < 16 ? undefined : S.u < lineAt(S, 6).s ? 'nyxid-deck.jpg' :
+  S.u < 41.5 ? 'nyxid-revoked-deck.jpg' : 'nyxid-revoked.jpg');
+SCENES.s04_skills_and_workspaces = S => frame(S, 0,
+  S.u < 13.5 || S.u >= 37.5 ? 'studio-wall.jpg' : undefined);
+SCENES.s05_judges_and_physical_world = S => frame(S, 0,
+  S.u < 7.5 ? 'companions.jpg' : S.u < 21.5 ? 'nyxbot-deck.jpg' : undefined);
+SCENES.s06_ai_employees_live = S => frame(S, 0, S.u < 14 ? undefined : 'operations-deck.jpg');
+SCENES.s07_arena_and_donna = S => frame(S, 0,
+  S.u < 7 ? 'office.jpg' : S.u < 15.5 ? 'tide-arena.jpg' : S.u < 26 ? 'office-bay.jpg' :
+  S.u < 36 ? undefined : 'nebula.jpg');
+SCENES.s08_one_more_thing_omega = S => frame(S, 2.8,
+  S.u < 5.5 ? 'nebula.jpg' : S.u < 21.5 ? undefined : S.u < 35.5 || S.u >= 49 ? 'station.jpg' : 'omega-deck.jpg');
 
 const fredkinGid = 'D5/S3/Quantum/Entanglement/FredkinEntanglingPowerRefutation.result';
 const kernelGid = 'D5/S3/ConceptDynamics/InformationEscape/CatalogKernel.jointKernel_antitone';
@@ -71,12 +79,12 @@ SCENES.s09_proof_on_blackboard = S => {
   // own still plates so the chapter player shows the same evidence as the film.
   const medals = [
     [lineAt(S, 2).s, 'medal-refutation.jpg'],
-    [lineAt(S, 3).s, 'medal-kernel.jpg'],
+    [lineAt(S, 4).s - 5.5, 'medal-kernel.jpg'],
     [lineAt(S, 4).s, 'medal-logic.jpg'],
     [lineAt(S, 4).s + 2.52, 'medal-dag.jpg'],
     [lineAt(S, 5).s, 'medal-endurance.jpg'],
     [lineAt(S, 6).s, 'medal-fellowship.jpg'],
-    [lineAt(S, 8).s, 'plate-s08_one_more_thing_omega.jpg']
+    [lineAt(S, 8).s, 'station.jpg']
   ];
   const still = medals.findLast(([start]) => S.u >= start);
   frame(S, 0, still?.[1]);
@@ -84,27 +92,16 @@ SCENES.s09_proof_on_blackboard = S => {
   frozen(S, 3, fredkinGid, 64);
   const kernelWidth = frozen(S, 4, kernelGid, 64);
   frozen(S, 4, noveltyGid, 64 + kernelWidth + 20);
-  evidence(S, 7, 'Levent Alpöge · Riemann proof replay');
-  evidence(S, 8, 'OPEN · ERH / Grand RH', 'open');
+  evidence(S, 7, '127 decade-old problems · oldest 47 yrs');
+  evidence(S, 8, 'OPEN · Unsolved frontier problems', 'open');
 };
 
 SCENES.s10_build_for_what_comes_next = S => {
-  const invitation = lineAt(S, 5);
-  if (alphaScene(S.id) && S.u >= invitation.s) {
-    // The live clip owns the entire invitation frame, including its contact rail.
+  if (alphaScene(S.id) && S.u >= 27) {
     ctx.clearRect(0, 0, W, H);
     return;
   }
-  frame(S);
-  if (!alphaScene(S.id) && S.u >= invitation.s) {
-    pill(64, 884, 'Street Corner · Dec 17 · 10:00 a.m. SGT · live.trureturing.org · nyxid.ai · contact@chrono-ai.fun',
-      { size: 18, h: 31 });
-    const a = ease(clamp((S.u - invitation.s) / 0.6));
-    txt('We build glory together.', W / 2 + 64, 264, {
-      fam: F.disp, size: 68, w: 700, c: night.ink, a
-    });
-    txt('与智能体共创荣耀', W / 2 + 68, 331, { fam: F.zh, size: 42, w: 700, c: night.ink, a });
-  }
+  frame(S, 0, S.u < 14 ? 'station.jpg' : S.u < 27 ? 'tide-arena.jpg' : undefined);
 };
 
 // In the still player, hold the first clean frame after the closing subtitles
@@ -117,9 +114,5 @@ window.renderAt = t => {
 };
 
 FILM.poster = () => {
-  fillBox(0, 0, W, H, obsidian, 1);
-  plate('plate-s02_through_the_glass.jpg', aperture, { zoomTo: 1, vignette: 0 });
-  txt('ChronoAI  /  SINGAPORE', 68, 38, { fam: F.mono, size: 20, w: 600, c: night.dim, ls: 1.5 });
-  txt('THE AGE OF SHARED GLORY', 65, 973, { fam: F.disp, size: 65, w: 700, c: night.ink });
-  txt('与智能体共创荣耀', 69, 1032, { fam: F.zh, size: 31, w: 600, c: night.dim });
+  plate('cover-horizon.jpg', { x: 0, y: 0, w: W, h: H }, { zoomTo: 1, vignette: 0 });
 };

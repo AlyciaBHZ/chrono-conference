@@ -1,27 +1,27 @@
-# THE AGE OF SHARED GLORY · The 2026 Virtual Launch (`virtual-launch-2026`)
+# THE AGE OF SHARED GLORY (Four-Screen Director's Cut)
 
-> 面向未来的造物 · 2026 线上发布会全片
+> 与智能体共创荣耀（四屏导演剪辑版） · December 17, 2026, 10:00 a.m. SGT
 
-## Overview
+Street Corner opens at 10:00 a.m. Singapore time. The closing invitation lists live.trureturing.org, nyxid.ai and contact@chrono-ai.fun.
 
-Grounded in one conviction—that truly great agents are teammates of flesh and blood with taste who know what is good, right, and beautiful—this 8:00 launch film follows a 5.9 MB phone scan sculpted over 87 iterations into Marina Bay and Tide Arena, scoped keycard trust with NyxID, engine-independent craft across every device with Ornn and heca, a round-the-clock NyxBot watch and “Hey Nyx” physical companions, nine tireless teammates carrying the midnight shift into golden dawn alongside Donna and Blossom, and—on "One more thing"—the independent The Omega Institute's live Orbital Command Station and four sculpted Agent Hall of Honor medals, closing without fading out over a living dual-world horizon for the December 17, 10:00 a.m. SGT opening. The story runs across six chapters and 78 bilingual cues in [script.json](script.json).
+The camera enters through the flower-mat doorway with the lobby LED wall already lit. The manifesto opens on that screen, then NyxID, Ornn and heca return to it. The 1,108-seat Tide Arena projects the spatial rebuild and the nine teammates’ work. NyxBot moves the watch to Marina Bay’s 253-metre waterfront screen. The unbroken flight out of Singapore reveals Earth before The Omega Institute appears on the 5,306-kilometre orbital screen. The fourth medal celebrates 223 collaborating scholars, 32 joint papers and the resolution of 127 problems that had been open for at least a decade. The oldest had stood for 47 years.
 
-The film pipeline synthesizes the English narration with `af_heart` at 1.08× over a lush five-movement 120 BPM orchestral-electronic score (`music/score.mp3`). Each cue has one English row and one Chinese row. The three green theorem badges cite the frozen declarations in [film.json](film.json).
+## Picture and sound
 
-## Capture and verification
+The ten scenes run from 0, 51, 104, 157, 208, 245, 277, 318, 368 and 432 seconds to the final cut at 480 seconds. The scene clips are 1920×818 at 30 fps. Each has a 15-frame moving handle. Scene 8 opens with the remainder of the preceding camera take. The final invitation is part of the moving dual-world image. [Clip manifest and SHA-256 digests](clips.json)
 
-Stage the ten forward-only 1920×818 H.264 masters in `out/clips/`. Each includes at least half a second of moving picture beyond its scene. Use the measured `out/timeline.json` for sound cues. The MP4s include editing handles. [Clip filenames and SHA-256 digests](clips.json)
+The public build synthesizes the 78 English cues at 1.18× to fit the recorded score and times the English and Chinese subtitle rows to the resulting narration. The director's master starts with 1.08× takes and fits them to the same five-movement score using edited pauses and pitch-preserving timing adjustments. Both editions use the [bilingual script](script.json). The three theorem badges in scene 9 cite the declarations in [film.json](film.json).
 
-The scan replay, blueprint arena with scoped credentials, orbital studio, sky-office optical watch, midnight-to-dawn Singapore skyline, 3D Tide Arena, orbital station, medal citations, and non-fading dual-world closing frame sit cleanly inside the 1920×818 aperture. The chapter pills and theorem badges occupy separate obsidian bands around them. The still player uses [1920×818 plates](assets/) and changes the medal image as each citation begins. The poster uses the sunlit Tide Arena plate.
+## Local mastering
 
-From the repository root, synthesize the timeline for scoring. After fitting the score, render both narrated editions and the full-resolution cover.
+Place the clips listed in the manifest under `out/clips/`. Use the verified director’s timeline in `out/timeline.json` and its matching narration mix for both resolutions. Render with self-hosted fonts.
 
 ```sh
 film=books/launch-keynote/films/virtual-launch-2026
-theme/film/film.sh "$film" tts
-FILM_REQUIRE_CLIPS=1 FILM_STRICT=1 FILM_WORKERS=2 theme/film/film.sh "$film" all narrated narrated_720p cover
+export FILM_REQUIRE_CLIPS=1 FILM_STRICT=1
+theme/film/film.sh "$film" frames
 ```
 
-The source score runs to 8:01.500. The coda pass preserves its recorded dynamics through the 8:00.000 picture cut.
+Stream-copy the verified director’s AAC and chapter marks into both masters. The D-major coda runs from 475 to 480 seconds, and the closing invitation holds through frame 14,399. The web poster and the full-resolution cover use the *Horizon* artwork. The Canvas poster draws the full-bleed artwork, including its original lettering.
 
-The compositor verifies all ten clip hashes before rendering. The mux embeds the six chapters in the MP4s and writes the matching `out/chapters.vtt` for the preview player.
+The Earth pull-out includes the Cosmic Reef image by NASA, ESA and STScI. Singapore regional imagery is credited to Esri, Vantor, Earthstar Geographics and the GIS User Community. [Cosmic Reef image](https://esahubble.org/images/heic2007a/) · [Terrestrial and cloud textures](https://github.com/turban/webgl-earth)
