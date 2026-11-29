@@ -1,6 +1,6 @@
 {
-  "title": "THE AGE OF SHARED GLORY",
-  "title_zh": "面向未来的造物 · 与智能体共创荣耀",
+  "title": "THE AGE OF SHARED GLORY (Director's Cut)",
+  "title_zh": "与智能体共创荣耀（导演剪辑版）",
   "summary": "Build for What Comes Next · 2026 Virtual Launch. From a sky-office above Marina Bay to eight galaxies at The Omega Institute, humans and agents build a stage, carry the night shift and share four medals. Street Corner opens December 17 at 10:00 a.m. SGT.",
   "summary_zh": "从滨海湾上空的办公室到 The Omega Institute 的八座真值星系，人类与智能体携手建起舞台、接过夜班，也并肩站上领奖台。12 月 17 日上午 10 点（新加坡时间），街角会场启幕。",
   "subject": "https://github.com/the-omega-institute/trureturing",
@@ -8,7 +8,7 @@
   "released": "2026-11-29",
   "duration": "8:00",
   "resolution": "1920x1080@30",
-  "style": "Six chapters and 78 bilingual cues in five musical movements, from sunlit Marina Bay to the Hall of Honor and back to a five-second concert coda.",
+  "style": "Ten scenes in five musical movements. Six keynote decks accompany the journey from the Singapore office to the orbital station and back.",
   "narration": {
     "language": "en",
     "engine": "local-neural-tts",

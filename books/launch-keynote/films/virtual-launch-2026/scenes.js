@@ -44,17 +44,22 @@ function evidence(S, cue, label, kind, x = 64) {
   return pill(x, 884, label, { a: envelope(S.u, l.s, l.e), kind, size: 18, h: 31 });
 }
 
-// These flights carry their own light and spatial typography.
+// The chapter player samples the same office, slides and orbit as the live cut.
 SCENES.s01_the_shift = S => frame(S);
-SCENES.s02_through_the_glass = S => frame(S);
-SCENES.s03_nyxid_zero_secret = S => frame(S);
-SCENES.s04_skills_and_workspaces = S => frame(S);
-SCENES.s05_judges_and_physical_world = S => frame(S);
-SCENES.s06_ai_employees_live = S => frame(S);
-SCENES.s07_arena_and_donna = S => frame(S);
+SCENES.s02_through_the_glass = S => frame(S, 0,
+  S.u < 5 || S.u >= 27 ? 'tide-arena.jpg' : S.u < 13 ? 'phone-scan.jpg' : undefined);
+SCENES.s03_nyxid_zero_secret = S => frame(S, 0,
+  S.u >= 15.5 && S.u < 39.5 ? 'nyxid-deck.jpg' : undefined);
+SCENES.s04_skills_and_workspaces = S => frame(S, 0,
+  S.u < 10.5 ? 'office.jpg' : S.u >= 34.5 ? 'studio-wall.jpg' : undefined);
+SCENES.s05_judges_and_physical_world = S => frame(S, 0,
+  S.u < 9.5 || S.u >= 29.5 ? 'companions.jpg' : undefined);
+SCENES.s06_ai_employees_live = S => frame(S, 0, S.u >= 10.5 ? 'operations-deck.jpg' : undefined);
+SCENES.s07_arena_and_donna = S => frame(S, 0,
+  S.u < 15.5 ? 'tide-arena.jpg' : S.u < 26 ? 'office.jpg' : S.u < 36 ? undefined : 'nebula.jpg');
 
 SCENES.s08_one_more_thing_omega = S => {
-  frame(S, 2.8);
+  frame(S, 2.8, S.u < 6 ? 'nebula.jpg' : S.u < 22 || S.u >= 38 ? 'station.jpg' : undefined);
 };
 
 const fredkinGid = 'D5/S3/Quantum/Entanglement/FredkinEntanglingPowerRefutation.result';
@@ -71,12 +76,12 @@ SCENES.s09_proof_on_blackboard = S => {
   // own still plates so the chapter player shows the same evidence as the film.
   const medals = [
     [lineAt(S, 2).s, 'medal-refutation.jpg'],
-    [lineAt(S, 3).s, 'medal-kernel.jpg'],
+    [lineAt(S, 4).s - 5.5, 'medal-kernel.jpg'],
     [lineAt(S, 4).s, 'medal-logic.jpg'],
     [lineAt(S, 4).s + 2.52, 'medal-dag.jpg'],
     [lineAt(S, 5).s, 'medal-endurance.jpg'],
     [lineAt(S, 6).s, 'medal-fellowship.jpg'],
-    [lineAt(S, 8).s, 'plate-s08_one_more_thing_omega.jpg']
+    [lineAt(S, 8).s, 'station.jpg']
   ];
   const still = medals.findLast(([start]) => S.u >= start);
   frame(S, 0, still?.[1]);
@@ -89,22 +94,11 @@ SCENES.s09_proof_on_blackboard = S => {
 };
 
 SCENES.s10_build_for_what_comes_next = S => {
-  const invitation = lineAt(S, 5);
-  if (alphaScene(S.id) && S.u >= invitation.s) {
-    // The live clip owns the entire invitation frame, including its contact rail.
+  if (alphaScene(S.id) && S.u >= 27) {
     ctx.clearRect(0, 0, W, H);
     return;
   }
-  frame(S);
-  if (!alphaScene(S.id) && S.u >= invitation.s) {
-    pill(64, 884, 'Street Corner · Dec 17 · 10:00 a.m. SGT · live.trureturing.org · nyxid.ai · contact@chrono-ai.fun',
-      { size: 18, h: 31 });
-    const a = ease(clamp((S.u - invitation.s) / 0.6));
-    txt('We build glory together.', W / 2 + 64, 264, {
-      fam: F.disp, size: 68, w: 700, c: night.ink, a
-    });
-    txt('与智能体共创荣耀', W / 2 + 68, 331, { fam: F.zh, size: 42, w: 700, c: night.ink, a });
-  }
+  frame(S, 0, S.u < 14 ? 'station.jpg' : S.u < 27 ? 'tide-arena.jpg' : undefined);
 };
 
 // In the still player, hold the first clean frame after the closing subtitles
@@ -118,8 +112,8 @@ window.renderAt = t => {
 
 FILM.poster = () => {
   fillBox(0, 0, W, H, obsidian, 1);
-  plate('plate-s02_through_the_glass.jpg', aperture, { zoomTo: 1, vignette: 0 });
-  txt('ChronoAI  /  SINGAPORE', 68, 38, { fam: F.mono, size: 20, w: 600, c: night.dim, ls: 1.5 });
+  plate('plate-s01_the_shift.jpg', aperture, { zoomTo: 1, vignette: 0 });
+  txt("ChronoAI  /  SINGAPORE  ·  DIRECTOR'S CUT", 68, 38, { fam: F.mono, size: 20, w: 600, c: night.dim, ls: 1.5 });
   txt('THE AGE OF SHARED GLORY', 65, 973, { fam: F.disp, size: 65, w: 700, c: night.ink });
   txt('与智能体共创荣耀', 69, 1032, { fam: F.zh, size: 31, w: 600, c: night.dim });
 };
