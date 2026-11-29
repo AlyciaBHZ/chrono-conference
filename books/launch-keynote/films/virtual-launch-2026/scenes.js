@@ -89,7 +89,9 @@ SCENES.s07_arena_and_donna = S => {
 SCENES.s08_one_more_thing_omega = S => {
   // Reveal the chapter title after the speaker delivers its opening words.
   const reveal = lineAt(S, 1).s;
-  frame(S, reveal);
+  const audit = lineAt(S, 7);
+  const duringAudit = S.u >= audit.s && S.u < lineAt(S, 8).s;
+  frame(S, reveal, duringAudit ? 'pr-repair-audit.jpg' : undefined);
   if (!alphaScene(S.id) && S.u < reveal) {
     fillBox(0, aperture.y, W, aperture.h, obsidian, 0.7 * clamp((reveal - S.u) / 0.6));
   }
@@ -123,16 +125,26 @@ SCENES.s09_proof_on_blackboard = S => {
   frozen(S, 4, noveltyGid, 680);
   evidence(S, 5, '548388cd  ·  223,231 frozen theorems  /  6.02M lines  /  63 commits per hour  /  217 merges per day');
   evidence(S, 6, '485 replies  /  223 collaborators  /  32 joint papers  /  17 preprints  /  1 journal paper  /  21 OEIS entries');
-  evidence(S, 7, 'Riemann proof  ·  8,490 replay shards     Bilingual library  ·  3 monographs  /  2,043 frozen GIDs');
+  evidence(S, 7, 'Levent Alpöge’s Riemann proof  ·  8,490 replay shards     Bilingual library  ·  3 monographs  /  2,043 frozen GIDs');
   evidence(S, 9, 'OPEN  ·  ERH  /  Grand RH', 'open');
 };
 SCENES.s10_build_for_what_comes_next = S => {
+  // At the last sample the compositor should see only the solid end of the picture.
+  if (alphaScene(S.id) && S.d - S.u <= 1 / FPS + 1e-6) {
+    ctx.clearRect(0, 0, W, H);
+    return;
+  }
   frame(S);
+  const remaining = S.d - S.u;
+  const hold = 0.66 + 0.34 * clamp(remaining / 2.6);
   const a = ease(clamp((S.u - lineAt(S, 6).s) / 0.7));
   if (a > 0) {
-    fillBox(0, aperture.y, W, aperture.h, obsidian, a * 0.85);
+    // The live background is already solid during the dip. Let the plate supply
+    // those pixels directly so the encoder never mixes two near-black layers.
+    const scrim = alphaScene(S.id) ? 0.85 * clamp((remaining - 2.0) / 1.5) : 1;
+    if (scrim > 0) fillBox(0, aperture.y, W, aperture.h, obsidian, a * scrim);
     txt('We build glory together.', W / 2, 470, {
-      fam: F.disp, size: 78, w: 700, c: night.ink, a, align: 'center', base: 'middle'
+      fam: F.disp, size: 78, w: 700, c: night.ink, a: a * hold, align: 'center', base: 'middle'
     });
   }
   const contact = ease(clamp((S.u - lineAt(S, 5).s) / 0.4));

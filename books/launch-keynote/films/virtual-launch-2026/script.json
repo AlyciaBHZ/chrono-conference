@@ -2,6 +2,12 @@
   "voice": "af_heart",
   "speed": 1.12,
   "say": {
+    "120 modules": "one-twenty modules",
+    "ChronoAI": "Chrono Ay Eye",
+    "2.63-centimeter": "two point six three centimeter",
+    "48,576": "forty-eight thousand five hundred seventy-six",
+    "750": "seven hundred fifty",
+    "330": "three hundred thirty",
     "chrono-harness": "chrono harness",
     "Home Assistant": "Home Assistant",
     "5.9 megabytes": "five point nine megabytes",
@@ -26,7 +32,6 @@
     "33 hours": "thirty three hours",
     "ESP32-P4": "E S P thirty two, P four",
     "2.00034": "two point zero zero zero three four",
-    "141,624": "one hundred forty-one thousand six hundred twenty-four",
     "Fredkin": "Fred-kin",
     "sorryAx": "sorry axe",
     "Frigate": "friggit",
@@ -69,12 +74,11 @@
     "90%": "ninety percent",
     "120": "one hundred twenty",
     "931": "nine hundred thirty one",
-    "539": "five hundred thirty nine",
     "163": "one hundred sixty three",
     "766": "seven hundred sixty six",
     "102": "one hundred two",
     "225": "two hundred twenty five",
-    "101": "one hundred one",
+    "101": "one-oh-one",
     "196": "one hundred ninety six",
     "540": "five hundred forty",
     "UTC": "You Tee See",
@@ -135,7 +139,7 @@
       "name": "From One Phone Scan to a Living City",
       "polarity": "deep-space",
       "lead": 0.85,
-      "tail": 1.0,
+      "tail": 1.459458333,
       "mode": "groove",
       "lines": [
         [
@@ -147,8 +151,8 @@
           "34 万个原始三角面倾斜了 −61°。AI 重建，确定性几何规则把关。"
         ],
         [
-          "Now measure the rebuild. 66,701 clean triangles, accurate to 2.63 centimeters.",
-          "现在量量重建结果。66,701 个干净的三角面，误差 2.63 厘米。"
+          "Now measure the rebuild. 66,701 clean triangles, 2.63-centimeter mean error.",
+          "现在量量重建结果。66,701 个干净的三角面，平均误差 2.63 厘米。"
         ],
         [
           "Eighty-seven commits take us from November ninth to the twenty-eighth.",
@@ -167,8 +171,8 @@
           "到第 87 次，树随风摆动。53 次写实优化把显存用量控制在 96 MB 以内。"
         ],
         [
-          "In sixty days, fifteen engineers and their agents landed 141,624 commits across 539 repos.",
-          "60 天里，15 位工程师与智能体在 539 个仓库完成 141,624 次提交。"
+          "Sixty days. About fifteen engineers and their agents. 48,576 commits in ChronoAI’s commercial repos.",
+          "六十天里，约十五位工程师与智能体向 ChronoAI 的商业仓库提交了 48,576 次。"
         ]
       ]
     },
@@ -349,12 +353,12 @@
       "name": "Street Corner Live: Atomic Seats & Donna",
       "polarity": "deep-space",
       "lead": 0.65,
-      "tail": 1.4,
+      "tail": 1.5735,
       "mode": "groove",
       "lines": [
         [
-          "Our booking table hit 750 rows. Guests racing for seats created 330 duplicates.",
-          "订座表在 750 行触顶，抢座产生了 330 次重复。"
+          "Our booking table hit 750 rows. A lock-free rush model hits 330 duplicates.",
+          "订座表在 750 行触顶；无锁抢座模型会产生 330 次重复。"
         ],
         [
           "Atomic bitmasks now lock 1,108 seats. Watch them light up, collision free.",
@@ -387,7 +391,7 @@
       },
       "polarity": "deep-space",
       "lead": 1.0,
-      "tail": 1.0,
+      "tail": 0.344833333,
       "mode": "quiet",
       "lines": [
         [
@@ -400,15 +404,15 @@
         ],
         [
           "Replay last night’s live stream at live.trureturing.org. Welcome to the independent Omega Institute.",
-          "在 live.trureturing.org 重看昨夜直播。欢迎来到独立的欧米伽研究院。"
+          "在 live.trureturing.org 重看昨夜直播。欢迎来到独立的 The Omega Institute。"
         ],
         [
           "Eight departments, seventeen repos, 500 handoffs. Of those, 196 went to the Lean kernel.",
           "八个学部、17 个仓库，交接 500 次，其中 196 次送进 Lean 内核。"
         ],
         [
-          "Another 101 went back for repair. In nine hours, the teams froze 120 modules.",
-          "另有 101 次退回修复。九小时里，各组冻结了 120 个模块。"
+          "Another 101 flowed back from verification to research. In nine hours, the teams froze 120 modules.",
+          "另有 101 次从验证回流研究。九小时里，各组冻结了 120 个模块。"
         ],
         [
           "Three model families reviewed blind. Correlated errors still slipped through on twenty percent of claims.",
