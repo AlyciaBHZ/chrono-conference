@@ -2,14 +2,14 @@
 
 > 「你必须先在自己体内拥有混沌，才生得出一颗起舞的星。」——如果换个物理实验室的说法：在把任何华丽的结论写上黑板之前，先亲手把螺母拧松，看看它到底靠什么不散架。
 
-欢迎来到 **ChronoAI 2026 线上发布会** 的主书与全程讲稿。2026 年 12 月 17 日 16:00–17:15（新加坡时间，SGT），我们将在 YouTube（`@ChronoAIOfficial`）与 LinkedIn Live 面向全球举办一场纯线上英文直播发布会，并在同步开放的虚拟会场 `street-corner` 里接待每一位到场来宾。
+欢迎来到 **ChronoAI 2026 线上发布会** 的主书与全程讲稿。2026 年 12 月 17 日上午 10:00–11:15（新加坡时间，SGT），我们将在 YouTube（`@ChronoAIOfficial`）与 LinkedIn Live 面向全球举办一场纯线上英文直播发布会，并在同步开放的虚拟会场 `street-corner` 里接待每一位到场来宾。
 
 这不是一场由外包制片厂搭建的舞台秀，也没有一台摄影机、一个租来的酒店宴会厅或一份事后删改的公关通稿。整场发布会本身——包括这座能容纳 1,108 位观众的虚拟前厅、18 块花篮垫位、前台值守的 AI 礼宾 **Donna**、花店助手 **小花（Blossom）**、一部完整发布会全片与五部专题讲解短片、四套双语演示文稿、七座交互实验台、二十七张程序化静图，以及你眼前这套四卷双语出版物——都是在人类建筑师划定的边界与审校下，由运行在 ChronoAI 自己基础设施上的智能体协同生成、自动检验并公开托管于代码仓库。
 
 如果你希望一次性看完这场发布会的完整叙事——从新加坡 14 楼办公室穿破玻璃幕墙进入街角会场，实机拆解 `NyxID` 零密钥代理、五层整车底盘与九个独立 AI 员工岗位（六核心 82/99、九岗合计 102/120），再以 “One more thing” 跃迁至独立科研机构 The Omega Institute 的 `live.trureturing.org` 深空观测站核验 Lean 4 冻结定理与红色开放边界，最后在滨海湾与螺旋星系左右分屏双境合一中收官——请先看下方这支完整线上发布会影片。
 
 ::: {.film src="virtual-launch-2026"}
-**面向未来的造物 · 2026 线上发布会全片（六幕十景，全片黑曜石影院画框）。** 页面内嵌播放器运行轻量级确定性静帧画布版（采用实拍采集的街角前厅、真实产品与交互实验台界面及 `live.trureturing.org` 三维主图）；完整 7 分 54 秒影院母带（随 1080p 与 720p MP4 Release 附件在本书「影片」页面播放器旁提供下载）采用书库原生女声旁白（`af_heart`）与五乐章 120 BPM 交响电子原声（`music/score.mp3`），将两座实时三维 WebGL 世界（新加坡 14 楼办公室 LED 墙画中画、Donna 前厅与 18 块花篮垫 → 穿幕进入悬浮 `星潮` 4 看台 × 8 排 `1,108` 座虚拟场馆 → 滨海湾金沙与昼夜天际线 → `5,307km` 轨道星际跃迁 → 独立机构 The Omega Institute `live.trureturing.org` 8 座太空站与 500 条跨部门接力直潜 8 座旋涡星系、`矩阵` 与 `曜白` 极性桥接，以及终幕左右分屏双境合一）、全线实机产品（`NyxID v0.78.0` 零密钥代理与一键吊销、`Ornn`、`CMA`、`heca`、`chrono-harness`、`trureturing` Lean 4 `#print axioms` 核验与 `Mathesis`）及核心交互实验台（`NYXID//VAULT`、`VEHICLE//STACK`、`HARNESS//DELTA`、`OPS//LEDGER`、`LAUNCH//ARENA`、`TRUTH//DAG`）一气呵成串联呈现。全片呈现所钉提交 `548388cd`（`223,231` 条冻结 Lean 4 定理）上的三条冻结声明（`jointKernel_antitone`、`lowersEscape_iff_not_mem_semanticClosureWithout` 与 `FredkinEntanglingPowerRefutation.result`；本书第五章另补充蓝色零公理定理 `d2_eq_zero_iff`）、五层整车架构与九个独立 AI 员工岗位（`102/120`；六核心 `82/99`）运营实景。
+**面向未来的造物 · 与智能体共创荣耀（2026 线上发布会全片，六幕十景，黑曜石影院画框）。** 页面内嵌播放器运行轻量级确定性静帧画布版；完整 8 分钟（`08:00`）影院母带（随 1080p 与 720p MP4 Release 附件在本书「影片」页面提供下载）采用书库原生女声旁白（`af_heart`）与全新五乐章 120 BPM 暖声交响原声（`music/score.mp3`），从「把智能体视作有血有肉、自有品味的队友」出发，串联起手机 5.9 MB 扫描经 87 次持续重建长成滨海湾与 1,108 座星潮剧场、`NyxID` 清晰门禁卡信任边界、`Ornn` 与 `heca` 跨设备无界工作室、`NyxBot` 全天候守望与「Hey Nyx」实体伙伴、九位 AI 队友彻夜值守到清晨日出、Donna 与 18 块花篮垫位，再以「One more thing」跃迁至独立科研机构 The Omega Institute `live.trureturing.org` 八学部轨道站 500 次实况交接、智能体荣誉堂四枚雕塑勋章与三条 Lean 4 冻结定理（`FredkinEntanglingPowerRefutation.result`、`jointKernel_antitone`、`lowersEscape_iff_not_mem_semanticClosureWithout`），最终在不淡出的滨海湾与八座真值星系双境地平线中定格「与智能体共创荣耀」。
 :::
 
 如果只有 70 秒，也可以先看下方这支凝练版开场短片（1:10），一口气把四个核心命题亮在台面上。
