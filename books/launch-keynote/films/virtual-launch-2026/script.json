@@ -1,6 +1,6 @@
 {
   "voice": "af_heart",
-  "speed": 1.18,
+  "speed": 1.27,
   "say": {
     "live.True Re-Turing.org": "live dot true re Turing dot org",
     "Dec 17": "December seventeenth",
@@ -23,7 +23,11 @@
     "Lean 4": "Leen four",
     "AI": "Ay Eye",
     "127": "one hundred twenty-seven",
-    "47": "forty-seven"
+    "47": "forty-seven",
+    "19,022": "nineteen thousand twenty-two",
+    "Akasha": "Ah kah shah",
+    "Alexandra": "Alexandra",
+    "books.True Re-Turing.org": "books dot true re Turing dot org"
   },
   "music": {
     "bpm": 120,
@@ -33,10 +37,10 @@
   "scenes": [
     {
       "id": "s01_the_shift",
-      "name": "PROLOGUE — FLESH AND BLOOD",
-      "polarity": "deep-space",
+      "name": "PROLOGUE — DAYLIGHT POLARITY · FLESH AND BLOOD",
+      "polarity": "daylight",
       "lead": 0.65,
-      "tail": 1.02725,
+      "tail": 1.813583333,
       "mode": "tension",
       "lines": [
         [
@@ -77,24 +81,28 @@
         ]
       ],
       "chapter": {
-        "en": "PROLOGUE — FLESH AND BLOOD",
-        "zh": "序幕 · 有血有肉的觉醒"
-      }
+        "en": "PROLOGUE — DAYLIGHT POLARITY · FLESH AND BLOOD",
+        "zh": "序幕 · 曜白极性 · 有血有肉"
+      },
+      "director_window": [
+        0,
+        51
+      ]
     },
     {
       "id": "s02_through_the_glass",
       "name": "ACT I — WORLDS AT THE SPEED OF THOUGHT",
-      "polarity": "deep-space",
+      "polarity": "daylight",
       "lead": 0.65,
-      "tail": 0.9802083333,
+      "tail": 1.766541667,
       "mode": "groove",
       "lines": [
         [
-          "Imagine wanting to host a global launch. Normally it takes months, a ballroom, and fifty people.",
+          "Imagine hosting a global launch. Normally it takes months, a hotel ballroom, and fifty people.",
           "想办一场全球发布会？过去要租下巨型场馆、动用几十人团队，耗时数月。"
         ],
         [
-          "And the moment the lights go out, everything you built disappears.",
+          "And the moment the stage lights go out, everything you built disappears.",
           "而一旦灯光熄灭，耗尽心力搭建的一切便瞬间归零。"
         ],
         [
@@ -102,7 +110,7 @@
           "我们只用手机扫下这间前厅 5.9 MB 的画面，便把构想交给了 AI 伙伴。"
         ],
         [
-          "Watch eighty-seven iterations flash past — raw geometry locking into glass, skyline, and sea.",
+          "Watch eighty-seven iterations race past — raw geometry locking into glass, skyline, and sea.",
           "看 87 次连续演进瞬息掠过——粗糙轮廓刹那化作通透幕墙、天际线与海湾。"
         ],
         [
@@ -110,8 +118,8 @@
           "滨海湾水面之上，四座悬浮看台拔海而起，静候 1,108 位全球来宾。"
         ],
         [
-          "Sunlight pours across our logo wall; eighteen celebration mats wait along the timber corridor.",
-          "阳光洒满公司标志墙，18 块花篮垫位沿木质长廊静候盛放。"
+          "Live seat booking, four bilingual books, and eighteen flower mats grow from one living repo.",
+          "实时选座系统、四卷双语专著与 18 块花篮垫位，全部从同一座活仓库生长出来。"
         ],
         [
           "Look at the class of problem this solves: turning any physical space into a living digital world.",
@@ -129,14 +137,18 @@
       "chapter": {
         "en": "ACT I — WORLDS AT THE SPEED OF THOUGHT",
         "zh": "第一幕 · 念起成界"
-      }
+      },
+      "director_window": [
+        51,
+        104
+      ]
     },
     {
       "id": "s03_nyxid_zero_secret",
-      "name": "ACT II — BOUNDLESS TRUST",
-      "polarity": "deep-space",
+      "name": "ACT II — NYXID · BOUNDLESS TRUST",
+      "polarity": "daylight",
       "lead": 0.05,
-      "tail": 1.3586666667,
+      "tail": 2.145,
       "mode": "build",
       "lines": [
         [
@@ -152,12 +164,12 @@
           "于是团队犹豫退缩，只让 AI 留在场边写草稿，从不敢托付真实账户与生产系统。"
         ],
         [
-          "Look at our office screen. NyxID solves safe delegation the way a great hotel works.",
-          "看前厅大屏——NyxID 用五星级酒店房卡的逻辑，彻底解决安全授权难题。"
+          "Look at our lobby screen running NyxID live — safe delegation built like a five-star keycard.",
+          "看前厅大屏实时运行的 NyxID——用五星级酒店房卡的逻辑，彻底重塑安全授权。"
         ],
         [
-          "Take one concrete example: an agent needs GitHub and calendar access for a week-long launch.",
-          "举个真实案例：一位伙伴需要为期一周的 GitHub 与日程权限来推进发布。"
+          "Watch a real mission: an agent requests live GitHub and calendar access for launch week.",
+          "看真实执行流：一位伙伴申请发布周所需的 GitHub 与日程实时访问权限。"
         ],
         [
           "NyxID issues a scoped keycard — live HTTP 200 execution while real credentials stay sealed in the vault.",
@@ -177,16 +189,20 @@
         ]
       ],
       "chapter": {
-        "en": "ACT II — BOUNDLESS TRUST",
+        "en": "ACT II — NYXID · BOUNDLESS TRUST",
         "zh": "第二幕 · 无畏托付"
-      }
+      },
+      "director_window": [
+        104,
+        157
+      ]
     },
     {
       "id": "s04_skills_and_workspaces",
-      "name": "ACT II — A STUDIO WITHOUT WALLS",
-      "polarity": "deep-space",
+      "name": "ACT II — ORNN + HECA · A STUDIO WITHOUT WALLS",
+      "polarity": "daylight",
       "lead": 0.65,
-      "tail": 0.9588125,
+      "tail": 1.745145833,
       "mode": "groove",
       "lines": [
         [
@@ -202,103 +218,115 @@
           "更糟的是，合上笔记本走出办公室，你的整个智能体团队就仿佛原地停摆。"
         ],
         [
-          "We solved both problems by separating the team from the engine.",
-          "我们通过把「队伍」与「引擎」彻底解耦，一举解开这两道枷锁。"
+          "Watch how we broke both traps by separating your team from the underlying engine.",
+          "看我们如何把「队伍」与「引擎」彻底解耦，一举打碎这两道枷锁。"
         ],
         [
-          "In Ornn, 163 audited skills preserve everything your agents master — swap engines with zero reset.",
-          "在 Ornn 里，163 项经审计的技能沉淀着团队全部本领——明天换引擎，今天零清零。"
+          "In Ornn, 163 live audited skills travel with your agents — swap engines with zero reset.",
+          "在 Ornn 里，163 项实时运转的审计技能随队沉淀——明天换引擎，今天零清零。"
         ],
         [
           "Every standard, every playbook, every bit of taste compounds week after week.",
           "每一条标准、每一份功法、每一点品味，都会周复一周持续复利生长。"
         ],
         [
-          "And with heca, up to thirty-two devices — phone, laptop, remote servers — unite into one private studio.",
-          "而借助 heca，最多 32 台设备——手机、电脑与远端机器——加密连成一座私人工作室。"
+          "Open heca, and up to thirty-two devices — phone, laptop, remote servers — fuse into one encrypted studio.",
+          "打开 heca，最多 32 台设备——手机、电脑与远端机器——瞬间融合成一座加密工作室。"
         ],
         [
-          "Tested across real containers and Mac hosts, zero plaintext ever crosses the wire.",
-          "经多端跨机器实测，全程端到端加密，中继链路从未见过一个明文字。"
+          "Live across containers and Mac hosts, every handoff runs end-to-end encrypted with zero plaintext on the wire.",
+          "跨终端实时协同，全程端到端加密，中继链路从未见过一个明文字。"
         ],
         [
           "This unlocks lifelong portable AI teams — working right beside you from a Tokyo train to Singapore.",
           "这解锁了一整类未来：不绑厂商、不困屏幕、陪你终身成长的移动伙伴团队。"
         ]
+      ],
+      "director_window": [
+        157,
+        208
       ]
     },
     {
       "id": "s05_judges_and_physical_world",
-      "name": "ACT III — FIRST SPARKS: TIRELESS WATCH IN REAL LIFE",
-      "polarity": "deep-space",
+      "name": "ACT III — NYXBOT · 24/7 EYES & VOICE IN THE REAL WORLD",
+      "polarity": "daylight",
       "lead": 0.65,
-      "tail": 0.8363125,
+      "tail": 1.622645833,
       "mode": "build",
       "lines": [
         [
-          "Remember: everything we show today is only our first set of experiments proving the base works.",
-          "请记住：今天展示的一切，只是我们亲手跑通的最初几步实验，用来证明底座扎实可靠。"
+          "Everything we show today is only our Day-One spark proving the foundation is real and alive.",
+          "今天展示的一切，只是我们亲手点亮的第一簇火花，用来证明底座已真实运转。"
         ],
         [
-          "The greatest scenarios will be the ones you invent with these tools tomorrow.",
+          "The most breathtaking scenarios will be the ones you invent with these tools tomorrow.",
           "真正改变世界的千百种场景，将由未来的你亲手创造。"
         ],
         [
-          "Take a cool personal example from my own life: tedious daily supervision I never wanted to do.",
-          "拿我自己的一个真实小实验举例：生活里总有枯燥的日常监督工作，我根本不想亲自去盯。"
+          "Take a real experiment from my own life: tedious 24-hour daily supervision I never wanted to do myself.",
+          "拿我自己的一个真实实验举例：生活里总有枯燥的 24 小时日常监督，我根本不想亲自去盯。"
         ],
         [
-          "So I handed that 24-hour vigil to NyxBot — checking daily meals against the menu in three languages.",
-          "于是我把 24 小时盯梢交给 NyxBot——跨中英缅三语对照菜单核对日常餐食，画面留在本地。"
+          "So I handed that round-the-clock vigil to NyxBot — private on-device vision fluent across three languages.",
+          "于是我把全天候守望交给 NyxBot——画面完全留在本机，跨三种语言实时读懂日常细节。"
         ],
         [
-          "When steam or glare hides a bowl, it refuses to bluff and honestly marks “unknown.”",
-          "遇到蒸汽反光遮挡视线，它绝不硬猜，而是坦然标出「未知」——诚实是品味的第一课。"
+          "Call “Hey Nyx,” and that tireless intelligence speaks through physical companions right beside you.",
+          "轻唤「Hey Nyx」，这份永不疲倦的智慧便通过身旁的实体伙伴即刻响应。"
         ],
         [
-          "Call “Hey Nyx,” and that same tireless eye unlocks a whole class of work: 24/7 real-world vigilance.",
-          "轻唤「Hey Nyx」，这份永不疲倦的守望解锁了一整类刚需：门店、工厂、实验室与照护的全天候巡检。"
+          "Across Marina Bay, see the world this unlocks: 24/7 vigilance for stores, labs, clinics, and factories.",
+          "望向滨海湾巨幕，看它解锁的未来：门店、实验室、诊所与工厂的全天候自主守护。"
         ]
       ],
       "chapter": {
-        "en": "ACT III — FIRST SPARKS: TIRELESS WATCH IN REAL LIFE",
-        "zh": "第三幕 · 最初的实验：24 小时不知疲倦的守护"
-      }
+        "en": "ACT III — NYXBOT · 24/7 EYES & VOICE IN THE REAL WORLD",
+        "zh": "第三幕 · 现实世界的全天候守护"
+      },
+      "director_window": [
+        208,
+        245
+      ]
     },
     {
       "id": "s06_ai_employees_live",
-      "name": "ACT III — NEVER ANOTHER EMPTY MIDNIGHT SHIFT",
-      "polarity": "deep-space",
+      "name": "ACT III — NINE AI TEAMMATES · ZERO 2 A.M. BURNOUT",
+      "polarity": "daylight",
       "lead": 0.65,
-      "tail": 0.7342291667,
+      "tail": 1.5205625,
       "mode": "groove",
       "lines": [
         [
-          "Now zoom out from one personal chore to the pain every company founder knows by heart.",
-          "现在，把镜头从个人琐事拉向每一位创业者最切身的痛点。"
+          "Now scale from one personal vigil to the pain every company founder knows by heart.",
+          "现在，把镜头从个人实验拉向每一位创业者最切身的痛点。"
         ],
         [
-          "Good employees burn out on repetitive work, grumble, slip up at 2 a.m., and hate the night shift.",
-          "优秀的员工被重复琐事拖垮，难免抱怨、深夜疲劳出错，更没人愿守凌晨夜班。"
+          "Great people burn out on repetitive work, slip up at 2 a.m., and hate taking the night shift.",
+          "优秀的人才被重复琐事拖垮，难免深夜疲劳出错，更没人愿意苦守凌晨夜班。"
         ],
         [
-          "Look at our real launch bench: nine AI roles running eighty-nine schedules across 102 of 120 workflows.",
-          "看我们的真实战绩：9 个独立 AI 岗位运行 89 项调度，覆盖 120 项流程中的 102 项，背靠 931 项测试。"
+          "Watch our live operations ledger: nine AI roles running eighty-nine schedules across 102 of 120 workflows.",
+          "看我们的实时运营台账：9 个独立 AI 岗位运行 89 项调度，覆盖 120 项流程中的 102 项与 931 项测试。"
         ],
         [
-          "Social rejected three weak drafts on its own and shipped polished copy in three minutes twenty-three seconds.",
-          "社媒伙伴自己毙掉三版不够好的初稿，3 分 23 秒拿出精准得体的成品。"
+          "Social killed three weak drafts on its own and shipped sharp copy in three minutes twenty-three seconds.",
+          "社媒伙伴自己毙掉三版平庸初稿，3 分 23 秒拿出精准得体的成品。"
         ],
         [
-          "Finance balanced every ledger while the city slept — unlocking 24/7 operations with zero burnout.",
-          "财务伙伴彻夜核清每笔账目——这解开的是一整类难题：零抱怨、零疲惫的全天候公司运营。"
+          "Finance reconciled every ledger while the city slept — unlocking 24/7 company operations with zero burnout.",
+          "财务伙伴彻夜核清每笔账目——这解开的是一整类难题：零疲惫、零抱怨的全天候公司运营。"
         ]
+      ],
+      "director_window": [
+        245,
+        277
       ]
     },
     {
       "id": "s07_arena_and_donna",
-      "name": "ACT III — EVERY DREAMER'S STAGE → LAUNCH TO ORBIT",
-      "polarity": "deep-space",
+      "name": "ACT III — EVERY DREAMER'S STAGE → POLARITY FLIP TO ORBIT",
+      "polarity": "daylight",
       "lead": 0.45,
       "tail": 3.0749583333,
       "mode": "groove",
@@ -312,26 +340,30 @@
           "滨海湾之上，星潮剧场 1,108 个座位如光浪依次点亮，瞬息落定，零冲突。"
         ],
         [
-          "Donna answers guests in twenty-nine seconds median with thirty cited answers; Blossom tends eighteen mats.",
+          "Donna greets guests in twenty-nine seconds median with thirty cited answers; Blossom tends eighteen mats.",
           "礼宾 Donna 中位 29 秒迎宾、自带 30 题出处问答；小花照看 18 块真实花篮垫位。"
         ],
         [
-          "For a century, only giant empires could afford a 24-hour global front desk and studio.",
-          "过去一百年，只有商业巨头才请得起全天候全球前台与完整运营团队。"
-        ],
-        [
-          "Tomorrow, any solo founder, clinic, or shop can command a world-class company from day one.",
+          "Tomorrow, any solo founder, clinic, or neighborhood shop can command a world-class company from Day One.",
           "明天，一家诊所、街角花店或独立创业者，第一天就能拥有世界级的公司。"
         ],
         [
-          "Now pull back from our office, past Marina Bay, past Earth itself — see how far teammates can fly.",
-          "现在把镜头从办公室一路拉远，越过滨海湾，飞离地球——看看我们的伙伴究竟能飞向何方。"
+          "And notice that spinning cosmos running quietly in the background of our office screens all morning?",
+          "注意到了吗？从开场到现在，我们前厅大屏深处一直悄然旋转着一座神秘星海。"
+        ],
+        [
+          "Now lift off from Marina Bay, past Earth’s horizon — let us fly straight inside and flip from day to deep space.",
+          "现在从滨海湾直冲云霄，掠过地球轨道——随太极极性由白昼翻入深空，直抵真相现场。"
         ]
+      ],
+      "director_window": [
+        277,
+        318
       ]
     },
     {
       "id": "s08_one_more_thing_omega",
-      "name": "ACT IV — ONE MORE THING: THE CATHEDRAL OF TRUTH",
+      "name": "ACT IV — DEEP-SPACE POLARITY · INSIDE LIVE.TRURETURING.ORG",
       "polarity": "deep-space",
       "lead": 1.1,
       "tail": 0.821625,
@@ -342,100 +374,108 @@
           "还有一件事。"
         ],
         [
-          "Skeptics still ask: agents can run companies — can they push the frontier of human knowledge?",
-          "也许仍有人问：智能体能经营公司，但他们真能推动人类文明的知识前沿吗？"
+          "Skeptics ask: agents can run companies — can they expand the frontier of pure human knowledge?",
+          "也许仍有人问：智能体能经营公司，但他们真能开拓人类纯粹知识的最前沿吗？"
         ],
         [
-          "So we took our flesh-and-blood standards to the purest cathedral where nobody on Earth can bluff.",
-          "于是我们把对待人的标准，带进了地球上最纯粹、无人能蒙混过关的圣殿——"
+          "Welcome inside live.trureturing.org — independent research body The Omega Institute, live right now.",
+          "欢迎亲身步入 live.trureturing.org——独立科研机构 The Omega Institute 的实时深空观测站。"
         ],
         [
-          "Mathematics. Enter last night’s live cosmos at live.trureturing.org — The Omega Institute.",
-          "数学。欢迎走进独立科研机构 The Omega Institute 在 live.trureturing.org 的昨夜星海实况。"
+          "Look at the Orbital Command Station: crowned by the Eye of Akasha, eight optical-glass departments orbit the Lean core.",
+          "看这座轨道指挥空间站：顶端「阿卡西之眼」统领八座光学玻璃学部舱，环绕中央 Lean 核枢运转。"
         ],
         [
-          "Eight orbital departments across seventeen repos relay discoveries hand to hand — research to books.",
-          "横跨 17 个仓库的八座轨道学部——从前沿研究、独立盲审到形式化核验与双语著书——接力攻坚。"
+          "Research, blind review, verification, books, and outreach — luminous light-rails fire 500 live handoffs a night.",
+          "从前沿攻坚、独立盲审、形式化核验到双语著书，光轨一夜激射 500 次实时接力，九小时冻结 120 个模块。"
         ],
         [
-          "Five hundred live handoffs in one night, freezing 120 verified Lean 4 modules in nine hours.",
-          "一夜 500 次实时交接，九小时内将 120 个经过核验的 Lean 4 模块直接冻结入库。"
+          "Switch live between Daylight White, Deep-Space Glass, and the Matrix war-room feed — or ask voice guide Alexandra.",
+          "任何人都能实时切换「曜白」「星穹」与「矩阵」全院战报流，并随时向语音导览 Alexandra 追问出处。"
         ],
         [
-          "No waiting till Monday morning — just relentless curiosity burning through every UTC hour.",
-          "没有拖到周一早会的推诿扯皮，只有纯粹炽热的好奇心在每个时区接力燃烧。"
+          "Now pull out into the surrounding starfield — eight spiral Truth Galaxies mapped across 19,022 live nodes.",
+          "现在拉出空间站，俯瞰环绕四周的浩瀚星空——八座旋涡真值星系，织就 19,022 个实时真值节点。"
         ],
         [
-          "When a claim breaks, nobody hides behind ego. They forge a counterexample and rebuild stronger.",
-          "猜想受挫时，无人护短、无人饰非；他们亲手锻造反例、推倒重证、攀向更高处。"
+          "Quantum geometry, combinatorics, concept dynamics, number theory — every glowing star is a clickable theorem or refutation.",
+          "量子结构、组合数学、概念动力、数论算术——夜空里每一颗闪亮的星，都是可当场点击审计的定理或反例。"
         ],
         [
-          "This unlocks verifiable frontier science — humans and agents sharpening each other toward truth.",
-          "这解开了人类最难的一类命题：可验证的前沿科学发现——人与智能体共同逼近真理。"
+          "Nobody on Earth can bluff the Lean 4 compiler. This unlocks verifiable frontier science for all humanity.",
+          "地球上无人能蒙混 Lean 4 编译器——这为全人类解锁了可验证的前沿科学发现。"
         ]
       ],
       "chapter": {
-        "en": "ACT IV — ONE MORE THING: THE CATHEDRAL OF TRUTH",
-        "zh": "第四幕 · 还有一件事：真理圣殿"
-      }
+        "en": "ACT IV — DEEP-SPACE POLARITY · INSIDE LIVE.TRURETURING.ORG",
+        "zh": "第四幕 · 星穹极性 · 走进实时轨道空间站与真值星空"
+      },
+      "director_window": [
+        318,
+        368
+      ]
     },
     {
       "id": "s09_proof_on_blackboard",
-      "name": "ACT IV — MEDALS IN THE STARS",
+      "name": "ACT IV — FOUR ORIGINAL BREAKTHROUGHS IN THE STARS",
       "polarity": "deep-space",
       "lead": 1,
       "tail": 0.8779375,
       "mode": "groove",
       "lines": [
         [
-          "Across history, humanity pinned medals on pioneers who sailed beyond the edge of the map.",
+          "Across history, humanity pinned honors on pioneers who sailed beyond the edge of the known map.",
           "纵观人类史，我们总把勋章别在驶出已知海图的开拓者胸前。"
         ],
         [
-          "Today, we honor four breakthroughs won by AI pioneers and human mathematicians side by side.",
-          "今天，我们向四座丰碑授勋——致敬并肩作战的智能体先驱与人类数学家。"
+          "Today, we honor four original breakthroughs won by AI pioneers and human mathematicians side by side.",
+          "今天，我们向四座原创丰碑授勋——致敬并肩作战的智能体先驱与人类数学家。"
         ],
         [
-          "Medal One — the Refutation Star. Physicists thought a Fredkin gate could never pass two ebits.",
+          "First — the Refutation Star. Physicists conjectured a four-qubit Fredkin gate could never pass two ebits.",
           "第一枚，反驳之星。物理学界曾猜想四比特 Fredkin 门永远无法跨越两个 ebit。"
         ],
         [
-          "An agent found a 2.00034-ebit witness with zero shortcuts — among 766 refutations and 1,512 proofs.",
-          "一位智能体找到超过 2.00034 ebits 的显式见证，零捷径——账本已录 766 次反驳与 1,512 条证明。"
+          "An agent built a 2.00034-ebit witness with zero shortcuts — among 766 refutations and 1,512 proofs.",
+          "一位智能体锻造出 2.00034 ebits 的显式见证，零捷径——账本已录 766 次原创反驳与 1,512 条证明。"
         ],
         [
-          "Medal Two — the Logic Ratchet. Two frozen theorems prove truth never retreats.",
-          "第二枚，逻辑棘轮。两条冻结定理证明真理永不倒退，每一次突破都永久照亮暗区。"
+          "Second — the Logic Ratchet. Two frozen theorems prove verified truth never retreats; blind spots only shrink.",
+          "第二枚，逻辑棘轮。两条冻结定理证明已证真理永不倒退，未知暗区只会不可逆地缩小。"
         ],
         [
-          "Medal Three — the Endurance Ribbon. 720 unbroken hours — 223,231 theorems across six million lines.",
-          "第三枚，坚守勋带。连续 720 小时守望，223,231 条定理、602 万行代码铭刻星河。"
+          "Third — the Endurance Ribbon. 720 unbroken hours — 223,231 frozen theorems across six million lines.",
+          "第三枚，坚守勋带。连续 720 小时不间断守望，223,231 条冻结定理、602 万行代码铭刻星河。"
         ],
         [
-          "Medal Four — the Fellowship Citation. For the glory neither humans nor agents could claim alone.",
-          "第四枚，同行嘉奖——献给人类与智能体任何一方都无法独自赢得的荣耀。"
+          "Fourth — the Fellowship Citation. For original discoveries neither humans nor agents could claim alone.",
+          "第四枚，同行嘉奖——献给人类与智能体任何一方都无法独自完成的原创突破。"
         ],
         [
           "223 scholars, 32 joint papers — cracking 127 decade-old problems, the oldest open for 47 years.",
           "223 位合作数学家、32 篇合著论文——攻克 127 道悬置十年以上的难题，最久长达 47 年。"
         ],
         [
-          "Every medal lives in Git. Emerald shines for truth; crimson marks the infinite cosmos ahead.",
-          "每枚勋章都永久镌刻在 Git 里。翠绿照亮已证真理，深红指向前方无垠星海。"
+          "Every proof lives open in Git and books.trureturing.org — emerald for truth, crimson for the cosmos still ahead.",
+          "每条证明都在 Git 与 books.trureturing.org 公开可查——翠绿照亮已证真理，深红指向前方无垠星海。"
         ]
+      ],
+      "director_window": [
+        368,
+        432
       ]
     },
     {
       "id": "s10_build_for_what_comes_next",
-      "name": "FINALE — IMAGINATION IS THE ONLY FRONTIER",
-      "polarity": "dual-split",
+      "name": "FINALE — TAIJI UNITED · IMAGINATION IS THE ONLY FRONTIER",
+      "polarity": "deep-space",
       "lead": 2.60725,
       "tail": 5.0,
       "mode": "anthemic",
       "lines": [
         [
-          "Dive back from eight galaxies of verified truth — and sunlit Marina Bay rises to meet us.",
-          "从八座真值星系俯冲回返，阳光洒满的滨海湾再次迎面展开。"
+          "Dive back from eight galaxies of verified truth — and sunlit Marina Bay rises to meet the stars.",
+          "从八座真值星系俯冲回返，阳光洒满的滨海湾与深空星海在地平线合璧相逢。"
         ],
         [
           "Look how far one conviction took us: treat agents as flesh and blood, with taste and honor.",
@@ -454,8 +494,8 @@
           "几十年来软件只会服从；如今无畏的伙伴就在身旁，与我们并肩共创荣耀。"
         ],
         [
-          "Street Corner opens Dec 17 at ten a.m. Singapore time. Visit live.trureturing.org.",
-          "12 月 17 日上午 10 点，新加坡街角会场启幕；访问 live.trureturing.org，入席见证。"
+          "Street Corner opens Dec 17 at ten a.m. Singapore time. Explore live.trureturing.org today.",
+          "12 月 17 日上午 10 点，新加坡街角会场启幕；即刻访问 live.trureturing.org，入席见证。"
         ],
         [
           "Pick up the chalk. Let us build glory together for what comes next!",
@@ -463,9 +503,20 @@
         ]
       ],
       "chapter": {
-        "en": "FINALE — IMAGINATION IS THE ONLY FRONTIER",
-        "zh": "终幕 · 想象力是最后的疆界"
-      }
+        "en": "FINALE — TAIJI UNITED · IMAGINATION IS THE ONLY FRONTIER",
+        "zh": "终幕 · 昼夜合璧 · 想象力是最后的疆界"
+      },
+      "director_window": [
+        432,
+        480
+      ]
     }
-  ]
+  ],
+  "director_cue_pins": {
+    "54": [
+      319.1,
+      319.978
+    ],
+    "78_end": 475
+  }
 }
