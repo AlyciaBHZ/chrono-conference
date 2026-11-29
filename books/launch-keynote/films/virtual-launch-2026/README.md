@@ -1,20 +1,20 @@
-# THE AGE OF SHARED GLORY (Four-Screen Director's Cut)
+# THE AGE OF SHARED GLORY (Taiji Dual-Polarity Futurist Cut)
 
-> 与智能体共创荣耀（四屏导演剪辑版） · December 17, 2026, 10:00 a.m. SGT
+> 与智能体共创荣耀（曜白 ⇄ 星穹） · December 17, 2026 · 10:00 a.m. SGT
 
-Street Corner opens at 10:00 a.m. Singapore time. The closing invitation lists live.trureturing.org, nyxid.ai and contact@chrono-ai.fun.
+The film opens at Donna’s desk in the Singapore sky-office. A station turns quietly on a screen above the lobby. NyxID’s live terminal, the 1,108-seat Tide Arena and the 253-metre Marina Bay screen share the ceramic-white frame. As the camera crosses Earth’s horizon, the frame changes to deep-space glass and the orbital screen reveals The Omega Institute. Inside the station, the tour follows the department relays, the observatory’s four modes and eight spiral Truth Galaxies.
 
-The camera enters through the flower-mat doorway with the lobby LED wall already lit. The manifesto opens on that screen, then NyxID, Ornn and heca return to it. The 1,108-seat Tide Arena projects the spatial rebuild and the nine teammates’ work. NyxBot moves the watch to Marina Bay’s 253-metre waterfront screen. The unbroken flight out of Singapore reveals Earth before The Omega Institute appears on the 5,306-kilometre orbital screen. The fourth medal celebrates 223 collaborating scholars, 32 joint papers and the resolution of 127 problems that had been open for at least a decade. The oldest had stood for 47 years.
+Four honors accompany the live Lean terminal, verification graph, Mathematical Atlas and bilingual library. The three green theorem badges appear on the evidence rail. The final invitation brings the sunlit bay and orbital station together through the last frame. [Pinned declarations](film.json)
 
 ## Picture and sound
 
-The ten scenes run from 0, 51, 104, 157, 208, 245, 277, 318, 368 and 432 seconds to the final cut at 480 seconds. The scene clips are 1920×818 at 30 fps. Each has a 15-frame moving handle. Scene 8 opens with the remainder of the preceding camera take. The final invitation is part of the moving dual-world image. [Clip manifest and SHA-256 digests](clips.json)
+The director’s cut runs for 14,400 frames at 30 fps. Its ten scenes start at 0, 51, 104, 157, 208, 245, 277, 318, 368 and 432 seconds. The 1920×818 scene clips include fifteen additional frames each. The final fifteen ascent frames continue into scene eight across the master cut. [Scene files and SHA-256 digests](clips.json)
 
-The public build synthesizes the 78 English cues at 1.18× to fit the recorded score and times the English and Chinese subtitle rows to the resulting narration. The director's master starts with 1.08× takes and fits them to the same five-movement score using edited pauses and pitch-preserving timing adjustments. Both editions use the [bilingual script](script.json). The three theorem badges in scene 9 cite the declarations in [film.json](film.json).
+The 78 English voice cues share their timing with both subtitle rows. Director’s takes use the built-in female voice at 1.08× with pitch-preserving edits to the recorded score. “One more thing.” runs from 319.100 to 319.978 seconds. The last line ends at 475.000, leaving the D-major coda five seconds. The browser edition synthesizes at 1.27× with its own measured cue timings. [Bilingual screenplay and director’s scene windows](script.json)
 
 ## Local mastering
 
-Place the clips listed in the manifest under `out/clips/`. Use the verified director’s timeline in `out/timeline.json` and its matching narration mix for both resolutions. Render with self-hosted fonts.
+Stage the files listed in the clip manifest under `out/clips/`, with the director’s measured timeline and matching audio mix in `out/`. Render both resolutions with the self-hosted fonts.
 
 ```sh
 film=books/launch-keynote/films/virtual-launch-2026
@@ -22,6 +22,6 @@ export FILM_REQUIRE_CLIPS=1 FILM_STRICT=1
 theme/film/film.sh "$film" frames
 ```
 
-Stream-copy the verified director’s AAC and chapter marks into both masters. The D-major coda runs from 475 to 480 seconds, and the closing invitation holds through frame 14,399. The web poster and the full-resolution cover use the *Horizon* artwork. The Canvas poster draws the full-bleed artwork, including its original lettering.
+Both masters use the same stereo AAC and chapter marks. The closing image carries the final captions during narration and holds the invitation through frame 14,399. The browser player and export use the same full-bleed Taiji Split cover. Its sky-office inset is the lobby camera’s eight-second exposure. [Taiji Split cover](assets/cover-taiji.jpg)
 
-The Earth pull-out includes the Cosmic Reef image by NASA, ESA and STScI. Singapore regional imagery is credited to Esri, Vantor, Earthstar Geographics and the GIS User Community. [Cosmic Reef image](https://esahubble.org/images/heic2007a/) · [Terrestrial and cloud textures](https://github.com/turban/webgl-earth)
+Singapore regional imagery is credited to Esri, Vantor, Earthstar Geographics and the GIS User Community. [Terrestrial and cloud textures](https://github.com/turban/webgl-earth)
