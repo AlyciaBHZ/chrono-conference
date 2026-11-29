@@ -1,71 +1,153 @@
 {
   "voice": "af_heart",
-  "speed": 1.27,
+  "speed": 1.0,
   "say": {
-    "live.True Re-Turing.org": "live dot true re Turing dot org",
-    "Dec 17": "December seventeenth",
-    "ten a.m.": "ten ay em",
-    "5.9-megabyte": "five point nine megabyte",
-    "1,108": "one thousand one hundred eight",
-    "223,231": "two hundred twenty-three thousand two hundred thirty-one",
-    "2.00034-ebit": "two point zero zero zero three four ee bit",
-    "1,512": "one thousand five hundred twelve",
-    "HTTP 200": "H T T P two hundred",
-    "HTTP 401": "H T T P four oh one",
-    "24/7": "twenty-four seven",
-    "NyxID": "Nicks Eye Dee",
-    "NyxBot": "Nicks Bot",
-    "Hey Nyx": "Hey Nicks",
-    "Ornn": "Orn",
-    "heca": "Heh-kuh",
-    "Fredkin": "Fred-kin",
-    "ebits": "ee-bits",
-    "Lean 4": "Leen four",
-    "AI": "Ay Eye",
-    "127": "one hundred twenty-seven",
-    "47": "forty-seven",
-    "19,022": "nineteen thousand twenty-two",
-    "Akasha": "Ah kah shah",
-    "Alexandra": "Alexandra",
-    "books.True Re-Turing.org": "books dot true re Turing dot org"
+    "When AI finally arrived, the world reached for cages to keep it on a leash.": "When Ay Eye finally arrived, the world reached for cages to keep it on a leash.",
+    "Welcome to ChronoAI in Singapore — zero camera crew. Step inside the future we are building together.": "Welcome to Chrono Ay Eye in Singapore — zero camera crew. Step inside the future we are building together.",
+    "We took one 5.9-megabyte phone scan of this lobby — and handed it to our AI teammates.": "We took one five point nine megabyte phone scan of this lobby — and handed it to our Ay Eye teammates.",
+    "Out over Marina Bay rises Tide Arena — four floating stands ready for 1,108 guests.": "Out over Marina Bay rises Tide Arena — four floating stands ready for one thousand one hundred eight guests.",
+    "Now ask why most people still treat AI like a disposable chat window instead of a real teammate.": "Now ask why most people still treat Ay Eye like a disposable chat window instead of a real teammate.",
+    "NyxID changes that at the root. First: agents everywhere gain seamless access to every real service you use.": "Niks I D changes that at the root. First: agents everywhere gain seamless access to every real service you use.",
+    "Coding CLI, phone, smartwatch, messaging and team chats, private machines, voice hardware and 24/7 cloud sandboxes share one identity.": "Your coding C L I, your phone, smartwatch, messaging and team chat apps, private machines, voice hardware, and twenty-four seven cloud sandboxes — all plug into one unified identity.",
+    "Fifty-five built-in services and forty-one OpenAPI specs automatically become live agent tools — zero custom glue code.": "Fifty-five built-in services and forty-one Open A P I specs automatically become live agent tools — zero custom glue code.",
+    "Second — and even deeper — NyxID gives every agent its own persistent memory, its own distinct personality, and genuine knowledge of you.": "Second — and even deeper — Niks I D gives every agent its own persistent memory, its own distinct personality, and genuine knowledge of you.",
+    "A preference your agent learns in a chat or on a morning walk is remembered instantly in your IDE, browser, and watch — with zero session reset.": "A preference your agent learns in a chat or on a morning walk is remembered instantly in your I D E, browser, and watch — with zero session reset.",
+    "They know your timezone, language, taste and team boundaries, keeping private memory strictly separate from shared team memory.": "They know your timezone, your language, your taste, and your team boundaries — keeping private memory strictly separated from shared team memory.",
+    "A real morning workflow: ask Finance for yesterday’s failed payment charges. It knows your format, pulls live records and briefs the team.": "Watch a real morning workflow: ask your finance specialist for yesterday's failed payment processor charges. It already knows your format, pulls live records, and briefs your team.",
+    "Over time, your agents even distill recurring habits into reusable Ornn skills — growing sharper with every week you work together.": "Over time, your agents even distill recurring habits into reusable Orn skills — growing sharper with every week you work together.",
+    "Zero-secret trust underpins this freedom: credentials stay sealed in the vault. Each service cryptographically verifies who sent the agent.": "And underneath all of that freedom sits zero-secret trust: real credentials stay sealed in the vault while every service cryptographically knows who sent the agent.",
+    "Need to end a mission? One command cuts access instantly — HTTP 401 across every surface, zero lingering keys.": "Need to end a mission? One command cuts access instantly — H T T P four oh one across every surface, zero lingering keys.",
+    "Every agent connected. Every teammate remembering who you are. That is how AI stops being a tool and starts belonging to your life.": "Every agent connected. Every teammate remembering who you are. That is how Ay Eye stops being a tool and starts belonging to your life.",
+    "Today, coding CLI agents live trapped inside isolated terminal tabs on one laptop — blind to each other and dead the moment you walk away.": "Today, coding C L I agents live trapped inside isolated terminal tabs on one laptop — blind to each other and dead the moment you walk away.",
+    "Meet heca, our production engineering studio. Up to 32 real dev machines and 64 client devices share one live command deck.": "Meet heh kah — our production engineering studio that connects up to thirty-two real development machines and sixty-four client devices into one live command deck.",
+    "Workstations, Linux GPUs via SSH, isolated containers, remote browsers: NyxID finds all. End-to-end encrypted Noise relays, no open ports.": "Desktop workstations, Linux G P U boxes over S S H, isolated containers, and remote browsers — all discovered through Niks I D and linked over end-to-end encrypted Noise relays with zero open ports.",
+    "On heca’s infinite canvas, live agent streams, native GPU terminals, real remote browsers, vector boards and code diffs run side by side.": "Step onto heh kah's infinite spatial canvas: live agent streams, native G P U terminals, real remote browsers, vector drawing boards, and code diffs breathing side by side.",
+    "No engine lock-in: 6 primary CLI runtimes and 21 ACP agents give heca 27 mix-and-match classes in one studio.": "Even more important: heh kah never locks you into one engine. Six primary C L I runtimes and twenty-one A C P agents — twenty-seven mix-and-match classes working inside one studio.",
+    "Speak a mission into Orchestrator Dock. heca builds a reusable cross-machine team, with one isolated Git worktree per task to avoid clashes.": "Speak one mission into the Orchestrator Dock. heh kah assembles a reusable team across your machines — spinning up one isolated Git worktree per task so agents never collide.",
+    "Concurrency bug? Run a multi-CLI committee in parallel, pair builder and live advisor, or hand the same worktree across CLIs mid-flight.": "Hit a brutal concurrency bug? Launch a multi-C L I committee to diagnose in parallel, pair a live advisor beside the builder, or hand off the exact worktree between C L I engines mid-flight.",
+    "A shared Task Board and Team Dependency Graph unite diverse CLIs. Daemon-hosted browsers automatically check every build visually.": "A shared Task Board and Team Dependency Graph unite heterogeneous C L I’s into one organization — while daemon-hosted browsers visually verify every build automatically.",
+    "Detached agent hosts survive daemon restarts. Run all 32 machines live from your phone or browser, anywhere on Earth.": "Detached agent hosts survive daemon restarts, and your phone or browser keeps the whole thirty-two-machine fleet live in your pocket anywhere on Earth.",
+    "And what keeps your team's craftsmanship alive when a faster engine arrives next quarter? Ornn — our portable audited skill registry.": "And what keeps your team's craftsmanship alive when a faster engine arrives next quarter? Orn — our portable audited skill registry.",
+    "163 audited skills move freely across engines. Every architectural standard, playbook and bit of taste compounds week after week.": "One hundred sixty-three audited skills travel seamlessly across engines — every architectural standard, playbook, and bit of taste compounds week after week.",
+    "Forged across three hundred sixty-one nightly builds and forty-six Rust crates, heca and Ornn run our entire engineering fleet every day.": "Forged across three hundred sixty-one nightly builds and forty-six Rust crates, heh kah and Orn run our entire engineering fleet every day.",
+    "One studio across all your machines. Every CLI engine collaborating as one team. Zero lock-in, zero reset.": "One studio across all your machines. Every C L I engine collaborating as one team. Zero lock-in, zero reset.",
+    "Take a real experiment from my own life: tedious 24-hour daily supervision I never wanted to do myself.": "Take a real experiment from my own life: tedious twenty-four hour daily supervision I never wanted to do myself.",
+    "So I handed that round-the-clock vigil to NyxBot — private on-device vision fluent across three languages.": "So I handed that round-the-clock vigil to Niks Bot — private on-device vision fluent across three languages.",
+    "Call “Hey Nyx,” and that tireless intelligence speaks through physical companions right beside you.": "Call “Hey Nicks,” and that tireless intelligence speaks through physical companions right beside you.",
+    "Across Marina Bay, see the world this unlocks: 24/7 vigilance for stores, labs, clinics, and factories.": "Across Marina Bay, see the world this unlocks: twenty-four seven vigilance for stores, labs, clinics, and factories.",
+    "Great people burn out on repetitive work, slip up at 2 a.m., and hate taking the night shift.": "Great people burn out on repetitive work, slip up at two ay em, and hate taking the night shift.",
+    "Watch our live operations ledger: nine AI roles running eighty-nine schedules across 102 of 120 workflows.": "Watch our live operations ledger: nine Ay Eye roles running eighty-nine schedules across one hundred two of one hundred twenty workflows.",
+    "Finance reconciled every ledger while the city slept — unlocking 24/7 company operations with zero burnout.": "Finance reconciled every ledger while the city slept — unlocking twenty-four seven company operations with zero burnout.",
+    "Over Marina Bay, 1,108 seats ignite wave by wave across Tide Arena — instant and collision free.": "Over Marina Bay, one thousand one hundred eight seats ignite wave by wave across Tide Arena — instant and collision free.",
+    "Welcome inside live.True Re-Turing.org — the real-time public observatory of our independent research body, The Omega Institute, open right now.": "Welcome inside live dot true re Turing dot org — the real-time public observatory of our independent research body, The Omega Institute, open right now.",
+    "Eye of Akasha crowns Orbital Command Station: eight optical-glass research departments orbit one radiant Lean 4 verification core.": "Look closely at the Orbital Command Station: crowned by the Eye of Ah kah shah, eight optical-glass research departments orbit one luminous Leen four verification core.",
+    "Research, blind peer review, formal verification, monograph publishing, scholar outreach: each light-rail carries real autonomous handoffs.": "Research, blind peer review, formal verification, monograph publishing, and scholar outreach — every luminous light-rail carries real autonomous handoffs across the station.",
+    "500 real agent handoffs run nightly. Anyone on Earth can switch live between Daylight White architecture and Deep-Space Optical Glass.": "Five hundred real agent handoffs fire here every night — and any visitor on Earth can switch live between Daylight White architecture and Deep-Space Optical Glass.",
+    "Watch Core Zero’s live verification logs in the Matrix war room, or speak directly with guide Alexandra to tour any department.": "Flip into the Matrix war-room feed to watch live verification logs stream off Core Zero — or speak directly with voice guide Alexandra to tour any department.",
+    "Pull back from the station into the surrounding cosmos: eight spiral Truth Galaxies span 19,022 live nodes.": "Now pull back from the station into the surrounding cosmos — eight spiral Truth Galaxies mapped across nineteen thousand and twenty-two live nodes.",
+    "Quantum geometry, combinatorics, concept dynamics, number theory: every star is a clickable theorem, refutation or open conjecture.": "Quantum geometry, combinatorics, concept dynamics, number theory — every single glowing star in this sky is a clickable theorem, refutation, or open conjecture.",
+    "Click any star to trace its frozen Lean 4 source and Git commit, open to every mathematician and curious student on Earth.": "Click any star and trace it straight to its frozen Leen four source and Git commit — transparent to every mathematician and curious student on Earth.",
+    "Nobody on Earth can bluff the Lean 4 compiler. This unlocks verifiable frontier science built in full daylight — for all humanity.": "Nobody on Earth can bluff the Leen four compiler. This unlocks verifiable frontier science built in full daylight — for all humanity.",
+    "Today we honor four original breakthroughs: AI pioneers and human mathematicians broke new ground together, beyond replaying old proofs.": "Today, we honor four original breakthroughs won not by replaying old proofs, but by Ay Eye pioneers and human mathematicians breaking new ground side by side.",
+    "First, the Refutation Star. In 2025, physicists published a conjecture capping a four-qubit Fredkin gate at two ebits of entanglement.": "First — the Refutation Star. Physicists published a twenty twenty-five conjecture claiming a four-qubit Fred-kin gate could never exceed two ee-bits of entanglement.",
+    "An autonomous agent’s explicit 2.00034-ebit counterexample, proved shortcut-free in Lean 4: 766 original refutations, 1,512 formal proofs.": "An autonomous agent constructed an explicit two point zero zero zero three four e bit counterexample and proved it in Leen four with zero shortcuts — standing among seven hundred sixty-six original refutations and one thousand five hundred twelve formal proofs.",
+    "223 human scholars and 32 joint papers cracked 127 decade-old open problems. The oldest had stood for 47 years.": "Two hundred twenty-three human scholars and thirty-two joint papers — cracking one hundred twenty-seven decade-old open problems, the oldest standing unbroken for forty-seven years.",
+    "Every proof lives open in Git and books.True Re-Turing.org — emerald for what we have conquered, crimson for the vast cosmos still waiting ahead.": "Every proof lives open in Git and books dot true re Turing dot org — emerald for what we have conquered, crimson for the vast cosmos still waiting ahead.",
+    "Meanwhile, paper textbooks freeze living geometry into dead ink. Today anyone can generate a gorgeous fake proof in three seconds.": "Meanwhile, traditional paper textbooks freeze living geometry into dead ink — and today, anyone can generate a gorgeous fake proof in three seconds.",
+    "Visit books.True Re-Turing.org: 3 live bilingual monographs on quantum geometry, zero-axiom rationals without ∞ or π, and grand unification limits.": "Welcome to books dot true re Turing dot org — three living bilingual monographs spanning quantum geometry, zero-axiom rational mathematics without infinity or pie, and grand unification boundaries.",
+    "Blue: bare zero-axiom kernel theorems. Emerald: frozen Lean 4 proofs. Click a badge for its source line. Fakes get a red compiler UNVERIFIED.": "Blue marks bare zero-axiom kernel theorems; emerald marks frozen Leen four proofs. Click any badge to jump straight to the exact source line — fake one, and the compiler stamps red unverified.",
+    "Violet: paper proofs, DOI, live formalization request. Crimson: open problems. Over 1,100 verified theorem boxes from 3,081 pinned declarations.": "Violet marks paper proofs with a D O I and a live formalization request; crimson isolates open problems honestly — over eleven hundred verified theorem boxes backed by three thousand eighty-one pinned declarations.",
+    "The book comes alive under your fingers. Beside the sentence you just read is a live lab: 135 interactive labs, 725 experiment cards in all.": "Even better, the book comes alive beneath your fingers. Right beside the sentence you just read sits a live interactive laboratory — one hundred thirty-five labs and seven hundred twenty-five experiment cards in total.",
+    "Drag a quantum sphere, switch between zero-axiom rational fractions and classical reals, and feel every mathematical invariant hold firm.": "Drag a quantum sphere with your own hands, flip between zero-axiom rational fractions and classical reals, and feel every mathematical invariant refuse to budge.",
+    "In the prelude, play 83 code-generated bilingual explainers: over 4.5 hours of docs rendered live on Canvas, alongside 241 computed figures.": "Press play right inside the prelude: eighty-three code-generated bilingual explainer films — over four and a half hours of documentaries rendered live on Canvas alongside two hundred forty-one computed figures.",
+    "1 source-only Git repo auto-builds interactive web, dark screen & white print PDFs, academic preprint, Books app EPUB + live verification ledger.": "Write once in one source-only Git repo, and compile five reading editions automatically: interactive web, dark screen P D F, white print P D F, academic preprint, and E pub for the Books app — with a live verification ledger.",
+    "Omega Unification dares to open: 4 model witnesses, 0 shortcut derivations. A clear no is closer to nature’s law than a vague “close enough.”": "And look at the courage on page one of Omega Unification: four model witnesses, zero shortcut derivations. A sharp no is closer to nature's law than a blurry close enough.",
+    "Best of all, The Omega Institute open-sourced the entire publishing engine that compiled all four bilingual volumes of today’s launch.": "Best of all, The Omega Institute open-sourced this entire publishing engine — the very same engine that compiled all four bilingual volumes of today's launch.",
+    "Street Corner opens Dec 17 at ten a.m. Singapore time. Explore live.True Re-Turing.org today.": "Street Corner opens December seventeenth at ten ay em Singapore time. Explore live dot true re Turing dot org today."
   },
   "music": {
     "bpm": 120,
     "progression": "dual-polarity",
     "style": "cinema-keynote"
   },
+  "master_sample_rate": 48000,
   "scenes": [
     {
-      "id": "s01_the_shift",
-      "name": "PROLOGUE — DAYLIGHT POLARITY · FLESH AND BLOOD",
+      "id": "m01_the_shift",
+      "name": "Prologue: Flesh, Blood & Taste",
+      "chapter": {
+        "en": "Prologue: Flesh, Blood & Taste",
+        "zh": "序幕：有血有肉与品味觉醒"
+      },
       "polarity": "daylight",
-      "lead": 0.65,
-      "tail": 1.813583333,
-      "mode": "tension",
+      "lead": 1.0,
+      "tail": 3.6,
+      "director_window": [
+        0.0,
+        51.59429166666666
+      ],
+      "master_cue_samples": [
+        [
+          48000,
+          323904
+        ],
+        [
+          364704,
+          581598
+        ],
+        [
+          622398,
+          824882
+        ],
+        [
+          865682,
+          985236
+        ],
+        [
+          1026036,
+          1301890
+        ],
+        [
+          1342690,
+          1513170
+        ],
+        [
+          1553970,
+          1699046
+        ],
+        [
+          1739846,
+          2032270
+        ],
+        [
+          2077870,
+          2404526
+        ]
+      ],
       "lines": [
         [
           "For thirty years, humanity built software like dead clockwork — silent gears obeying orders.",
           "三十年来，人类像造死物钟表一样写软件——齿轮沉默运转，只会机械服从。"
         ],
         [
-          "When AI finally arrived, the world reached for cages — endless approval buttons to keep it on a leash.",
-          "当 AI 终于降临，世界的第一反应却是套上缰绳，用层层审批把它关进笼子。"
+          "When AI finally arrived, the world reached for cages to keep it on a leash.",
+          "当 AI 终于降临，世界的第一反应却是套上缰绳，把它关进笼子。"
         ],
         [
-          "We treated brilliant minds like nervous interns — asking permission before every breath.",
-          "我们把聪明的头脑当成战战兢兢的实习生，每迈一步都要请示批准。"
+          "We treated brilliant minds like nervous interns, unsure of every step.",
+          "我们把聪明的头脑当成战战兢兢的实习生，连迈出一步都要犹豫。"
         ],
         [
-          "Endless approvals only exist when nobody has thought clearly about what greatness looks like.",
-          "处处需要人审批，从来不是因为谨慎，而是还没想清楚什么是真正的好作品。"
+          "We had barely thought about what greatness looks like.",
+          "那时，我们还没想清楚什么是真正的好作品。"
         ],
         [
           "We took the opposite leap. We never saw agents as cold code — we see teammates of flesh and blood.",
           "我们选择了另一条路：从未把智能体当作冰冷代码，我们看见的是有血有肉的队友。"
         ],
         [
-          "Truly great teammates do not wait to be babysat. They have taste.",
-          "真正顶级的伙伴不需要人时时盯着审批——他们自有品味。"
+          "Truly great teammates trust their own judgment. They have taste.",
+          "真正顶级的伙伴相信自己的判断——他们自有品味。"
         ],
         [
           "They know what is good, what is right, and what is beautiful.",
@@ -79,23 +161,60 @@
           "Welcome to ChronoAI in Singapore — zero camera crew. Step inside the future we are building together.",
           "欢迎来到新加坡 ChronoAI，没有摄制组——步入我们与智能体共创的未来。"
         ]
-      ],
-      "chapter": {
-        "en": "PROLOGUE — DAYLIGHT POLARITY · FLESH AND BLOOD",
-        "zh": "序幕 · 曜白极性 · 有血有肉"
-      },
-      "director_window": [
-        0,
-        51
       ]
     },
     {
-      "id": "s02_through_the_glass",
-      "name": "ACT I — WORLDS AT THE SPEED OF THOUGHT",
+      "id": "m02_through_the_glass",
+      "name": "Worlds at the Speed of Thought",
+      "chapter": {
+        "en": "Worlds at the Speed of Thought",
+        "zh": "空间数字世界：念起成界"
+      },
       "polarity": "daylight",
-      "lead": 0.65,
-      "tail": 1.766541667,
-      "mode": "groove",
+      "lead": 1.0,
+      "tail": 3.6,
+      "director_window": [
+        51.59429166666666,
+        110.80866666666667
+      ],
+      "master_cue_samples": [
+        [
+          48000,
+          325536
+        ],
+        [
+          366336,
+          546384
+        ],
+        [
+          587184,
+          871788
+        ],
+        [
+          912588,
+          1195560
+        ],
+        [
+          1236360,
+          1562064
+        ],
+        [
+          1607664,
+          1869738
+        ],
+        [
+          1910538,
+          2163826
+        ],
+        [
+          2204626,
+          2465504
+        ],
+        [
+          2506304,
+          2770290
+        ]
+      ],
       "lines": [
         [
           "Imagine hosting a global launch. Normally it takes months, a hotel ballroom, and fifty people.",
@@ -133,127 +252,310 @@
           "Our launch venue is only the first spark. The spaces of tomorrow wait for your imagination.",
           "这座会场只是第一簇火花——未来的千千万万座空间，正等待你的想象力。"
         ]
-      ],
-      "chapter": {
-        "en": "ACT I — WORLDS AT THE SPEED OF THOUGHT",
-        "zh": "第一幕 · 念起成界"
-      },
-      "director_window": [
-        51,
-        104
       ]
     },
     {
-      "id": "s03_nyxid_zero_secret",
-      "name": "ACT II — NYXID · BOUNDLESS TRUST",
+      "id": "m03_nyxid",
+      "name": "NyxID: Everywhere Access, Persistent Memory & Soul",
+      "chapter": {
+        "en": "NyxID: Everywhere Access, Persistent Memory & Soul",
+        "zh": "NyxID 深度篇：无处不在的连接、持久记忆与鲜活灵魂"
+      },
       "polarity": "daylight",
-      "lead": 0.05,
-      "tail": 2.145,
-      "mode": "build",
-      "lines": [
+      "lead": 1.0,
+      "tail": 6.45,
+      "director_window": [
+        110.80866666666667,
+        247.50795833333333
+      ],
+      "master_cue_samples": [
         [
-          "Now ask why most people still treat AI like a toy instead of a real partner.",
-          "如今多数人仍把 AI 当玩具，而不是并肩作战的伙伴——原因只有一个。"
+          48000,
+          337022
         ],
         [
-          "Nobody wants to paste their company’s master passwords into a chat box and pray.",
-          "没有人愿意把整家公司的总密码随手贴进对话框，再提心吊胆地祈祷别出事。"
+          382622,
+          731566
         ],
         [
-          "So teams hesitate — keeping AI on the sidelines, never trusted with real accounts or live tools.",
-          "于是团队犹豫退缩，只让 AI 留在场边写草稿，从不敢托付真实账户与生产系统。"
+          777166,
+          1124334
         ],
         [
-          "Look at our lobby screen running NyxID live — safe delegation built like a five-star keycard.",
-          "看前厅大屏实时运行的 NyxID——用五星级酒店房卡的逻辑，彻底重塑安全授权。"
+          1169934,
+          1752710
         ],
         [
-          "Watch a real mission: an agent requests live GitHub and calendar access for launch week.",
-          "看真实执行流：一位伙伴申请发布周所需的 GitHub 与日程实时访问权限。"
+          1803110,
+          2212288
         ],
         [
-          "NyxID issues a scoped keycard — live HTTP 200 execution while real credentials stay sealed in the vault.",
-          "NyxID 签发限权凭证：实时 HTTP 200 执行任务，真实密码始终封存在金库之内。"
+          2257888,
+          2689234
         ],
         [
-          "The second the mission ends, one command turns off the card — HTTP 401, zero lingering risk.",
-          "使命一结束，一条指令即刻失效——返回 HTTP 401，零残留风险。"
+          2734834,
+          3120296
         ],
         [
-          "Across fifty-five everyday services, this unlocks an entire class of work: safe autonomous execution.",
-          "接入 55 项日常服务，它解锁了一整类能力：让伙伴安心接管真实业务执行。"
+          3165896,
+          3615338
         ],
         [
-          "Finance, code, mail, customer ops — unleashed across your whole business with total peace of mind.",
-          "财务、代码、邮件、客户运营——从此放手交托，再也不用提心吊胆。"
+          3665738,
+          4072374
+        ],
+        [
+          4117974,
+          4644560
+        ],
+        [
+          4694960,
+          5071616
+        ],
+        [
+          5117216,
+          5594050
+        ],
+        [
+          5644450,
+          6058106
+        ],
+        [
+          6103706,
+          6489566
         ]
       ],
-      "chapter": {
-        "en": "ACT II — NYXID · BOUNDLESS TRUST",
-        "zh": "第二幕 · 无畏托付"
-      },
-      "director_window": [
-        104,
-        157
-      ]
-    },
-    {
-      "id": "s04_skills_and_workspaces",
-      "name": "ACT II — ORNN + HECA · A STUDIO WITHOUT WALLS",
-      "polarity": "daylight",
-      "lead": 0.65,
-      "tail": 1.745145833,
-      "mode": "groove",
       "lines": [
         [
-          "Here is the second trap every builder hits: every few months, a faster AI engine arrives.",
-          "每个创造者还会撞上第二道墙：每隔几个月，就有更强的底层引擎问世。"
+          "Now ask why most people still treat AI like a disposable chat window instead of a real teammate.",
+          "问一个最核心的问题：为什么多数人仍把 AI 当作一次性聊天窗口，而非真正队友？"
         ],
         [
-          "Teams everywhere throw away months of hard-won workflows and start over from zero.",
-          "无数团队被迫丢掉几个月的默契积累，一次次推倒重来。"
+          "Every new tab starts with an amnesiac stranger — disconnected from your tools, blind to your world, resetting to zero.",
+          "每次打开新窗口都要面对失忆的陌生人——接不上你的工具，也不懂你的世界，一切归零。"
         ],
         [
-          "Worse still, your AI stops the second you close your laptop and leave the office.",
-          "更糟的是，合上笔记本走出办公室，你的整个智能体团队就仿佛原地停摆。"
+          "NyxID changes that at the root. First: agents everywhere gain seamless access to every real service you use.",
+          "NyxID 从根基改变这一切。第一：身处各处的智能体，都能无缝访问你的全部真实服务。"
         ],
         [
-          "Watch how we broke both traps by separating your team from the underlying engine.",
-          "看我们如何把「队伍」与「引擎」彻底解耦，一举打碎这两道枷锁。"
+          "Coding CLI, phone, smartwatch, messaging and team chats, private machines, voice hardware and 24/7 cloud sandboxes share one identity.",
+          "编程终端、手机、智能手表、通讯与团队聊天应用、本机节点、语音硬件和云沙箱，共用同一身份。"
         ],
         [
-          "In Ornn, 163 live audited skills travel with your agents — swap engines with zero reset.",
-          "在 Ornn 里，163 项实时运转的审计技能随队沉淀——明天换引擎，今天零清零。"
+          "Fifty-five built-in services and forty-one OpenAPI specs automatically become live agent tools — zero custom glue code.",
+          "五十五项内置服务与四十一份 OpenAPI 规范自动变为智能体工具，零自定义胶水代码。"
         ],
         [
-          "Every standard, every playbook, every bit of taste compounds week after week.",
-          "每一条标准、每一份功法、每一点品味，都会周复一周持续复利生长。"
+          "Second — and even deeper — NyxID gives every agent its own persistent memory, its own distinct personality, and genuine knowledge of you.",
+          "第二，也是更深的灵魂：NyxID 让每个智能体拥有持久记忆、独立性格，并且真正认识你。"
         ],
         [
-          "Open heca, and up to thirty-two devices — phone, laptop, remote servers — fuse into one encrypted studio.",
-          "打开 heca，最多 32 台设备——手机、电脑与远端机器——瞬间融合成一座加密工作室。"
+          "Give each specialist a name, a tone, and a spoken voice. They are no longer interchangeable prompts — they are enduring teammates.",
+          "给每位专才赋予名字、性格与语态，他们不再是冰冷提示词，而是长久相伴的队友。"
         ],
         [
-          "Live across containers and Mac hosts, every handoff runs end-to-end encrypted with zero plaintext on the wire.",
-          "跨终端实时协同，全程端到端加密，中继链路从未见过一个明文字。"
+          "A preference your agent learns in a chat or on a morning walk is remembered instantly in your IDE, browser, and watch — with zero session reset.",
+          "智能体在聊天或晨跑语音中记住的偏好，下一秒就在 IDE、浏览器与手表里无缝生效、绝不重置。"
         ],
         [
-          "This unlocks lifelong portable AI teams — working right beside you from a Tokyo train to Singapore.",
-          "这解锁了一整类未来：不绑厂商、不困屏幕、陪你终身成长的移动伙伴团队。"
+          "They know your timezone, language, taste and team boundaries, keeping private memory strictly separate from shared team memory.",
+          "他们记得你的时区、语言、品味与团队边界，让私人记忆与共享团队记忆严格隔离。"
+        ],
+        [
+          "A real morning workflow: ask Finance for yesterday’s failed payment charges. It knows your format, pulls live records and briefs the team.",
+          "晨间协作：让财务专才汇总支付平台昨日失败的扣款。它懂你的格式，直连数据并向团队汇报。"
+        ],
+        [
+          "Over time, your agents even distill recurring habits into reusable Ornn skills — growing sharper with every week you work together.",
+          "随着默契累积，智能体还会把高频习惯沉淀为可复用的 Ornn 技能，与你越配合越锋利。"
+        ],
+        [
+          "Zero-secret trust underpins this freedom: credentials stay sealed in the vault. Each service cryptographically verifies who sent the agent.",
+          "在这份自由之下，是零密钥信任底座：真实凭证永不出库，每项服务都能密码学验证背后的真实主人。"
+        ],
+        [
+          "Need to end a mission? One command cuts access instantly — HTTP 401 across every surface, zero lingering keys.",
+          "任务结束时，一条指令瞬断权限——全端立返 HTTP 401，不留任何残留钥匙。"
+        ],
+        [
+          "Every agent connected. Every teammate remembering who you are. That is how AI stops being a tool and starts belonging to your life.",
+          "让每个智能体无处不在地连接服务、真正记住你是谁——AI 从此不再是工具，而真正融入你的生活。"
         ]
-      ],
-      "director_window": [
-        157,
-        208
       ]
     },
     {
-      "id": "s05_judges_and_physical_world",
-      "name": "ACT III — NYXBOT · 24/7 EYES & VOICE IN THE REAL WORLD",
+      "id": "m04_heca_and_ornn",
+      "name": "heca + Ornn: Connected Dev Fleet & Multi-CLI Collaboration",
+      "chapter": {
+        "en": "heca + Ornn: Connected Dev Fleet & Multi-CLI Collaboration",
+        "zh": "heca + Ornn 深度篇：海量开发设备互联与多 CLI 协同交响"
+      },
       "polarity": "daylight",
-      "lead": 0.65,
-      "tail": 1.622645833,
-      "mode": "build",
+      "lead": 1.0,
+      "tail": 7.15,
+      "director_window": [
+        247.50795833333333,
+        408.776125
+      ],
+      "master_cue_samples": [
+        [
+          48000,
+          344960
+        ],
+        [
+          390560,
+          855554
+        ],
+        [
+          905954,
+          1388776
+        ],
+        [
+          1439176,
+          2137816
+        ],
+        [
+          2188216,
+          2765154
+        ],
+        [
+          2815554,
+          3426698
+        ],
+        [
+          3477098,
+          4023498
+        ],
+        [
+          4073898,
+          4689206
+        ],
+        [
+          4739606,
+          5300756
+        ],
+        [
+          5351156,
+          5794986
+        ],
+        [
+          5845386,
+          6224958
+        ],
+        [
+          6270558,
+          6754012
+        ],
+        [
+          6804412,
+          7237436
+        ],
+        [
+          7287836,
+          7668872
+        ]
+      ],
+      "lines": [
+        [
+          "Now look at how real software gets engineered when one developer commands a fleet of machines and agents.",
+          "现在来看当一位开发者同时指挥整支设备舰队与智能体军团时，真正的软件工程是什么模样。"
+        ],
+        [
+          "Today, coding CLI agents live trapped inside isolated terminal tabs on one laptop — blind to each other and dead the moment you walk away.",
+          "今天，编程 CLI 智能体仍被困在一台电脑的孤立终端标签里——彼此看不见，一合上盖子便戛然而止。"
+        ],
+        [
+          "Meet heca, our production engineering studio. Up to 32 real dev machines and 64 client devices share one live command deck.",
+          "认识 heca——我们的生产级工程指挥台，将多达三十二台真实开发主机与六十四台客户端融为一体。"
+        ],
+        [
+          "Workstations, Linux GPUs via SSH, isolated containers, remote browsers: NyxID finds all. End-to-end encrypted Noise relays, no open ports.",
+          "NyxID 发现工作站、SSH 远程 GPU、隔离容器和远程浏览器，端到端加密中继互联，零公网端口。"
+        ],
+        [
+          "On heca’s infinite canvas, live agent streams, native GPU terminals, real remote browsers, vector boards and code diffs run side by side.",
+          "步入 heca 无限画布：实时智能体、原生 GPU 终端、远程真实浏览器、矢量画板与代码评审并排运行。"
+        ],
+        [
+          "No engine lock-in: 6 primary CLI runtimes and 21 ACP agents give heca 27 mix-and-match classes in one studio.",
+          "heca 无引擎锁定：6 类原生 CLI 运行时、21 类 ACP 智能体，共 27 类自由混编协作。"
+        ],
+        [
+          "Speak a mission into Orchestrator Dock. heca builds a reusable cross-machine team, with one isolated Git worktree per task to avoid clashes.",
+          "在编排坞下达任务，heca 跨设备编组团队，每项任务配独立 Git 工作树，并行开发互不冲突。"
+        ],
+        [
+          "Concurrency bug? Run a multi-CLI committee in parallel, pair builder and live advisor, or hand the same worktree across CLIs mid-flight.",
+          "并发难题？多类 CLI 并行会诊、指派实时顾问，或在同一工作树内跨 CLI 无缝接力。"
+        ],
+        [
+          "A shared Task Board and Team Dependency Graph unite diverse CLIs. Daemon-hosted browsers automatically check every build visually.",
+          "共享任务看板与团队依赖图将异构 CLI 凝成团队，守护进程托管浏览器自动完成实机视觉验收。"
+        ],
+        [
+          "Detached agent hosts survive daemon restarts. Run all 32 machines live from your phone or browser, anywhere on Earth.",
+          "独立托管进程重启不掉线，手机与浏览器让你身处世界任何角落，都能将整支三十二机舰队装进口袋。"
+        ],
+        [
+          "And what keeps your team's craftsmanship alive when a faster engine arrives next quarter? Ornn — our portable audited skill registry.",
+          "当下个季度更强引擎到来时，如何让团队积淀的功力绝不流失？答案是 Ornn——可移植的审计技能库。"
+        ],
+        [
+          "163 audited skills move freely across engines. Every architectural standard, playbook and bit of taste compounds week after week.",
+          "一百六十三项经审计技能跨引擎无缝随行，每一条工程标准、打法与品味周复一周持续复利。"
+        ],
+        [
+          "Forged across three hundred sixty-one nightly builds and forty-six Rust crates, heca and Ornn run our entire engineering fleet every day.",
+          "历经 361 次每日构建与 46 个 Rust 模块打磨，heca 与 Ornn 每天驱动全部工程舰队。"
+        ],
+        [
+          "One studio across all your machines. Every CLI engine collaborating as one team. Zero lock-in, zero reset.",
+          "一座联通所有设备的指挥台，让各类 CLI 引擎如同一支团队协同作战——零锁定、零清零。"
+        ]
+      ]
+    },
+    {
+      "id": "m05_physical_companions",
+      "name": "NyxBot & Hey Nyx: Physical-World Vigilance",
+      "chapter": {
+        "en": "NyxBot & Hey Nyx: Physical-World Vigilance",
+        "zh": "现实世界全天候守护"
+      },
+      "polarity": "daylight",
+      "lead": 1.0,
+      "tail": 2.95,
+      "director_window": [
+        408.776125,
+        452.64779166666665
+      ],
+      "master_cue_samples": [
+        [
+          48000,
+          315692
+        ],
+        [
+          356492,
+          570756
+        ],
+        [
+          611556,
+          954320
+        ],
+        [
+          999920,
+          1331718
+        ],
+        [
+          1377318,
+          1650830
+        ],
+        [
+          1691630,
+          2033840
+        ]
+      ],
       "lines": [
         [
           "Everything we show today is only our Day-One spark proving the foundation is real and alive.",
@@ -279,23 +581,68 @@
           "Across Marina Bay, see the world this unlocks: 24/7 vigilance for stores, labs, clinics, and factories.",
           "望向滨海湾巨幕，看它解锁的未来：门店、实验室、诊所与工厂的全天候自主守护。"
         ]
-      ],
-      "chapter": {
-        "en": "ACT III — NYXBOT · 24/7 EYES & VOICE IN THE REAL WORLD",
-        "zh": "第三幕 · 现实世界的全天候守护"
-      },
-      "director_window": [
-        208,
-        245
       ]
     },
     {
-      "id": "s06_ai_employees_live",
-      "name": "ACT III — NINE AI TEAMMATES · ZERO 2 A.M. BURNOUT",
+      "id": "m06_night_shift_to_orbit",
+      "name": "Nine AI Teammates, Tide Arena & Polarity Flip to Orbit",
+      "chapter": {
+        "en": "Nine AI Teammates, Tide Arena & Polarity Flip to Orbit",
+        "zh": "九大 AI 岗位、星潮剧场与轨道跃迁"
+      },
       "polarity": "daylight",
-      "lead": 0.65,
-      "tail": 1.5205625,
-      "mode": "groove",
+      "lead": 1.0,
+      "tail": 4.5,
+      "director_window": [
+        452.64779166666665,
+        534.614125
+      ],
+      "master_cue_samples": [
+        [
+          48000,
+          300264
+        ],
+        [
+          341064,
+          604232
+        ],
+        [
+          645032,
+          1059248
+        ],
+        [
+          1104848,
+          1375756
+        ],
+        [
+          1416556,
+          1784182
+        ],
+        [
+          1829782,
+          2070812
+        ],
+        [
+          2111612,
+          2473958
+        ],
+        [
+          2519558,
+          2831852
+        ],
+        [
+          2877452,
+          3187922
+        ],
+        [
+          3233522,
+          3485942
+        ],
+        [
+          3526742,
+          3862384
+        ]
+      ],
       "lines": [
         [
           "Now scale from one personal vigil to the pain every company founder knows by heart.",
@@ -307,7 +654,7 @@
         ],
         [
           "Watch our live operations ledger: nine AI roles running eighty-nine schedules across 102 of 120 workflows.",
-          "看我们的实时运营台账：9 个独立 AI 岗位运行 89 项调度，覆盖 120 项流程中的 102 项与 931 项测试。"
+          "实时运营台账：9 个独立 AI 岗位运行 89 项调度，覆盖 120 项流程中的 102 项及 931 项测试。"
         ],
         [
           "Social killed three weak drafts on its own and shipped sharp copy in three minutes twenty-three seconds.",
@@ -316,21 +663,7 @@
         [
           "Finance reconciled every ledger while the city slept — unlocking 24/7 company operations with zero burnout.",
           "财务伙伴彻夜核清每笔账目——这解开的是一整类难题：零疲惫、零抱怨的全天候公司运营。"
-        ]
-      ],
-      "director_window": [
-        245,
-        277
-      ]
-    },
-    {
-      "id": "s07_arena_and_donna",
-      "name": "ACT III — EVERY DREAMER'S STAGE → POLARITY FLIP TO ORBIT",
-      "polarity": "daylight",
-      "lead": 0.45,
-      "tail": 3.0749583333,
-      "mode": "groove",
-      "lines": [
+        ],
         [
           "Now imagine a thousand guests arriving at your front desk in the exact same heartbeat.",
           "现在想象，一千位来宾在同一秒涌向你的前台大门。"
@@ -355,123 +688,389 @@
           "Now lift off from Marina Bay, past Earth’s horizon — let us fly straight inside and flip from day to deep space.",
           "现在从滨海湾直冲云霄，掠过地球轨道——随太极极性由白昼翻入深空，直抵真相现场。"
         ]
-      ],
-      "director_window": [
-        277,
-        318
       ]
     },
     {
-      "id": "s08_one_more_thing_omega",
-      "name": "ACT IV — DEEP-SPACE POLARITY · INSIDE LIVE.TRURETURING.ORG",
+      "id": "m07_orbital_observatory",
+      "name": "Orbital Station & Truth Starfield",
+      "chapter": {
+        "en": "Orbital Station & Truth Starfield",
+        "zh": "星穹轨道空间站与真值星空深度导览"
+      },
       "polarity": "deep-space",
-      "lead": 1.1,
-      "tail": 0.821625,
-      "mode": "quiet",
+      "lead": 1.0,
+      "tail": 6.15,
+      "director_window": [
+        534.614125,
+        648.4746666666666
+      ],
+      "master_cue_samples": [
+        [
+          48000,
+          91298
+        ],
+        [
+          158498,
+          578898
+        ],
+        [
+          624498,
+          1135690
+        ],
+        [
+          1186090,
+          1706248
+        ],
+        [
+          1756648,
+          2307128
+        ],
+        [
+          2357528,
+          2840164
+        ],
+        [
+          2890564,
+          3396264
+        ],
+        [
+          3446664,
+          3885508
+        ],
+        [
+          3935908,
+          4452868
+        ],
+        [
+          4503268,
+          4933956
+        ],
+        [
+          4979556,
+          5393306
+        ]
+      ],
       "lines": [
         [
           "One more thing.",
-          "还有一件事。"
+          "还有最后一件事。"
         ],
         [
-          "Skeptics ask: agents can run companies — can they expand the frontier of pure human knowledge?",
-          "也许仍有人问：智能体能经营公司，但他们真能开拓人类纯粹知识的最前沿吗？"
+          "Skeptics often ask: agents can build venues and run companies — but can they expand the frontier of pure human mathematics and science?",
+          "质疑者常问：智能体能建场馆、能管公司，但它们能真正拓展人类纯粹数学与科学的前沿吗？"
         ],
         [
-          "Welcome inside live.trureturing.org — independent research body The Omega Institute, live right now.",
-          "欢迎亲身步入 live.trureturing.org——独立科研机构 The Omega Institute 的实时深空观测站。"
+          "Welcome inside live.trureturing.org — the real-time public observatory of our independent research body, The Omega Institute, open right now.",
+          "走进 live.trureturing.org，独立科研机构 The Omega Institute 的实时观测站，此刻向全球开放。"
         ],
         [
-          "Look at the Orbital Command Station: crowned by the Eye of Akasha, eight optical-glass departments orbit the Lean core.",
-          "看这座轨道指挥空间站：顶端「阿卡西之眼」统领八座光学玻璃学部舱，环绕中央 Lean 核枢运转。"
+          "Eye of Akasha crowns Orbital Command Station: eight optical-glass research departments orbit one radiant Lean 4 verification core.",
+          "细看轨道指挥站：阿卡西之眼高悬，八座光学玻璃学部环绕中央 Lean 4 形式化验证核心。"
         ],
         [
-          "Research, blind review, verification, books, and outreach — luminous light-rails fire 500 live handoffs a night.",
-          "从前沿攻坚、独立盲审、形式化核验到双语著书，光轨一夜激射 500 次实时接力，九小时冻结 120 个模块。"
+          "Research, blind peer review, formal verification, monograph publishing, scholar outreach: each light-rail carries real autonomous handoffs.",
+          "研究、盲审、形式化验证、专著出版与学术外联——每道光轨都在传递站内真实的自主交接。"
         ],
         [
-          "Switch live between Daylight White, Deep-Space Glass, and the Matrix war-room feed — or ask voice guide Alexandra.",
-          "任何人都能实时切换「曜白」「星穹」与「矩阵」全院战报流，并随时向语音导览 Alexandra 追问出处。"
+          "500 real agent handoffs run nightly. Anyone on Earth can switch live between Daylight White architecture and Deep-Space Optical Glass.",
+          "每晚五百次真实交接在此跃动——世界上任何访客都能实时切换曜白极性建筑与星穹光学玻璃视野。"
         ],
         [
-          "Now pull out into the surrounding starfield — eight spiral Truth Galaxies mapped across 19,022 live nodes.",
-          "现在拉出空间站，俯瞰环绕四周的浩瀚星空——八座旋涡真值星系，织就 19,022 个实时真值节点。"
+          "Watch Core Zero’s live verification logs in the Matrix war room, or speak directly with guide Alexandra to tour any department.",
+          "切换矩阵战情流，直击零号核心实时验证日志；也可与语音导览 Alexandra 对话，畅游任意学部。"
         ],
         [
-          "Quantum geometry, combinatorics, concept dynamics, number theory — every glowing star is a clickable theorem or refutation.",
-          "量子结构、组合数学、概念动力、数论算术——夜空里每一颗闪亮的星，都是可当场点击审计的定理或反例。"
+          "Pull back from the station into the surrounding cosmos: eight spiral Truth Galaxies span 19,022 live nodes.",
+          "从空间站拉远，步入周围真值星空：八座螺旋真值星系，绘就 19,022 颗实时星辰。"
         ],
         [
-          "Nobody on Earth can bluff the Lean 4 compiler. This unlocks verifiable frontier science for all humanity.",
-          "地球上无人能蒙混 Lean 4 编译器——这为全人类解锁了可验证的前沿科学发现。"
+          "Quantum geometry, combinatorics, concept dynamics, number theory: every star is a clickable theorem, refutation or open conjecture.",
+          "量子几何、组合数学、概念动力学、数论——每颗星都是可点击核验的定理、反驳或开放猜想。"
+        ],
+        [
+          "Click any star to trace its frozen Lean 4 source and Git commit, open to every mathematician and curious student on Earth.",
+          "点击任意星辰，直溯冻结的 Lean 4 源码与 Git 提交，向全球每位数学家与探索者完全透明。"
+        ],
+        [
+          "Nobody on Earth can bluff the Lean 4 compiler. This unlocks verifiable frontier science built in full daylight — for all humanity.",
+          "世上无人能蒙蔽 Lean 4 编译器。这为全人类开启了一座在光天化日下生长的可验证前沿科学殿堂。"
         ]
-      ],
-      "chapter": {
-        "en": "ACT IV — DEEP-SPACE POLARITY · INSIDE LIVE.TRURETURING.ORG",
-        "zh": "第四幕 · 星穹极性 · 走进实时轨道空间站与真值星空"
-      },
-      "director_window": [
-        318,
-        368
       ]
     },
     {
-      "id": "s09_proof_on_blackboard",
-      "name": "ACT IV — FOUR ORIGINAL BREAKTHROUGHS IN THE STARS",
+      "id": "m08_four_original_honors",
+      "name": "Four Original Breakthroughs in the Stars",
+      "chapter": {
+        "en": "Four Original Breakthroughs in the Stars",
+        "zh": "群星四座原创丰碑"
+      },
       "polarity": "deep-space",
-      "lead": 1,
-      "tail": 0.8779375,
-      "mode": "groove",
+      "lead": 1.0,
+      "tail": 5.3,
+      "director_window": [
+        648.4746666666666,
+        765.4405416666667
+      ],
+      "master_cue_samples": [
+        [
+          48000,
+          309156
+        ],
+        [
+          349956,
+          839528
+        ],
+        [
+          889928,
+          1390232
+        ],
+        [
+          1440632,
+          2256956
+        ],
+        [
+          2307356,
+          2686130
+        ],
+        [
+          2731730,
+          3123854
+        ],
+        [
+          3169454,
+          3568104
+        ],
+        [
+          3613704,
+          4011268
+        ],
+        [
+          4056868,
+          4445890
+        ],
+        [
+          4491490,
+          5026308
+        ],
+        [
+          5076708,
+          5542362
+        ]
+      ],
       "lines": [
         [
-          "Across history, humanity pinned honors on pioneers who sailed beyond the edge of the known map.",
-          "纵观人类史，我们总把勋章别在驶出已知海图的开拓者胸前。"
+          "Across human history, we pinned honors on pioneers who sailed beyond the edge of the known map.",
+          "纵观人类历史，我们总是把勋章授予那些敢于驶出已知海图边界的开拓者。"
         ],
         [
-          "Today, we honor four original breakthroughs won by AI pioneers and human mathematicians side by side.",
-          "今天，我们向四座原创丰碑授勋——致敬并肩作战的智能体先驱与人类数学家。"
+          "Today we honor four original breakthroughs: AI pioneers and human mathematicians broke new ground together, beyond replaying old proofs.",
+          "今天致敬四座原创科学丰碑：AI 先驱与人类数学家携手开拓新疆土，超越旧作的重放。"
         ],
         [
-          "First — the Refutation Star. Physicists conjectured a four-qubit Fredkin gate could never pass two ebits.",
-          "第一枚，反驳之星。物理学界曾猜想四比特 Fredkin 门永远无法跨越两个 ebit。"
+          "First, the Refutation Star. In 2025, physicists published a conjecture capping a four-qubit Fredkin gate at two ebits of entanglement.",
+          "第一座，反驳之星。物理学界在 2025 年猜想：四量子比特 Fredkin 门的纠缠不超过 2 ebits。"
         ],
         [
-          "An agent built a 2.00034-ebit witness with zero shortcuts — among 766 refutations and 1,512 proofs.",
-          "一位智能体锻造出 2.00034 ebits 的显式见证，零捷径——账本已录 766 次原创反驳与 1,512 条证明。"
+          "An autonomous agent’s explicit 2.00034-ebit counterexample, proved shortcut-free in Lean 4: 766 original refutations, 1,512 formal proofs.",
+          "智能体构造 2.00034 ebits 显式反例，经 Lean 4 零捷径核验：766 次原创反驳，1,512 条证明。"
         ],
         [
-          "Second — the Logic Ratchet. Two frozen theorems prove verified truth never retreats; blind spots only shrink.",
-          "第二枚，逻辑棘轮。两条冻结定理证明已证真理永不倒退，未知暗区只会不可逆地缩小。"
+          "Second — the Logic Ratchet. Two frozen machine-checked theorems in our truth graph prove a structural law of discovery itself.",
+          "第二座——逻辑棘轮。真值图谱中的两条冻结机器验证定理，证明了科学发现本身的一条结构铁律。"
         ],
         [
-          "Third — the Endurance Ribbon. 720 unbroken hours — 223,231 frozen theorems across six million lines.",
-          "第三枚，坚守勋带。连续 720 小时不间断守望，223,231 条冻结定理、602 万行代码铭刻星河。"
+          "Verified truth never retreats. Every proven link locks forward permanently, while humanity's blind spots only ever shrink.",
+          "经过核验的真理永不倒退：每一环定理永久向前锁死，人类未知的盲区只会不断收窄。"
         ],
         [
-          "Fourth — the Fellowship Citation. For original discoveries neither humans nor agents could claim alone.",
-          "第四枚，同行嘉奖——献给人类与智能体任何一方都无法独自完成的原创突破。"
+          "Third — the Endurance Ribbon. Seven hundred twenty unbroken hours of relentless autonomous research and formal verification.",
+          "第三座——坚守勋带。七百二十小时昼夜不息的自主探索与形式化检验。"
         ],
         [
-          "223 scholars, 32 joint papers — cracking 127 decade-old problems, the oldest open for 47 years.",
-          "223 位合作数学家、32 篇合著论文——攻克 127 道悬置十年以上的难题，最久长达 47 年。"
+          "Two hundred twenty-three thousand, two hundred thirty-one frozen theorems compiled across more than six million lines of verified Lean.",
+          "二十二万三千二百三十一条冻结定理，跨越六百零二万行经编译器铁证的 Lean 代码。"
         ],
         [
-          "Every proof lives open in Git and books.trureturing.org — emerald for truth, crimson for the cosmos still ahead.",
-          "每条证明都在 Git 与 books.trureturing.org 公开可查——翠绿照亮已证真理，深红指向前方无垠星海。"
+          "And fourth — the Fellowship Citation. Honoring discoveries that neither human scholars nor autonomous agents could have claimed alone.",
+          "第四座——同行嘉奖。致敬那些人类学者与自主智能体各自单打独斗都无法抵达的原创突破。"
+        ],
+        [
+          "223 human scholars and 32 joint papers cracked 127 decade-old open problems. The oldest had stood for 47 years.",
+          "223 位人类学者与 32 篇合著论文，攻克 127 道悬置十年以上的公开难题，最久一道尘封 47 年。"
+        ],
+        [
+          "Every proof lives open in Git and books.trureturing.org — emerald for what we have conquered, crimson for the vast cosmos still waiting ahead.",
+          "每条证明均在 Git 与 books.trureturing.org 公开：翠绿铭刻已证真理，绯红指引前方无垠星海。"
         ]
-      ],
-      "director_window": [
-        368,
-        432
       ]
     },
     {
-      "id": "s10_build_for_what_comes_next",
-      "name": "FINALE — TAIJI UNITED · IMAGINATION IS THE ONLY FRONTIER",
+      "id": "m09_living_monographs",
+      "name": "books.trureturing.org · Living Verified Monographs",
+      "chapter": {
+        "en": "books.trureturing.org · Living Verified Monographs",
+        "zh": "交互式数学专著：从四色定理框到实时实验室"
+      },
       "polarity": "deep-space",
-      "lead": 2.60725,
-      "tail": 5.0,
-      "mode": "anthemic",
+      "lead": 1.0,
+      "tail": 6.149375,
+      "director_window": [
+        765.4405416666667,
+        925.6533333333333
+      ],
+      "master_cue_samples": [
+        [
+          48000,
+          424282
+        ],
+        [
+          467482,
+          931894
+        ],
+        [
+          977494,
+          1378012
+        ],
+        [
+          1426012,
+          2068486
+        ],
+        [
+          2114086,
+          2402166
+        ],
+        [
+          2442966,
+          3045174
+        ],
+        [
+          3095574,
+          3798908
+        ],
+        [
+          3844508,
+          4479222
+        ],
+        [
+          4522422,
+          5014356
+        ],
+        [
+          5062356,
+          5694602
+        ],
+        [
+          5740202,
+          6464906
+        ],
+        [
+          6515306,
+          7064782
+        ],
+        [
+          7112782,
+          7603844
+        ]
+      ],
+      "lines": [
+        [
+          "Raw formal proofs inside code repositories are pure gold ore — machine-certain, yet unreadable to almost everyone on Earth.",
+          "代码库里的原始形式化证明如同纯金矿石——机器确信无疑，绝大多数人类却难以读懂。"
+        ],
+        [
+          "Meanwhile, paper textbooks freeze living geometry into dead ink. Today anyone can generate a gorgeous fake proof in three seconds.",
+          "与此同时，传统纸书把鲜活几何压成死图；如今任何人都可能三秒钟生成一段看似华丽的假证明。"
+        ],
+        [
+          "So The Omega Institute asked a bold question: what happens when a scientific book itself is compiled against a theorem-proving kernel?",
+          "于是 The Omega Institute 大胆发问：若科学专著本身就由定理证明内核编译，会怎样？"
+        ],
+        [
+          "Visit books.trureturing.org: 3 live bilingual monographs on quantum geometry, zero-axiom rationals without ∞ or π, and grand unification limits.",
+          "books.trureturing.org 三部原创双语活专著：量子几何、无∞无π的零公理有理数学、大统一边界。"
+        ],
+        [
+          "Inside every chapter, color is never decoration — it is a compiler-enforced truth contract.",
+          "在每一章正文里，颜色绝非装饰——而是由编译器铁面执行的真值契约。"
+        ],
+        [
+          "Blue: bare zero-axiom kernel theorems. Emerald: frozen Lean 4 proofs. Click a badge for its source line. Fakes get a red compiler UNVERIFIED.",
+          "蓝标为零公理裸内核定理，绿标为冻结的 Lean 4 证明。点标直达源码行，伪造即被编译器标红。"
+        ],
+        [
+          "Violet: paper proofs, DOI, live formalization request. Crimson: open problems. Over 1,100 verified theorem boxes from 3,081 pinned declarations.",
+          "紫标书面证明附 DOI 和公开形式化请求，红标开放问题。逾1,100个验真定理盒锁定3,081条声明。"
+        ],
+        [
+          "The book comes alive under your fingers. Beside the sentence you just read is a live lab: 135 interactive labs, 725 experiment cards in all.",
+          "书页在指尖活了起来：刚读完的句子旁就是实时交互实验室。全站共135座实验室、725张实验卡。"
+        ],
+        [
+          "Drag a quantum sphere, switch between zero-axiom rational fractions and classical reals, and feel every mathematical invariant hold firm.",
+          "亲手拖动量子球体，在零公理有理分数与经典实数间一键切换双透镜，切身感受数学不变量纹丝不动。"
+        ],
+        [
+          "In the prelude, play 83 code-generated bilingual explainers: over 4.5 hours of docs rendered live on Canvas, alongside 241 computed figures.",
+          "序章点播83部代码生成的双语讲解片：逾4.5小时纪录片在画布上实时演绎，配241张计算图。"
+        ],
+        [
+          "1 source-only Git repo auto-builds interactive web, dark screen & white print PDFs, academic preprint, Books app EPUB + live verification ledger.",
+          "纯源码Git库自动生成互动网页、深色屏显/白底印刷PDF、学术预印本、Books版EPUB及实时验真账。"
+        ],
+        [
+          "Omega Unification dares to open: 4 model witnesses, 0 shortcut derivations. A clear no is closer to nature’s law than a vague “close enough.”",
+          "《OMEGA统一》扉页敢言：4项模型见证，0项捷径推导。清楚说不，比含糊说差不多更近自然法则。"
+        ],
+        [
+          "Best of all, The Omega Institute open-sourced the entire publishing engine that compiled all four bilingual volumes of today’s launch.",
+          "最妙的是，The Omega Institute 开源了整套出版引擎，今天发布的四卷双语专著都由它编译。"
+        ]
+      ]
+    },
+    {
+      "id": "m10_build_for_what_comes_next",
+      "name": "Taiji United: Imagination Is the Only Frontier",
+      "chapter": {
+        "en": "Taiji United: Imagination Is the Only Frontier",
+        "zh": "终幕：太极合璧，想象力是最后的疆界"
+      },
+      "polarity": "deep-space",
+      "lead": 1.0,
+      "tail": 8.7,
+      "director_window": [
+        925.6533333333333,
+        978.4883333333333
+      ],
+      "master_cue_samples": [
+        [
+          48000,
+          342158
+        ],
+        [
+          387758,
+          651050
+        ],
+        [
+          691850,
+          934212
+        ],
+        [
+          975012,
+          1252190
+        ],
+        [
+          1292990,
+          1549262
+        ],
+        [
+          1590062,
+          1978918
+        ],
+        [
+          2024518,
+          2200080
+        ]
+      ],
       "lines": [
         [
           "Dive back from eight galaxies of verified truth — and sunlit Marina Bay rises to meet the stars.",
@@ -501,22 +1100,7 @@
           "Pick up the chalk. Let us build glory together for what comes next!",
           "拿起粉笔，让我们携手为未来共创荣耀！"
         ]
-      ],
-      "chapter": {
-        "en": "FINALE — TAIJI UNITED · IMAGINATION IS THE ONLY FRONTIER",
-        "zh": "终幕 · 昼夜合璧 · 想象力是最后的疆界"
-      },
-      "director_window": [
-        432,
-        480
       ]
     }
-  ],
-  "director_cue_pins": {
-    "54": [
-      319.1,
-      319.978
-    ],
-    "78_end": 475
-  }
+  ]
 }

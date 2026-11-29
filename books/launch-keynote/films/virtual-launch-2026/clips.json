@@ -8,27 +8,27 @@
   "loop": "once",
   "fade_frames": 0,
   "scenes": {
-    "s01_the_shift": "s01_the_shift.mp4",
-    "s02_through_the_glass": "s02_through_the_glass.mp4",
-    "s03_nyxid_zero_secret": "s03_nyxid_zero_secret.mp4",
-    "s04_skills_and_workspaces": "s04_skills_and_workspaces.mp4",
-    "s05_judges_and_physical_world": "s05_judges_and_physical_world.mp4",
-    "s06_ai_employees_live": "s06_ai_employees_live.mp4",
-    "s07_arena_and_donna": "s07_arena_and_donna.mp4",
-    "s08_one_more_thing_omega": "s08_one_more_thing_omega.mp4",
-    "s09_proof_on_blackboard": "s09_proof_on_blackboard.mp4",
-    "s10_build_for_what_comes_next": "s10_build_for_what_comes_next.mp4"
+    "m01_the_shift": "M01.mp4",
+    "m02_through_the_glass": "M02.mp4",
+    "m03_nyxid": "M03.mp4",
+    "m04_heca_and_ornn": "M04.mp4",
+    "m05_physical_companions": "M05.mp4",
+    "m06_night_shift_to_orbit": "M06.mp4",
+    "m07_orbital_observatory": "M07.mp4",
+    "m08_four_original_honors": "M08.mp4",
+    "m09_living_monographs": "M09.mp4",
+    "m10_build_for_what_comes_next": "M10.mp4"
   },
   "sha256": {
-    "s01_the_shift.mp4": "9e41ca1dc300aa1021d535d06c056b22c2f3403726fc2e037c827538a6f0e03a",
-    "s02_through_the_glass.mp4": "d822055234c06503e5114cd9780aad3b7eebcaf2b7095e8d24e38506e2e401cf",
-    "s03_nyxid_zero_secret.mp4": "8a5bfd9f9956e7bf26bc368f2208f8ea7b672688ddf0ee017e350ea0adeea8e5",
-    "s04_skills_and_workspaces.mp4": "43a9a358179d8a8ce576ae77996836b76a49cacf9900a3ce016c57cb7739770e",
-    "s05_judges_and_physical_world.mp4": "e9359b2d622494c410c6d9eea837e52a7db601e4381eb7ff11524489d0d7862a",
-    "s06_ai_employees_live.mp4": "b8a533d1d9f27aa5d26481c949651d0ccc2b2e5a924b530cd0c5631f5e9e198f",
-    "s07_arena_and_donna.mp4": "7e38e5fcaff91baa44c2d44d11fdc0391b6d9edbd0c7f56f7bde118131fa7dc8",
-    "s08_one_more_thing_omega.mp4": "91e0561eed4af282107dca802801fba28d527655a55deb913fb3e74daf219acb",
-    "s09_proof_on_blackboard.mp4": "8b00b6fb3a3e4822b8b86f707b3b90ff921166115a67236532418e82a5fc4631",
-    "s10_build_for_what_comes_next.mp4": "bd5baa1c36ab0734c8c2a1c8222f4a47a6680b727c5e71638c1f7b46122333f9"
+    "M01.mp4": "a2a1d8d0a0bcfafed3dd60c01cf136a1f605d0d66ed321627e9ec072a90a44b8",
+    "M02.mp4": "b7bcb8c6a674f20e60843f2dc8426f0d5cf13aef6883e930cd4d14f7046da9a0",
+    "M03.mp4": "29953b8438122fb71036b90d99c81e1048dcc10b17351db8e86a78ece93d2378",
+    "M04.mp4": "8c43dad78a6d7eb99cef5720b9ec65fc31ed2c0de886a9d29a3252239bb68ecd",
+    "M05.mp4": "aea8bc87d0796be1177d4cb1115e340fcdad776372ec718acacfde9c0bdf90f3",
+    "M06.mp4": "3859eff2a88e9737dbc58bf71dc2a5c3bea120c6e0a24c5ecc0cff12ce7c64e9",
+    "M07.mp4": "1823feef92dc23bfc946e59b96fa5c0a7be0b022a9be3ba928cbcbd8b1b097af",
+    "M08.mp4": "da0d36e1777faeb19adfb5d3e860247d79a7215b1d1bbb23cf3a7168622e505c",
+    "M09.mp4": "b57a14e04ea6fd424d42644cd22607ce41ddbf46a2c722585221a2b57e0e6679",
+    "M10.mp4": "43c145df31a687571f60642206aa5ed8078ca564946c763041732edf37876c5b"
   }
 }
