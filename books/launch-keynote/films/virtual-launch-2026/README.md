@@ -10,7 +10,7 @@ The camera enters the Singapore office through the flower-mat doorway and settle
 
 The ten scenes run from 0, 51, 104, 157, 208, 245, 277, 318, 368 and 432 seconds to the final cut at 480 seconds. The scene clips are 1920×818 at 30 fps. Each has a 15-frame moving handle. Scene 8 opens with the remainder of the preceding camera take. The final invitation is part of the moving dual-world image. [Clip manifest and SHA-256 digests](clips.json)
 
-The 78 English takes use the template narrator at 1.08×. The public build synthesizes narration from the [bilingual script](script.json) and times the English and Chinese subtitle rows to the resulting cues. The director's master uses edited pauses and pitch-preserving timing adjustments to fit the original five-movement score. The three theorem badges in scene 9 cite the declarations in [film.json](film.json).
+The public build synthesizes the 78 English cues at 1.18× to fit the recorded score and times the English and Chinese subtitle rows to the resulting narration. The director's master starts with 1.08× takes and fits them to the same five-movement score using edited pauses and pitch-preserving timing adjustments. Both editions use the [bilingual script](script.json). The three theorem badges in scene 9 cite the declarations in [film.json](film.json).
 
 ## Local mastering
 
