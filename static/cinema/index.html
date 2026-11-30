@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../assets/favicon.svg">
+<meta name="description" content="Watch The Age of Shared Glory in native 16:9. Play the trailer, explore ten keynote chapters, or compare the archived cuts.">
+<title>ChronoAI · Native 16:9 Giant-Screen Edition · Director’s Screening Room</title>
+<style>
+:root {
+  --night: #080e13;
+  --surface: #101a21;
+  --line: #34434b;
+  --light: #edf5f5;
+  --soft: #a6b8bf;
+  --cyan: #8ef3f4;
+  --sans: Barlow, system-ui, "PingFang SC", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: dark;
+  font-family: var(--sans);
+}
+* {box-sizing: border-box}
+html {scroll-padding-top: 24px}
+body {margin: 0; background: var(--night); color: var(--light); -webkit-font-smoothing: antialiased}
+h1,h2,h3,p,figure {margin: 0}
+button,select,input {font: inherit}
+button,select,summary,label {cursor: pointer}
+button,a,summary,select,input {touch-action: manipulation}
+:focus-visible {outline: 2px solid #18b9ca; outline-offset: 3px}
+a {color: inherit; text-underline-offset: 3px}
+.wrap {max-width: 1440px; margin: auto; padding-inline: clamp(16px,4vw,64px)}
+.top {border-bottom: 1px solid var(--line); background: #0b1217}
+.top .wrap,.brand,nav,.heading,.slate,.toolbar,.segment,.badges,.card-meta,.actions,.dialog-head,.archive summary {display: flex; align-items: center}
+.top .wrap {min-height: 72px; gap: 18px; justify-content: space-between}
+.brand {gap: 12px; color: var(--light); text-decoration: none}
+.mark {width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(90deg,var(--light) 50%,#13252a 50%); border: 1px solid var(--cyan); transform: rotate(30deg); flex-shrink: 0}
+.brand b {font-size: 1.16rem; letter-spacing: .085em}
+.brand .desk {border-left: 1px solid var(--line); padding-left: 12px; color: var(--soft); letter-spacing: .07em; line-height: 1.5}
+.desk,nav,.kicker,.slate,.badges,.count,.control,.card-meta,.new,.op,.timestamp,.archive small,label select,.note {font: 500 .70rem/1.4 var(--mono)}
+nav {gap: 15px; font-family: var(--sans); font-size: .78rem}
+nav a {white-space: nowrap; text-decoration: none; color: var(--soft)}
+nav a:hover,.subtle:hover {color: var(--cyan)}
+.kicker {letter-spacing: .13em; text-transform: uppercase; color: var(--cyan); margin-bottom: 10px}
+.hero {margin-top: clamp(26px,3vw,48px); border: 1px solid #465961; position: relative}
+.hero-grid {display: grid; grid-template-columns: minmax(240px,.95fr) minmax(0,2.6fr)}
+.hero-copy {position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 30px; background: #e4eff0; color: #102129; padding: clamp(18px,2.5vw,42px)}
+.hero-copy:after {content: ""; width: 24px; height: 4px; background: #138695; position: absolute; top: 0; left: 0}
+.hero-copy .kicker,.hero-copy .note {color: #32606b}
+h1 {font: 600 clamp(3rem,4.6vw,4.8rem)/.94 var(--sans); letter-spacing: -.045em; text-wrap: balance}
+.hero-copy .zh {font-size: clamp(1.1rem,1.5vw,1.5rem); margin-top: 14px}
+.hero-copy .note {padding-top: 12px; border-top: 1px solid #a4bbbf; letter-spacing: .08em}
+.slate {padding: 10px 14px; justify-content: space-between; gap: 10px; letter-spacing: .09em; color: var(--soft); border-bottom: 1px solid var(--line); background: #112128}
+.film-box {min-width: 0; background: #03080a}
+video {display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; background: #03080a}
+.toolbar {padding: 10px 14px; flex-wrap: wrap; gap: 8px 18px; background: var(--surface); border-top: 1px solid var(--line)}
+.segment {gap: 2px; flex-wrap: wrap}
+.segment > span,.loop {color: var(--soft); font-size: .77rem; margin-right: 6px}
+.control,.op {border: 1px solid var(--line); padding: 6px 10px; color: var(--light); background: transparent}
+.control:hover,.op:hover {border-color: var(--cyan)}
+.control[aria-pressed=true],.op.primary {background: var(--cyan); border-color: var(--cyan); color: #0c2228}
+.loop {display: inline-flex; align-items: center; gap: 5px}
+.loop input {accent-color: var(--cyan)}
+.badges {list-style: none; margin: 0; padding: 0; flex-wrap: wrap; color: #c4d6dc; border-top: 1px solid var(--line); font-size: .75rem; background: #101b21}
+.badges li {padding: 10px 15px; border-right: 1px solid var(--line)}
+.badges li:first-child {color: var(--cyan)}
+.section {margin-top: clamp(42px,5vw,82px)}
+.heading {align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 19px}
+h2 {font: 600 clamp(2.1rem,3.45vw,3.65rem)/1 var(--sans); letter-spacing: -.038em}
+.sub {color: var(--soft); font-size: .92rem; margin-top: 8px}
+.count {color: var(--soft); text-align: right; letter-spacing: .05em}
+.cinema,.archive {border: 1px solid var(--line)}
+.chapter-bar {display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); background: var(--surface); border-top: 1px solid var(--line)}
+.chapter {text-align: left; min-width: 0; border: 0; border-right: 1px solid var(--line); border-bottom: 3px solid transparent; background: transparent; color: var(--soft); padding: 10px clamp(5px,.85vw,15px)}
+.chapter:last-child {border-right: 0}
+.chapter:hover,.chapter[aria-current=true] {background: #18353e; color: var(--cyan)}
+.chapter[aria-current=true] {border-bottom-color: var(--cyan)}
+.chapter b,.chapter small {display: block; font: 500 .75rem var(--mono)}
+.chapter small {margin-top: 5px; font-size: .65rem}
+.grid {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px 18px}
+.card {display: flex; flex-direction: column; min-width: 0; background: #101a20; border: 1px solid var(--line)}
+.card:hover {border-color: #6b929e}
+.still {display: block; position: relative; border: 0; padding: 0; width: 100%; background: #050b0e}
+.still img {display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain}
+.new,.code {position: absolute; top: 8px; padding: 3px 7px}
+.code {left: 8px; background: #0a151e; color: white; border: 1px solid #78949d; font: 500 .7rem var(--mono)}
+.new {right: 8px; color: #07252b; background: var(--cyan); font-size: .62rem}
+.card-body {display: flex; flex-direction: column; flex: 1; padding: 16px}
+.card h3 {font: 600 clamp(1.28rem,1.7vw,1.75rem)/1.05 var(--sans); letter-spacing: -.02em; overflow-wrap: anywhere}
+.card .sub {flex: 1; margin: 7px 0 15px; font-size: .8rem}
+.card-meta {gap: 8px; color: var(--soft); flex-wrap: wrap}
+.polarity {color: #cde8e9; margin-right: auto}
+.card-meta .natural {border: 1px solid #41575e; padding: 1px 5px}
+.actions {gap: 8px; margin-top: 12px}
+.op {font-family: var(--sans); font-weight: 600; font-size: .82rem; padding: 7px 11px}
+.archive {margin-bottom: 52px}
+.archive summary {justify-content: space-between; gap: 15px; padding: 19px 22px; background: var(--surface); list-style: none}
+.archive summary::-webkit-details-marker {display: none}
+.archive summary:after {content: "+"; font: 500 1.6rem var(--mono); color: var(--cyan)}
+.archive[open] summary:after {content: "−"}
+.archive strong {font-size: clamp(1.3rem,2vw,1.85rem)}
+.archive small {display: block; color: var(--soft); margin-top: 5px}
+.compare {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-top: 1px solid var(--line)}
+.compare figure {min-width: 0; padding: 16px}
+.compare figure+figure {border-left: 1px solid var(--line)}
+.compare label {display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; margin-bottom: 10px; color: var(--cyan)}
+select {width: 100%; min-width: 0; border: 1px solid var(--line); background: #15222a; color: var(--light); padding: 7px}
+.archive-links {display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 0 16px 15px; color: var(--soft); font-size: .75rem}
+dialog {width: min(925px,calc(100% - 24px)); max-height: 92dvh; padding: 0; border: 1px solid #60838b; background: var(--surface); color: var(--light)}
+dialog::backdrop {background: #02070cdb; backdrop-filter: blur(5px)}
+.dialog-head {justify-content: space-between; gap: 14px; padding: 15px}
+.dialog-head h2 {font-size: clamp(1.4rem,2.8vw,2rem)}
+.dialog-head .kicker {margin-bottom: 4px}
+dialog .toolbar .op {margin-left: auto}
+.status {color: var(--cyan); margin: 12px 0}
+.status:empty {display: none}
+@media(max-width:1000px) {
+ .top .wrap {flex-wrap: wrap; padding-block: 12px; gap: 10px}
+ nav {flex-wrap: wrap}
+ .hero-grid {grid-template-columns: minmax(200px,.85fr) minmax(0,2fr)}
+ .hero-copy {padding: 20px}
+ .grid {gap: 14px}
+}
+@media(max-width:760px) {
+ .hero-grid,.compare {grid-template-columns: 1fr}
+ .hero-copy {gap: 14px}
+ .hero-copy h1 {font-size: clamp(2.6rem,8.5vw,4.1rem)}
+ .hero-copy .note {display: none}
+ .chapter-bar {grid-template-columns: repeat(5,minmax(0,1fr))}
+ .chapter {display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line)}
+ .chapter small {margin-top: 0}
+ .grid {grid-template-columns: repeat(2,minmax(0,1fr))}
+ .compare figure+figure {border-left: 0; border-top: 1px solid var(--line)}
+ .heading {align-items: flex-start}
+}
+@media(max-width:530px) {
+ .grid {grid-template-columns: 1fr}
+ .brand .desk {font-size: .58rem}
+ nav {gap: 8px 12px; font-size: .69rem}
+ .heading {display: block}
+ .heading .count {text-align: left; margin-top: 8px}
+ .badges li {padding: 7px 10px; font-size: .67rem}
+ .toolbar {gap: 8px 12px}
+ .archive summary {padding: 13px}
+ .op,.control {min-height: 31px}
+}
+
+.mark,.seal {
+  border-radius: 50%; transform: rotate(28deg);
+  background: radial-gradient(circle at 50% 25%,#15292e 0 6%,#e6f1ef 6.8% 24.8%,transparent 25.5%),
+              radial-gradient(circle at 50% 75%,#e6f1ef 0 6%,#15292e 6.8% 24.8%,transparent 25.5%),
+              linear-gradient(90deg,#e6f1ef 50%,#15292e 50%);
+}
+.top .wrap {min-height:72px}
+.brand .desk {font-size:.63rem}
+.desk em {font-style:normal;color:var(--cyan)}
+nav a {border-bottom:1px solid transparent;padding-block:4px}
+nav a:hover {border-color:var(--cyan)}
+.hero {margin-top:32px}
+.hero-grid {grid-template-columns:minmax(250px,1fr) minmax(0,2.45fr)}
+.hero-copy {overflow:hidden;padding:clamp(22px,2.6vw,42px);gap:28px;background:linear-gradient(155deg,#f2f6ef,#d6e8e7)}
+.hero-copy:after {width:64px;background:#208d97}
+.edition {display:flex;align-items:center;gap:10px;color:#244b53;font:500 .69rem/1.5 var(--mono);letter-spacing:.04em}
+.seal {width:30px;height:30px;border:1px solid #799094;flex:none}
+.hero-copy h1 {font-size:clamp(3rem,4.6vw,4.7rem);line-height:.97}
+.hero-copy .zh {color:#3d6067;font-size:1.04rem}
+.hero-copy .kicker {font-size:.69rem;margin-bottom:14px}
+.hero-copy .note {display:flex;justify-content:space-between;gap:10px;font-size:.68rem}
+.slate {min-height:37px;font-size:.68rem}
+.slate .signal::before {content:"";display:inline-block;border-radius:50%;width:7px;height:7px;margin-right:8px;background:var(--cyan)}
+.badges {row-gap:0}
+.badges li {padding:10px clamp(10px,1.35vw,22px);border-right-color:#2e434a}
+.chapter {cursor:pointer}
+.heading {border-top:1px solid var(--line);padding-top:22px}
+.heading .kicker {margin-bottom:8px}
+.heading .count {line-height:1.7;color:var(--cyan)}
+.grid {grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 12px}
+.card-body {padding:13px;gap:6px}
+.card h3 {font:600 clamp(1.15rem,1.45vw,1.6rem)/1.12 var(--sans)}
+.card .sub {color:#b5c5c9;font-size:.78rem;line-height:1.5;margin:0 0 8px}
+.card-meta {justify-content:space-between;font-size:.67rem}
+.actions {margin-top:5px;flex-wrap:wrap;gap:5px}
+.actions .op {font-size:.7rem;padding:7px 8px}
+.new {top:auto;bottom:8px;right:8px;font-size:.61rem}
+.still {overflow:hidden}
+.still:is(:hover,:focus-visible) img {filter:brightness(1.12)}
+.compare {align-items:start;gap:15px;border:0}
+.archive {margin:0;min-width:0}
+.archive summary {min-height:91px;padding:16px 18px}
+.archive summary strong {font-size:1.55rem}
+.archive video {aspect-ratio:auto;max-width:100%;height:auto}
+.archive label {display:block;margin:12px 16px 10px;font:500 .7rem/1.4 var(--mono);color:var(--cyan)}
+.archive select {margin-top:5px}
+.archive-links {padding-top:12px}
+#archive {padding-bottom:48px}
+#module-player {max-height:64dvh}
+@media(max-width:1150px) {
+  .grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .top .wrap {flex-wrap:wrap;padding-block:12px;gap:8px 18px}
+}
+@media(max-width:760px) {
+  .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-grid,.compare {grid-template-columns:1fr}
+  .hero-copy {gap:15px}.hero-copy .note {display:none}
+  .hero-copy h1 {font-size:clamp(2.5rem,8vw,4rem)}
+  .hero-copy h1 br {display:none}
+  .hero-copy .zh {margin-top:8px}
+  .hero-copy .kicker {margin-bottom:6px}
+}
+@media(max-width:530px) {
+  .grid {grid-template-columns:1fr}
+  .top .wrap {display:grid}.brand .desk {font-size:.59rem}
+  .hero {margin-top:18px}
+}
+.navigation {display: grid; gap: 2px; padding-block: 6px}
+.navigation nav {flex-wrap: wrap; justify-content: flex-end}
+.backlinks a {color: var(--cyan)}
+.toolbar a.op {margin-left: auto; text-decoration: none}
+@media(max-width:760px) {
+  .navigation nav {justify-content: flex-start}
+  .chapter {flex-direction: column; align-items: flex-start; gap: 3px}
+}
+.screen {position:relative; background:#03080a}
+.start-film {position:absolute; inset:0; width:100%; border:0; background:transparent; text-align:left; display:grid; align-items:end; justify-items:start; padding:14px}
+.start-film span {color:var(--light); background:#0b161deb; border:1px solid var(--cyan); padding:8px 13px; font:600 .85rem var(--sans)}
+.start-film:is(:hover,:focus-visible) span {color:#0c2228; background:var(--cyan)}
+.start-film[hidden] {display:none}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#trailer" aria-label="CHRONOAI · DIRECTOR SCREENING ROOM · v0.4.0-rc.2 · NATIVE 16:9 GIANT-SCREEN">
+    <i class="mark" aria-hidden="true"></i><b>CHRONOAI</b>
+    <span class="desk">DIRECTOR SCREENING ROOM<br><em>v0.4.0-rc.2 · NATIVE 16:9 GIANT-SCREEN</em></span>
+  </a>
+  <div class="navigation"><nav class="backlinks" aria-label="Conference"><a href="../">← 发布会书库首页 / Conference Home</a><a href="../launch-keynote/films/virtual-launch-2026/">第一卷标准影片页 ↗</a></nav>
+  <nav aria-label="Screening room" lang="zh-CN"><a href="#trailer">预告片 01:14.5 · 16:9</a><a href="#feature">完整大影片 16:18 · 16:9</a><a href="#modules">10 大深水模块 M01–M10</a><a href="#archive">历史版本对比 rc.1 / v0.3</a></nav></div>
+</div></header>
+<main class="wrap">
+<section class="hero" id="trailer" aria-labelledby="trailer-title">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="edition"><i class="seal" aria-hidden="true"></i><span>◐ 曜白 ⇄ ◑ 星穹<br>NATIVE 16:9 GIANT-SCREEN</span></p>
+      <div><p class="kicker">Official Viral Teaser Trailer · 16:9</p><h1 id="trailer-title">The Age of <br>Shared Glory</h1><p class="zh" lang="zh-CN">共享荣耀的时代</p></div>
+      <p class="note"><span>1920×1080 / 1280×720</span><span>01:14.500</span></p>
+    </div>
+    <div class="film-box">
+      <div class="slate"><span class="signal">TRAILER</span><span>16:9 · 30 FPS</span></div>
+      <div class="screen"><video id="trailer-player" aria-label="Official Viral Teaser Trailer · 16:9" poster="https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_viral-teaser-2026_cover.jpg" playsinline preload="metadata"></video>
+      <button type="button" class="start-film" aria-controls="trailer-player"><span>▶ Play trailer</span></button></div>
+      <div class="toolbar" data-player="trailer" aria-label="Trailer controls"></div>
+    </div>
+  </div>
+  <ul class="badges" aria-label="Trailer specifications"><li>16:9 1920×1080</li><li>01:14.500</li><li>1.000× Natural Voice</li><li>-14.14 LUFS / -1.70 dBTP</li><li>AAC 48kHz</li><li>0.0 ms A/V</li></ul>
+</section>
+<section id="feature" class="section" aria-labelledby="feature-title">
+  <header class="heading"><div><p class="kicker">Native 16:9 Giant-Screen Edition</p><h2 id="feature-title">Complete 10-Module Feature Keynote</h2><p class="sub" lang="zh-CN">完整发布会大影片 · 16:18 · 英语原声 / 中英字幕</p></div><p class="count">1920×1080 / 1280×720<br>16:9 · 30 FPS</p></header>
+  <div class="cinema"><div class="slate"><span class="signal" id="active-title">M01</span><span class="timestamp" id="feature-time">00:00 / 16:18</span></div>
+    <div class="screen"><video id="feature-player" aria-label="Complete 10-Module Feature Keynote · 16:9" poster="https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_virtual-launch-2026_cover.jpg" playsinline preload="metadata"></video>
+      <button type="button" class="start-film" aria-controls="feature-player"><span>▶ Play feature</span></button></div>
+    <div class="chapter-bar" id="chapter-bar" role="group" aria-label="Feature module chapters"></div>
+    <div class="toolbar" data-player="feature" aria-label="Feature controls"><a class="timestamp" href="https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_v0.4.0-rc.2_chapters.vtt" download>Chapter timings ↧</a></div>
+    <ul class="badges"><li>16:9 Native Giant-Screen</li><li>105/105 Cues @ 1.000×</li><li>-14.22 LUFS / -1.59 dBTP</li><li>0.0 ms A/V</li><li>Zero Pillar Bars</li></ul>
+  </div>
+</section>
+<section id="modules" class="section" aria-labelledby="modules-title">
+  <header class="heading"><div><p class="kicker">Standalone films · M01–M10</p><h2 id="modules-title">10 Independent Deep-Dive Modules</h2><p class="sub" lang="zh-CN">独立播放，或跳转至完整影片中的对应章节。</p></div><p class="count">1920×1080<br>16:9 · 30 FPS</p></header>
+  <div id="module-grid" class="grid"></div>
+</section>
+<section id="archive" class="section" aria-labelledby="archive-title">
+  <header class="heading"><div><p class="kicker" lang="zh-CN">历史版本对比</p><h2 id="archive-title">Archived Editions</h2><p class="sub">Open both editions for side-by-side playback.</p></div></header>
+  <div class="compare">
+    <details class="archive" id="widescreen"><summary><span><strong>v0.4.0-rc.1</strong><small>宽屏 1920×818 · WIDESCREEN · 16:18</small></span></summary>
+      <label>Widescreen cut<select id="comparison-a"></select></label>
+      <video id="compare-a-player" aria-label="v0.4.0-rc.1 widescreen comparison" width="1920" height="818" controls playsinline preload="none"></video>
+      <div class="archive-links"><a class="archive-download" download>Download MP4 ↓</a></div>
+    </details>
+    <details class="archive" id="baseline"><summary><span><strong>v0.3.0-rc.1</strong><small>08:00 冻结基线 · FROZEN BASELINE</small></span></summary>
+      <label>Frozen cut<select id="comparison-b"></select></label>
+      <video id="compare-b-player" aria-label="v0.3.0-rc.1 frozen baseline comparison" width="1920" height="818" controls playsinline preload="none"></video>
+      <div class="archive-links"><a class="archive-download" download>Download MP4 ↓</a></div>
+    </details>
+  </div>
+</section>
+<p class="status" id="status" role="status"></p>
+</main>
+<dialog id="module-modal" aria-labelledby="modal-title">
+  <div class="dialog-head"><div><p id="modal-code" class="kicker"></p><h2 id="modal-title">Standalone module</h2><p id="modal-subtitle" class="sub"></p></div><button class="op" id="modal-close" autofocus>Close ×</button></div>
+  <video id="module-player" controls playsinline preload="none"></video><div class="toolbar" data-player="module" aria-label="Module controls"><button class="op" id="jump-feature">Jump in Feature ↗</button></div>
+</dialog>
+<script>
+const byId = id => document.getElementById(id);
+const trailer = byId("trailer-player");
+const feature = byId("feature-player");
+const modulePlayer = byId("module-player");
+const modal = byId("module-modal");
+// Cut boundaries and durations are from the 30 fps release master.
+const modules = [
+  {
+    "id": "M01",
+    "title_en": "Prologue: Flesh, Blood & Taste",
+    "title_zh": "序幕：有血有肉与品味觉醒",
+    "polarity": "daylight",
+    "start_s": 0.0,
+    "end_s": 51.6,
+    "duration_frames": 1548,
+    "cue_count": 9,
+    "file": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_v0.4.0-rc.2_M01.mp4",
+    "thumbnail": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_v0.4.0-rc.2_M01.jpg"
+  },
+  {
+    "id": "M02",
+    "title_en": "Worlds at the Speed of Thought",
+    "title_zh": "空间数字世界：念起成界",
+    "polarity": "daylight",
+    "start_s": 51.6,
+    "end_s": 110.8,
+    "duration_frames": 1776,
+    "cue_count": 9,
+    "file": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_v0.4.0-rc.2_M02.mp4",
+    "thumbnail": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_v0.4.0-rc.2_M02.jpg"
+  },
+  {
+    "id": "M03",
+    "title_en": "NyxID: Everywhere Access, Persistent Memory & Soul",
+    "title_zh": "NyxID 深度篇：无处不在的连接、持久记忆与鲜活灵魂",
+    "polarity": "daylight",
+    "start_s": 110.8,
+    "end_s": 247.5,
+    "duration_frames": 4101,
+    "cue_count": 14,
+    "file": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_v0.4.0-rc.2_M03.mp4",
+    "thumbnail": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_v0.4.0-rc.2_M03.jpg"
+  },
+  {
+    "id": "M04",
+    "title_en": "heca + Ornn: Connected Dev Fleet & Multi-CLI Collaboration",
+    "title_zh": "heca + Ornn 深度篇：海量开发设备互联与多 CLI 协同交响",
+    "polarity": "daylight",
+    "start_s": 247.5,
+    "end_s": 408.76666666666665,
+    "duration_frames": 4838,
+    "cue_count": 14,
+    "file": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_v0.4.0-rc.2_M04.mp4",
+    "thumbnail": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_v0.4.0-rc.2_M04.jpg"
+  },
+  {
+    "id": "M05",
+    "title_en": "NyxBot & Hey Nyx: Physical-World Vigilance",
+    "title_zh": "现实世界全天候守护",
+    "polarity": "daylight",
+    "start_s": 408.76666666666665,
+    "end_s": 452.6333333333333,
+    "duration_frames": 1316,
+    "cue_count": 6,
+    "file": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_v0.4.0-rc.2_M05.mp4",
+    "thumbnail": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_v0.4.0-rc.2_M05.jpg"
+  },
+  {
+    "id": "M06",
+    "title_en": "Nine AI Teammates, Tide Arena & Polarity Flip to Orbit",
+    "title_zh": "九大 AI 岗位、星潮剧场与轨道跃迁",
+    "polarity": "daylight",
+    "start_s": 452.6333333333333,
+    "end_s": 534.6,
+    "duration_frames": 2459,
+    "cue_count": 11,
+    "file": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_v0.4.0-rc.2_M06.mp4",
+    "thumbnail": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_v0.4.0-rc.2_M06.jpg"
+  },
+  {
+    "id": "M07",
+    "title_en": "Orbital Station & Truth Starfield",
+    "title_zh": "星穹轨道空间站与真值星空深度导览",
+    "polarity": "deep-space",
+    "start_s": 534.6,
+    "end_s": 648.4666666666667,
+    "duration_frames": 3416,
+    "cue_count": 11,
+    "file": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_v0.4.0-rc.2_M07.mp4",
+    "thumbnail": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_v0.4.0-rc.2_M07.jpg"
+  },
+  {
+    "id": "M08",
+    "title_en": "Four Original Breakthroughs in the Stars",
+    "title_zh": "群星四座原创丰碑",
+    "polarity": "deep-space",
+    "start_s": 648.4666666666667,
+    "end_s": 765.4333333333333,
+    "duration_frames": 3509,
+    "cue_count": 11,
+    "file": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_v0.4.0-rc.2_M08.mp4",
+    "thumbnail": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_v0.4.0-rc.2_M08.jpg"
+  },
+  {
+    "id": "M09",
+    "title_en": "books.trureturing.org · Living Verified Monographs",
+    "title_zh": "交互式数学专著：从四色定理框到实时实验室",
+    "polarity": "deep-space",
+    "start_s": 765.4333333333333,
+    "end_s": 925.6333333333333,
+    "duration_frames": 4806,
+    "cue_count": 13,
+    "file": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_v0.4.0-rc.2_M09.mp4",
+    "thumbnail": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_v0.4.0-rc.2_M09.jpg"
+  },
+  {
+    "id": "M10",
+    "title_en": "Taiji United: Imagination Is the Only Frontier",
+    "title_zh": "终幕：太极合璧，想象力是最后的疆界",
+    "polarity": "deep-space",
+    "start_s": 925.6333333333333,
+    "end_s": 978.4666666666667,
+    "duration_frames": 1585,
+    "cue_count": 7,
+    "file": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_v0.4.0-rc.2_M10.mp4",
+    "thumbnail": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_v0.4.0-rc.2_M10.jpg"
+  }
+];
+let selectedModule = null;
+let returnFocus = null;
+const sources = {
+  "trailer": [
+    "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_viral-teaser-2026_1080p.mp4",
+    "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_viral-teaser-2026_720p.mp4"
+  ],
+  "feature": [
+    "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_virtual-launch-2026_narrated_EN_subs_ZH-EN.mp4",
+    "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_virtual-launch-2026_720p_narrated.mp4"
+  ]
+};
+const selection = new Map([[trailer, sources.trailer[0]], [feature, sources.feature[0]]]);
+const prettyTime = seconds => {
+  const value = Math.max(0, Math.round(Number(seconds) || 0));
+  return String(Math.floor(value / 60)).padStart(2, "0") + ":" + String(value % 60).padStart(2, "0");
+};
+const deskTitles = {M03: "NyxID", M04: "heca + Ornn", M07: "live.trureturing.org", M08: "Four Original Honors", M09: "books.trureturing.org"};
+function jumpToModule(module) {
+  activate(feature);
+  feature.currentTime = module.start_s;
+  syncFeature();
+  startPlayback(feature);
+  byId("feature").scrollIntoView({block: "start"});
+}
+// Start each large release transfer on a playback gesture. Metadata-only reads of
+// these MP4s would open full-length byte ranges just to discard them after the header.
+function activate(player) {
+  if (player.hasAttribute("src")) return;
+  player.src = selection.get(player);
+  player.controls = true;
+  player.parentElement.querySelector(".start-film").hidden = true;
+}
+[trailer, feature].forEach(player => {
+  const button = player.parentElement.querySelector(".start-film");
+  button.addEventListener("click", () => {
+    activate(player);
+    startPlayback(player);
+    player.focus();
+  });
+});
+function startPlayback(player) {
+  player.play().catch(error => {
+    if (error.name !== "AbortError" && error.name !== "NotAllowedError") {
+      byId("status").textContent = "Playback error · " + error.message;
+    }
+  });
+}
+for (const player of document.querySelectorAll("video")) {
+  player.addEventListener("play", () => {
+    for (const other of document.querySelectorAll("video")) {
+      if (other !== player && !other.paused
+          && !(player.closest(".compare") && other.closest(".compare"))) other.pause();
+    }
+  });
+}
+function setRate(player, rate, buttons) {
+  player.defaultPlaybackRate = player.playbackRate = Number(rate);
+  buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.rate === String(rate))));
+}
+function speedButtons(player, toolbar) {
+  const label = document.createElement("span");
+  label.className = "segment";
+  label.innerHTML = "<span>SPEED</span>";
+  ["0.75", "1", "1.25"].forEach(rate => {
+    const button = document.createElement("button");
+    button.className = "control";
+    button.type = "button";
+    button.dataset.rate = rate;
+    button.textContent = rate + "×";
+    button.setAttribute("aria-pressed", rate === "1" ? "true" : "false");
+    button.addEventListener("click", () => setRate(player, rate, label.querySelectorAll("button")));
+    label.append(button);
+  });
+  player.addEventListener("ratechange", () => {
+    for (const button of label.querySelectorAll("button")) {
+      button.setAttribute("aria-pressed", String(Number(button.dataset.rate) === player.playbackRate));
+    }
+  });
+  toolbar.append(label);
+}
+function loopControl(player, toolbar) {
+  const label = document.createElement("label");
+  label.className = "loop";
+  label.innerHTML = "<input type='checkbox'> LOOP";
+  label.querySelector("input").addEventListener("change", event => {
+    player.loop = event.target.checked;
+  });
+  toolbar.append(label);
+}
+function resolutionControl(player, toolbar, files, download) {
+  let pending = null;
+  player.addEventListener("loadedmetadata", () => {
+    if (!pending) return;
+    if (pending.time > 0) player.currentTime = Math.min(pending.time, player.duration);
+    if (pending.playing) startPlayback(player);
+    pending = null;
+  });
+  const segment = document.createElement("span");
+  segment.className = "segment";
+  const title = document.createElement("span");
+  title.textContent = "FORMAT";
+  segment.append(title);
+  files.forEach((file, index) => {
+    const button = document.createElement("button");
+    button.className = "control";
+    button.type = "button";
+    button.textContent = index === 0 ? "1080p" : "720p";
+    button.setAttribute("aria-pressed", String(index === 0));
+    button.addEventListener("click", () => {
+      if (button.getAttribute("aria-pressed") === "true") return;
+      selection.set(player, file);
+      if (player.hasAttribute("src")) {
+        pending ??= {time: player.currentTime, playing: !player.paused};
+        player.src = file;
+      }
+      download.href = file;
+      segment.querySelectorAll("button").forEach(other => other.setAttribute("aria-pressed", String(other === button)));
+    });
+    segment.append(button);
+  });
+  toolbar.append(segment);
+}
+function buildToolbar(player, type) {
+  const toolbar = document.querySelector(".toolbar[data-player='" + type + "']");
+  const download = document.createElement("a");
+  download.className = "op download";
+  download.download = "";
+  download.textContent = "Download MP4 ↓";
+  if (type !== "module") {
+    download.href = sources[type][0];
+    resolutionControl(player, toolbar, sources[type], download);
+  }
+  if (type !== "feature") loopControl(player, toolbar);
+  speedButtons(player, toolbar);
+  toolbar.append(download);
+}
+function renderChapters() {
+  const bar = byId("chapter-bar");
+  bar.replaceChildren(...modules.map(module => {
+    const button = document.createElement("button");
+    button.className = "chapter";
+    button.type = "button";
+    button.dataset.module = module.id;
+    button.innerHTML = "<b>" + module.id + "</b><small>" + prettyTime(Math.floor(module.start_s)) + "</small>";
+    button.title = module.title_en;
+    button.addEventListener("click", () => jumpToModule(module));
+    return button;
+  }));
+}
+function syncFeature() {
+  // Chromium exposes currentTime in microseconds. Match the same precision at cuts.
+  const timeUs = Math.round(feature.currentTime * 1e6);
+  const active = modules.findLast(module => Math.round(module.start_s * 1e6) <= timeUs) || modules[0];
+  document.querySelectorAll(".chapter").forEach(button => button.setAttribute("aria-current", String(button.dataset.module === active.id)));
+  byId("active-title").textContent = active.id + " · " + active.title_en;
+  byId("feature-time").textContent = prettyTime(feature.currentTime) + " / " + prettyTime(modules[modules.length - 1].end_s);
+}
+function createModuleCard(module) {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.id = "module-" + module.id;
+  const still = document.createElement("button");
+  still.className = "still";
+  still.type = "button";
+  still.setAttribute("aria-label", "Play " + module.id + " standalone");
+  const image = document.createElement("img");
+  image.loading = "lazy";
+  image.src = module.thumbnail;
+  image.alt = module.id + " " + module.title_en;
+  image.width = 1920;
+  image.height = 1080;
+  image.style.height = "auto";
+  const code = document.createElement("span");
+  code.className = "code";
+  code.textContent = module.id;
+  still.append(image, code);
+  if (Object.hasOwn(deskTitles, module.id)) {
+    const fresh = document.createElement("span");
+    fresh.className = "new";
+    fresh.textContent = "★ NEW DEEP DIVE";
+    still.append(fresh);
+  }
+  still.addEventListener("click", () => openModule(module, still));
+  const body = document.createElement("div");
+  body.className = "card-body";
+  const title = document.createElement("h3");
+  title.textContent = deskTitles[module.id] || module.title_en;
+  const subtitle = document.createElement("p");
+  subtitle.className = "sub";
+  subtitle.lang = "zh-CN";
+  subtitle.textContent = module.title_zh;
+  const meta = document.createElement("div");
+  meta.className = "card-meta";
+  const duration = document.createElement("span");
+  duration.textContent = prettyTime(module.duration_frames / 30);
+  const cues = document.createElement("span");
+  cues.textContent = module.cue_count + " CUES";
+  const polarity = document.createElement("span");
+  polarity.className = "polarity";
+  polarity.textContent = module.polarity === "daylight" ? "◐ 曜白" : "◑ 星穹";
+  meta.append(polarity, duration, cues);
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const play = document.createElement("button");
+  play.className = "op primary";
+  play.type = "button";
+  play.textContent = "PLAY STANDALONE";
+  play.addEventListener("click", event => openModule(module, event.currentTarget));
+  const jump = document.createElement("button");
+  jump.className = "op";
+  jump.type = "button";
+  jump.textContent = "JUMP IN FEATURE";
+  jump.addEventListener("click", () => jumpToModule(module));
+  actions.append(play, jump);
+  body.append(title, subtitle, meta, actions);
+  card.append(still, body);
+  return card;
+}
+function openModule(module, trigger) {
+  selectedModule = module;
+  returnFocus = trigger;
+  byId("modal-code").textContent = module.id + " · STANDALONE · 1920×1080";
+  byId("modal-title").textContent = module.title_en;
+  byId("modal-subtitle").textContent = module.title_zh + " · " + prettyTime(module.duration_frames / 30) + " · 1.000×";
+  const source = module.file;
+  document.querySelector('[data-player="module"] .download').href = source;
+  if (modulePlayer.src === source) modulePlayer.currentTime = 0;
+  else modulePlayer.src = source;
+  modulePlayer.poster = module.thumbnail;
+  modal.showModal();
+  startPlayback(modulePlayer);
+}
+function closeModule() {
+  modulePlayer.pause();
+  if (modal.open) modal.close();
+  selectedModule = null;
+  returnFocus?.focus();
+}
+byId("modal-close").addEventListener("click", closeModule);
+modal.addEventListener("click", event => {
+  if (event.target === modal) closeModule();
+});
+byId("jump-feature").addEventListener("click", () => {
+  if (!selectedModule) return;
+  const module = selectedModule;
+  closeModule();
+  jumpToModule(module);
+});
+modal.addEventListener("cancel", event => {
+  event.preventDefault();
+  closeModule();
+});
+function configureArchive(drawer, select, player, cuts) {
+  select.replaceChildren(...cuts.map(cut => new Option(cut.label)));
+  function updateCut() {
+    const cut = cuts[select.selectedIndex];
+    player.src = cut.file;
+    player.poster = cut.poster;
+    drawer.querySelector(".archive-download").href = cut.file;
+  }
+  select.addEventListener("change", updateCut);
+  drawer.addEventListener("toggle", () => {
+    if (!drawer.open) player.pause();
+    else if (!player.hasAttribute("src")) updateCut();
+  });
+}
+configureArchive(byId("widescreen"), byId("comparison-a"), byId("compare-a-player"), [
+  {
+    "label": "Feature · 16:18 · 1080p",
+    "file": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.1/launch-keynote_virtual-launch-2026_narrated_EN_subs_ZH-EN.mp4",
+    "poster": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.1/launch-keynote_virtual-launch-2026_cover.jpg"
+  },
+  {
+    "label": "Feature · 16:18 · 720p",
+    "file": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.1/launch-keynote_virtual-launch-2026_720p_narrated.mp4",
+    "poster": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.1/launch-keynote_virtual-launch-2026_cover.jpg"
+  },
+  {
+    "label": "Trailer · 01:14.500 · 1080p",
+    "file": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.1/launch-keynote_viral-teaser-2026_1080p.mp4",
+    "poster": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.1/launch-keynote_viral-teaser-2026_cover.jpg"
+  },
+  {
+    "label": "Trailer · 01:14.500 · 720p",
+    "file": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.1/launch-keynote_viral-teaser-2026_720p.mp4",
+    "poster": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.1/launch-keynote_viral-teaser-2026_cover.jpg"
+  }
+]);
+configureArchive(byId("baseline"), byId("comparison-b"), byId("compare-b-player"), [
+  {
+    "label": "Frozen master · 08:00 · 1080p",
+    "file": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.3.0-rc.1/launch-keynote_virtual-launch-2026_narrated_EN_subs_ZH-EN.mp4",
+    "poster": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.3.0-rc.1/launch-keynote_virtual-launch-2026_cover.jpg"
+  },
+  {
+    "label": "Frozen master · 08:00 · 720p",
+    "file": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.3.0-rc.1/launch-keynote_virtual-launch-2026_720p_narrated.mp4",
+    "poster": "https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.3.0-rc.1/launch-keynote_virtual-launch-2026_cover.jpg"
+  }
+]);
+renderChapters();
+byId("module-grid").replaceChildren(...modules.map(createModuleCard));
+syncFeature();
+buildToolbar(trailer, "trailer");
+buildToolbar(feature, "feature");
+buildToolbar(modulePlayer, "module");
+feature.addEventListener("timeupdate", syncFeature);
+feature.addEventListener("seeked", syncFeature);
+feature.addEventListener("loadedmetadata", syncFeature);
+
+</script>
+</body>
+</html>

@@ -29,7 +29,8 @@ REAL_ROOT = paths.ROOT
 MDBOOK = os.environ.get("MDBOOK") or shutil.which("mdbook")
 NODE = shutil.which("node")
 CACHE_ENV = ("TBOOK_CACHE", "TBOOK_CACHE_REMOTE", "GITHUB_TOKEN", "GH_TOKEN", "GITHUB_API_URL", "TBOOK_ROOT",
-             "TBOOK_REPO", "TBOOK_BASE_URL", "GITHUB_REPOSITORY", "SOURCE_DATE_EPOCH", "GITHUB_EVENT_NAME")
+             "TBOOK_REPO", "TBOOK_BASE_URL", "GITHUB_REPOSITORY", "SOURCE_DATE_EPOCH", "GITHUB_EVENT_NAME",
+             "TBOOK_CI_RELEASE_INDEX")
 
 
 def write(path: Path, data: str | bytes) -> Path:
@@ -340,6 +341,42 @@ class KeyTests(unittest.TestCase):
             write(chapter, "# Chapter\n")
             write(book_toml, book_toml.read_text() + '\n[derived]\ncommand=["python3", "generate.py"]\n')
             assert_change(test_path, set(keys()))
+
+    def test_export_keys_follow_the_manuscript_and_lock_passed_to_renderers(self):
+        from tbook import lean, model
+
+        with Scratch(git_repo=True) as s:
+            book_dir = s.root / "books/demo"
+            write(book_dir / "book.toml", '[book]\ntitle="Demo"\neditions=["en"]\n')
+            write(book_dir / "en/SUMMARY.md", "# Summary\n\n- [Chapter](chapter.md)\n")
+            chapter = write(book_dir / "en/chapter.md", "# Chapter\n\nFirst draft.\n")
+            write(s.root / "site.toml", '[site]\nrepo="owner/books"\n')
+            site = config.load_site()
+            book = config.load_book("demo")
+            out = s.root / "build/out"
+            old_model = model.load_edition(book.edition("en"))
+            old_lock = lean.Lock(repo="owner/lean", branch="dev", commit="1" * 40)
+            new_lock = lean.Lock(repo="owner/lean", branch="dev", commit="2" * 40)
+            write(chapter, "# Chapter\n\nSecond draft.\n")
+            write(paths.LOCK_FILE, new_lock.document())
+            new_model = model.load_edition(book.edition("en"))
+
+            def keys(**snapshot):
+                return {
+                    "html": buildcache.html_unit(site, book, "en", out, **snapshot).key,
+                    "pdf": buildcache.pdf_unit(site, book, "en", "screen", out, **snapshot).key,
+                    "epub": buildcache.epub_unit(site, book, "en", out, **snapshot).key,
+                }
+
+            current = keys()
+            self.assertEqual(keys(model=new_model, lock=new_lock), current)
+            for label, stale in (
+                ("manuscript", keys(model=old_model, lock=new_lock)),
+                ("lock", keys(model=new_model, lock=old_lock)),
+            ):
+                for target in current:
+                    with self.subTest(stale=label, target=target):
+                        self.assertNotEqual(stale[target], current[target])
 
 
 # --------------------------------------------------------------------------- the local store
@@ -795,6 +832,22 @@ class RemoteTests(unittest.TestCase):
     def forget_outputs_only(self):
         shutil.rmtree(self.s.root / "build")
 
+    def test_ci_shards_share_release_discovery_and_fall_back_on_a_corrupt_index(self):
+        self.gh.release("o/r", [("v1", False, self.assets)])
+        shared = self.s.root / "release-index.json"
+        buildcache.write_ci_release_index(shared, "o/r")
+        self.assertEqual(len(self.gh.requests), 2, self.gh.requests)
+        os.environ["TBOOK_CI_RELEASE_INDEX"] = str(shared)
+        for unit in self.units:
+            self.forget()
+            requests_before = len(self.gh.requests)
+            self.assertEqual(quiet(buildcache.run, unit, Builder(unit), repo="o/r")[0], "release")
+            self.assertEqual(len(self.gh.requests), requests_before + 1, self.gh.requests)
+        self.forget()
+        shared.write_text("{}", encoding="utf-8")
+        self.assertEqual(self.build_all(repo="o/r")[0], ["release", "release"])
+        self.assertEqual(sum("per_page" in p for _, p, _ in self.gh.requests), 2)
+
     def test_restore_without_a_token_uses_the_public_url(self):
         self.gh.release("o/r", [("v1", False, self.assets)])
         results, _, out = self.build_all(repo="o/r")
@@ -908,6 +961,18 @@ class RemoteTests(unittest.TestCase):
         self.assertEqual(out.count("cannot list the releases of o/r (HTTP 403: API rate limit reached; "
                                    "set GITHUB_TOKEN)"), 1, out)
         self.assertEqual(len(out.strip().splitlines()), 1, "one line, once per process")
+
+    def test_shared_pages_catalog_avoids_a_release_list_request(self):
+        path = "/repos/o/r/releases?per_page=100"
+        self.gh.release("o/r", [("v1", False, self.assets)])
+        listing = json.loads(self.gh.routes.pop("api" + path)[2])
+        with (tempfile.TemporaryDirectory() as directory,
+              mock.patch.dict(os.environ, {"TBOOK_RELEASE_CACHE": directory})):
+            releases = buildcache.releases
+            releases._save_snapshot(releases._catalog_path("o/r"), [listing], fetched_at=time.time())
+            results, _, _ = self.build_all(repo="o/r")
+        self.assertEqual(results, ["release", "release"])
+        self.assertFalse(any(request[1] == path for request in self.gh.requests))
 
     def test_missing_asset_and_broken_manifest(self):
         zh = next(e for e in self.manifest["entries"] if e["unit"] == "demo/zh")

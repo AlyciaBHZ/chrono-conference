@@ -36,6 +36,7 @@ import re
 import shutil
 import stat
 import subprocess
+import sys
 import tarfile
 import tempfile
 import time
@@ -48,7 +49,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Callable, Iterable, Iterator
 
-from . import config, paths
+from . import config, paths, releases
 
 SCHEMA = "trureturing-books.build-cache.v1"
 MANIFEST = "build-cache.json"  # the release asset that lists the release's cache entries
@@ -377,13 +378,16 @@ class Unit:
         return store_root().joinpath(*parts, key or self.key)
 
 
-def html_unit(site: config.Site, book: config.Book, lang: str, out_dir: Path) -> Unit:
+def html_unit(site: config.Site, book: config.Book, lang: str, out_dir: Path, *,
+              lock: Any = _DEFAULT_LOCK, model: Any = None) -> Unit:
     from . import doctor
 
     inputs = (site_inputs(site).add(_book_inputs(book))
               .files(paths.THEME / "mdbook", paths.GENERATED / "tokens.css")
-              .text("mdbook", tool_version(doctor.mdbook_path() or "")))
-    return Unit("html", f"{book.slug}/{lang}", inputs.text("node", node_version()), [Path(out_dir)])
+              .text("mdbook", tool_version(doctor.mdbook_path() or ""))
+              .text("node", node_version()))
+    _publication_snapshot_inputs(inputs, book, lang, lock, model)
+    return Unit("html", f"{book.slug}/{lang}", inputs, [Path(out_dir)])
 
 
 def _fonts() -> Inputs:
@@ -414,8 +418,9 @@ def _dated(inputs: Inputs) -> Inputs:
     return inputs.text("SOURCE_DATE_EPOCH", os.environ.get("SOURCE_DATE_EPOCH", ""))
 
 
-def pdf_unit(site: config.Site, book: config.Book, lang: str, variant: str, out_file: Path) -> Unit:
-    source = typst_unit(site, book, lang, Path(out_file))
+def pdf_unit(site: config.Site, book: config.Book, lang: str, variant: str, out_file: Path, *,
+             lock: Any = _DEFAULT_LOCK, model: Any = None) -> Unit:
+    source = typst_unit(site, book, lang, Path(out_file), lock=lock, model=model)
     inputs = Inputs().text("typst source", source.key).add(_staged_typst_theme()).add(_fonts())
     inputs.text("typst", series(package_version("typst")))
     return Unit("pdf", f"{book.slug}/{lang}/{variant}", _dated(inputs), [Path(out_file)])
@@ -451,20 +456,25 @@ def _publication_model_key(book: config.Book, lang: str, model: Any, inputs_key:
     return key
 
 
-def _pandoc_inputs(site: config.Site, book: config.Book, lang: str, lock: Any, model: Any) -> Inputs:
-    """Inputs to the staged manuscript, media and metadata read by both converters."""
+def _publication_snapshot_inputs(inputs: Inputs, book: config.Book, lang: str, lock: Any, model: Any) -> None:
+    """Hash the lock and manuscript being rendered, or read the current ones for cache discovery."""
     from . import lean
 
     if lock is _DEFAULT_LOCK:
         lock = lean.Lock.load()
+    inputs.text("resolved lock", asdict(lock) if lock is not None else None)
+    inputs.text("publication model", _publication_model_key(book, lang, model, inputs.key()))
+
+
+def _pandoc_inputs(site: config.Site, book: config.Book, lang: str, lock: Any, model: Any) -> Inputs:
+    """Inputs to the staged manuscript, media and metadata read by both converters."""
     # Static visualizations use images captured from the visualization theme.
     inputs = (site_inputs(site).add(_book_inputs(book))
               .files(paths.THEME / "viz", paths.GENERATED / "tokens.css").text("node", node_version()))
     inputs.text("book settings", {k: v for k, v in vars(book).items() if k not in ("dir", "editions", "raw")})
     inputs.text("book raw metadata", json.dumps(book.raw, sort_keys=True, ensure_ascii=False, default=str))
     inputs.text("site metadata", [site.title, site.trureturing_repo, site.trureturing_branch])
-    inputs.text("resolved lock", asdict(lock) if lock is not None else None)
-    inputs.text("publication model", _publication_model_key(book, lang, model, inputs.key()))
+    _publication_snapshot_inputs(inputs, book, lang, lock, model)
     return _dated(inputs)
 
 
@@ -514,8 +524,9 @@ def _epubcheck_mode() -> str:
     return mode
 
 
-def epub_unit(site: config.Site, book: config.Book, lang: str, out_file: Path) -> Unit:
-    inputs = (_pandoc_inputs(site, book, lang, _DEFAULT_LOCK, None)
+def epub_unit(site: config.Site, book: config.Book, lang: str, out_file: Path, *,
+              lock: Any = _DEFAULT_LOCK, model: Any = None) -> Unit:
+    inputs = (_pandoc_inputs(site, book, lang, lock, model)
               .files(paths.THEME / "epub" / "book.css", paths.THEME / "typst" / "cover.typ",
                      paths.GENERATED / "tokens.typ", paths.TOOLS / "filters")
               .add(_fonts()))
@@ -849,15 +860,17 @@ class _NoAuthOnRedirect(urllib.request.HTTPRedirectHandler):
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         new = super().redirect_request(req, fp, code, msg, headers, newurl)
-        if new is not None and urllib.parse.urlsplit(newurl).netloc != urllib.parse.urlsplit(req.full_url).netloc:
+        if new is not None and urllib.parse.urlsplit(newurl)[:2] != urllib.parse.urlsplit(req.full_url)[:2]:
             new.remove_header("Authorization")
         return new
 
 
 def _open(url: str, *, accept: str, api: bool):
     headers = {"Accept": accept, "User-Agent": "tbook-build-cache"}
-    if api and _token():
-        headers["Authorization"] = f"Bearer {_token()}"
+    if api and (token := _token()):
+        if urllib.parse.urlsplit(url)[:2] != urllib.parse.urlsplit(_api())[:2]:
+            raise ValueError("Release asset is outside the GitHub API origin")
+        headers["Authorization"] = f"Bearer {token}"
     opener = urllib.request.build_opener(_NoAuthOnRedirect())
     return opener.open(urllib.request.Request(url, headers=headers), timeout=TIMEOUT)
 
@@ -918,24 +931,55 @@ def _why(exc: BaseException) -> str:
 Found = tuple[str, dict[str, Any], dict[str, Any]]  # (release tag, manifest entry, asset)
 
 
+def _read_remote_index(path: Path, repo: str) -> dict[tuple[str, str, str], Found] | None:
+    try:
+        with path.open("rb") as stream:
+            payload = stream.read(MAX_JSON + 1)
+        if len(payload) > MAX_JSON:
+            return None
+        data = json.loads(payload)
+        if data["schema"] != SCHEMA or data["repo"] != repo:
+            return None
+        index = {}
+        for tag, entry, asset in data["entries"]:
+            key = (entry["target"], entry["unit"], entry["key"])
+            if not all(isinstance(part, str) for part in key) or not isinstance(asset, dict):
+                return None
+            index[key] = (tag, entry, asset)
+        return index
+    except (OSError, ValueError, TypeError, KeyError):
+        return None
+
+
 @lru_cache(maxsize=8)
 def _remote_index(repo: str) -> dict[tuple[str, str, str], Found]:
     """(target, unit, key) → (release tag, manifest entry, asset) over the newest ``REMOTE_RELEASES``
     published releases that carry a ``build-cache.json`` (drafts and releases without one, such as a
     release made by hand, are skipped and do not count). Read once per process; a failure is reported once
     and gives an empty index."""
-    index: dict[tuple[str, str, str], Found] = {}
     if not _REPO_RE.fullmatch(repo or ""):
-        return index
+        return {}
+    shared = os.environ.get("TBOOK_CI_RELEASE_INDEX")
+    if shared:
+        index = _read_remote_index(Path(shared), repo)
+        if index is not None:
+            return index
+    return _fetch_remote_index(repo) or {}
+
+
+def _fetch_remote_index(repo: str) -> dict[tuple[str, str, str], Found] | None:
+    index: dict[tuple[str, str, str], Found] = {}
     try:
-        releases = json.loads(_http(f"{_api()}/repos/{repo}/releases?per_page=100"))
-        if not isinstance(releases, list):
+        pages = releases.shared_release_pages(repo)
+        listing = (pages[0] if pages else []) if pages is not None else json.loads(
+            _http(f"{_api()}/repos/{repo}/releases?per_page=100"))
+        if not isinstance(listing, list):
             raise ValueError("unexpected answer")
     except Exception as exc:  # noqa: BLE001 - the build goes on without the releases
         _say(f"cache: cannot list the releases of {repo} ({_why(exc)}); building what is not stored")
-        return index
+        return None
     with_cache = []
-    for rel in releases:
+    for rel in listing:
         if not isinstance(rel, dict) or rel.get("draft"):
             continue
         listed = rel.get("assets")
@@ -967,6 +1011,17 @@ def _remote_index(repo: str) -> dict[tuple[str, str, str], Found]:
             if asset and all(isinstance(x, str) for x in k) and k not in index:
                 index[k] = (tag, e, asset)  # type: ignore[index]
     return index
+
+
+def write_ci_release_index(path: Path, repo: str | None) -> None:
+    """Prepare one bounded release index for the current CI run's build jobs."""
+    if not enabled() or not repo or not _REPO_RE.fullmatch(repo):
+        return
+    index = _fetch_remote_index(repo)
+    if index is not None:
+        payload = json.dumps({"schema": SCHEMA, "repo": repo, "entries": list(index.values())}).encode()
+        if len(payload) <= MAX_JSON:
+            path.write_bytes(payload)
 
 
 def _safe_extract(tar_path: Path, dest: Path) -> None:
@@ -1217,3 +1272,9 @@ def export(dest: Path, current: Iterable[Unit], *, repo: str = "") -> Path:
     manifest.write_text(json.dumps({"schema": SCHEMA, "repo": repo, "generated": int(time.time()),
                                     "entries": entries}, indent=1) + "\n", encoding="utf-8")
     return manifest
+
+
+if __name__ == "__main__":
+    repo = config.load_site().repo
+    if repo and repo.lower() == os.environ.get("GITHUB_REPOSITORY", "").lower():
+        write_ci_release_index(Path(sys.argv[1]), repo)

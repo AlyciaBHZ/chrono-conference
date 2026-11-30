@@ -175,6 +175,29 @@ class TrustedCacheTest(unittest.TestCase):
         self.assertEqual(calls.count("repos/owner/books/actions/runs/20"), 1)
         self.assertFalse(any("/runs?" in call for call in calls), "unrelated run volume cannot hide films")
 
+    def test_large_film_inventory_batches_runs_and_checks_older_producers(self):
+        self.artifact["name"] = "tbook-film-store"
+        self.run["updated_at"] = "2026-11-17T03:00:00Z"
+        recent = [dict(self.run, id=i, updated_at="2026-11-17T02:00:00Z") for i in range(100, 120)]
+        wrong_branch = dict(self.artifact, id=90, workflow_run={"id": 90, "head_branch": "feature"})
+        calls = []
+
+        def api(endpoint):
+            calls.append(endpoint)
+            if "/actions/artifacts?" in endpoint:
+                artifacts = [dict(self.artifact, id=run["id"], workflow_run={"id": run["id"]})
+                             for run in recent]
+                older = dict(self.artifact, workflow_run={"id": 17})
+                return {"total_count": 22, "artifacts": [*artifacts, wrong_branch, older]}
+            if "/workflows/" in endpoint and "/runs?" in endpoint:
+                return {"workflow_runs": recent if "/pages.yml/" in endpoint else []}
+            return self.api(endpoint)
+
+        self.assertEqual(trusted_cache.find("owner/books", "main", api,
+                                           artifact_name="tbook-film-store"), (17, 42))
+        self.assertEqual([call for call in calls if "/actions/runs/" in call],
+                         ["repos/owner/books/actions/runs/17"])
+
     def test_named_film_artifacts_keep_all_producer_and_expiry_checks(self):
         self.artifact["name"] = "tbook-film-store"
         for changes in ({"event": "pull_request"}, {"head_branch": "feature"},
@@ -1649,13 +1672,36 @@ class ReleaseFilmShardTest(unittest.TestCase):
 
 
 class DeploymentCoverageTest(unittest.TestCase):
-    def test_main_push_queues_pages_and_prs_keep_ci(self):
+    def test_pages_coverage_reuses_the_scheduler_deployment(self):
+        sha = "a" * 40
+        run = dict(id=7, head_sha=sha, workflow_id=3, head_repository={"full_name": "owner/books"},
+                   head_branch="main", event="push", status="completed", conclusion="success")
+        artifact = dict(id=11, name="tbook-coverage-pages", expired=False)
+        record = dict(schema=planner.SCHEMA, selector_version=planner.VERSION, profile="pages", signature="sig",
+                      sha=sha, repository="owner/books", ref="refs/heads/main", run_id="7", run_attempt="1",
+                      deployed=True, deployment_sha=sha)
+        responses = {
+            "repos/owner/books/actions/workflows/pages.yml": dict(id=3, path=".github/workflows/pages.yml"),
+            "repos/owner/books/actions/workflows/pages.yml/runs?branch=main&status=success&per_page=100": {"workflow_runs": [run]},
+            "repos/owner/books/actions/runs/7/artifacts?per_page=100": {"artifacts": [artifact]},
+        }
+        with mock.patch.object(planner, "ancestor", return_value=True):
+            for observed, expected in ((sha, 11), ("b" * 40, None), ("", None)):
+                with self.subTest(observed=observed):
+                    get = mock.Mock(side_effect=responses.__getitem__)
+                    coverage = planner.trusted_baseline(
+                        Path("."), "owner/books", "main", "pages", "pages", "sig", sha,
+                        get=get, download=lambda *_: record, pages_live_sha=observed)
+                    self.assertEqual(coverage and coverage["artifact_id"], expected)
+                    self.assertEqual(get.call_count, 3 if observed else 0)
+
+    def test_dev_push_queues_pages_and_prs_keep_ci(self):
         workflows = Path(__file__).resolve().parents[2] / ".github/workflows"
         events = {name: (workflows / name).read_text().split("\non:\n")[1].split("\npermissions:")[0]
                   for name in ("ci.yml", "pages.yml")}
         self.assertIn("  pull_request:\n", events["ci.yml"])
         self.assertNotIn("  push:\n", events["ci.yml"])
-        self.assertIn("  push:\n    branches: [main]", events["pages.yml"])
+        self.assertIn("  push:\n    branches: [dev]", events["pages.yml"])
         self.assertNotIn("workflow_run:", events["pages.yml"])
         for block in events.values():
             self.assertNotRegex(block, r"(?m)^    (?:paths|paths-ignore):")

@@ -59,9 +59,15 @@ jobs:
     name: Plan affected work
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+      pages: read
     outputs:
       plan_attempt: ${{ github.run_attempt }}
       plan: ${{ steps.plan.outputs.plan }}
+      pages_url: ${{ steps.pages.outputs.base_url }}
+      release_index: ${{ steps.share-release-index.outputs.artifact-id }}
       trureturing_sha: ${{ steps.lock.outputs.sha }}
       lock_artifact: ${{ steps.share.outputs.artifact-id }}
       site: ${{ steps.plan.outputs.site }}
@@ -96,6 +102,12 @@ jobs:
           SLOW_FRAMES: ${{ inputs.slow_frames }}
         run: python3 tools/ci/plan.py
 
+      - name: Resolve one Pages URL for build cache keys
+        if: steps.plan.outputs.build == 'true' || steps.plan.outputs.media == 'true' || steps.plan.outputs.films == 'true'
+        id: pages
+        continue-on-error: true
+        uses: actions/configure-pages@v6
+
       - name: Resolve the branch lock once for selected jobs
         if: contains(fromJSON(steps.plan.outputs.plan).tasks.*, true)
         id: lock
@@ -117,6 +129,26 @@ jobs:
           name: tbook-ci-lock-${{ github.run_attempt }}
           path: ${{ runner.temp }}/trureturing-lock.json
           if-no-files-found: error
+
+      - name: Prepare one Release cache index for selected builds
+        if: >-
+          steps.plan.outputs.build == 'true' || steps.plan.outputs.media == 'true' ||
+          steps.plan.outputs.films == 'true' || steps.plan.outputs.stills == 'true'
+        id: release-index
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: PYTHONPATH=tools timeout 45s python3 -m tbook.buildcache "$RUNNER_TEMP/release-index.json"
+      - name: Share the Release cache index in this run
+        if: steps.release-index.outcome == 'success'
+        id: share-release-index
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: tbook-ci-release-index-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/release-index.json
+          if-no-files-found: ignore
+          retention-days: 7
 
   validate:
     name: Validate selected inputs
@@ -352,9 +384,19 @@ jobs:
         with:
           mode: restore
           scope: images
+      - &download-release-index
+        name: Download this plan's Release cache index
+        if: needs.plan.outputs.release_index != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ needs.plan.outputs.release_index }}
+          path: ${{ runner.temp }}/release-cache
+          merge-multiple: true
       - name: Prepare selected images
         env:
           TBOOK_CACHE_REMOTE: '1'
+          TBOOK_CI_RELEASE_INDEX: ${{ runner.temp }}/release-cache/release-index.json
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           cat <<'TBOOK_IMAGES_JSON' > "$RUNNER_TEMP/images.json"
@@ -384,8 +426,6 @@ jobs:
     permissions:
       contents: read
       actions: read
-      # actions/configure-pages reads the Pages configuration (private repositories refuse it without this).
-      pages: read
     env:
       TBOOK_TRURETURING_SHA: ${{ needs.plan.outputs.trureturing_sha }}
     steps:
@@ -401,13 +441,6 @@ jobs:
           fonts: 'true'
           mdbook: ${{ matrix.target == 'html' }}
 
-      - name: Configure Pages
-        # The site's address is part of every cache key. Without Pages (not enabled, or not readable) this
-        # step fails, the build uses site.toml's address, and so does pages.yml.
-        id: pages
-        continue-on-error: true
-        uses: actions/configure-pages@v6
-
       - name: Restore reusable export inputs (and use the Pages URL)
         uses: ./.github/actions/build-cache
         with:
@@ -415,7 +448,7 @@ jobs:
           # image inputs and let the builder look up exact unit keys in releases.
           mode: restore
           scope: ${{ matrix.target == 'html' && 'none' || 'images' }}
-          pages-url: ${{ steps.pages.outputs.base_url }}
+          pages-url: ${{ needs.plan.outputs.pages_url }}
 
       - name: Download prepared visualization images
         if: matrix.target != 'html' && needs.plan.outputs.stills == 'true'
@@ -434,9 +467,11 @@ jobs:
         continue-on-error: true
         run: python3 tools/ci/cache_store.py snapshot "$RUNNER_TEMP/build-cache-before.json"
 
+      - *download-release-index
       - name: Build
         env:
           TBOOK_CACHE_REMOTE: '1'
+          TBOOK_CI_RELEASE_INDEX: ${{ runner.temp }}/release-cache/release-index.json
           GITHUB_TOKEN: ${{ github.token }}
           TARGET: ${{ matrix.target }}
           BOOKS_JSON: ${{ toJSON(matrix.books) }}
@@ -580,7 +615,6 @@ jobs:
     permissions:
       contents: read
       actions: read
-      pages: read
     env:
       TBOOK_TRURETURING_SHA: ${{ needs.plan.outputs.trureturing_sha }}
     steps:
@@ -604,17 +638,12 @@ jobs:
           fonts: 'false'
           mdbook: 'false'
 
-      - name: Configure Pages
-        id: pages
-        continue-on-error: true
-        uses: actions/configure-pages@v6
-
       - name: Use the Pages URL for slide links and cache keys
         uses: ./.github/actions/build-cache
         with:
           mode: restore
           scope: none
-          pages-url: ${{ steps.pages.outputs.base_url }}
+          pages-url: ${{ needs.plan.outputs.pages_url }}
 
       - name: Snapshot restored build-cache entries
         if: >-
@@ -623,9 +652,11 @@ jobs:
         continue-on-error: true
         run: python3 tools/ci/cache_store.py snapshot "$RUNNER_TEMP/build-cache-before.json"
 
+      - *download-release-index
       - name: Build slides (HTML, browser checks, optional PDF)
         env:
           TBOOK_CACHE_REMOTE: '1'
+          TBOOK_CI_RELEASE_INDEX: ${{ runner.temp }}/release-cache/release-index.json
           GITHUB_TOKEN: ${{ github.token }}
         run: python tools/ci/run.py slides --plan-file "$RUNNER_TEMP/ci-plan.json"
 
@@ -679,7 +710,6 @@ jobs:
     permissions:
       contents: read
       actions: read
-      pages: read
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.film_matrix) }}
@@ -699,17 +729,12 @@ jobs:
           mdbook: 'false'
           films: 'true'
 
-      - name: Configure Pages
-        id: pages
-        continue-on-error: true
-        uses: actions/configure-pages@v6
-
       - name: Restore the build cache (and use the Pages URL)
         uses: ./.github/actions/build-cache
         with:
           mode: restore
           scope: films
-          pages-url: ${{ steps.pages.outputs.base_url }}
+          pages-url: ${{ needs.plan.outputs.pages_url }}
 
       - name: Snapshot restored build-cache entries
         if: >-
@@ -718,9 +743,11 @@ jobs:
         continue-on-error: true
         run: python3 tools/ci/cache_store.py snapshot "$RUNNER_TEMP/build-cache-before.json"
 
+      - *download-release-index
       - name: Build film shard
         env:
           TBOOK_CACHE_REMOTE: '1'
+          TBOOK_CI_RELEASE_INDEX: ${{ runner.temp }}/release-cache/release-index.json
           GITHUB_TOKEN: ${{ github.token }}
           TBOOK_FILMS: require
           CI_ITEMS: ${{ toJSON(matrix.items) }}
