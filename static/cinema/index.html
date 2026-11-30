@@ -220,6 +220,11 @@ nav a:hover {border-color:var(--cyan)}
   .navigation nav {justify-content: flex-start}
   .chapter {flex-direction: column; align-items: flex-start; gap: 3px}
 }
+.screen {position:relative; background:#03080a}
+.start-film {position:absolute; inset:0; width:100%; border:0; background:transparent; text-align:left; display:grid; align-items:end; justify-items:start; padding:14px}
+.start-film span {color:var(--light); background:#0b161deb; border:1px solid var(--cyan); padding:8px 13px; font:600 .85rem var(--sans)}
+.start-film:is(:hover,:focus-visible) span {color:#0c2228; background:var(--cyan)}
+.start-film[hidden] {display:none}
 </style>
 </head>
 <body>
@@ -242,7 +247,8 @@ nav a:hover {border-color:var(--cyan)}
     </div>
     <div class="film-box">
       <div class="slate"><span class="signal">TRAILER</span><span>16:9 · 30 FPS</span></div>
-      <video id="trailer-player" aria-label="Official Viral Teaser Trailer · 16:9" src="https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_viral-teaser-2026_1080p.mp4" poster="https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_viral-teaser-2026_cover.jpg" controls playsinline preload="metadata"></video>
+      <div class="screen"><video id="trailer-player" aria-label="Official Viral Teaser Trailer · 16:9" data-src="https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_viral-teaser-2026_1080p.mp4" poster="https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_viral-teaser-2026_cover.jpg" playsinline preload="metadata"></video>
+      <button type="button" class="start-film" aria-controls="trailer-player"><span>▶ Play trailer</span></button></div>
       <div class="toolbar" data-player="trailer" aria-label="Trailer controls"></div>
     </div>
   </div>
@@ -251,7 +257,8 @@ nav a:hover {border-color:var(--cyan)}
 <section id="feature" class="section" aria-labelledby="feature-title">
   <header class="heading"><div><p class="kicker">Native 16:9 Giant-Screen Edition</p><h2 id="feature-title">Complete 10-Module Feature Keynote</h2><p class="sub" lang="zh-CN">完整发布会大影片 · 16:18 · 英语原声 / 中英字幕</p></div><p class="count">1920×1080 / 1280×720<br>16:9 · 30 FPS</p></header>
   <div class="cinema"><div class="slate"><span class="signal" id="active-title">M01</span><span class="timestamp" id="feature-time">00:00 / 16:18</span></div>
-    <video id="feature-player" aria-label="Complete 10-Module Feature Keynote · 16:9" src="https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_virtual-launch-2026_narrated_EN_subs_ZH-EN.mp4" poster="https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_virtual-launch-2026_cover.jpg" controls playsinline preload="metadata"></video>
+    <div class="screen"><video id="feature-player" aria-label="Complete 10-Module Feature Keynote · 16:9" data-src="https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_virtual-launch-2026_narrated_EN_subs_ZH-EN.mp4" poster="https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_virtual-launch-2026_cover.jpg" playsinline preload="metadata"></video>
+      <button type="button" class="start-film" aria-controls="feature-player"><span>▶ Play feature</span></button></div>
     <div class="chapter-bar" id="chapter-bar" role="group" aria-label="Feature module chapters"></div>
     <div class="toolbar" data-player="feature" aria-label="Feature controls"><a class="timestamp" href="https://github.com/ChronoAIProject/chrono-conference/releases/download/v0.4.0-rc.2/launch-keynote_v0.4.0-rc.2_chapters.vtt" download>Chapter timings ↧</a></div>
     <ul class="badges"><li>16:9 Native Giant-Screen</li><li>105/105 Cues @ 1.000×</li><li>-14.22 LUFS / -1.59 dBTP</li><li>0.0 ms A/V</li><li>Zero Pillar Bars</li></ul>
@@ -423,11 +430,28 @@ const prettyTime = seconds => {
 };
 const deskTitles = {M03: "NyxID", M04: "heca + Ornn", M07: "live.trureturing.org", M08: "Four Original Honors", M09: "books.trureturing.org"};
 function jumpToModule(module) {
+  activate(feature);
   feature.currentTime = module.start_s;
   syncFeature();
   startPlayback(feature);
   $("feature").scrollIntoView({block: "start"});
 }
+// Start each large release transfer on a playback gesture. Metadata-only reads of
+// these MP4s would open full-length byte ranges just to discard them after the header.
+function activate(player) {
+  if (player.hasAttribute("src")) return;
+  player.src = player.dataset.src;
+  player.controls = true;
+  player.parentElement.querySelector(".start-film").hidden = true;
+}
+document.querySelectorAll(".start-film").forEach(button => {
+  const player = $(button.getAttribute("aria-controls"));
+  button.addEventListener("click", () => {
+    activate(player);
+    startPlayback(player);
+    player.focus();
+  });
+});
 function startPlayback(player) {
   player.play().catch(error => {
     if (error.name !== "AbortError" && error.name !== "NotAllowedError") {
@@ -498,8 +522,11 @@ function resolutionControl(player, toolbar, files, download) {
     button.setAttribute("aria-pressed", String(index === 0));
     button.addEventListener("click", () => {
       if (button.getAttribute("aria-pressed") === "true") return;
-      pending ??= {time: player.currentTime, playing: !player.paused};
-      player.src = file;
+      player.dataset.src = file;
+      if (player.hasAttribute("src")) {
+        pending ??= {time: player.currentTime, playing: !player.paused};
+        player.src = file;
+      }
       download.href = file;
       segment.querySelectorAll("button").forEach(other => other.setAttribute("aria-pressed", String(other === button)));
     });
@@ -514,8 +541,8 @@ function buildToolbar(player, type) {
   download.download = "";
   download.textContent = "Download MP4 ↓";
   if (type !== "module") {
-    download.href = player.src;
-    resolutionControl(player, toolbar, [player.src, alternateSources[type]], download);
+    download.href = player.dataset.src;
+    resolutionControl(player, toolbar, [player.dataset.src, alternateSources[type]], download);
   }
   if (type !== "feature") loopControl(player, toolbar);
   speedButtons(player, toolbar);
