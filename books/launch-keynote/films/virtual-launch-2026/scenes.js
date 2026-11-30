@@ -1,24 +1,13 @@
-/* The Canvas player puts clean picture plates above its switchable captions.
-   Local compositing clears the aperture for the subtitled widescreen module. */
+/* Both the browser plates and the local subtitled modules fill the stage. */
 FILM.hud = false;
 FILM.cinemaSubtitles = true;
-const aperture = { x: 0, y: 62, w: W, h: 818 };
+const aperture = { x: 0, y: 0, w: W, h: H };
 for (const scene of TL.scenes) FILM.alphaScenes[scene.id] = true;
 
 function frame(S, cuts) {
-  const night = S.i < 5 ? 0 : S.i === 5 ? at(S, 10, 5) : 1;
-  const surface = mix('#F4F1EE', '#071220', night);
-  const ink = mix('#152636', '#D6EDF5', night);
-  fillBox(0, 0, W, H, surface, 1);
   const cut = cuts.findLast(([cue]) => S.u >= lineAt(S, cue).s) || cuts[0];
-  // The module's baked subtitle strip was removed from each 1920x696 plate.
-  const picture = alphaScene(S.id) ? aperture : { x: 0, y: 109, w: W, h: 696 };
-  plate(cut[1], picture, { zoomTo: 1, vignette: 0 });
+  plate(cut[1], aperture, { zoomTo: 1, vignette: 0 });
   frameBarHeight = 0;
-  const label = { fam: F.mono, w: 700, size: 19, base: 'middle', c: ink };
-  txt('M' + String(S.i + 1).padStart(2, '0'), 52, 32, label);
-  txt(sceneName(S.id), W - 52, 32, { ...label, align: 'right' });
-  if (alphaScene(S.id)) frameBarHeight = H / 2;
 }
 
 // The module already carries both caption rows when used for local compositing.
