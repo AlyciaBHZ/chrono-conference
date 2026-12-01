@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "548388cde9b27d282a17a3ead04870288e40d197",
-  "pinned_at": "2026-11-27T22:39:20Z",
+  "commit": "3f0c5fe6f71062fc08713ba66b9d56e17512eadb",
+  "pinned_at": "2026-12-01T07:03:00Z",
   "declarations": {
     "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes": {
       "module": "D5/S0/Automata/BinaryZeckendorfLanguage",
