@@ -1,0 +1,168 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {
+    "live.True Re-Turing.org": "live dot true re Turing dot org",
+    "GRH": "G R H",
+    "RH": "R H",
+    "Lean": "Leen",
+    "Alpöge": "Al puh geh",
+    "OEIS": "O E I S",
+    "A076502": "A zero seven six five zero two",
+    "Hiai": "Hee-ah-ee",
+    "Ruskai": "Russ-kye",
+    "Bourin": "Boo-ran",
+    "Nicolas": "Nee-ko-lah",
+    "Cloitre": "Klwah-truh",
+    "Eiver": "Ay-ver",
+    "Rodríguez": "Rod-ree-gez",
+    "Haobo": "How-bo",
+    "Zhang": "Jahng",
+    "Dirichlet": "Dee-ree-klay",
+    "xi coefficients": "ksai coefficients",
+    "divisors of n,": "divisors of en,",
+    "every n greater": "every en greater"
+  },
+  "music": {
+    "bpm": 80,
+    "progression": "a-minor"
+  },
+  "scenes": [
+    {
+      "id": "logic_sixteen_states",
+      "name": "LOGIC · SIXTEEN STATES",
+      "lead": 0.6,
+      "tail": 0.9,
+      "music": [
+        0.9,
+        0.5,
+        0.7,
+        0.2,
+        0.3
+      ],
+      "cues": [
+        {
+          "line": 3,
+          "at": 2.6,
+          "kind": "chime"
+        }
+      ],
+      "lines": [
+        [
+          "Logic, the second honor, asks when a new result actually adds knowledge.",
+          "第二项荣誉是逻辑：一条新结果，什么时候才真正增加了知识？"
+        ],
+        [
+          "Take sixteen states, each a four-bit word. With no observations, all 120 pairs are indistinguishable.",
+          "取 16 个状态，每个是一个 4 位二进制字。没有任何观测时，120 对状态全都无法区分。"
+        ],
+        [
+          "Observe bit zero. The states split into two groups, and 56 pairs remain.",
+          "观测第 0 位：状态分成两组，还剩 56 对无法区分。"
+        ],
+        [
+          "Observe bit zero again. Nothing moves: still 56. You cannot mine the same gold twice.",
+          "再观测一次第 0 位：没有任何变化，仍是 56 对。同一块金子挖不了两次。"
+        ],
+        [
+          "Now observe bit one, which is independent. Four groups form, and only 24 pairs remain.",
+          "再观测独立的第 1 位：分成四组，只剩 24 对。"
+        ],
+        [
+          "Lean proves the general rule on a finite arena: an entry recoverable from the others cannot lower information escape.",
+          "Lean 证明了有限竞技场上的一般规律：能由其余条目恢复的条目，不能降低信息逃逸。"
+        ]
+      ],
+      "chapter": {
+        "en": "Four Original Honors · Logic Ratchet",
+        "zh": "四项原创荣誉 · 逻辑棘轮"
+      }
+    },
+    {
+      "id": "mathesis_record",
+      "name": "MATHESIS",
+      "lead": 1,
+      "tail": 0.6,
+      "music": [
+        1,
+        0.5,
+        0.5,
+        0.2,
+        0.2
+      ],
+      "lines": [
+        [
+          "A result matters when others can read it, check it and build on it.",
+          "一个结果要能被别人读懂、核查、继续使用，才真正有分量。"
+        ],
+        [
+          "On Mathesis, a paper opens into its statements, and each statement into sources and proof evidence.",
+          "在 Mathesis 上，论文展开为若干命题，每条命题再连到来源与证明证据。"
+        ],
+        [
+          "The catalog holds 266 public papers, 259 with DOIs, 262 linked to Lean source, and 1,706 registered statements.",
+          "目录收录 266 篇公开论文，其中 259 篇有 DOI、262 篇关联 Lean 源码，并登记 1,706 条数学陈述。"
+        ],
+        [
+          "Readers can report gaps or submit proofs; verified work carries their names, and open gaps become new questions.",
+          "读者可以指出缺口或提交证明；通过验证的贡献附有署名，尚未补上的缺口则成为新的问题。"
+        ]
+      ],
+      "chapter": {
+        "en": "Mathesis and the Research Loop",
+        "zh": "Mathesis 与科研闭环"
+      }
+    },
+    {
+      "id": "methodology_trace",
+      "name": "HUMAN STEERING · AI EXECUTION",
+      "lead": 0.5,
+      "tail": 0.7,
+      "lines": [
+        [
+          "We also study the collaboration itself, in a methodology paper.",
+          "我们也研究这种合作本身，写成了一篇方法学论文。"
+        ],
+        [
+          "Three model families evaluated thirty papers. In 260 of 300 pairwise comparisons, collaborative work scored above fully autonomous AI.",
+          "三个模型家族评估了 30 篇论文；在 300 次成对比较中，人机协同有 260 次得分高于全自动 AI。"
+        ],
+        [
+          "One 33-hour trace shows the division of labor. In the first 22 hours, the researcher sent 31 short messages.",
+          "一条 33 小时的记录展示了分工：前 22 小时里，研究者发出 31 条简短消息。"
+        ],
+        [
+          "AI did the derivations, counterexample checks, formalization and writing. Six Lean units passed the kernel; 52 refuted claims were kept for correction.",
+          "AI 承担推导、反例检查、形式化与写作；6 个 Lean 单元通过内核核验，52 项被反驳的主张留作修正材料。"
+        ],
+        [
+          "The researcher decided what to pursue, what to revise, and where to go next.",
+          "研究者决定追什么、改什么、下一步去哪里。"
+        ]
+      ]
+    },
+    {
+      "id": "return_to_live",
+      "name": "BACK TO LIVE",
+      "lead": 0.5,
+      "tail": 0.7,
+      "music": [
+        1,
+        0.5,
+        0.4,
+        0.1,
+        0.2
+      ],
+      "lines": [
+        [
+          "Back at the observatory, the new question enters research, and the loop turns again.",
+          "回到观测站：新的问题进入研究，循环再次转动。"
+        ],
+        [
+          "This is human-in-the-loop research, and Live lets anyone watch the next round take shape.",
+          "这就是人在回路的科研；在 Live 上，任何人都能看着下一轮研究成形。"
+        ]
+      ]
+    }
+  ]
+}

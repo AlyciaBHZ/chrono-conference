@@ -1,0 +1,28 @@
+{
+  "title": "Research in the Loop",
+  "title_zh": "让发现继续生长",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "publication_basis": "pinned",
+  "released": "2026-12-02",
+  "duration": "2:10",
+  "resolution": "1280x720@30",
+  "style": "deep-space optical glass · state partitions, mathematical examples and a living research loop",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [
+    "D5/S3/ConceptDynamics/InformationEscape/StructuralNovelty.lowersEscape_false_of_recoverable"
+  ],
+  "outputs": {
+    "narrated_720p": "launch-keynote_research-in-the-loop_720p_narrated.mp4",
+    "cover": "launch-keynote_research-in-the-loop_cover.jpg"
+  },
+  "summary": "Two targeted edits: a visual sixteen-state explanation for Four Original Honors, and a Mathesis-to-feedback-to-Live sequence for the monograph chapter.",
+  "summary_zh": "两处局部修改：四项原创荣誉中的十六状态直观演示，以及为专著章节补入 Mathesis、反馈与返回 Live 的科研闭环。"
+}
