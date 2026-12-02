@@ -1,0 +1,97 @@
+name: Research statistics sync
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tools/project/research_sync.py'
+      - 'tools/project/test_research_sync.py'
+      - '.chrono-harness/research-sync.json'
+      - '.github/workflows/research-sync.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: research-statistics-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    outputs:
+      revision: ${{ steps.source.outputs.commit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: source
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'dev' }}
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tools/project -p test_research_sync.py
+
+  sync:
+    if: github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ needs.test.outputs.revision }}
+          fetch-depth: 0
+      - name: Collect public sources and update designated paragraphs
+        run: python3 tools/project/research_sync.py --write > "$RUNNER_TEMP/research-facts.json"
+      - name: Open a statistics update for review
+        env:
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=(books/launch-keynote/zh/ch05-the-open-star.md books/launch-keynote/en/ch05-the-open-star.md)
+          if git diff --quiet -- "${files[@]}"; then exit 0; fi
+          git diff --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          branch='chore/research-statistics'
+          remote_sha="$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)"
+          if [ -n "$remote_sha" ]; then
+            git fetch origin "$branch"
+            authors="$(git log origin/dev..FETCH_HEAD --format='%ae' | sort -u)"
+            if [ "$authors" != '41898282+github-actions[bot]@users.noreply.github.com' ]; then
+              echo 'The existing statistics branch contains human commits; preserving it.' >&2
+              exit 1
+            fi
+          fi
+          git switch -c "$branch"
+          git add -- "${files[@]}"
+          git commit -m 'chore(keynote): sync public research statistics'
+          git push --force-with-lease="refs/heads/$branch:$remote_sha" origin "HEAD:refs/heads/$branch"
+          python3 - "$RUNNER_TEMP/research-pr.txt" <<'PY'
+          import os
+          from pathlib import Path
+          import sys
+          import uuid
+          event, session, task = (str(uuid.uuid4()) for _ in range(3))
+          body = """更新第五章中英文的 Live 目录、10 月 28 日起累计活动、Pages 成果与出版索引、Mathesis 目录统计。来源和字段见 `.chrono-harness/research-sync.json` 与 `docs/project/research-sync.md`，精确时间及修订随正文统计区块保存。
+
+          数学解释、历史快照、方法学实验及影片配音稿由作者维护。Outreach 未提供可披露摘要前不抓取联系人登记。
+
+          验证：同步脚本单元测试、公开接口实际采集、提交差异检查。正文与构建由本 PR 的适用 CI 验证；本工作流不自动合并。
+          """
+          body += f"\n<!-- chrono-agent:v6 event={event} parent=- task={task} -->\n"
+          body += f"**Agent** `research-statistics-sync` · **session** `{session}` · **model** `unknown` · **action** `pr` · **state** `pending` · **target** `self` · **machine** `github-actions`\n"
+          body += f"<!-- /chrono-agent:v6 event={event} -->\n"
+          Path(sys.argv[1]).write_text(body)
+          PY
+          pr="$(gh pr list --base dev --head "$branch" --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --body-file "$RUNNER_TEMP/research-pr.txt"
+          else
+            gh pr create --base dev --head "$branch" --title 'chore(keynote): 同步公开科研统计' --body-file "$RUNNER_TEMP/research-pr.txt"
+          fi
