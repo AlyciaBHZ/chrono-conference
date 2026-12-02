@@ -4,7 +4,9 @@
 
 对于 ChronoAI 的整车基础设施来说，那个绝不讲情面的极限试车场，叫**纯粹数学**。（类比）
 
-独立科研品牌 **The Omega Institute** 旗下的研究系统 **trureturing**，把数学探索、Lean 形式化、学者合作和公开出版连接起来。我们从 Live 观测站出发，看一个问题如何经过这些环节，再成为下一轮研究的起点。
+独立科研品牌 **The Omega Institute** 旗下的研究系统 **trureturing**，每天二十四小时向数学与理论物理的公开文献前沿发起硬攻坚。为什么偏选纯数学做北极星？答案像粉笔敲黑板一样清脆：**因为自然与逻辑不吃公关那一套。** 在商业软件里，油滑的团队可以把一个缺陷改写成「预期行为」；站在 Lean 4 编译器内核面前，哪怕你的散文写得像诺贝尔文学奖得主，只要漏掉一个边界情形，类型检查器当场把门反锁。
+
+这套研究把数学探索、Lean 形式化、学者合作和公开出版连接起来。我们从 Live 观测站出发，看一个问题如何经过这些环节，再成为下一轮研究的起点。
 
 ## 走进全息透明玻璃观测站：`live.trureturing.org`
 
@@ -40,6 +42,8 @@ Lean 4 让我们把这个直觉写成精确的对象和命题。一条新结果�
 
 ### 新结果怎样增加分辨能力
 
+敲得好。尼采在《偶像的黄昏》（1888）里主张「用音叉铁锤叩问每一座偶像」，数学家用结构不变量敲碎注水榜单。`trureturing` 没拿公关套话搪塞，而是直接把「什么才算真正的新信息」锻成一条形式化定理，交给 Lean 4 内核锁死。
+
 设有限状态竞技场（`arena`）上有一份定理目录（`catalog`），每条定理诱导出判断状态对是否一致的等价核。把各条目的分辨能力合在一起，就得到目录的联合核。如果一条新定理的分辨能力完全能从其余条目恢复，移除或加回它都不会改变仍无法区分的状态对，也就不能降低信息逃逸率。
 
 ::: {.theorem #thm-keynote-novelty title="可恢复的定理不能降低信息逃逸" lean="D5/S3/ConceptDynamics/InformationEscape/StructuralNovelty.lowersEscape_false_of_recoverable"}
@@ -50,11 +54,15 @@ Lean 4 让我们把这个直觉写成精确的对象和命题。一条新结果�
 在 Lean 源码 [`lowersEscape_false_of_recoverable`](lean:D5/S3/ConceptDynamics/InformationEscape/StructuralNovelty.lowersEscape_false_of_recoverable) 中，该可恢复性前提首先推出 `index` 的独占捕获计数 `uniqueCaptureCount index = 0`；由此去掉 `index` 前后的逃逸分子完全相等，从而逃逸率不可能严格下降。完整证明由 Lean 4 内核检查并冻结。
 :::
 
-“同一块金子挖不了两次”是这个结果的一个类比。精确的数学内容是，可由其余条目恢复的信息不产生额外的独占捕获。于是我们可以继续追问，一项新结果增加了哪一种分辨能力，以及它怎样改变已有知识之间的关系。
+用一句黑板直觉记住这条定理的锤锋：**同一块金子挖不了两次。** **（类比）** 这是助记隐喻；Lean 4 内核锁死的精确命题是，任何可由其余条目恢复的条目绝不能严格降低信息逃逸率。把旧定理翻来覆去换一千种措辞，真值图的盲区一毫米也不会缩小。
+
+于是我们可以继续追问，一项新结果增加了哪一种分辨能力，以及它怎样改变已有知识之间的关系。
 
 ### 局部相容与整体结构
 
-第二个例子从布尔集出发。`sameLaw` 要求两分量相等，`differentLaw` 要求两分量不等。三个变量之间采用“相等、相等、不等”三条关系，各关系的左右投影都是全集，因此边缘两两相容。前两条关系却通过等号传递性迫使第三对变量相等，和第三条约束冲突。这个小模型完整展示了局部相容与全局存在之间的差别。
+紧随其后的第二条短小冻结定理，一锤砸穿了工程界与科研界另一桩最顽固的幻觉——**「每个局部检查全绿，所以全局必然成立」**。在最朴素的布尔集上，取两条二元局部约束：`sameLaw` 要求两分量相等，`differentLaw` 要求两分量不等。它们的边缘投影两两完美相容，却永远拼不出一个同时满足三条边的全局三元组！
+
+三个变量之间采用“相等、相等、不等”三条关系，各关系的左右投影都是全集，因此边缘两两相容。前两条关系却通过等号传递性迫使第三对变量相等，和第三条约束冲突。这个小模型完整展示了局部相容与全局存在之间的差别。
 
 ::: {.theorem #thm-keynote-gluing title="两两相容的局部律未必拼出全局态" lean="D5/S3/ConceptDynamics/Gluing/LocalLawGluingObstruction.compatible_local_laws_can_lack_global_state"}
 在布尔集 $\mathrm{Bool}$ 上，令 $\mathrm{sameLaw} = \{(x, y) \mid x = y\}$、$\mathrm{differentLaw} = \{(x, y) \mid x \neq y\}$。则两条局部律的边缘投影完全一致（$\pi_2(\mathrm{sameLaw}) = \pi_1(\mathrm{sameLaw}) = \pi_1(\mathrm{differentLaw}) = \pi_2(\mathrm{differentLaw})$），但不存在任何全局态 $(b_1, b_2, b_3) \in \mathrm{Bool}^3$ 同时满足 $(b_1, b_2) \in \mathrm{sameLaw}$、$(b_2, b_3) \in \mathrm{sameLaw}$ 且 $(b_1, b_3) \in \mathrm{differentLaw}$。
@@ -66,7 +74,7 @@ Lean 4 让我们把这个直觉写成精确的对象和命题。一条新结果�
 
 ### 闭的局部数据怎样产生全局构造
 
-第三个结果给出完全构造性的回答。对任意满足群公理的交换加法群，固定一个基底顶点后，闭的二阶上链可以由一个一阶上链生成。证明通过显式锥同伦直接构造这个一阶上链，并在两个方向完成等价证明。其公理依赖为 `axioms: []`，可以在官方 Lean 的 `Init + OmegaMath` 与裸 CIC 的 `strict_omega` 中分别核验。
+既然局部相容未必拼出全局态，那么什么时候上边缘归零确实**保证**存在全局原函数？第三道铁律给出完全构造性的充要回答——更关键的是，它连选择公理、命题外延性或商公理都不碰，凭**严格零条公理（`axioms: []`）**拿下本卷第一枚**蓝色零公理徽章**：
 
 :::: {.theorem #thm-keynote-zero-axiom title="零公理单纯庞加莱引理：闭的二阶上链都是恰当的" lean="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"}
 设 $G = (A, +, 0)$ 为满足其群公理（`laws : G.Laws`）的任意交换加法群，任取基底顶点 `base : V`，设 $F : C^2(V, A)$ 为任意 $2$-上链。则 $F$ 的上边缘处处为零（$\forall x, y, z, w,\ d_2 F(x, y, z, w) = 0$），当且仅当存在 $1$-上链 $e : C^1(V, A)$ 使得 $d_1 e = F$ 处处成立（$\forall x, y, z,\ d_1 e(x, y, z) = F(x, y, z)$）。
@@ -76,7 +84,7 @@ Lean 4 让我们把这个直觉写成精确的对象和命题。一条新结果�
 在 Lean 源码 [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff) 中，「恰当推闭」直接由 $d_2 \circ d_1 = 0$ 得到；核心方向「闭推恰当」则靠显式锥同伦恒等式 $d_1(H_2(\mathrm{base}, F)) + H_3(\mathrm{base}, d_2 F) = F$ 直接构造出原函数 $e = H_2(\mathrm{base}, F)$——只要 $d_2 F = 0$，第二项即刻归零，从而 $d_1 e = F$ 处处成立。整段证明在官方 Lean（`Init + OmegaMath`）与裸 CIC `strict_omega` 上均依赖**严格零条公理（`axioms: []`）**。
 :::
 
-从 [@thm-keynote-novelty] 的新增分辨能力，到 [@thm-keynote-gluing] 的组合障碍，再到 [@thm-keynote-zero-axiom] 的显式构造，每项结果都有自己的对象、条件和证明。它们也为后续工作提供了可调用的基础。
+把 [@thm-keynote-novelty]、[@thm-keynote-gluing] 与零公理蓝标的 [@thm-keynote-zero-axiom] 并排钉在墙上，就立住了整套系统的认知罗盘：复述已知等于零发现，局部单测全绿绝不保证全局一致，而真正站得住脚的全局构造可以一路压到零公理的裸内核。这些精确对象、条件与证明，为多智能体系统和纯粹数学的下一轮探索提供了可复用的基础。
 
 这套形式化语言给科研积累提供了可复用的基础。接下来，把目光从抽象结构转回公开文献，看看它参与推进了哪些具体问题。
 
@@ -148,12 +156,14 @@ Mathesis 的 **12 月 2 日 04:53 UTC** 目录快照收录 **266 篇公开论文
 
 RH 相关研究就是一条仍在向前延伸的线索。**2026 年 11 月 20 日**，Levent Alpöge 发布使用 Lean **4.33.1** 写成的五条形式化定理证明，涵盖经典黎曼猜想与 Dirichlet GRH。工程包含 **175,187 个模块、约 1,737 万行代码**，使用标准公理 `propext`、`Classical.choice` 和 `Quot.sound`，镜像保存在 `Deicyde/riemann-hypothesis` 与 `leanprover-community/riemann-hypothesis`。**11 月 21 日**的 Lean 与 Mathlib 社区联合声明认证经典黎曼猜想，独立五定理核查也覆盖 Dirichlet GRH。
 
-The Omega Institute 的 `riemann-hypothesis` 仓库把复核工程组织成 **8,490 个分片**，提供 `./verify` 入口和 **8,558 件发布产物**。读者可以按分片重放对应的核验过程，查看源码、产物与检查记录。配套双语书 *Symmetry on the Critical Line*（《临界线上的对称性》）解释证明的结构与直觉，把复核工程与人类理解连接起来。
+**`the-omega-institute/riemann-hypothesis`**（`c2dabc97`）构建了覆盖全证明的 **8,490 分片可复现 CI 与 `./verify` 校验重放体系**，包含 **8,558 件 `.tar.zst` 发布产物**。读者可以按分片重放对应的核验过程，查看源码、产物与检查记录。配套的 **`the-omega-institute/riemann-hypothesis-book`**（`ebd24a4d`，*Symmetry on the Critical Line*，《临界线上的对称性》）是面向读者的双语导读伴书，把复核工程与人类理解连接起来。
 
 trureturing 自身的 `ActualXiIntegerCriterion.lean` 建立了另一座数学桥梁。经典 RH 等价于，由真实 xi 函数的平移奇对数导数 `xiOdd` 的系数构造的**所有有限阶整系数 Hankel 二次型都非负**。如果 RH 不成立，就会存在某个有限阶和整数系数向量，使相应二次型为负。这一联系把复平面上的零点问题连接到一族代数非负性问题，给相关结构提供新的研究入口。完整等价陈述、证明和来源见第三卷第六章。
 
-::: {.problem #prob-keynote-rh title="继续探索 L-函数与零点分布"}
+越过古典 RH 与狄利克雷 GRH 之后，数论前沿依然耸立着真正的悬崖。把这些方向写成精确的开放问题，正是下一轮探索的起点。
+
+::: {.problem #prob-keynote-rh title="从古典黎曼猜想到更深红区：Dedekind ERH、Grand RH 与零点精细分布"}
 后续研究方向包括一般数域的戴德金 $\zeta_K(s)$ 函数所对应的 **Dedekind ERH**、一般自守 $L$-函数所对应的 **Grand RH**、非平凡零点的**单重性**与**蒙哥马利对关联猜想**。这些方向在本书中作为开放问题保留，各有自己的精确陈述和研究任务。
 :::
 
-我们希望更多研究者从这些材料中找到自己的下一步。它可以是一次独立核查、一个新的联系，也可以成为下一项共同研究。第六章将把这一过程带入发布会的完整讲稿。
+这就是独立科研品牌 The Omega Institute 立下的北极星标尺：既敢把 11 月 27 日快照中的 `223,231` 条冻结定理交到任何人的 Lean 编译器下五步点检，也敢把不属于自己的功劳归还原作者，把同日记录中仍为 `0` 的 Mathesis 流程审稿录用和依然鲜红的数论前沿印在最显眼的位置。现在场灯全部亮起——第六章呈上 **2026 年 12 月 17 日 16:00–17:15 SGT 整场七十五分钟虚拟发布会的逐字主讲稿**。

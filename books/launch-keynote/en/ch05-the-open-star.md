@@ -4,7 +4,9 @@ The worst way to test a racing chassis is to roll it across showroom carpet at f
 
 For ChronoAI's complete-vehicle infrastructure, that unforgiving proving ground is **pure mathematics**. (Analogy.)
 
-**trureturing**, the research system of the independent research brand **The Omega Institute**, connects mathematical exploration, Lean formalization, scholarly collaboration and open publication. Starting at the Live Observatory, we follow a question through these stages and into the next round of research.
+Under the independent research brand **The Omega Institute**, the research engine **`trureturing`** works twenty-four hours a day along the open frontier of mathematics and theoretical physics. Why choose pure mathematics as the North Star? The answer cracks like chalk on slate: **nature and logic cannot be flattered.** In ordinary software, a slick team rewrites the spec to call a bug "intended behavior." Standing in front of the Lean 4 compiler kernel, you can write prose worthy of a Nobel laureate—drop one boundary case and the typechecker bolts the door on the spot.
+
+This research connects mathematical exploration, Lean formalization, scholarly collaboration and open publication. Starting at the Live Observatory, we follow a question through these stages and into the next round of research.
 
 ## Inside the Glass Observatory: `live.trureturing.org`
 
@@ -40,6 +42,8 @@ Lean 4 lets us express this intuition as precise objects and statements. If an e
 
 ### How a result adds distinguishing power
 
+Fair shot. Borrowing Nietzsche's image of tapping idols with a tuning-fork hammer (*Twilight of the Idols*, 1888), mathematicians tap inflated scoreboards with structural invariants. Instead of replying with PR assurances, `trureturing` formalized what genuine novelty means—and bolted it inside the Lean 4 kernel.
+
 Consider a theorem catalogue on a finite arena of states. Each theorem induces an equivalence kernel identifying states on which it agrees. Together the entries define the joint kernel. If an entry’s distinguishing ability is entirely recoverable from the others, removing or restoring it leaves the indistinguishable state pairs unchanged and cannot lower information escape.
 
 ::: {.theorem #thm-keynote-novelty title="A Recoverable Theorem Cannot Lower Information Escape" lean="D5/S3/ConceptDynamics/InformationEscape/StructuralNovelty.lowersEscape_false_of_recoverable"}
@@ -50,11 +54,15 @@ Let `catalog` be a theorem catalog on `arena` and `index` one of its entries. If
 In Lean ([`lowersEscape_false_of_recoverable`](lean:D5/S3/ConceptDynamics/InformationEscape/StructuralNovelty.lowersEscape_false_of_recoverable)), kernel recoverability first forces the entry's unique capture count `uniqueCaptureCount index = 0`. Consequently, removing `index` leaves the escape numerator unchanged, making a strict drop in escape rate impossible. The complete proof is checked and frozen by the Lean 4 kernel.
 :::
 
-“You cannot mine the same gold twice” offers an analogy. The precise result says that information recoverable from the other entries supplies no additional unique capture. We can therefore ask which distinguishing ability a result adds and how it changes relationships within the existing body of knowledge.
+Chalk one phrase on the board to remember the bite of that theorem: **you cannot mine the same gold twice.** **(Analogy)** Editorial intuition only; the exact Lean 4 statement is that any entry recoverable from the remaining catalog cannot strictly lower information escape. Rephrasing an existing result a thousand ways shrinks the blind spot by zero millimeters.
+
+We can therefore ask which distinguishing ability a result adds and how it changes relationships within the existing body of knowledge.
 
 ### Local compatibility and global structure
 
-The second example starts with Boolean variables. `sameLaw` requires a pair to be equal. `differentLaw` requires inequality. Three variables carry equality, equality and inequality on their three edges. Each relation projects onto the whole Boolean set, giving pairwise compatible margins. Equality along the first two edges nevertheless contradicts the third constraint. This small model fully exposes the difference between local compatibility and global existence.
+The second short frozen theorem hammers through a stubborn illusion in engineering and research: **“Every local check is green, so the whole must hold.”** On the Boolean set, `sameLaw` requires a pair to be equal, while `differentLaw` requires inequality. Their marginal projections agree, yet the three edge constraints cannot assemble into a global triple.
+
+Three variables carry equality, equality and inequality on their three edges. Each relation projects onto the whole Boolean set, giving pairwise compatible margins. Equality along the first two edges nevertheless contradicts the third constraint. This small model fully exposes the difference between local compatibility and global existence.
 
 ::: {.theorem #thm-keynote-gluing title="Pairwise Compatible Local Laws Can Lack Any Global State" lean="D5/S3/ConceptDynamics/Gluing/LocalLawGluingObstruction.compatible_local_laws_can_lack_global_state"}
 On $\mathrm{Bool}$, let $\mathrm{sameLaw} = \{(x, y) \mid x = y\}$ and $\mathrm{differentLaw} = \{(x, y) \mid x \neq y\}$. Their coordinate projections match pairwise ($\pi_2(\mathrm{sameLaw}) = \pi_1(\mathrm{sameLaw}) = \pi_1(\mathrm{differentLaw}) = \pi_2(\mathrm{differentLaw})$), yet there exists no global state $(b_1, b_2, b_3) \in \mathrm{Bool}^3$ simultaneously satisfying $(b_1, b_2) \in \mathrm{sameLaw}$, $(b_2, b_3) \in \mathrm{sameLaw}$, and $(b_1, b_3) \in \mathrm{differentLaw}$.
@@ -66,7 +74,7 @@ The first two local constraints force $b_1 = b_2$ and $b_2 = b_3$, hence $b_1 = 
 
 ### Constructing a global object from closed local data
 
-The third result gives a fully constructive answer. For every commutative additive group satisfying its group laws, fixing a base vertex lets a closed two-cochain arise from a one-cochain. An explicit cone homotopy constructs that one-cochain, establishing both directions in Lean. Its recorded axiom dependencies are `axioms: []`, with checks in official Lean using `Init + OmegaMath` and in bare-CIC `strict_omega`.
+If pairwise local compatibility can fail to glue, when does a vanishing coboundary genuinely **guarantee** a global primitive? The third iron law gives the exact constructive biconditional—and does so without touching Choice, propositional extensionality, or quotient axioms, earning this volume's **blue zero-axiom badge** (`axioms: []`):
 
 :::: {.theorem #thm-keynote-zero-axiom title="Zero-Axiom Simplicial Poincaré Lemma: Closed 2-Cochains Are Exact" lean="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"}
 For any additive commutative group $G = (A, +, 0)$ satisfying its group laws (`laws : G.Laws`), any chosen base vertex `base : V`, and any $2$-cochain $F : C^2(V, A)$, the coboundary vanishes everywhere ($\forall x, y, z, w,\ d_2 F(x, y, z, w) = 0$) if and only if there exists a $1$-cochain $e : C^1(V, A)$ such that $d_1 e = F$ everywhere ($\forall x, y, z,\ d_1 e(x, y, z) = F(x, y, z)$).
@@ -76,7 +84,7 @@ For any additive commutative group $G = (A, +, 0)$ satisfying its group laws (`l
 In Lean ([`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)), the exact-implies-closed direction follows directly from $d_2 \circ d_1 = 0$. The substantive closed-implies-exact direction relies on no classical existence axiom at all: the constructive cone homotopy identity $d_1(H_2(\mathrm{base}, F)) + H_3(\mathrm{base}, d_2 F) = F$ directly yields the explicit primitive $e = H_2(\mathrm{base}, F)$ whenever $d_2 F = 0$. The complete proof has an empty axiom list (`axioms: []`) in both official Lean (`Init + OmegaMath`) and bare-CIC `strict_omega`.
 :::
 
-From the additional distinguishing power in [@thm-keynote-novelty], through the compatibility obstruction in [@thm-keynote-gluing], to the explicit construction in [@thm-keynote-zero-axiom], each result has its own objects, hypotheses and proof. Together they offer foundations that later work can call on.
+Pin [@thm-keynote-novelty], [@thm-keynote-gluing] and the zero-axiom blue badge of [@thm-keynote-zero-axiom] side by side, and the system gains a cognitive compass: restating known information adds no discovery; green local checks do not guarantee global consistency; and a sound global construction can reach all the way down to a bare, zero-axiom kernel. Their precise objects, conditions and proofs provide reusable foundations for the next round of multi-agent engineering and pure mathematics.
 
 This formal language supplies reusable foundations. We now turn from abstract structure to the concrete questions it has helped us pursue in the literature.
 
@@ -148,12 +156,14 @@ This is **human-in-the-loop** research. Researchers decide what is worth pursuin
 
 On **November 20, 2026**, Levent Alpöge published five formal theorems in Lean **4.33.1**, covering classical RH and Dirichlet GRH. The project contains **175,187 modules and about 17.37 million lines**, using the standard axioms `propext`, `Classical.choice` and `Quot.sound`, with mirrors at `Deicyde/riemann-hypothesis` and `leanprover-community/riemann-hypothesis`. The **November 21** Lean and Mathlib community joint statement certified classical RH, and independent five-theorem checks also covered Dirichlet GRH.
 
-The Omega Institute’s `riemann-hypothesis` repository organizes reproducible verification into **8,490 shards**, providing `./verify` and **8,558 release artifacts**. Readers can replay the corresponding checks and inspect sources, artifacts and records. The bilingual companion book, *Symmetry on the Critical Line*, explains the structure and intuition, connecting replay engineering with human understanding.
+**`the-omega-institute/riemann-hypothesis`** (`c2dabc97`) built the **8,490-shard reproducible CI and `./verify` replay infrastructure**, including **8,558 `.tar.zst` release artifacts**. Readers can replay the corresponding checks and inspect sources, artifacts and records. **`the-omega-institute/riemann-hypothesis-book`** (`ebd24a4d`, *Symmetry on the Critical Line*) is the bilingual companion guide connecting replay engineering with human understanding.
 
 trureturing’s own `ActualXiIntegerCriterion.lean` establishes another mathematical bridge. Classical RH is equivalent to **nonnegativity of all finite-order integer Hankel quadratic forms** constructed from coefficients of the shifted odd logarithmic derivative `xiOdd` of the actual xi function. If RH fails, some finite order and integer vector yield a negative form. This connects a question about complex zeros to a family of algebraic positivity questions. Chapter 6 of Volume III gives the exact equivalence, proof and sources.
 
-::: {.problem #prob-keynote-rh title="Further questions about L-functions and zeros"}
+Beyond classical RH and Dirichlet GRH, number theory still presents real cliffs to climb. Stating these directions as precise open problems gives the next round of exploration its starting point.
+
+::: {.problem #prob-keynote-rh title="Beyond Classical RH: Extended RH, Grand RH, Zero Simplicity, and Pair Correlation"}
 Further research directions include **Dedekind ERH** for the Dedekind $\zeta_K(s)$ functions of general number fields, **Grand RH** for general automorphic $L$-functions, **simplicity** of nontrivial zeros, and **Montgomery’s pair correlation conjecture**. This book retains them as open questions, each with its own precise statement and research tasks.
 :::
 
-We hope more researchers find their next step in these materials. It may be an independent check, a new connection or the start of another joint project. Chapter 6 brings this process into the complete launch script.
+That is the North Star set by The Omega Institute: bold enough to hand the November 27 snapshot’s `223,231` frozen theorems to any skeptic's Lean compiler in five steps, honest enough to return external breakthroughs cleanly to their true author, and blunt enough to print that snapshot’s `0` Mathesis-process peer-review acceptances alongside the open cliffs of number theory. Now the house lights rise—Chapter 6 delivers the complete, word-for-word **75-minute virtual launch keynote script** for December 17, 2026, 16:00–17:15 SGT.
