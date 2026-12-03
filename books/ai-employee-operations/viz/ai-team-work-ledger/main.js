@@ -6,7 +6,7 @@
      gate       Donna's press gate and Finance's refund gate: an in-bank question is answered with its source, an
                 off-script question and an unverified refund escalate to the human queue; unauthorized commitments 0
      countdown  the runbook from the Nov 27 full-flow rehearsal (done) through the Dec 16 formal Discord dress rehearsal
-                to the Dec 17 16:00 SGT broadcast and Dec 18 replay clips, with the roles on duty at each milestone
+                to the Dec 17 10:00 SGT broadcast and Dec 18 replay clips, with the roles on duty at each milestone
      merchant   the board filtered, step by step, down to the two-role merchant starter pack
    The per-role counts are those of the 2026-11-27 audit; every sum and share on the page is computed from them and
    checked against the audit's declared totals.
@@ -66,8 +66,8 @@
     { t: 50, at: Date.UTC(2026, 11, 14, 16), day: '12-15', rel: 'T-2', label: ['产物冻结', 'Artifact freeze'], active: ['donna', 'finance', 'autox', 'community', 'admin', 'sentiment', 'kb'] },
     { t: 60, at: Date.UTC(2026, 11, 15, 16), day: '12-16', rel: 'T-1', label: ['Discord 正式彩排', 'Formal Discord dress rehearsal'], active: ['donna', 'finance', 'autox', 'community', 'admin', 'sentiment', 'kb'],
       note: ['12-16 在 Discord 走一遍正式彩排：12-15 先冻结全部产物，30 题记者问答库在此之前装进 Donna 的生产表。', 'Dec 16: the formal dress rehearsal on Discord. Every artifact is frozen on Dec 15, and the 30-question press bank is loaded into Donna\'s production sheet before the rehearsal.'] },
-    { t: 70, at: Date.UTC(2026, 11, 17, 8), day: '12-17 16:00 SGT', rel: 'T-0', label: ['线上直播', 'Live broadcast'], active: ['donna', 'finance', 'autox', 'community', 'admin', 'sentiment', 'kb'] },
-    { t: 100, at: Date.UTC(2026, 11, 18, 8), day: '12-18', rel: 'T+1', label: ['回放切片与试点跟进', 'Replay clips & pilot follow-up'], active: ['finance', 'autox', 'community', 'sentiment', 'kb', 'retro'] }
+    { t: 70, at: Date.UTC(2026, 11, 17, 2), day: '12-17 10:00 SGT', rel: 'T-0', label: ['线上直播', 'Live broadcast'], active: ['donna', 'finance', 'autox', 'community', 'admin', 'sentiment', 'kb'] },
+    { t: 100, at: Date.UTC(2026, 11, 18, 2), day: '12-18', rel: 'T+1', label: ['回放切片与试点跟进', 'Replay clips & pilot follow-up'], active: ['finance', 'autox', 'community', 'sentiment', 'kb', 'retro'] }
   ];
   const SGT = 8 * 3600e3;
   function dateAt(t) {
@@ -80,7 +80,7 @@
 
   /* ---------- the gate scene: three requests and their times ---------- */
   const REQ = {
-    inbank: { who: 'donna', go: 0, check: 12, out: 15, end: 22, kind: 'answer', q: ['发布会几点开始？', 'When does the launch start?'], a: ['12-17 16:00 SGT · 出处：核验问答库', 'Dec 17, 16:00 SGT · source: verified Q&A bank'] },
+    inbank: { who: 'donna', go: 0, check: 12, out: 15, end: 22, kind: 'answer', q: ['发布会几点开始？', 'When does the launch start?'], a: ['12-17 10:00 SGT · 出处：核验问答库', 'Dec 17, 10:00 SGT · source: verified Q&A bank'] },
     press: { who: 'donna', go: 22, check: 28, out: 30, end: 34, kind: 'escalate', q: ['能透露融资细节吗？', 'Can you share financing details?'], a: ['库外 · 升级到 contact@chrono-ai.fun', 'off-bank · escalated to contact@chrono-ai.fun'] },
     refund: { who: 'finance', go: 40, check: 48, out: 51, end: 58, kind: 'escalate', q: ['退款：找不到对应收据', 'Refund: no matching receipt'], a: ['未核验 · 进入人工审批', 'unverified · sent to human approval'] }
   };
@@ -516,13 +516,13 @@
   const NOTES = {
     'six-roles': ['截至 2026-11-27（nyxid-nyxbot-trials@df5ef47）的账本：上方六行是六个小企业核心岗，合计 82 / 99 = 82.8%；分隔线下是三个独立值守岗：舆情 6 / 7、知识库 3 / 3、11-27 新增的复盘分析员 11 / 11，九岗合计 102 / 120 = 85.0%。墨黑格已打通，紫色格刻意留在人工闸门后或仍在路线图上。HR 在严格证据审计里从 15 / 20 下调到 14 / 20：账本不刷绿。', 'The ledger as of 2026-11-27 (nyxid-nyxbot-trials@df5ef47): the top six rows are the six core small-business roles, 82 / 99 = 82.8% together; below the divider sit three standalone roles: Sentiment 6 / 7, KB 3 / 3 and the Retrospective Analyst added on Nov 27, 11 / 11, for 102 / 120 = 85.0% across all nine. Charcoal cells are ready; violet cells are deliberately kept behind a human gate or still on the roadmap. A strict evidence audit moved HR down from 15 / 20 to 14 / 20: the ledger is not painted green.'],
     'donna-gate': ['两位来宾向 Donna 提问：库内的“几点开始”带着出处直接回答；库外的融资追问不临场编造，记录后升级到 contact@chrono-ai.fun 的人工队列。越权承诺 0。', 'Two guests ask Donna: "when does it start" is in the bank and is answered with its source; the off-bank question about financing is not improvised but recorded and escalated to the human queue at contact@chrono-ai.fun. Zero unauthorized commitments.'],
-    countdown: ['从 11-27 的全流程彩排（12 段中 11 段一次通过，已完成）出发，经 12-04 10:00 SGT 第一波订座开放、12-08 第二波媒体包、12-11 压测与直播演练、12-15 产物冻结、12-16 Discord 正式彩排，到 12-17 16:00 SGT 线上直播与 12-18 回放切片；每个里程碑点亮当天在岗的岗位。直播时九岗中七岗在岗：HR 照常处理后台流程，复盘分析员等到周一复盘。', 'From the Nov 27 full-flow rehearsal (11 of 12 stages passed on the first try; done), through the Dec 4 10:00 SGT wave 1 booking open, the Dec 8 wave 2 press kit, the Dec 11 load and stream drill, the Dec 15 artifact freeze and the Dec 16 formal Discord dress rehearsal, to the Dec 17 16:00 SGT live broadcast and the Dec 18 replay clips; each milestone lights up the roles on duty. During the broadcast seven of the nine roles are on duty: HR keeps to its background workflows and the Retrospective Analyst waits for its Monday review.'],
+    countdown: ['从 11-27 的全流程彩排（12 段中 11 段一次通过，已完成）出发，经 12-04 10:00 SGT 第一波订座开放、12-08 第二波媒体包、12-11 压测与直播演练、12-15 产物冻结、12-16 Discord 正式彩排，到 12-17 10:00 SGT 线上直播与 12-18 回放切片；每个里程碑点亮当天在岗的岗位。直播时九岗中七岗在岗：HR 照常处理后台流程，复盘分析员等到周一复盘。', 'From the Nov 27 full-flow rehearsal (11 of 12 stages passed on the first try; done), through the Dec 4 10:00 SGT wave 1 booking open, the Dec 8 wave 2 press kit, the Dec 11 load and stream drill, the Dec 15 artifact freeze and the Dec 16 formal Discord dress rehearsal, to the Dec 17 10:00 SGT live broadcast and the Dec 18 replay clips; each milestone lights up the roles on duty. During the broadcast seven of the nine roles are on duty: HR keeps to its background workflows and the Retrospective Analyst waits for its Monday review.'],
     merchant: ['把九岗一步步筛掉：先是三个独立值守岗，再依次是行政、HR、社群与 Auto-X，只留前台礼宾与财务台账两岗：(14 + 24) / (15 + 28) = 38 / 43 = 88.4%。这是外部门店上手的起步视图；截至 2026-11-27 外部付费商户仍为 0，首批试点 12-17 开放申请。', 'Filter the nine roles step by step: first the three standalone roles, then Admin, HR, Community and Auto-X one after another, down to the front-desk concierge and the finance ledger: (14 + 24) / (15 + 28) = 38 / 43 = 88.4%. It is the starting view for an outside store; as of 2026-11-27 external paying merchants are still 0, and the first pilot cohort opens Dec 17.']
   };
   const FIGURE_NOTES = {
     'six-roles': ['六核心岗 82 / 99 = 82.8%，九岗 102 / 120 = 85.0%；HR 经证据审计下调为 14 / 20。', 'Six core roles 82 / 99 = 82.8%, nine roles 102 / 120 = 85.0%; HR audited down to 14 / 20.'],
     'donna-gate': ['库内问题带出处回答，库外追问升级到人工。', 'In-bank questions are answered with sources; off-bank ones escalate to humans.'],
-    countdown: ['12-17 16:00 SGT 直播时，九岗中七岗在岗。', 'At the Dec 17 16:00 SGT broadcast, seven of the nine roles are on duty.'],
+    countdown: ['12-17 10:00 SGT 直播时，九岗中七岗在岗。', 'At the Dec 17 10:00 SGT broadcast, seven of the nine roles are on duty.'],
     merchant: ['筛到两岗起步包：38 / 43 = 88.4%。', 'Filtered to the two-role starter pack: 38 / 43 = 88.4%.']
   };
   let booting = true;

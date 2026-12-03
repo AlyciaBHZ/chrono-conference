@@ -6,12 +6,12 @@ SIZE = (520, 458)
 ALT = {
     "zh": "2026 年发布日程以 12 月 17 日为 T-0。11 月 27 日全流程排练 12 阶段通过 11 阶段；"
           "12 月 4 日开放预约与前厅（提前 13 天），11 日并发压测与锁座演练（提前 6 天），"
-          "15 日冻结，16 日正式 Discord 带妆彩排，17 日新加坡时间 16:00–17:15 直播，"
+          "15 日冻结，16 日正式 Discord 带妆彩排，17 日新加坡时间 10:00–11:00 YouTube 首映，"
           "18 日切片、工单与商户跟进（延后 1 天）。",
     "en": "The 2026 launch calendar uses December 17 as T-0. The November 27 full-flow rehearsal passed 11 of 12 stages. "
           "December 4 opens booking and the lobby (13 days before), December 11 is the load test and seat-lock drill "
           "(6 days before), December 15 freezes artifacts, December 16 is the formal Discord dress rehearsal, "
-          "December 17 carries the 16:00–17:15 SGT broadcast, and December 18 handles clips, tickets and pilot follow-up.",
+          "December 17 carries the 10:00–11:00 SGT broadcast, and December 18 handles clips, tickets and pilot follow-up.",
 }
 
 # Audited rehearsal and launch milestones, 2026-11-27 through 2026-12-18.

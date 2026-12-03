@@ -1,7 +1,7 @@
 SIZE = (390, 542)
 ALT = {
-    "zh": "Street Corner 来宾动线分五步。打开前厅链接，用 NyxID 登录，接受接待员 Donna 的问候并从 30 条问答中获得帮助。然后可在北、南、东、西四个席位区的八层座位中原子锁定 1,108 席之一，或由 Blossom 在 2×9 花篮垫（basket-01..18）办理花篮。官方入口是 @chronoai_frontdesk_bot 与 @flowerassis_bot，最后进入新加坡时间 16:00 的发布会直播。",
-    "en": "The five-stage Street Corner guest journey starts with a lobby link and NyxID sign-in, followed by concierge Donna and her 30-question bank. Guests can then atomically reserve one of 1,108 seats across four stands and eight tiered rows, or arrange a Blossom basket on the 2×9 basket-01..18 mat grid. Official entry points are @chronoai_frontdesk_bot and @flowerassis_bot before the 16:00 SGT stream.",
+    "zh": "Street Corner 来宾动线分五步。打开前厅链接，用 NyxID 登录，接受接待员 Donna 的问候并从 30 条问答中获得帮助。然后可在北、南、东、西四个席位区的八层座位中原子锁定 1,108 席之一，或由 Blossom 在 2×9 花篮垫（basket-01..18）办理花篮。官方入口是 @chronoai_frontdesk_bot 与 @flowerassis_bot，最后进入新加坡时间 10:00 的发布会直播。",
+    "en": "The five-stage Street Corner guest journey starts with a lobby link and NyxID sign-in, followed by concierge Donna and her 30-question bank. Guests can then atomically reserve one of 1,108 seats across four stands and eight tiered rows, or arrange a Blossom basket on the 2×9 basket-01..18 mat grid. Official entry points are @chronoai_frontdesk_bot and @flowerassis_bot before the 10:00 SGT stream.",
 }
 
 STAND_SEATS = (("N", 248), ("S", 248), ("E", 306), ("W", 306))
@@ -27,7 +27,7 @@ def draw(fig):
                 "8 rows · 144×3 · 140 · 136×2 · 132×2"),
           fig.t("花店 · 2×9 花篮垫 · basket-01..18", "Flower Town · 2×9 mats · basket-01..18"),
           "@chronoai_frontdesk_bot", "@flowerassis_bot")),
-        (fig.t("进入发布会直播", "Join the live keynote"), (fig.t("16:00 新加坡时间", "16:00 SGT"),)),
+        (fig.t("进入发布会直播", "Join the live keynote"), (fig.t("10:00 新加坡时间", "10:00 SGT"),)),
     )
     top, gap, note_pitch = 49, 20, 25
     for index, (label, notes) in enumerate(steps, start=1):

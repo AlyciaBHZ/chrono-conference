@@ -16,7 +16,8 @@ layout: cover
 preloadImages: false
 ---
 
-<p class="kicker">Dec 17, 2026 · 16:00 SGT · Zero Cameras · Virtual Launch on Our Stack</p>
+<p class="kicker">Dec 17, 2026 · 10:00 SGT · Zero Cameras · Virtual Launch on Our Stack</p>
+<p class="sm muted">Earlier deck; current 60-minute YouTube Premiere: 09:58 countdown, 10:00–11:00 SGT.</p>
 <h1 class="display">Build for What<br>Comes <em>Next</em></h1>
 <p class="lead">Zero cameras. No outside agency. One engine-agnostic vehicle, and a one-way ratchet of logic.</p>
 
@@ -40,7 +41,7 @@ section: "Right Now"
     <img src="./img/street-corner.png" alt="The street-corner virtual lobby" style="display:block;height:460px;width:auto;max-width:100%;object-fit:contain;margin:0 auto;border-radius:6px;border:1px solid var(--tr-panel-edge)">
   </div>
 </div>
-<Source>Street-corner virtual lobby and bookings · open Dec 4 at 10:00 SGT · live broadcast Dec 17 at 16:00 SGT</Source>
+<Source>Street-corner virtual lobby and bookings · open Dec 4 at 10:00 SGT · live broadcast Dec 17 at 10:00 SGT</Source>
 
 ---
 # 03 Thesis

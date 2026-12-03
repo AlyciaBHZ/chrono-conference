@@ -1,5 +1,7 @@
 # Chapter 4: Live Press Q&A Bank—30 Approved Answers for Donna
 
+> **Schedule update (2026-12-03):** December 17, 09:58 SGT premiere countdown, 10:00–11:00 SGT 60-minute prerecorded English YouTube Premiere. Earlier plans below are historical, not current broadcast or booking instructions; see the [operations record](https://github.com/ChronoAIProject/nyxid-nyxbot-trials/issues/164).
+
 Putting an AI concierge in front of skeptical journalists and systems engineers carries one lethal trap—not sounding stiff, but **improvising past verified evidence.** One guessed figure, one unconfirmed ship date, or one sloppy brand conflation can drain away months of earned credibility in ten minutes.
 
 Concierge **Donna** therefore runs every incoming query through one unforgiving two-branch gate:

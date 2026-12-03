@@ -52,7 +52,7 @@ To prevent impersonation or garbled relays, all press inquiries, merchant pilot 
 | Company Website | [`https://chrono-ai.fun/`](https://chrono-ai.fun/) |
 | Sole Public Contact Email | [`contact@chrono-ai.fun`](mailto:contact@chrono-ai.fun) |
 | Virtual Launch Lobby | [Read-only viewer `/u/street-corner?view=extended`](https://chrono-metaverse-chronoai.apps.nyxid.ai/u/street-corner?view=extended) · [Interactive workspace `/workspace?space=street-corner&view=extended`](https://chrono-metaverse-chronoai.apps.nyxid.ai/workspace?space=street-corner&view=extended) (open-signup [`NyxID`](https://nyxid.ai/) login; Telegram seats `@chronoai_frontdesk_bot` · flowers `@flowerassis_bot`) |
-| Live Broadcast (Dec 17, 16:00–17:15 SGT) | YouTube `@ChronoAIOfficial` · LinkedIn Live (no login required) |
+| YouTube Premiere (Dec 17, 10:00–11:00 SGT; countdown 09:58) | YouTube `@ChronoAIOfficial` |
 | Executable Governance Org | [`https://github.com/chrono-harness/`](https://github.com/chrono-harness/) (`25` public repos) |
 | Live Research Observatory (The Omega Institute) | [`https://live.trureturing.org/`](https://live.trureturing.org/) |
 | Conference Four-Volume Books & Source | [`ChronoAIProject/chrono-conference`](https://github.com/ChronoAIProject/chrono-conference) · [`GitHub Pages`](https://chronoaiproject.github.io/chrono-conference/) |

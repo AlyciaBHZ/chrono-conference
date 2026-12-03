@@ -145,7 +145,7 @@ section: "十五天剧本"
         <li><b class="mono hl-cyan">12-04</b>　开放预约，前厅开门</li>
         <li><b class="mono hl-cyan">12-11</b>　1,250 并发冲击选座锁 · 20 条红线诱导</li>
         <li><b class="mono hl-cyan">12-16</b>　12-15 封板后，Discord 正式彩排</li>
-        <li><b class="mono hl-cyan">12-17</b>　16:00–17:15 SGT 双流直播</li>
+        <li><b class="mono hl-cyan">12-17</b>　10:00–11:00 SGT YouTube 首映</li>
       </ul>
       <p class="lead mt">11/12 个环节首轮通过；Lark 问答在网关卡了 65–70 分钟（NyxID#2534），改走定时任务，3 分钟绕过。</p>
     </div>

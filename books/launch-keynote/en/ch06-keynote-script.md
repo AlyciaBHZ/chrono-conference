@@ -1,5 +1,7 @@
 # Chapter 6: The 75-Minute Virtual Keynote Script (December 17)
 
+> **Schedule update (2026-12-03):** December 17, 09:58 SGT premiere countdown, 10:00–11:00 SGT 60-minute prerecorded English YouTube Premiere. Earlier plans below are historical, not current broadcast or booking instructions; see the [operations record](https://github.com/ChronoAIProject/nyxid-nyxbot-trials/issues/164).
+
 This is the uncut, unvarnished live broadcast script. On **December 17, 2026, from 16:00 to 17:15 SGT**, YouTube (`@ChronoAIOfficial`) and LinkedIn Live stream this English keynote globally while our virtual lobby `street-corner` hosts live guests in real time.
 
 The seventy-five minutes break into six sharp movements—zero throat-clearing warm-ups, zero narcotic "and now feature number seven" checklists; every movement puts one auditable claim under the hammer:

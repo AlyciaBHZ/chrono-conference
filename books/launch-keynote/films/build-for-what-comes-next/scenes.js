@@ -130,7 +130,7 @@ SCENES.northstar = S => {
 };
 SCENES.invitation = S => {
   typeLine('Take a seat.', 140, 236, 84, paper.ink);
-  typeLine('December 17, 2026   /   16:00 SGT', 145, 327, 40, paper.dim);
+  typeLine('December 17, 2026   /   10:00 SGT', 145, 327, 40, paper.dim);
   const cards = [['1,108', 'seats', '4 stands × 8 rows'], ['18', 'basket mats', 'along the map wall'], ['9', 'AI employee roles', '102 / 120 workflows']];
   cards.forEach(([value, noun, detail], i) => {
     const x = 145 + i * 546;
@@ -151,7 +151,7 @@ FILM.poster = () => {
   typeLine('Build for What', 88, 380, 76, paper.ink);
   typeLine('Comes Next', 88, 476, 76, paper.ink);
   typeLine('面向未来的造物', 88, 660, 46, paper.ink, { fam: F.zh });
-  typeLine('December 17, 2026  /  16:00 SGT', 88, 735, 27, paper.dim);
+  typeLine('December 17, 2026  /  10:00 SGT', 88, 735, 27, paper.dim);
   line(88, 902, 872, 902, paper.edge, 1, 2);
   typeLine('VIRTUAL LAUNCH  /  2026', 88, 960, 24, paper.dim, { fam: F.mono });
   kEngine(1440, 404, 155, 1.2, space.accent, 1);
