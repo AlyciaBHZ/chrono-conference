@@ -1,14 +1,14 @@
 {
   "title": "The Age of Shared Glory",
   "title_zh": "与智能体共创荣耀",
-  "summary": "This ten-module keynote fills the venue’s four giant screens in native 16:9. Follow the team from its Singapore office through NyxID, heca and Ornn to The Omega Institute’s orbital observatory, four original honors and a living mathematical library.",
-  "summary_zh": "十个模块以原生 16:9 满幅呈现，适配会场的四块巨幕。从新加坡办公室出发，跟随团队体验 NyxID、heca 与 Ornn，再飞入 The Omega Institute 的轨道观测站，走近四座原创突破奖章，翻开可以亲手实验的数学专著。",
+  "summary": "A 10-module widescreen keynote follows a team from its Singapore office into orbit. Explore NyxID, heca and Ornn, visit The Omega Institute’s observatory, meet the four original honors and open a living mathematical monograph.",
+  "summary_zh": "全片分十个模块，从新加坡办公室出发，跟随团队体验 NyxID、heca 与 Ornn，再飞入 The Omega Institute 的轨道观测站，走近四座原创突破奖章，翻开可以亲手实验的数学专著。",
   "subject": "https://github.com/the-omega-institute/trureturing",
   "publication_basis": "pinned",
-  "released": "2026-11-30",
+  "released": "2026-12-03",
   "duration": "16:18",
   "resolution": "1920x1080@30",
-  "style": "Native 16:9 full-frame compositions match the four giant screens in the lobby, arena, Marina Bay and Earth orbit. Singapore’s ceramic whites give way to deep-space optical glass at The Omega Institute’s orbital station.",
+  "style": "Ceramic-white framing follows ChronoAI through Singapore. The horizon turns to deep-space optical glass as the camera enters The Omega Institute’s orbital station and eight Truth Galaxies.",
   "narration": {
     "language": "en",
     "engine": "local-neural-tts",
@@ -30,5 +30,5 @@
     "narrated_720p": "launch-keynote_virtual-launch-2026_720p_narrated.mp4",
     "cover": "launch-keynote_virtual-launch-2026_cover.jpg"
   },
-  "master_resolution": "1920x1080@30"
+  "master_resolution": "1920x818@30"
 }
