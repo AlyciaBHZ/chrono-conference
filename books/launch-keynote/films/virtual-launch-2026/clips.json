@@ -1,9 +1,9 @@
 {
   "viewport": {
     "x": 0,
-    "y": 0,
+    "y": 62,
     "w": 1920,
-    "h": 1080
+    "h": 818
   },
   "loop": "once",
   "fade_frames": 0,
@@ -20,15 +20,15 @@
     "m10_build_for_what_comes_next": "M10.mp4"
   },
   "sha256": {
-    "M01.mp4": "d8074c8b4d99c2997bf2fe95e479019271f66879e6fbeef3635d1c9963349049",
-    "M02.mp4": "471528fb8b8337bbef34770f2e79aee06213e4f245d5584f4c23bd9bd571962b",
-    "M03.mp4": "5444ecc605b1733343f924903fce5d58883d54d159d94b25e44885ea083b710f",
-    "M04.mp4": "152f5575c14addcb9acc2c55561bbaf5a194c802fe5b22702020fdc544d8a6f4",
-    "M05.mp4": "3e88b6ddce1b91dad63c522d03370ea9b61a9dd44323db0d7eb26f6d67b429f0",
-    "M06.mp4": "39b1a688d732baa9c68a4fdc36718c5c34fc387925750d6a3148728ca9fa3dd9",
-    "M07.mp4": "4e7087c1154e2b6e08b8974c9f3a5e3d86ff181a5f573ada588bd5b49077c6fd",
-    "M08.mp4": "fecb45de69ff3fc0ee23d3c7a736f6e9c925985742442ae524c1fb828908ef5e",
-    "M09.mp4": "7c5117f72db4b03154a91e1b0efaa38dd1e80b0da2bc53b034e32eccdec95d08",
-    "M10.mp4": "0b48cfdc34c7b71f8c85b3e628b0f2c3ba92936cd3c5d7be0c066b4b8d0ff9f3"
+    "M01.mp4": "a2a1d8d0a0bcfafed3dd60c01cf136a1f605d0d66ed321627e9ec072a90a44b8",
+    "M02.mp4": "b7bcb8c6a674f20e60843f2dc8426f0d5cf13aef6883e930cd4d14f7046da9a0",
+    "M03.mp4": "29953b8438122fb71036b90d99c81e1048dcc10b17351db8e86a78ece93d2378",
+    "M04.mp4": "8c43dad78a6d7eb99cef5720b9ec65fc31ed2c0de886a9d29a3252239bb68ecd",
+    "M05.mp4": "aea8bc87d0796be1177d4cb1115e340fcdad776372ec718acacfde9c0bdf90f3",
+    "M06.mp4": "3859eff2a88e9737dbc58bf71dc2a5c3bea120c6e0a24c5ecc0cff12ce7c64e9",
+    "M07.mp4": "1823feef92dc23bfc946e59b96fa5c0a7be0b022a9be3ba928cbcbd8b1b097af",
+    "M08.mp4": "da0d36e1777faeb19adfb5d3e860247d79a7215b1d1bbb23cf3a7168622e505c",
+    "M09.mp4": "b57a14e04ea6fd424d42644cd22607ce41ddbf46a2c722585221a2b57e0e6679",
+    "M10.mp4": "43c145df31a687571f60642206aa5ed8078ca564946c763041732edf37876c5b"
   }
 }
