@@ -1097,6 +1097,10 @@ def book_card(frame: Frame, view: BookView, *, lang: str, prefix: str) -> str:
 # --------------------------------------------------------------------------- library hub
 
 
+def _site_link_href(prefix: str, href: str) -> str:
+    return href if href.startswith("https://") else prefix + href
+
+
 def index_html(frame: Frame, views: list[BookView], lang: str = "") -> str:
     site, bi, lock = frame.site, frame.bi, frame.lock
     route = lang + "/" if lang else LIBRARY_ROUTE if frame.pages.homepage else ""
@@ -1109,6 +1113,17 @@ def index_html(frame: Frame, views: list[BookView], lang: str = "") -> str:
     if lock:
         pills.append(f'<a class="pill" href="{esc(lock.tree_url)}" rel="noopener">{esc(lock.repo_name)} '
                      f'<strong>@{esc(lock.commit[:12])} ↗</strong></a>')
+    actions = []
+    for link in site.links:
+        target = esc(_site_link_href(prefix, link.href))
+        external = link.href.startswith("https://")
+        arrow = "↗" if external else "▸"
+        rel = ' rel="noopener"' if external else ""
+        label = bi.text(lambda code, lbl=link.label: site.text(lbl, code))
+        pills.append(f'<a class="pill" href="{target}"{rel}>{label} <strong>{arrow}</strong></a>')
+        button = "btn solid" if link.primary else "btn"
+        actions.append(f'<a class="{button}" href="{target}"{rel}>{label} '
+                       f'<span aria-hidden="true">{arrow}</span></a>')
     if site.repo:
         pills.append(f'<a class="pill" href="https://github.com/{esc(site.repo)}" rel="noopener">'
                      f'{bi.t("source")} <strong>↗</strong></a>')
@@ -1133,6 +1148,7 @@ def index_html(frame: Frame, views: list[BookView], lang: str = "") -> str:
         f'<h1 id="hero-title">{bi.text(lambda lang: site.text(site.title, lang))}</h1>'
         + (f'<p class="lede">{bi.text(lambda lang: site.text(site.tagline, lang))}</p>' if site.tagline else "")
         + f'<p class="sub">{bi.t("lede")}</p>'
+        + (f'<div class="ed-links">{"".join(actions)}</div>' if actions else "")
         + legend
         + "</div></section>"
     )

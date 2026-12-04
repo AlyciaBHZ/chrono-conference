@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote, urlsplit
 
 from . import lean, paths
 
@@ -270,6 +271,49 @@ def bcp47(lang: str) -> str:
 # --------------------------------------------------------------------------- site
 
 
+@dataclass(frozen=True)
+class SiteLink:
+    href: str
+    label: Localized
+    primary: bool = False
+
+
+def _valid_site_link_href(href: Any) -> bool:
+    if not isinstance(href, str) or not href or re.search(r"[\\\s\x00-\x1f\x7f-\x9f]", href):
+        return False
+    try:
+        url = urlsplit(href)
+        if href.startswith("https://"):
+            return bool(url.hostname and not re.search(r'[%<>^|"]', url.hostname)
+                        and url.username is None and (url.port is None or url.port > 0))
+    except ValueError:
+        return False
+    path = unquote(url.path)
+    return bool(path and not url.scheme and not href.startswith("/") and not path.startswith("/")
+                and ".." not in path and not re.search(r"[\\\x00-\x1f\x7f-\x9f]", path))
+
+
+def _site_links(value: Any) -> tuple[SiteLink, ...]:
+    if not isinstance(value, list):
+        raise ConfigError("site.toml: site.links must be an array of tables")
+    links = []
+    for index, item in enumerate(value, start=1):
+        where = f"site.toml: site.links[{index}]"
+        if not isinstance(item, dict):
+            raise ConfigError(f"{where}: expected a table")
+        href = item.get("href")
+        if not _valid_site_link_href(href):
+            raise ConfigError(f"{where}.href: expected a clean relative path or an HTTPS URL")
+        label = localized(item.get("label"), f"{where}.label")
+        if not label or not all(text.strip() for text in label.values()):
+            raise ConfigError(f"{where}.label: expected a non-empty label")
+        primary = item.get("primary", False)
+        if not isinstance(primary, bool):
+            raise ConfigError(f"{where}.primary: expected a boolean")
+        links.append(SiteLink(href, label, primary))
+    return tuple(links)
+
+
 @dataclass
 class Site:
     root: Path
@@ -290,6 +334,7 @@ class Site:
     trureturing_mode: str = "frozen-state"
     trureturing_source_root: str = ""
     nyx_assistant: bool = False
+    links: tuple[SiteLink, ...] = ()
 
     @property
     def build_release_pdfs(self) -> bool:
@@ -399,6 +444,7 @@ def load_site() -> Site:
         nyx_assistant=nyx_assistant,
         trureturing_mode=mode,
         trureturing_source_root=source_root,
+        links=_site_links(site.get("links", [])),
     )
 
 
