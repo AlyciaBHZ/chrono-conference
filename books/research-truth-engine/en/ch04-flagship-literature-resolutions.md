@@ -4,6 +4,13 @@ The worst way to grade a research engine is on final exams it wrote for itself. 
 
 Across **`81` calendar days (`2026-09-08` to `2026-11-27`)** at `the-omega-institute/trureturing@548388cd`, `trureturing` logged **`2,276` dated literature resolutions** (plus `2` undated entries, totaling **`2,278`** unique resolutions: **1,512 proved** and **766 refuted**, averaging ~**28 per day**; out of **`2,305`** tracked dossiers, **`27`** remain explicitly logged as unresolved).
 
+The figures above are the `2026-11-27` frozen snapshot, deduplicated by `trureturing` problem record. Research has continued since then. The paragraph below gives the current entry count of the public results catalogue, refreshed by a daily sync; the two figures follow separate counting rules.
+
+<!-- research-sync:pages:begin -->
+The public Pages catalogue displays **2,513 mathematical problem resolutions** in its release snapshot from source commit `4684d0c2`, including **1,674 proofs** and **839 refutations**. Each result retains its question, exact statement and proof materials.
+<!-- research-sync:evidence {"observed_at": "2026-12-04T05:37:08Z", "sha": "4684d0c2be929ae0e50169bffc87bdbf485bdbd1"} -->
+<!-- research-sync:pages:end -->
+
 Notice the weight of those **`766` refutations**: **a prover that only flatters existing conjectures is a yes-man; a genuine ratchet snaps false idols.** Whether cracking the Fredkin integer ceiling at the fourth decimal place (`2.00034… > 2`) or severing universal Jordan compatibility at dimension $d = 4$, an exact counterexample carries every ounce of dignity that the five positive proofs below do. Split all 2,278 resolutions (and 2,305 dossiers) by published source, and the footprint spans five distinct arenas:
 
 ::: {.figure src="ch04-resolution-velocity"}

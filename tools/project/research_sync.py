@@ -1,4 +1,4 @@
-"""同步第五章的公开统计；历史快照、数学解释与视频脚本由作者维护。"""
+"""同步登记章节里的公开统计区块；历史快照、数学解释与视频脚本由作者维护。"""
 import argparse
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -185,15 +185,18 @@ def replace_block(text, key, body):
 
 def update(config, data, root=ROOT, write=False):
     # 先准备两种语言的全部变更；来源失败或缺标记时不覆盖任何正文。
+    # 每个目标章节只写它登记的区块；同一区块在各卷使用同一段统计文字。
     changes = {}
     for lang in ("zh", "en"):
-        path = root / config["book"] / lang / "ch05-the-open-star.md"
-        before = text = path.read_text()
-        for key, value in render(data, lang).items():
-            evidence = {"observed_at": data["observed_at"], **{k: v for k, v in data[key].items() if k in ("sha", "at", "publication_sha", "stream_at", "snapshot_time", "start", "end")}}
-            text = replace_block(text, key, value + "\n<!-- research-sync:evidence " + json.dumps(evidence) + " -->")
-        if text != before:
-            changes[path] = text
+        rendered = render(data, lang)
+        for target in config["targets"]:
+            path = root / target["book"] / lang / target["chapter"]
+            before = text = path.read_text()
+            for key in target["blocks"]:
+                evidence = {"observed_at": data["observed_at"], **{k: v for k, v in data[key].items() if k in ("sha", "at", "publication_sha", "stream_at", "snapshot_time", "start", "end")}}
+                text = replace_block(text, key, rendered[key] + "\n<!-- research-sync:evidence " + json.dumps(evidence) + " -->")
+            if text != before:
+                changes[path] = text
     if write:
         for path, text in changes.items():
             path.write_text(text)

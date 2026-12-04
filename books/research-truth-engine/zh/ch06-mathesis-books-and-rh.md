@@ -16,6 +16,18 @@
 - **面向协作与智能体的公开协议**：全站累计沉淀 **`756` 条共享形式化请求**与 **`138` 个已合并 PR**；`mathesis` OpenAPI **`v1.3.0`** 暴露 **`77` 条路径**，原生提供面向研究代理与人类协作者的 `/skill.md`、`/llms.txt` 与 `mathesis-contribute` 入口，并借 PR `#157–#159` 正式开放散文理论与版本化方法论手稿（如第七章剖析的 `human-in-the-loop-automated-research v1.0`）的规范出版；
 - **2026 年 11 月 27 日当天入库的四份活体样本**：把抽象统计拉回具体数学对象——同一天并排立在货架上的，包括改进任意维 Bessis–Moussa–Villani 猜想判据的 `hagele-2026-refined-bmv-33-all-dimensions`、剖析超范数渐近规模的 `lagarias-sun-2024-supernorm-size-asymptotic`、处理零维跟踪扩张的 `peng-zero-dimensional-shadowing-extension`，以及精确证明最小矩形规模等于 **`81`** 的 `su-hu-2026-minimum-rectangular-size`。
 
+以上是 `2026-11-27` 的目录读数。Mathesis 目录与公开出版索引的当前读数如下，由每日同步更新。
+
+<!-- research-sync:mathesis:begin -->
+Mathesis 的 **2026 年 12 月 4 日 03:35 UTC** 目录快照收录 **271 篇公开论文**，其中 **271 篇有 DOI、267 篇关联 Lean 源码**，登记 **1,719 条结构化数学陈述**。读者可以从论文定位到具体命题、源文和证明材料。
+<!-- research-sync:evidence {"observed_at": "2026-12-04T05:37:08Z", "sha": "d74fb0191b772bc6b1d945a1005f870208433693", "snapshot_time": "2026-12-04T03:35:17.347021064Z"} -->
+<!-- research-sync:mathesis:end -->
+
+<!-- research-sync:publications:begin -->
+公开出版索引已把 **266 份研究短文**关联到 **356 个不同的研究问题**，每份短文都链接到 Mathesis 的确切版本。一个新读者可以从论文进入问题，从问题找到证据，再把它用到自己的研究中。
+<!-- research-sync:evidence {"observed_at": "2026-12-04T05:37:08Z", "at": "2026-12-03T23:51:38.244518+00:00"} -->
+<!-- research-sync:publications:end -->
+
 现在，把大多数公关稿会藏进脚注的数字用大号红字拍在黑板正中央——这里不是一个 `0`，而是**两枚并排发烫的 `0`**：
 
 1. **经 Mathesis 自身同行评审流程正式录用的论文数为 `0` 篇**（`mathesis.accepted = 0`，`mathesis.collected = 225`）；

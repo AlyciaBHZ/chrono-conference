@@ -53,7 +53,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          files=(books/launch-keynote/zh/ch05-the-open-star.md books/launch-keynote/en/ch05-the-open-star.md)
+          # 同步脚本只改写 research-sync.json 登记的章节，这里按书库目录取本次改动。
+          files=(books)
           if git diff --quiet -- "${files[@]}"; then exit 0; fi
           git diff --check
           git config user.name 'github-actions[bot]'
@@ -78,7 +79,7 @@ jobs:
           import sys
           import uuid
           event, session, task = (str(uuid.uuid4()) for _ in range(3))
-          body = """更新第五章中英文的 Live 目录、10 月 28 日起累计活动、Pages 成果与出版索引、Mathesis 目录统计。来源和字段见 `.chrono-harness/research-sync.json` 与 `docs/project/research-sync.md`，精确时间及修订随正文统计区块保存。
+          body = """更新第一卷第五章与第三卷第四至六章中英文的 Live 目录、10 月 28 日起累计活动、Pages 成果与出版索引、Mathesis 目录统计。来源和字段见 `.chrono-harness/research-sync.json` 与 `docs/project/research-sync.md`，精确时间及修订随正文统计区块保存。
 
           数学解释、历史快照、方法学实验及影片配音稿由作者维护。Outreach 未提供可披露摘要前不抓取联系人登记。
 
