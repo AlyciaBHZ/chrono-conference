@@ -1,5 +1,7 @@
 # Chapter 5: From Booking Open to Replay—Rehearsals, Failure Drills, and the Event-Day Runbook
 
+> **Schedule update (2026-12-03):** December 17, 09:58 SGT premiere countdown, 10:00–11:00 SGT 60-minute prerecorded English YouTube Premiere. Earlier plans below are historical, not current broadcast or booking instructions; see the [operations record](https://github.com/ChronoAIProject/nyxid-nyxbot-trials/issues/164).
+
 No disciplined launch survives on slogans shouted ten minutes before airtime or triple espressos poured over a sweating keyboard. **(Position)** Operational calm is never a mood—it is the residue of **running the whole show twenty days early, timing the ugliest failure to the minute, and welding a deterministic bypass into the runbook before doors ever open**.
 
 ## The November 27 Full-Flow Dress Rehearsal: 11 of 12 First-Try—and One Real Scar

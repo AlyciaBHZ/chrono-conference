@@ -1,5 +1,7 @@
 # Appendix A: Broadcast Run of Show and Cue Sheet
 
+> **Schedule update (2026-12-03):** December 17, 09:58 SGT premiere countdown, 10:00–11:00 SGT 60-minute prerecorded English YouTube Premiere. Earlier plans below are historical, not current broadcast or booking instructions; see the [operations record](https://github.com/ChronoAIProject/nyxid-nyxbot-trials/issues/164).
+
 This appendix is the live flight manual for the **December 17, 2026, 16:00–17:15 SGT** ChronoAI Virtual Launch: minute-by-minute broadcast cues, AI employee handoffs, and concrete degradation procedures hardened by the exact failure exposed during our November 27 rehearsal.
 
 ## Broadcast Specifications & Rehearsal Baseline

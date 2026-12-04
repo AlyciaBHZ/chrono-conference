@@ -145,7 +145,7 @@ section: "15-Day Runbook"
         <li><b class="mono hl-cyan">Dec 04</b>&ensp;Bookings open, lobby opens</li>
         <li><b class="mono hl-cyan">Dec 11</b>&ensp;1,250-concurrent seat-lock drill · 20 traps</li>
         <li><b class="mono hl-cyan">Dec 16</b>&ensp;Frozen Dec 15, formal Discord dress rehearsal</li>
-        <li><b class="mono hl-cyan">Dec 17</b>&ensp;16:00–17:15 SGT, dual-stream live</li>
+        <li><b class="mono hl-cyan">Dec 17</b>&ensp;10:00–11:00 SGT, YouTube Premiere</li>
       </ul>
       <p class="lead mt">11/12 stages passed first try; Lark Q&amp;A stuck 65–70 min in the gateway (NyxID#2534); a scheduled task bypassed it in 3 min.</p>
     </div>

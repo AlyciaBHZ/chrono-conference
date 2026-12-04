@@ -1,5 +1,7 @@
 # Chapter 4: Street Corner: A Virtual Venue That Runs Itself
 
+> **Schedule update (2026-12-03):** December 17, 09:58 SGT premiere countdown, 10:00–11:00 SGT 60-minute prerecorded English YouTube Premiere. Earlier plans below are historical, not current broadcast or booking instructions; see the [operations record](https://github.com/ChronoAIProject/nyxid-nyxbot-trials/issues/164).
+
 If a company stands on stage boasting that its AI employees can staff your front desk, yet rents a five-star hotel ballroom and hires a row of humans in suits to run its own launch—any sharp skeptic bursts out laughing, and the physicist in row one raises a hand: *"If your machine is so solid, why didn't you let it set out the chairs at the door?"*
 
 So we skipped the hotel, skipped the film crew, and built a permanent, open online launch lobby on our own 3D spatial engine, `chrono-metaverse`: **Street Corner (`street-corner`)**.

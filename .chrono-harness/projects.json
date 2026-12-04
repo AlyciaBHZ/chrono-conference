@@ -26,6 +26,126 @@
             "tbook",
             "check"
           ]
+        },
+        "prepare_filemap_proofs": {
+          "operation": "prepare.filemap-proofs",
+          "tool": "sh",
+          "argv": [
+            "-ec",
+            "mkdir -p .chrono-harness/state/filemap-proofs"
+          ]
+        },
+        "verify_filemap_inventory": {
+          "operation": "verify.filemap-inventory",
+          "tool": "verus",
+          "argv": [
+            "--crate-type=lib",
+            "--no-cheating",
+            "--no-external-by-default",
+            "--num-threads",
+            "2",
+            "--output-json",
+            "--compile",
+            "--emit=link=.chrono-harness/state/filemap-proofs/verify.filemap-inventory.rlib,dep-info=.chrono-harness/state/filemap-proofs/verify.filemap-inventory.rlib.d",
+            ".chrono-harness/verification/filemap_inventory.rs",
+            "-o",
+            ".chrono-harness/state/filemap-proofs/verify.filemap-inventory.rlib",
+            "-Zchecksum-hash-algorithm=sha256"
+          ],
+          "output_contract": {
+            "version": "0.2026.11.29.f823b28",
+            "commit": "f823b28ad5034dfc7cd88674241558cf543682e0"
+          }
+        },
+        "publication_prepare": {
+          "operation": "prepare.publication-proof",
+          "tool": "sh",
+          "argv": [
+            "-c",
+            "mkdir -p .chrono-harness/state/template-proof/"
+          ]
+        },
+        "publication_verify": {
+          "operation": "verify.publication-source",
+          "tool": "verus",
+          "argv": [
+            "--crate-type=lib",
+            "--no-cheating",
+            "--no-external-by-default",
+            "--num-threads",
+            "2",
+            "--output-json",
+            "--compile",
+            "--emit=link=.chrono-harness/state/template-proof/verify.publication-source.rlib,dep-info=.chrono-harness/state/template-proof/verify.publication-source.rlib.d",
+            ".chrono-harness/verification/publication_boundary.rs",
+            "-o",
+            ".chrono-harness/state/template-proof/verify.publication-source.rlib",
+            "-Zchecksum-hash-algorithm=sha256"
+          ],
+          "output_contract": {
+            "version": "0.2026.11.29.f823b28",
+            "commit": "f823b28ad5034dfc7cd88674241558cf543682e0"
+          }
+        },
+        "clock_prepare": {
+          "operation": "prepare.conference-clock",
+          "tool": "sh",
+          "argv": [
+            "-ec",
+            "mkdir -p .chrono-harness/state/conference-clock"
+          ]
+        },
+        "clock_verify": {
+          "operation": "verify.conference-clock",
+          "tool": "verus",
+          "argv": [
+            "--crate-type=lib",
+            "--no-cheating",
+            "--no-external-by-default",
+            "--num-threads",
+            "2",
+            "--output-json",
+            "--compile",
+            "--emit=link=.chrono-harness/state/conference-clock/verify.conference-clock.rlib,dep-info=.chrono-harness/state/conference-clock/verify.conference-clock.rlib.d",
+            ".chrono-harness/verification/conference_clock.rs",
+            "-o",
+            ".chrono-harness/state/conference-clock/verify.conference-clock.rlib",
+            "-Zchecksum-hash-algorithm=sha256"
+          ],
+          "output_contract": {
+            "version": "0.2026.11.29.f823b28",
+            "commit": "f823b28ad5034dfc7cd88674241558cf543682e0"
+          }
+        },
+        "widescreen_prepare": {
+          "operation": "prepare.widescreen-aperture",
+          "tool": "sh",
+          "argv": [
+            "-ec",
+            "mkdir -p .chrono-harness/state/widescreen-aperture"
+          ]
+        },
+        "widescreen_verify": {
+          "operation": "verify.widescreen-aperture",
+          "tool": "verus",
+          "argv": [
+            "--crate-type=lib",
+            "--no-cheating",
+            "--no-external-by-default",
+            "--num-threads",
+            "2",
+            "--output-json",
+            "--compile",
+            "--emit=link=.chrono-harness/state/widescreen-aperture/verify.widescreen-aperture.rlib,dep-info=.chrono-harness/state/widescreen-aperture/verify.widescreen-aperture.rlib.d",
+            ".chrono-harness/verification/widescreen_aperture.rs",
+            "-o",
+            ".chrono-harness/state/widescreen-aperture/verify.widescreen-aperture.rlib",
+            "-Zchecksum-hash-algorithm=sha256"
+          ],
+          "output_contract": {
+            "version": "0.2026.11.29.f823b28",
+            "commit": "f823b28ad5034dfc7cd88674241558cf543682e0"
+          }
         }
       }
     },
@@ -37,7 +157,9 @@
       "tests_for": "book-tools",
       "test_groups": {
         "tbook": "execute",
-        "template-manifest": "manifest"
+        "template-manifest": "manifest",
+        "filemap-inventory": "exercise_filemap_inventory",
+        "harness-projections": "publication_check"
       },
       "actions": {
         "execute": {
@@ -58,6 +180,38 @@
             "template",
             "list",
             "--json"
+          ]
+        },
+        "exercise_filemap_inventory": {
+          "operation": "exercise.filemap-inventory",
+          "tool": "sh",
+          "argv": [
+            "-ec",
+            "verus --no-cheating --no-external-by-default --compile --edition=2021 -o .chrono-harness/state/filemap-proofs/filemap-inventory .chrono-harness/verification/filemap_inventory.rs && .chrono-harness/state/filemap-proofs/filemap-inventory"
+          ]
+        },
+        "publication_check": {
+          "operation": "verify.publication-projection",
+          "tool": "sh",
+          "argv": [
+            "-ec",
+            "stage=$(mktemp -d \".chrono-harness/state/template-proof/publication.XXXXXXXX\")\ntrap 'rm -rf -- \"$stage\"' EXIT\ntrap 'exit 1' HUP INT TERM\nverus --no-cheating --no-external-by-default --compile --edition=2021 -o \"$stage/check\" .chrono-harness/verification/publication_boundary.rs\n\"$stage/check\""
+          ]
+        },
+        "clock_exercise": {
+          "operation": "exercise.conference-clock",
+          "tool": "sh",
+          "argv": [
+            "-ec",
+            "verus --no-cheating --no-external-by-default --compile --edition=2021 -o .chrono-harness/state/conference-clock/check .chrono-harness/verification/conference_clock.rs && .chrono-harness/state/conference-clock/check"
+          ]
+        },
+        "widescreen_exercise": {
+          "operation": "exercise.widescreen-aperture",
+          "tool": "sh",
+          "argv": [
+            "-ec",
+            "verus --no-cheating --no-external-by-default --compile --edition=2021 -o .chrono-harness/state/widescreen-aperture/check .chrono-harness/verification/widescreen_aperture.rs && .chrono-harness/state/widescreen-aperture/check"
           ]
         }
       }

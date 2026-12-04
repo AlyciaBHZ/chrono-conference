@@ -16,7 +16,8 @@ layout: cover
 preloadImages: false
 ---
 
-<p class="kicker">2026 · 12 · 17 · 16:00 SGT · 零摄影机 · 零外包 · 智能体协同打造</p>
+<p class="kicker">2026 · 12 · 17 · 10:00 SGT · 零摄影机 · 零外包 · 智能体协同打造</p>
+<p class="sm muted">旧版演示稿；现行 60 分钟 YouTube 首映：09:58 倒计时，10:00–11:00 SGT。</p>
 <h1 class="display">面向未来的<em>造物</em></h1>
 <p class="lead">零摄影机。零外包。一辆可换发动机的整车，一只只进不退的逻辑棘轮。</p>
 
@@ -40,7 +41,7 @@ section: "此刻"
     <img src="./img/street-corner.png" alt="street-corner 虚拟会场前厅" style="display:block;height:460px;width:auto;max-width:100%;object-fit:contain;margin:0 auto;border-radius:6px;border:1px solid var(--tr-panel-edge)">
   </div>
 </div>
-<Source>street-corner 虚拟会场与预约 · 12-04 10:00 SGT 开放 · 直播 · 12-17 16:00 SGT</Source>
+<Source>官网活动页 12-04 开放预约 · 12-17 10:00–11:00 SGT YouTube 首映（09:58 倒计时）</Source>
 
 ---
 # 03 立场

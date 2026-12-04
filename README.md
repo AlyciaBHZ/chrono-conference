@@ -4,7 +4,7 @@
 > **加速真理的发现，加速更美好生活的发现。**  
 > *Accelerate the discovery of truth, and of a better life.*
 
-2026 年 12 月 17 日 16:00（新加坡时间），ChronoAI 将在纯线上虚拟空间举办一场**没有实体座位、没有摄影棚、没有外包制作公司、由自有智能体底座在明确人类闸门下协同生成与值守、出版物与核心基础设施公开开源（`heca` 源码整理待公开）**的发布会。来宾经由开放注册的 `NyxID` 一键登录步入 [chrono-metaverse](https://chrono-metaverse-chronoai.apps.nyxid.ai/workspace?space=street-corner&view=extended) 的街角数字孪生前厅（或直接通过全程免登录的 YouTube / LinkedIn Live 同步观看），向 AI 礼宾 **Donna**（Telegram `@chronoai_frontdesk_bot`）预订虚拟座位、向街角花店助手 **Blossom** 下单送出署名花篮、开场前回一句“入座”落座前厅，并在离场时直接申请试点同一套 AI 员工。
+2026 年 12 月 17 日上午 10:00–11:00（新加坡时间，SGT），ChronoAI 将在 YouTube（`@ChronoAIOfficial`）定时首映 60 分钟英文预录影片 **The Lab Is Open.**，09:58 开始两分钟倒计时。12 月 4 日起由官网活动页开放预约，预约后获得 Chrono Metaverse 会场链接。LinkedIn 与 X 仅作引流，不再同步直播；此前 Donna 订座和现场记者问答方案已取消。详见[最新运营记录](https://github.com/ChronoAIProject/nyxid-nyxbot-trials/issues/164)。
 
 本仓库以 [`the-omega-institute/trureturing-books-template`](https://github.com/the-omega-institute/trureturing-books-template) 为骨架，把整场发布会的**思想宣言、全程讲稿、全栈架构、可核验科研展示、AI 员工运营剧本、记者问答库、静态矢量图、交互式实验室、确定性讲解视频与中英双语 Slidev 演示文稿**合铸为一整套可多端编译（HTML / 屏幕版与印刷版 PDF / 第一、三卷学术版 PDF / EPUB）的开源出版物。
 
