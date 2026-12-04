@@ -59,6 +59,18 @@
 - 每一条冻结声明都写入 `Golden/Frozen/state/<module>.lean.json`，固化其声明键、种类、陈述摘要哈希（`statement_id`）及公理闭包，再由书库 `trureturing.lock.json` 解析精确源码行号与签名；
 - 一旦上游模块发生语义漂移，`trureturing.lock.json` 与书库的 `./tbook check` 立刻把摘要变化标红报警，绝不让文字悄悄脱离代码真相。
 
+上表固定在 `2026-11-27` 的快照和它之前的 30 天审计窗口。观测站目录与主线仓库此后的读数如下，由每日同步更新。
+
+<!-- research-sync:live:begin -->
+截至 **2026 年 12 月 4 日 04:23 UTC**，Live 公共目录中可访问的仓库为 **21 个**，研究空间站展示 **8 个部门**之间的协作。
+<!-- research-sync:evidence {"observed_at": "2026-12-04T05:37:08Z", "at": "2026-12-04T04:23:22Z", "publication_sha": "67d08468814ae09829af95a6b9881ea4e2c65e71", "stream_at": "2026-12-04T05:36:31.392909211Z"} -->
+<!-- research-sync:live:end -->
+
+<!-- research-sync:activity:begin -->
+**持续运行的研究记录。** 从 **2026 年 10 月 28 日 00:00 UTC** 起，到 **2026 年 12 月 4 日 05:00 UTC**，这条研究记录已延续 **37 天 5 小时**，其中 **893 / 893 个完整 UTC 小时有提交记录（100.0%）**。按 `the-omega-institute/trureturing` 的 `dev` 主线快照 `9f65aa7e`，以 UTC 提交时间统计，同期累计 **43,364 次提交**，每小时提交数中位数为 **48 次**；GitHub 记录 **8,689 个 PR 合入 `dev`**，日均约 **234 个**。
+<!-- research-sync:evidence {"observed_at": "2026-12-04T05:37:08Z", "start": "2026-10-28T00:00:00Z", "end": "2026-12-04T05:00:00Z", "sha": "9f65aa7ed21d5e13996f1531da891c61dd35cf62"} -->
+<!-- research-sync:activity:end -->
+
 ## 为什么开放玻璃房比「保密黑箱」跑得更远
 
 总有人问一个听上去很精明的问题：「你们把 17 个公开仓库、19,022 个真值节点和六百多万行 Lean 源码实时摊在全世界眼前，不怕别人抄走秘方吗？」

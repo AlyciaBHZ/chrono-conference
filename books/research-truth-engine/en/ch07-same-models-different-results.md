@@ -61,6 +61,12 @@ And in keeping with this volume's rule against self-deception, we print all **fo
 3. **`36k`-character evaluation context window**: blinded scoring read up to `36k` characters per manuscript rather than ingesting arbitrary multi-megabyte appendices or full Lean trees;
 4. **One logged typing miss (`ab_17`)**: inside the `20`-claim ablation, the gate recorded one real typing-level miss (`ab_17`), preserved verbatim in the public artifact for external audit.
 
+## The Next Round Returns to the Observatory
+
+Read together, the chapters of this volume form one loop. A question enters research at the observatory of [Chapter 5](ch05-trureturing-live-observatory.md) and produces calculations, proofs or counterexamples, which become resolutions like those in [Chapter 4](ch04-flagship-literature-resolutions.md). Results that pass the Lean kernel are frozen, and the information-escape criterion of [Chapter 2](ch02-information-escape-and-novelty.md) states whether a result adds distinguishing power. Scholarly feedback develops a result into collaboration, papers and formal materials reach more readers through Mathesis in [Chapter 6](ch06-mathesis-books-and-rh.md), and the methodology paper in this chapter studies the collaboration itself. New questions return to the research queue, and progress approved for public sharing continues to appear on `live.trureturing.org`.
+
+This is **human-in-the-loop** research. Researchers decide what is worth pursuing, AI advances extensive exploration and checking, and collaborators bring domain judgment and new directions. The observatory lets readers watch the next round take shape.
+
 ## Open Frontiers We Refuse to Paper Over
 
 If this research operating system had already solved everything, science would be dead. Naming two wide-open frontiers squarely at the close of this volume is the highest tribute we can pay to the logic ratchet:

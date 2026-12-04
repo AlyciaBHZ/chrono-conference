@@ -1,9 +1,14 @@
 {
   "schema": "conference-research-sync.v1",
-  "book": "books/launch-keynote",
+  "targets": [
+    {"book": "books/launch-keynote", "chapter": "ch05-the-open-star.md", "blocks": ["live", "activity", "pages", "mathesis", "publications"]},
+    {"book": "books/research-truth-engine", "chapter": "ch04-flagship-literature-resolutions.md", "blocks": ["pages"]},
+    {"book": "books/research-truth-engine", "chapter": "ch05-trureturing-live-observatory.md", "blocks": ["live", "activity"]},
+    {"book": "books/research-truth-engine", "chapter": "ch06-mathesis-books-and-rh.md", "blocks": ["mathesis", "publications"]}
+  ],
   "maintenance": {
     "owner": "conference-editors",
-    "consumer": "launch-keynote chapter 5 in zh/en",
+    "consumer": "launch-keynote chapter 5 and research-truth-engine chapters 4-6 in zh/en",
     "entry": "python3 tools/project/research_sync.py",
     "write_entry": "python3 tools/project/research_sync.py --write",
     "test_entry": "python3 -m unittest discover -s tools/project -p test_research_sync.py",

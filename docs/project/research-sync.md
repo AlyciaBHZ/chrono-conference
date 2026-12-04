@@ -4,16 +4,29 @@
 
 科研内容更新后，编辑应分别检查 M07 观测站、M08 Four Original Honors 和 M09 Living Monographs。需要改动的独立模块沿用模板 TTS 与制作流程重新生成；现有镜头、配音和字幕不能仅靠抓取新数字刷新。视频发布时固定所用事实快照，后续统计增长也不改写旧视频的历史画面。
 
+## 同步目标章节
+
+`.chrono-harness/research-sync.json` 的 `targets` 登记每个接收统计的章节和它使用的区块，中英文版本同时更新。
+
+| 书 | 章节 | 区块 |
+| --- | --- | --- |
+| 第一卷 `launch-keynote` | 第五章 | `live`、`activity`、`pages`、`mathesis`、`publications` |
+| 第三卷 `research-truth-engine` | 第四章 | `pages` |
+| 第三卷 `research-truth-engine` | 第五章 | `live`、`activity` |
+| 第三卷 `research-truth-engine` | 第六章 | `mathesis`、`publications` |
+
+同一区块在各卷使用同一段统计文字。第三卷原有的 11 月 27 日冻结快照读数保持原文和原日期，同步区块紧随其后给出当前读数，并用一句衔接文字说明两者的日期和统计规则。给新章节接入统计时，在正文放入一对 `research-sync:<区块>:begin/end` 注释，再把章节登记到 `targets`。
+
 ## 同步入口与运行状态
 
 来源配置在 `.chrono-harness/research-sync.json`。本地安装 Python 3.11 以上、curl 和已授权的 gh 后运行：
 
 ```sh
 python3 tools/project/research_sync.py          # 采集、校验并预览，不写正文
-python3 tools/project/research_sync.py --write  # 同步第五章的中英文统计区块
+python3 tools/project/research_sync.py --write  # 同步登记章节的中英文统计区块
 ```
 
-退出 0 表示此次采集和校验完成；网络、接口、统计口径或标记错误时退出 1。脚本先准备两种语言的全部改动，来源不全或任一版本缺少标记时保留原正文。数字只写入 `research-sync` 注释包围的五个区块，保留原文的比喻、哲学表达、定理证明、RH、案例解释及 Mathesis 平台能力介绍。源码里的证据注释保存采集时间、来源修订或上游快照时间，网页不展示这些内部字段。
+退出 0 表示此次采集和校验完成；网络、接口、统计口径或标记错误时退出 1。脚本先准备两种语言的全部改动，来源不全或任一版本缺少标记时保留原正文。数字只写入各登记章节里 `research-sync` 注释包围的区块，保留原文的比喻、哲学表达、定理证明、RH、案例解释及 Mathesis 平台能力介绍。源码里的证据注释保存采集时间、来源修订或上游快照时间，网页不展示这些内部字段。
 
 `.github/workflows/research-sync.yml` 每日 03:23 UTC 及手动触发时，从 `dev` 采集并向当前仓库的 `dev` 提统计更新 PR，不自动合并。它复用 `chore/research-statistics` 分支及一个未结 PR；分支中出现人工提交时保留原分支并报错。工作流进入默认分支、脚本及标记进入 `dev`，且仓库启用 Actions 后，定时运行才会生效；仅提交到个人功能分支不等于已经启用。GitHub Actions 必须允许创建 PR；未允许时会保留已推送分支并明确报错，不重复把失败说成采集失败。用默认 GITHUB_TOKEN 创建的 PR 可能不会触发其他工作流，合并前须确认实际检查状态，必要时由维护者触发现有 CI。
 
