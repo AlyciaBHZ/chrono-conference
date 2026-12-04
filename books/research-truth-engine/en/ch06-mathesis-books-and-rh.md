@@ -16,6 +16,18 @@ As of **`2026-11-27T21:31Z`** (`catalog@293dc68c37`), the open publication organ
 - **Open protocol for humans and research agents**: the organization logs **`756` shared formalization requests** and **`138` merged PRs**; `mathesis` OpenAPI **`v1.3.0`** exposes **`77` paths** with machine-readable `/skill.md`, `/llms.txt`, and `mathesis-contribute` onboarding, while PRs `#157–#159` opened prose theoretical and versioned methodology publishing (housing the `human-in-the-loop-automated-research v1.0` audit dissected in Chapter 7);
 - **Four concrete November 27 shelf entries**: to ground abstract totals in real mathematics, the same single day landed `hagele-2026-refined-bmv-33-all-dimensions`, `lagarias-sun-2024-supernorm-size-asymptotic`, `peng-zero-dimensional-shadowing-extension`, and `su-hu-2026-minimum-rectangular-size` (proving exact minimum rectangular size **`81`**).
 
+The figures above are the `2026-11-27` catalogue readings. The current readings of the Mathesis catalogue and the public publication index follow, refreshed by a daily sync.
+
+<!-- research-sync:mathesis:begin -->
+The Mathesis catalogue snapshot at **December 4, 2026 at 03:35 UTC** contains **271 public papers**, including **271 with DOIs** and **267 linked to Lean source**, with **1,719 registered mathematical statements**. Readers can trace a paper to individual claims, its source text and supporting materials.
+<!-- research-sync:evidence {"observed_at": "2026-12-04T05:37:08Z", "sha": "d74fb0191b772bc6b1d945a1005f870208433693", "snapshot_time": "2026-12-04T03:35:17.347021064Z"} -->
+<!-- research-sync:mathesis:end -->
+
+<!-- research-sync:publications:begin -->
+The public publication index connects **266 research notes** to **356 distinct research questions**, with every note linking to an exact Mathesis version. A reader can move from a paper to its question, inspect the evidence and use the result in further research.
+<!-- research-sync:evidence {"observed_at": "2026-12-04T05:37:08Z", "at": "2026-12-03T23:51:38.244518+00:00"} -->
+<!-- research-sync:publications:end -->
+
 Now write the numbers most launch decks would bury in a footnote straight across the center of the chalkboard—not one `0`, but **double-zero honesty**:
 
 1. **Formal peer-review acceptances through Mathesis's own review pipeline stand at `0`** (`mathesis.accepted = 0`, `mathesis.collected = 225`);

@@ -75,8 +75,32 @@ class ResearchSyncTest(unittest.TestCase):
             before = {p: p.read_bytes() for p in root.rglob("*.md")}
             with patch.object(sync, "render", return_value={"live": "new"}):
                 with self.assertRaises(ValueError):
-                    sync.update({"book": "book"}, {"observed_at": "T", "live": {}}, root=root, write=True)
+                    sync.update({"targets": [{"book": "book", "chapter": "ch05-the-open-star.md", "blocks": ["live"]}]}, {"observed_at": "T", "live": {}}, root=root, write=True)
             self.assertEqual(before, {p: p.read_bytes() for p in before})
+
+
+    def test_each_target_chapter_receives_only_its_registered_blocks(self):
+        marker = "<!-- research-sync:{0}:begin -->old {0}<!-- research-sync:{0}:end -->"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            layout = {("one", "a.md"): ["live", "pages"], ("two", "b.md"): ["pages"]}
+            for (book, chapter), keys in layout.items():
+                for lang in ("zh", "en"):
+                    path = root / book / lang / chapter
+                    path.parent.mkdir(parents=True)
+                    path.write_text("story stays\n" + "".join(marker.format(key) for key in keys))
+            config = {"targets": [{"book": "one", "chapter": "a.md", "blocks": ["live"]},
+                                  {"book": "two", "chapter": "b.md", "blocks": ["pages"]}]}
+            data = {"observed_at": "T", "live": {"at": "L"}, "pages": {"sha": "P"}}
+            with patch.object(sync, "render", side_effect=lambda _, lang: {"live": lang + " live", "pages": lang + " pages"}):
+                changes = sync.update(config, data, root=root, write=True)
+            self.assertEqual(len(changes), 4)
+            one, two = (root / "one/zh/a.md").read_text(), (root / "two/en/b.md").read_text()
+            self.assertIn("zh live", one)
+            self.assertIn("old pages", one)
+            self.assertIn("en pages", two)
+            self.assertIn('"sha": "P"', two)
+            self.assertTrue(one.startswith("story stays\n") and two.startswith("story stays\n"))
 
 
 if __name__ == "__main__":
