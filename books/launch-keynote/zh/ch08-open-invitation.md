@@ -52,7 +52,7 @@
 | 公司官网 | [`https://chrono-ai.fun/`](https://chrono-ai.fun/) |
 | 唯一公开联系邮箱 | [`contact@chrono-ai.fun`](mailto:contact@chrono-ai.fun) |
 | 虚拟发布会前厅 | [只读观景 `/u/street-corner?view=extended`](https://chrono-metaverse-chronoai.apps.nyxid.ai/u/street-corner?view=extended) · [交互工作区 `/workspace?space=street-corner&view=extended`](https://chrono-metaverse-chronoai.apps.nyxid.ai/workspace?space=street-corner&view=extended)（开放注册 [`NyxID`](https://nyxid.ai/) 一键登录；Telegram 订座 `@chronoai_frontdesk_bot` · 花篮 `@flowerassis_bot`） |
-| 直播频道（12-17 16:00–17:15 SGT） | YouTube `@ChronoAIOfficial` · LinkedIn Live（全程免登录） |
+| YouTube 首映（12-17 10:00–11:00 SGT；09:58 倒计时） | YouTube `@ChronoAIOfficial` |
 | 治理工具链独立开源组织 | [`https://github.com/chrono-harness/`](https://github.com/chrono-harness/)（`25` 公开仓） |
 | 开放科研全息观测站（The Omega Institute） | [`https://live.trureturing.org/`](https://live.trureturing.org/) |
 | 本次发布会四卷双语书库与源码 | [`ChronoAIProject/chrono-conference`](https://github.com/ChronoAIProject/chrono-conference) · [`GitHub Pages`](https://chronoaiproject.github.io/chrono-conference/) |

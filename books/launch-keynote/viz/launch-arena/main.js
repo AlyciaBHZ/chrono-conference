@@ -8,7 +8,7 @@
      lobby    inside the bowl, schematic and not to scale: the keynote LED screen, Donna's reception desk, Blossom's
               Flower Town counter and the world-map wall with 2 rows × 9 basket mats (basket-01 … basket-18)
      stream   the exit to the synchronized YouTube / LinkedIn Live stream for guests beyond the 1,108 seats
-   The rail is minutes from T−75 to T+25 (T−0 = 16:00 SGT on 17 December). Model: guest k of N arrives at minute 75·k/N,
+   The rail is minutes from T−75 to T+25 (T−0 = 10:00 SGT on 17 December). Model: guest k of N arrives at minute 75·k/N,
    so ⌊N·t/75⌋ have arrived by minute t. The atomic seat lock serves guests one at a time in order of arrival: the
    front-most row with a free seat (over all four stands), then a forward probe from the guest's hash position in that
    row to the first free seat. Guest k's seat therefore depends on k alone. From guest 1,109 on there is no seat lock:
@@ -405,7 +405,7 @@
       sub = L(`${rel} ${mins} · ${18 - D.baskets} 块待领 · 小花核验每张贺卡`, `${rel} ${mins} · ${18 - D.baskets} open · Blossom checks every card`);
     } else {
       big = L(`看台 · 已入座 ${fmt(D.seated)} / ${fmt(CAP)}`, `Stands · ${fmt(D.seated)} / ${fmt(CAP)} seated`);
-      sub = D.live ? L(`${rel} · 16:00 SGT 已开场 · ${fmt(D.over)} 人转直播 · 重座 ${D.dup}`, `${rel} · 16:00 SGT, keynote live · ${fmt(D.over)} to the stream · ${D.dup} duplicate seats`)
+      sub = D.live ? L(`${rel} · 10:00 SGT 已开场 · ${fmt(D.over)} 人转直播 · 重座 ${D.dup}`, `${rel} · 10:00 SGT, keynote live · ${fmt(D.over)} to the stream · ${D.dup} duplicate seats`)
         : L(`${rel} ${mins} · 已到场 ${fmt(D.A)} · 重座 ${D.dup}`, `${rel} ${mins} · ${fmt(D.A)} arrived · ${D.dup} duplicate seats`);
     }
     const inspected = hover || S.sel;
@@ -453,7 +453,7 @@
   const clock = kit.clock({
     range: $('now'), play: $('play'), label: $('tau'), speeds: $('speedChips'), max: TMAX, rate: 10, step: 5,
     // (the label is first drawn while the clock is being built: it reads t only)
-    format: (t) => `${relLabel(t)} ${L('分钟', 'min')} <small>T${MINUS}0 = 16:00 SGT</small>`,
+    format: (t) => `${relLabel(t)} ${L('分钟', 'min')} <small>T${MINUS}0 = 10:00 SGT</small>`,
     onChange: (t, C) => {
       if (!C.playing) S.stop = null;
       else if (S.stop != null && C.t >= S.stop - 1e-9) { const s = S.stop; S.stop = null; C.pause(); C.set(s); }
@@ -520,7 +520,7 @@
     booking: ['第一波 720 位来宾在 75 分钟里匀速到场。到第 45 分钟（T−30）已到 432 人：选座锁逐个发放、先坐满最前排，于是四座看台第 1–3 排的 144 + 144 + 144 = 432 席恰好坐满，第 4 排还空着；没有一个席位编号重复。另记实测：11 月 27 日全流程彩排中，Donna 处理 13 次预约与签到，0 次掉单，中位 29 秒（最长 63 秒）。', 'A first wave of 720 guests arrives evenly over 75 minutes. By minute 45 (T−30), 432 have arrived: the seat lock serves them one at a time and fills the front row first, so the 144 + 144 + 144 = 432 seats of rows 1–3 in the four stands are exactly full and row 4 is still empty; no seat code repeats. Measured separately: in the 27 November full-flow rehearsal Donna handled 13 bookings and check-ins, 0 dropped, median 29 s (max 63 s).'],
     overflow: ['1,250 位来宾到场，比席位多 142 人。前 1,108 人各锁一席，坐满四座看台（北 248 · 南 248 · 东 306 · 西 306）；从第 1,109 位起不再发席位锁，奇数号转 YouTube、偶数号转 LinkedIn Live，各 71 人。重座仍是 0。', '1,250 guests arrive, 142 more than there are seats. The first 1,108 each lock one seat and fill the four stands (North 248 · South 248 · East 306 · West 306); from guest 1,109 on no seat lock is issued, and odd overflow numbers go to YouTube, even ones to LinkedIn Live, 71 each. Duplicate seats: still 0.'],
     basket: ['世界地图墙前的 2 排 × 9 块垫位：到第 60 分钟（T−15）已有 12 块摆上花篮，6 块待领（琥珀色虚线）。basket-13 正从花店柜台出发，经小花核验贺卡后送往自己的垫位。', 'The 2 rows × 9 mats along the world-map wall: by minute 60 (T−15) twelve hold a basket and six are open (dashed amber). basket-13 is leaving the Flower Town counter for its mat, its greeting card checked by Blossom.'],
-    checkin: ['T−0，16:00 SGT：1,108 位来宾恰好坐满 1,108 席，从 N1-01 到 W8-36；18 块垫位全部摆上花篮，主屏亮起。模型之外的实测：11 月 27 日彩排，Donna 13 次预约与签到，0 掉单，中位 29 秒。', 'T−0, 16:00 SGT: 1,108 guests fill the 1,108 seats exactly, from N1-01 to W8-36; all 18 mats hold their baskets and the keynote screen lights up. Measured outside the model: in the 27 November rehearsal Donna handled 13 bookings and check-ins, 0 dropped, median 29 s.']
+    checkin: ['T−0，10:00 SGT：1,108 位来宾恰好坐满 1,108 席，从 N1-01 到 W8-36；18 块垫位全部摆上花篮，主屏亮起。模型之外的实测：11 月 27 日彩排，Donna 13 次预约与签到，0 掉单，中位 29 秒。', 'T−0, 10:00 SGT: 1,108 guests fill the 1,108 seats exactly, from N1-01 to W8-36; all 18 mats hold their baskets and the keynote screen lights up. Measured outside the model: in the 27 November rehearsal Donna handled 13 bookings and check-ins, 0 dropped, median 29 s.']
   };
   // a cited figure keeps one sentence next to ◀ ▶; the full lab keeps the longer notes above
   const FIGURE_NOTES = {

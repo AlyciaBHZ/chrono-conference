@@ -1,5 +1,7 @@
 # Appendix A: Bilingual Social Countdown and Media Fact Sheet
 
+> **Schedule update (2026-12-03):** December 17, 09:58 SGT premiere countdown, 10:00–11:00 SGT 60-minute prerecorded English YouTube Premiere. Earlier plans below are historical, not current broadcast or booking instructions; see the [operations record](https://github.com/ChronoAIProject/nyxid-nyxbot-trials/issues/164).
+
 This appendix supplies five ready-to-stage bilingual countdown waves for **Social Auto-X + LinkedIn** and **Community Ops** (December 4–17, 2026, with milestone announcements and sensitive replies released only after amber human sign-off) plus our verified bilingual Media Fact Sheet. Every line enforces four hard rules: zero funding or budget figures, zero AI model names, strict separation between `ChronoAI` and independent `The Omega Institute`, and sole contact `contact@chrono-ai.fun`.
 
 ## Five-Wave Countdown Schedule (X / LinkedIn / Discord)

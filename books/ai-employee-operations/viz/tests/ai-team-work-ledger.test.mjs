@@ -96,14 +96,14 @@ check('the drawer names the human desk only by the public address contact@chrono
 /* ---------- the countdown ---------- */
 const msAt = (s) => { const m = /^(\d\d)-(\d\d) (\d\d):(\d\d) SGT$/.exec(s); return m ? Date.UTC(2026, Number(m[1]) - 1, Number(m[2]), Number(m[3]) - 8, Number(m[4])) : NaN; };
 st = await scene('countdown', 70);
-check('COUNTDOWN at t = 70: T-0, 12-17 16:00 SGT, seven of nine roles on duty (HR keeps to its background work, the Retrospective Analyst to Mondays)', st.date.milestone === 'T-0' && st.date.text === '12-17 16:00 SGT' && st.date.active.length === 7 && st.date.of === 9
+check('COUNTDOWN at t = 70: T-0, 12-17 10:00 SGT, seven of nine roles on duty (HR keeps to its background work, the Retrospective Analyst to Mondays)', st.date.milestone === 'T-0' && st.date.text === '12-17 10:00 SGT' && st.date.active.length === 7 && st.date.of === 9
   && !st.date.active.includes('hr') && !st.date.active.includes('retro'), JSON.stringify(st.date));
-const marks = [[0, 'T-20', '11-27 00:00 SGT'], [16, 'T-13', '12-04 10:00 SGT'], [28, 'T-9', '12-08 00:00 SGT'], [38, 'T-6', '12-11 00:00 SGT'], [50, 'T-2', '12-15 00:00 SGT'], [60, 'T-1', '12-16 00:00 SGT'], [70, 'T-0', '12-17 16:00 SGT'], [100, 'T+1', '12-18 16:00 SGT']];
+const marks = [[0, 'T-20', '11-27 00:00 SGT'], [16, 'T-13', '12-04 10:00 SGT'], [28, 'T-9', '12-08 00:00 SGT'], [38, 'T-6', '12-11 00:00 SGT'], [50, 'T-2', '12-15 00:00 SGT'], [60, 'T-1', '12-16 00:00 SGT'], [70, 'T-0', '12-17 10:00 SGT'], [100, 'T+1', '12-18 10:00 SGT']];
 let markOK = true, markBad = ''; for (const [t, rel, day] of marks) { const s = await seek(t); if (s.date.milestone !== rel || s.date.text !== day) { markOK = false; markBad = `t = ${t}: ${s.date.milestone} ${s.date.text}`; break; } }
 check('the rail passes the eight gates: the Nov 27 rehearsal, Dec 4 10:00 SGT wave 1, Dec 8 press kit, Dec 11 load drill, Dec 15 freeze, Dec 16 Discord dress rehearsal, Dec 17 broadcast, Dec 18 replay', markOK, markBad);
-const live = msAt('12-17 16:00 SGT');
-check('T-20 (11-27) is 20 days and 16 hours before the broadcast, T-13 (12-04 10:00 SGT) 13 days and 6 hours, T-1 (12-16) a day and 16 hours, T+1 exactly a day after',
-  near((live - msAt('11-27 00:00 SGT')) / 3600e3, 20 * 24 + 16) && near((live - msAt('12-04 10:00 SGT')) / 3600e3, 13 * 24 + 6) && near((live - msAt('12-16 00:00 SGT')) / 3600e3, 24 + 16) && near((msAt('12-18 16:00 SGT') - live) / 3600e3, 24));
+const live = msAt('12-17 10:00 SGT');
+check('T-20 (11-27) is 20 days and 10 hours before the broadcast, T-13 (12-04 10:00 SGT) 13 days, T-1 (12-16) a day and 10 hours, T+1 exactly a day after',
+  near((live - msAt('11-27 00:00 SGT')) / 3600e3, 20 * 24 + 10) && near((live - msAt('12-04 10:00 SGT')) / 3600e3, 13 * 24) && near((live - msAt('12-16 00:00 SGT')) / 3600e3, 24 + 10) && near((msAt('12-18 10:00 SGT') - live) / 3600e3, 24));
 st = await seek(0);
 check('at the Nov 27 rehearsal the readout carries its measured numbers: 11 / 12 stages, median 29 s, the 65–70 min NyxID#2534 stall and its 3.0 min bypass', /11 \/ 12|11 of 12/.test(await text('#hudSub')) && /29 s/.test(await text('#roNote')) && /NyxID#2534/.test(await text('#roNote')) && /3\.0/.test(await text('#roNote')));
 // the Retrospective Analyst works on Mondays: on duty exactly in the spans that hold one (and for the review after the broadcast)
@@ -158,10 +158,10 @@ await D(() => { const b = document.getElementById('play'); if (b.getAttribute('a
 const STILLS = {
   'six-roles': (s) => s.scene === 'board' && s.t === 0 && s.core.ready === 82 && s.core.total === 99 && s.all.ready === 102 && s.all.total === 120 && eq(s.drawnRows, ORDER) && s.probes.fired === 0,
   'donna-gate': (s) => s.scene === 'gate' && s.t === 35 && s.gate.inbank === 'answered' && s.gate.press === 'escalated' && s.gate.refund === 'off' && s.gate.unauthorized === 0,
-  countdown: (s) => s.scene === 'countdown' && s.t === 70 && s.date.milestone === 'T-0' && s.date.text === '12-17 16:00 SGT' && s.date.active.length === 7,
+  countdown: (s) => s.scene === 'countdown' && s.t === 70 && s.date.milestone === 'T-0' && s.date.text === '12-17 10:00 SGT' && s.date.active.length === 7,
   merchant: (s) => s.scene === 'merchant' && s.t === 100 && eq(s.view.visible, ['donna', 'finance']) && s.view.ready === 38 && s.view.total === 43
 };
-const HUD = { 'six-roles': '82 / 99 = 82.8%', 'donna-gate': '1', countdown: '12-17 16:00 SGT', merchant: '38 / 43 = 88.4%' };
+const HUD = { 'six-roles': '82 / 99 = 82.8%', 'donna-gate': '1', countdown: '12-17 10:00 SGT', merchant: '38 / 43 = 88.4%' };
 for (const lang of ['zh', 'en']) for (const [card, ok] of Object.entries(STILLS)) {
   const still = await openStill(T, BOOK, ID, card, lang), s = await still.evaluate(() => window.OPS_LEDGER_DEBUG.state);
   const hud = await still.textContent('.hud-tl');

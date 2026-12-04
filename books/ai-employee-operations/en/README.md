@@ -1,5 +1,7 @@
 # Preface
 
+> **Schedule update (2026-12-03):** December 17, 09:58 SGT premiere countdown, 10:00–11:00 SGT 60-minute prerecorded English YouTube Premiere. Earlier plans below are historical, not current broadcast or booking instructions; see the [operations record](https://github.com/ChronoAIProject/nyxid-nyxbot-trials/issues/164).
+
 > "You do not judge a machine by the poetry it recites under stage lights; you judge it at 9:00 AM Monday—when a spreadsheet snaps at 750 rows or an unsigned wire request hits its desk—by whether it knows how to stop cold and pull the brake."
 
 Welcome to Volume IV of the ChronoAI 2026 Virtual Launch edition: ***Handing the Launch to AI Employees: Operations Playbook, Press Q&A, and Merchant Onboarding*** (code `CHRONO//OPS`).

@@ -1,5 +1,7 @@
 # Chapter 5: The North Star: Irreversible Truth Mining and the Live Observatory
 
+> **Schedule update (2026-12-03):** December 17, 09:58 SGT premiere countdown, 10:00–11:00 SGT 60-minute prerecorded English YouTube Premiere. Earlier plans below are historical, not current broadcast or booking instructions; see the [operations record](https://github.com/ChronoAIProject/nyxid-nyxbot-trials/issues/164).
+
 The worst way to test a racing chassis is to roll it across showroom carpet at five kilometers per hour. Nothing rattles on plush wool, and flattering spotlights cover up every sloppy weld. Serious builders haul the car onto the roughest, least diplomatic proving ground on Earth.
 
 For ChronoAI's complete-vehicle infrastructure, that unforgiving proving ground is **pure mathematics**. (Analogy.)

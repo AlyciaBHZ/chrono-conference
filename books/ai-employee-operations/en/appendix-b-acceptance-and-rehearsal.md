@@ -1,5 +1,7 @@
 # Appendix B: Load-Test, Acceptance, and Rehearsal Checklist
 
+> **Schedule update (2026-12-03):** December 17, 09:58 SGT premiere countdown, 10:00–11:00 SGT 60-minute prerecorded English YouTube Premiere. Earlier plans below are historical, not current broadcast or booking instructions; see the [operations record](https://github.com/ChronoAIProject/nyxid-nyxbot-trials/issues/164).
+
 Never declare readiness by gut feeling. The three checklists below bind every automated publication gate across all four conference books, **the actual telemetry from November 27's full-flow dress rehearsal**, and **our December 11–16 pre-launch drills** into one hard ledger—nothing freezes for release until every row exits green with real artifacts and visual inspection.
 
 ## I. Publication & Media Automated Gates

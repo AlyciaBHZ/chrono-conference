@@ -2,7 +2,7 @@
 
 > "One must still have chaos in oneself to be able to give birth to a dancing star." Put in the language of a physics lab: before you chalk a single grand claim on the board, loosen the bolts with your own wrench and see what actually keeps the contraption from falling apart.
 
-Welcome to the flagship manifesto and complete broadcast script of the **ChronoAI 2026 Virtual Launch**. On **December 17, 2026, 10:00–11:15 a.m. SGT**, we are hosting a pure online English livestream on YouTube (`@ChronoAIOfficial`) and LinkedIn Live, paired with our open interactive virtual lobby, `street-corner`.
+Welcome to the flagship manifesto of the **ChronoAI 2026 Virtual Launch**. On **December 17, 2026, 10:00–11:00 a.m. SGT**, the 60-minute prerecorded English film **The Lab Is Open.** premieres on YouTube (`@ChronoAIOfficial`), with the countdown beginning at 09:58 SGT. Registration opens December 4 through the official event page. Earlier scripts and rehearsal material below are historical.
 
 There is no film crew behind this launch, no rented hotel ballroom, no external production agency, and no sanitized PR deck locked behind an embargo. The launch itself—the 1,108-seat virtual lobby, the 18 flower-basket mats, our AI Concierge **Donna**, Flower Town assistant **Blossom**, the complete virtual launch conference film plus five focused explainer shorts, four bilingual Slidev decks, seven interactive laboratories, twenty-seven computed static figures, and the four bilingual books you are reading—was built and verified by AI systems running on ChronoAI's own infrastructure under human architectural boundaries, and published openly in Git.
 
