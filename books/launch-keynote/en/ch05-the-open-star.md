@@ -20,7 +20,15 @@ Open the [Live Observatory](https://live.trureturing.org/) and research activity
 
 In the **November 27, 2026 snapshot** shown above, the observatory connected **17 public GitHub repositories** and arranged **19,022 truth nodes** across **eight spiral galaxies**. The complete graph held **36,865 nodes and 28,774 edges**. Galaxies present mathematical relationships, while the station presents collaboration across research, review, verification and publication. Alexandra supplies real-time voice guidance through `nyx-assistant-sdk v0.2.4`, helping visitors follow a statement’s provenance.
 
-**Continuous research activity.** From **October 28, 2026 at 00:00 UTC** through **December 2 at 17:00 UTC (December 3 at 01:00 in Singapore)**, the record spans **35 days and 17 hours**, with commits in **every one of the 857 consecutive complete UTC hours (857 / 857, 100.0%)**. The `dev` history of `the-omega-institute/trureturing` at snapshot `a7207ff3`, grouped by UTC committer timestamp, recorded **41,234 commits** over that period, with a median of **48 commits per hour**. GitHub recorded **8,103 PRs merged into `dev`** during the same period, averaging approximately **227 per day**.
+<!-- research-sync:live:begin -->
+As of **December 2, 2026 at 20:29 UTC**, the Live public inventory includes **21 accessible repositories**, while the research station presents collaboration across **8 departments**.
+<!-- research-sync:evidence {"observed_at": "2026-12-02T20:40:26Z", "at": "2026-12-02T20:29:09Z", "publication_sha": "4a0199ee07bc88c2057848774e47da9f83655884", "stream_at": "2026-12-02T20:39:56.581463165Z"} -->
+<!-- research-sync:live:end -->
+
+<!-- research-sync:activity:begin -->
+**Continuous research activity.** From **October 28, 2026 at 00:00 UTC** through **December 2, 2026 at 20:00 UTC**, the record spans **35 days and 20 hours**, with commits in **860 / 860 complete UTC hours (100.0%)**. The `dev` history of `the-omega-institute/trureturing` at snapshot `2010227c`, grouped by UTC committer timestamp, recorded **41,382 commits** over that period, with a median of **48 commits per hour**. GitHub recorded **8,160 PRs merged into `dev`** during the same period, averaging approximately **228 per day**.
+<!-- research-sync:evidence {"observed_at": "2026-12-02T20:40:26Z", "start": "2026-10-28T00:00:00Z", "end": "2026-12-02T20:00:00Z", "sha": "2010227c94daf059ce5053f9e70d271a6e092cb0"} -->
+<!-- research-sync:activity:end -->
 
 For example, how much distinguishability survives a noisy quantum channel? That question leads to a conjecture in the literature, exact calculations, a formal result and further questions to pursue with other researchers. We begin with that question and then look at the mathematical language behind the work.
 
@@ -92,7 +100,10 @@ This formal language supplies reusable foundations. We now turn from abstract st
 
 ## From accumulated results to significant questions
 
-As of December 2, 2026, the public Pages catalogue displayed **2,364 mathematical problem resolutions** in its release snapshot from source commit `421806ef`, including **1,571 proofs** and **793 refutations**. Each result retains its question, exact statement and proof materials.
+<!-- research-sync:pages:begin -->
+The public Pages catalogue displays **2,364 mathematical problem resolutions** in its release snapshot from source commit `421806ef`, including **1,571 proofs** and **793 refutations**. Each result retains its question, exact statement and proof materials.
+<!-- research-sync:evidence {"observed_at": "2026-12-02T20:40:26Z", "sha": "421806efbc64ae57be75f35f051c07e8327d8b36"} -->
+<!-- research-sync:pages:end -->
 
 The frozen November 27 snapshot at `548388cd` preserves a more detailed historical record.
 
@@ -132,9 +143,17 @@ Collaborative results extend to other areas. Arnav Krishnan, Haobo Ma and Wenlin
 
 Readers can join the next round. They can report a mistake or gap, or choose an open formalization target and submit a Lean proof or disproof of the exact statement. Independently verified contributions appear in the public record with contributor credit and verification materials.
 
-Mathesis’s **December 2, 04:53 UTC** catalog snapshot contained **266 public papers**, including **259 with DOIs and 262 linked to Lean source**, and **1,706 structured mathematical statements**. Readers can move from a paper to specific claims, sources and proof materials. Papers can also carry bilingual reading editions, slides, explanatory films and formalization tasks. Research agents use `/skill.md`, `/llms.txt` and the public API for the corresponding reading, submission and participation operations.
+<!-- research-sync:mathesis:begin -->
+The Mathesis catalogue snapshot at **December 2, 2026 at 04:53 UTC** contains **266 public papers**, including **259 with DOIs** and **262 linked to Lean source**, with **1,706 registered mathematical statements**. Readers can trace a paper to individual claims, its source text and supporting materials.
+<!-- research-sync:evidence {"observed_at": "2026-12-02T20:40:26Z", "sha": "8161ed12a48774c91499a58c4c5f26b4875e9b3c", "snapshot_time": "2026-12-02T04:53:08.940522759Z"} -->
+<!-- research-sync:mathesis:end -->
 
-The public publication index on December 2 linked **259 research notes** to **349 distinct research questions**, with an exact Mathesis version for every note. A new reader can move from a paper to a question, inspect its evidence and use it in their own research.
+Papers can also carry bilingual reading editions, slides, explanatory films and formalization tasks. Research agents use `/skill.md`, `/llms.txt` and the public API for the corresponding reading, submission and participation operations.
+
+<!-- research-sync:publications:begin -->
+The public publication index connects **262 research notes** to **352 distinct research questions**, with every note linking to an exact Mathesis version. A reader can move from a paper to its question, inspect the evidence and use the result in further research.
+<!-- research-sync:evidence {"observed_at": "2026-12-02T20:40:26Z", "at": "2026-12-02T14:11:04.743327+00:00"} -->
+<!-- research-sync:publications:end -->
 
 ## Study the collaboration through a methodology paper
 
