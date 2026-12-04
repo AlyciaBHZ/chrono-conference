@@ -1,0 +1,38 @@
+{
+  "schema": "conference-research-sync.v1",
+  "book": "books/launch-keynote",
+  "maintenance": {
+    "owner": "conference-editors",
+    "consumer": "launch-keynote chapter 5 in zh/en",
+    "entry": "python3 tools/project/research_sync.py",
+    "write_entry": "python3 tools/project/research_sync.py --write",
+    "test_entry": "python3 -m unittest discover -s tools/project -p test_research_sync.py",
+    "test": "tools/project/test_research_sync.py",
+    "workflow": ".github/workflows/research-sync.yml",
+    "instructions": "docs/project/research-sync.md",
+    "dependencies": ["Python >= 3.11", "curl", "authenticated gh", "public source APIs"],
+    "cost": "one public-source collection and one GraphQL query per 24 complete UTC hours, plus pinned head and full-window count checks; runtime varies with upstream latency"
+  },
+  "sources": {
+    "live_inventory": "https://live.trureturing.org/data/snapshot.json",
+    "live_stream": "https://trureturing-live-reader.vercel.app/api/live",
+    "pages_catalog": "https://www.trureturing.org/assets/research-catalog.json",
+    "pages_ranking": "https://www.trureturing.org/assets/contribution-index.json",
+    "pages_publications": "https://www.trureturing.org/assets/publication-index.json",
+    "mathesis_repository": "the-omega-institute/mathesis-catalog",
+    "mathesis_ref": "main",
+    "activity_repository": "the-omega-institute/trureturing",
+    "activity_branch": "dev",
+    "activity_start": "2026-10-28T00:00:00Z"
+  },
+  "selected_examples": [
+    "hiai-ruskai-2015-cq-contraction-coefficients",
+    "erdos-nicolas-1989-divisor-difference-sum",
+    "bourin-lee-2021-essentially-hermitian-block-norm"
+  ],
+  "outreach": {
+    "status": "awaiting-approved-summary",
+    "source": null,
+    "tracking_issue": "https://github.com/the-omega-institute/trureturing-outreach/issues/505"
+  }
+}
