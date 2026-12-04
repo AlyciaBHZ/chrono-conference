@@ -25,6 +25,13 @@ en = "ChronoAI 2026 Virtual Launch"
 zh = "面向未来的造物：基于自有智能体技术栈搭建的零摄影机线上发布会、整车基础设施与可验证真理引擎"
 en = "Build for what comes next: a zero-camera virtual launch built on our own agent stack, complete-vehicle infrastructure, and verifiable truth"
 
+[[site.links]]
+href = "cinema/"
+primary = true
+[site.links.label]
+zh = "线上放映厅 · 宽屏首映"
+en = "Screening Room · Widescreen"
+
 [trureturing]
 # 形式化代码所在仓库。Lean 验证结果必须引用这里已冻结的声明；书面证明另有 DOI 与形式化请求。
 repo = "the-omega-institute/trureturing"

@@ -446,6 +446,78 @@ class SiteBuildTest(SiteCase):
         (generated / "tokens.css").write_text(theme.css(theme.load_tokens()), encoding="utf-8")
         self.enterContext(mock.patch.object(paths, "GENERATED", generated))
 
+    def load_site_links(self, settings):
+        site_toml = write(self.tmp / "site.toml", '[site]\nrepo = "example/books"\n' + settings)
+        config.load_site.cache_clear()
+        try:
+            with mock.patch.object(paths, "SITE_TOML", site_toml), mock.patch.object(paths, "ROOT", self.tmp):
+                return config.load_site()
+        finally:
+            config.load_site.cache_clear()
+
+    def test_homepage_links_render_on_all_catalogue_routes(self):
+        self.site = self.load_site_links("""
+[[site.links]]
+href = "cinema/"
+primary = true
+[site.links.label]
+zh = "线上放映厅 · 宽屏首映"
+en = "Screening Room · Widescreen"
+
+[[site.links]]
+href = "https://example.org/events?a=1&b=2"
+label = "Events & updates"
+""")
+        out = self.run_build([])
+        labels = ('<span data-l="zh" lang="zh-CN">线上放映厅 · 宽屏首映</span>'
+                  '<span data-l="en" lang="en">Screening Room · Widescreen</span>')
+        for route, href in (("", "cinema/"), ("zh/", "../cinema/"), ("en/", "../cinema/")):
+            with self.subTest(route=route):
+                html = (out / route / "index.html").read_text()
+                pill = f'<a class="pill" href="{href}">{labels} <strong>▸</strong></a>'
+                button = (f'<a class="btn solid" href="{href}">{labels} '
+                          '<span aria-hidden="true">▸</span></a>')
+                external = 'href="https://example.org/events?a=1&amp;b=2" rel="noopener"'
+                nav = html.split('<nav class="status"', 1)[1].split("</nav>", 1)[0]
+                self.assertIn(pill, nav)
+                self.assertIn(f'<a class="pill" {external}>Events &amp; updates <strong>↗</strong></a>', nav)
+                self.assertLess(nav.index(pill), nav.index('href="https://github.com/example/books"'))
+                self.assertIn(f'</p><div class="ed-links">{button}<a class="btn" {external}>'
+                              'Events &amp; updates <span aria-hidden="true">↗</span></a></div>'
+                              '<ul class="legend">', html)
+
+    def test_invalid_homepage_links(self):
+        for href in ("", "/cinema/", "//example.org/", "../cinema/", "foo/%2e%2e/bar",
+                     r"foo\cinema", "foo\nbar", " javascript:alert(1)", "javascript:alert(1)",
+                     "data:text/html,example", "http://example.org/", "https:///example.org",
+                     "https://user@localhost/", "https://example.org:bad/"):
+            with self.subTest(href=href), self.assertRaisesRegex(config.ConfigError, r"site\.links\[1\]\.href"):
+                self.load_site_links(f'[[site.links]]\nhref = {json.dumps(href)}\nlabel = "Visit"\n')
+        for settings, field in (
+            ('links = "cinema/"', "links"),
+            ('links = ["cinema/"]', r"links\[1\]"),
+            ('[[site.links]]\nlabel = "Visit"', r"links\[1\]\.href"),
+            ('[[site.links]]\nhref = "cinema/"', r"links\[1\]\.label"),
+            ('[[site.links]]\nhref = "cinema/"\nlabel = ""', r"links\[1\]\.label"),
+            ('[[site.links]]\nhref = "cinema/"\nlabel = "Visit"\nprimary = "true"', r"links\[1\]\.primary"),
+        ):
+            with self.subTest(settings=settings), self.assertRaisesRegex(config.ConfigError, rf"site\.{field}"):
+                self.load_site_links(settings)
+
+    def test_omitted_homepage_links_match_empty_links(self):
+        self.site = self.load_site_links("")
+        self.assertEqual(self.site.links, ())
+        out = self.run_build([])
+        routes = ("index.html", "zh/index.html", "en/index.html")
+        before = {route: (out / route).read_bytes() for route in routes}
+        self.site = self.load_site_links("links = []")
+        out = self.run_build([])
+        for route, original in before.items():
+            with self.subTest(route=route):
+                self.assertIn(b'</p><ul class="legend">', original)
+                self.assertNotIn(b'class="ed-links"', original)
+                self.assertEqual((out / route).read_bytes(), original)
+
     def test_empty_release_only_site_needs_no_github_access(self):
         self.site = replace(self.site, pdf_release_only=True, epub_release_only=True, film_release_only=True)
         with (mock.patch.object(releases, "pdf_assets") as fetch_assets,

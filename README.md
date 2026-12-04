@@ -1,5 +1,7 @@
 # ChronoAI 2026 线上发布会 · `chrono-conference`
 
+[发布会主页 / Conference Homepage](https://chronoaiproject.github.io/chrono-conference/) · [线上放映厅 / Screening Room (1920×818)](https://chronoaiproject.github.io/chrono-conference/cinema/)
+
 > **Build for what comes next.**  
 > **加速真理的发现，加速更美好生活的发现。**  
 > *Accelerate the discovery of truth, and of a better life.*
