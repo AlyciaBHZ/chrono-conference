@@ -1,0 +1,6 @@
+{
+  "files": [
+    {"path": ".chrono-harness/filemap.project.json", "owner": "maintenance", "surface": "judge-policy", "cost": "unmeasured", "edges": [], "verification": {"role": "data", "roots": []}},
+    {"path": "static/cma-sandbox/night-shift/index.html", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}}
+  ]
+}
