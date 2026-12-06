@@ -1,6 +1,7 @@
 """Generate five instrumental movements and master the original eight-minute arrangement."""
 
 import argparse
+from importlib import import_module
 from pathlib import Path
 import subprocess
 import sys
@@ -82,7 +83,43 @@ def overlap(incoming, outgoing, seconds):
     return outgoing[:-length],incoming
 
 
-def generate(work, backend, selections, third_seed):
+def python_generator(handler_path, root, checkpoint, device):
+    module, name = handler_path.split(':', 1)
+    handler = getattr(import_module(module), name)()
+    api = import_module(module.rpartition('.')[0]+'.inference')
+    message, ready = handler.initialize_service(
+        project_root=str(root.resolve()), config_path=checkpoint, device=device,
+    )
+    if not ready:
+        raise RuntimeError(message)
+
+    def render(path, seconds, tempo, key, seed, caption):
+        params = api.GenerationParams(
+            duration=seconds, bpm=tempo, keyscale=key, timesignature='4',
+            caption=caption, lyrics='[Instrumental]', instrumental=True,
+            thinking=False, use_cot_metas=False, use_cot_caption=False,
+            use_cot_language=False,
+        )
+        config = api.GenerationConfig(batch_size=1, use_random_seed=False, seeds=[seed])
+        result = api.generate_music(handler, None, params, config)
+        if not result.success or len(result.audios) != 1:
+            raise RuntimeError(result.error or result.status_message)
+        take = result.audios[0]
+        sf.write(path, take['tensor'].detach().cpu().numpy().T, take['sample_rate'], subtype='FLOAT')
+
+    return render
+
+
+def command_generator(command):
+    def render(path, seconds, tempo, key, seed, caption):
+        subprocess.run([*command, '--output', str(path), '--duration', str(seconds),
+                        '--bpm', str(tempo), '--key', key, '--seed', str(seed),
+                        '--caption', caption], check=True)
+
+    return render
+
+
+def generate(work, render, selections, third_seed):
     for take in selections:
         if take == '3-alt':
             seconds, tempo, key, caption = THIRD_ALT
@@ -92,10 +129,7 @@ def generate(work, backend, selections, third_seed):
         path = work/f'm{take}.wav'
         pending = path.with_suffix('.partial.wav')
         try:
-            subprocess.run([*backend, '--output', str(pending), '--duration', str(seconds),
-                            '--bpm', str(tempo), '--key', key, '--seed',
-                            str(seed),
-                            '--caption', f'{caption} {INSTRUMENTAL}'], check=True)
+            render(pending, seconds, tempo, key, seed, f'{caption} {INSTRUMENTAL}')
             data, rate = sf.read(pending, dtype='float32', always_2d=True)
             if rate != sr or data.shape != (samples(seconds), 2) or not np.isfinite(data).all():
                 raise ValueError(f'Take {take} must be {seconds} seconds of finite stereo PCM at 48 kHz')
@@ -186,6 +220,10 @@ def main():
     synthesis.add_argument('--take', nargs='+', choices=('1','2','3','3-alt','4','5'),
                            default=['1','2','3','4','5'])
     synthesis.add_argument('--third-seed', type=int)
+    synthesis.add_argument('--gpu-handler', metavar='MODULE:CLASS')
+    synthesis.add_argument('--gpu-root', type=Path)
+    synthesis.add_argument('--gpu-checkpoint')
+    synthesis.add_argument('--gpu-device', default='auto')
     synthesis.add_argument('backend', nargs=argparse.REMAINDER, help='GPU synthesizer command after --')
     mastering = commands.add_parser('master')
     mastering.add_argument('--timeline', type=Path, help='Optionally verify the original narration clock')
@@ -196,9 +234,15 @@ def main():
     args.work_dir.mkdir(parents=True, exist_ok=True)
     if args.command == 'generate':
         backend = args.backend[1:] if args.backend[:1]==['--'] else args.backend
-        if not backend or ('3-alt' in args.take and args.third_seed is None):
-            synthesis.error('Provide a backend command and supply --third-seed for take 3-alt')
-        generate(args.work_dir, backend, args.take, args.third_seed)
+        if '3-alt' in args.take and args.third_seed is None:
+            synthesis.error('Supply --third-seed for take 3-alt')
+        if backend:
+            render = command_generator(backend)
+        elif args.gpu_handler and args.gpu_root and args.gpu_checkpoint:
+            render = python_generator(args.gpu_handler, args.gpu_root, args.gpu_checkpoint, args.gpu_device)
+        else:
+            synthesis.error('Supply the GPU handler, root and checkpoint, or a backend command after --')
+        generate(args.work_dir, render, args.take, args.third_seed)
     else:
         if args.timeline:
             verify_timeline(read_json(args.timeline))

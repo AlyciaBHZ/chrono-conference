@@ -106,14 +106,17 @@ theme/film/setup.sh
 
 `audio_voice.py` reads the three specs, synthesizes 105 feature and 13 trailer cues through the film ONNX pipeline at 1.000×, and places the takes on the sample clock. It mixes the repository's keynote `music/score.mp3` with feature narration, and `assets/trailer_score.mp3` with trailer narration. The script conforms the trailer score to the edit before ducking music under speech. `--score` and `--trailer-score` accept alternate beds with the same timing. `--output` defaults to `.cache/cinema/seed`. Use `--stems-dir` on `edit` when you write the mixes to another directory.
 
-`audio_score.py` reconstructs the earlier eight-minute five-movement arrangement. It supplies the movement prompts, tempos, durations and seeds to a locally installed GPU instrumental generator. Give `generate` a command after `--`. The command must accept `--output`, `--duration`, `--bpm`, `--key`, `--seed` and `--caption` and emit exact-length 48 kHz stereo PCM. The default take selection generates the five base movements. To generate the optional alternate take, select `--take 3-alt` and pass `--third-seed`. The mastering command includes the original movement clock.
+`audio_score.py` reconstructs the earlier eight-minute five-movement arrangement. It supplies the movement prompts, tempos, durations and seeds to a locally installed [GPU backend](https://github.com/repositories/1050131556). Use the backend's Python environment with NumPy, SciPy and SoundFile installed. Set `GPU_HANDLER` to the backend's handler module and class joined by a colon. The handler must expose `initialize_service`, and the adjacent `inference` module must expose `GenerationParams`, `GenerationConfig` and `generate_music`. Set `GPU_ROOT` to the installed backend directory and `GPU_CHECKPOINT` to its selected checkpoint. Use `--gpu-device` to select the device when automatic selection is unsuitable.
 
 ```sh
-python tools/project/cinema/audio_score.py generate -- "$GPU_INSTRUMENTAL_GENERATOR"
+python tools/project/cinema/audio_score.py generate --gpu-handler "$GPU_HANDLER" \
+  --gpu-root "$GPU_ROOT" --gpu-checkpoint "$GPU_CHECKPOINT"
 python tools/project/cinema/audio_score.py master --output .cache/cinema/score/score.mp3
 ```
 
-Use the film Python environment or install SciPy for the audio commands. The GPU backend and its weights are external dependencies. Different generators or weights can produce different waveforms from the same prompts and seeds. The eight-minute arrangement predates the ten-chapter cut, which uses the checked-in 16:18 score.
+An external generator command can also follow `generate --`. It accepts `--output`, `--duration`, `--bpm`, `--key`, `--seed` and `--caption` and emits exact-length 48 kHz stereo PCM. The default selection generates the five base movements. To generate the alternate take, select `--take 3-alt` and supply `--third-seed`. The mastering command includes the original movement clock.
+
+Different generators or weights can produce different waveforms from the same prompts and seeds. The eight-minute arrangement predates the ten-chapter cut, which uses the checked-in 16:18 score.
 
 ### Archival footage
 
