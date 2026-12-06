@@ -1,7 +1,7 @@
 from studio import *
 
 SURFACES=[('CLI / IDE','/mcp'),('Web SDK','nyx-assistant-sdk'),('Mobile app','Native mobile'),('Wearable','NyxIDWatch'),('9 messaging channels','10 adapters'),('Voice hardware','nyxbot-voice'),('Local machine','nyxid node'),('CMA cloud sandbox','24/7 · 2.1s hot reload')]
-SERVICES=[('Stripe','Payments','St'),('GitHub','Repositories','Gh'),('Document Workspace','Documents','Dw'),('Slack','Channels','Sl'),('Notion','Pages','N'),('Linear','Issues','Li'),('Figma','Design files','Fi'),('Supabase','Database','Su'),('Cloudflare','Infrastructure','Cf'),('Lark','Workplace','La'),('Telegram','Messaging','Tg'),('Discord','Channels','Di'),('Postgres','Database','Pg'),('Twilio','Messaging','Tw')]
+SERVICES=[('Stripe','Payments','St'),('GitHub','Repositories','Gh'),('Document Workspace','Documents','Dw'),('Slack','Channels','Sl'),('Notion','Pages','N'),('Linear','Issues','Li'),('Figma','Design files','Fi'),('Supabase','Database','Su'),('Cloudflare','Infrastructure','Cf'),('Team calendar','Workplace','Ca'),('Telegram','Messaging','Tg'),('Discord','Channels','Di'),('Postgres','Database','Pg'),('Twilio','Messaging','Tw')]
 
 def draw(a,t):
     a.chrome('NyxID','/assistant   /   Multi-surface hub','Everywhere access.','55 BUILT-IN SERVICES · 41 OPENAPI → MCP · 0 EXPOSED KEYS',t,24,'NYXID  /  SURFACES  →  IDENTITY  →  SERVICES VAULT')

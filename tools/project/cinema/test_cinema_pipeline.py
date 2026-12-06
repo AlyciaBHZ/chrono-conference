@@ -17,6 +17,7 @@ import numpy as np
 
 import common
 import pipeline
+from camera.verify import motion_spikes, scene_delta
 from sound import books_gain, insert
 
 HERE = Path(__file__).resolve().parent
@@ -44,6 +45,15 @@ ORIGINAL_SHA256 = {
 
 
 class CameraTests(unittest.TestCase):
+    def test_projected_cut_keeps_venue_motion_check_active(self):
+        state = {'projected': [{'corners': [[25,26,0],[75,26,0],[75,76,0],[25,76,0]]}]}
+        change = np.full((20,20), 1.)
+        change[6:15,6:15] = 90
+        self.assertTrue(motion_spikes([1.] * 10 + [change.mean()] + [1.] * 10))
+        self.assertEqual(scene_delta(change, state, state), 1.)
+        change[:, :4] = 70
+        self.assertTrue(motion_spikes([1.] * 10 + [scene_delta(change, state, state)] + [1.] * 10))
+
     def test_all_v11_paths_and_frame_counts(self):
         source = (HERE/'camera/path.mjs').read_text()
         matches = re.findall(r"\['(v11_\w+)',\d+,(\d+),",source)

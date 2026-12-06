@@ -2,6 +2,7 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import subprocess as sp
 import json,sys,hashlib
+import cv2
 import numpy as np
 from common import WORK
 work=out=WORK / "camera"
@@ -47,6 +48,27 @@ def sha(file):
     with file.open('rb') as stream:
         return hashlib.file_digest(stream,'sha256').hexdigest()
 
+def scene_delta(delta, previous, current):
+    """Measure motion in the venue outside the video projected on its screens."""
+    mask = np.zeros(delta.shape, dtype=np.uint8)
+    for state in (previous, current):
+        for screen in state['projected']:
+            corners = np.asarray(screen['corners'])
+            if not np.isfinite(corners).all() or np.any(abs(corners[:,2]) >= 1):
+                continue
+            screen_points = np.clip((corners[:,:2] - [.5, 1.5]) / 5, -32768, 32768)
+            cv2.fillConvexPoly(mask, np.rint(screen_points).astype(np.int32), 1)
+    outside = mask == 0
+    return float(delta[outside].mean() if outside.mean() >= .1 else delta.mean())
+
+def motion_spikes(values):
+    spikes = []
+    for index, value in enumerate(values):
+        local = float(np.median(values[max(0,index-10):index+11]))
+        if value > max(3,local*1.8) and value-local > 2:
+            spikes.append({'frame':index+1,'delta':round(value,3),'local_median':round(local,3)})
+    return spikes
+
 def verify(idx):
     file=out/(names[idx]+'.mp4');n=counts[idx]
     take=json.loads((work/f'take-{idx}.json').read_text())
@@ -67,7 +89,7 @@ def verify(idx):
         frames=np.frombuffer(raw,np.uint8).reshape(-1,rows,sub,cols,sub).mean(axis=(2,4))
         assert len(frames)==m['frames']
         ref.append(frames)
-    black=[];dup=[];diff=[];cor=[{},{}];prev=None;small_prev=None;max_dark=0
+    black=[];dup=[];diff=[];venue_diff=[];cor=[{},{}];prev=None;small_prev=None;max_dark=0
     ff=sp.Popen(['ffmpeg','-v','error','-threads','4','-i',file,'-pix_fmt','yuv420p','-f','rawvideo','pipe:1'],stdout=sp.PIPE)
     for i,st in enumerate(states):
         frame=ff.stdout.read(1920*818*3//2);assert len(frame)==1920*818*3//2
@@ -76,7 +98,10 @@ def verify(idx):
         dark=(y<=24).mean();max_dark=max(max_dark,float(dark))
         if dark>=.985:black.append(i)
         small=y[1:816].reshape(163,5,384,5).mean(axis=(1,3));prev=frame
-        if i:diff.append(float(np.mean(abs(small-small_prev))))
+        if i:
+            delta=abs(small-small_prev)
+            diff.append(float(delta.mean()))
+            venue_diff.append(scene_delta(delta,states[i-1],st))
         small_prev=small
         for j,screen in enumerate(st['projected']):
             if (idx in (5,7) and j==0) or (idx==6 and st.get('phase')!='office'):continue
@@ -84,14 +109,13 @@ def verify(idx):
             value=projection(y,ref[source][st['deck'][source]],screen,idx not in (5,7) or j==0)
             if value is not None:cor[j][i]=value
     assert not ff.stdout.read(1) and ff.wait()==0
-    spikes=[]
-    for j,value in enumerate(diff):
-        med=float(np.median(diff[max(0,j-10):j+11]))
-        if value>max(3,med*1.8) and value-med>2:spikes.append({'frame':j+1,'delta':round(value,3),'local_median':round(med,3)})
+    spikes=motion_spikes(venue_diff)
+    full_picture_spikes=motion_spikes(diff)
     def summarize(data):
         ks=list(data);vs=list(data.values())
         return dict(measured_frames=len(ks),intervals=intervals(ks),min=round(min(vs),5),median=round(float(np.median(vs)),5),lowest_frame=ks[int(np.argmin(vs))],below_080=intervals([k for k in ks if data[k]<.80])) if ks else None
     report={'file':file.name,'sha256':sha(file),'decoded_frames':n,'stream':s,'constant_30fps_pts':True,'audio_streams':0,'sources':media,'frame_indices_verified':n,'rig':take['rig'],'black_frames':black,'consecutive_duplicate_frames':dup,'isolated_motion_spikes':spikes,'max_dark_pixel_fraction':round(max_dark,6),'peak_camera_rotation_deg_per_frame':round(float(angles.max()),6),'screen_projection':{name:summarize(data) for name,data in zip(['lobby','broadcast'],cor)}}
+    report['full_picture_motion_spikes']=full_picture_spikes
     if idx in (3,4):
         report['arena_focus_max_distance_m']=round(float(np.linalg.norm(np.array([s['eye'] for s in states])-[5.75,0,7.75],axis=1).max()),4)
     (work/f'qa-{idx}.json').write_text(json.dumps(report,indent=2))

@@ -32,7 +32,8 @@ async function record(id){
  if(id==='obs'){await p.getByRole('button',{name:'EN',exact:true}).evaluate(e=>e.click());await click('#intro-skip-btn');await click('button[data-layer=station]');await click('button[data-look=light]');await wait(900)}
  const debug = {arena:'LAUNCH_ARENA_DEBUG',ops:'OPS_LEDGER_DEBUG',v1:'NYXID_VAULT_DEBUG',v2:'VEHICLE_STACK_DEBUG',v3:'HARNESS_DELTA_DEBUG',v4:'TRUTH_DAG_DEBUG'}[id];
  if(debug)await p.waitForFunction(key=>Boolean(window[key]?.seek),debug);
- await installRedaction(p,id==='obs'?observatoryTelemetry:'');
+ const redactCanvas=['arena','ops'].includes(id);
+ await installRedaction(p,id==='obs'?observatoryTelemetry:'',redactCanvas);
  await p.evaluate(id=>{
  const dot=document.createElement('div');dot.id='capture-pointer';dot.style.cssText='position:fixed;left:0;top:0;z-index:2147483645;pointer-events:none;transform-origin:0 0;filter:drop-shadow(0px 2px 1.5px #0b12204a)';dot.innerHTML='<svg width="23" height="30" viewBox="0 0 23 30"><path d="M2 2L19 15.8L11.5 16.5L15.2 25.5L11.6 27L7.9 18.3L3 23Z" stroke="white" stroke-width="1.6" fill="#123044"/></svg>';if(!['site','obs'].includes(id))document.documentElement.append(dot);window.filmDot=dot;
  },id);
@@ -51,14 +52,18 @@ async function record(id){
  if(id==='obs'&&f===540){await click('#lens-back');await click('button[data-look=holo]');await click('button[data-layer=galaxy]');await p.mouse.move(800,420);await p.mouse.down()}
  if(id==='obs'&&f>540&&f%4===0)await p.mouse.wheel(0,2);
  await p.mouse.move(x,y);
- await p.evaluate(({id,t,f,x,y,debug})=>{const s=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
+ await p.evaluate(async ({id,t,f,x,y,debug,redactCanvas})=>{const s=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
  if(id==='arena'&&f>=105)window.LAUNCH_ARENA_DEBUG.seek(f<288?45*s((f-105)/135):29.28+45.72*s((f-288)/135));
  if(id==='ops')window.OPS_LEDGER_DEBUG.seek(f<264?3+82*s(f/264):85*s((f-264)/215));
  if(id==='portal'){const el=document.scrollingElement;el.scrollTo({top:(el.scrollHeight-innerHeight)*(.01+.985*(.21*t/12+.79*s(t/12))),behavior:'instant'})}
  if(debug && id.startsWith('v'))window[debug].seek(t);
  window.filmDot.style.transform='translate('+x+'px,'+y+'px)';
- },{id,t,f,x,y,debug});
- await p.evaluate(()=>window.cleanCapture());
+ if(redactCanvas){
+  window.TRV.kit.flush();
+  if(await window.cleanCanvasCapture())window.TRV.kit.flush();
+ }
+ await window.cleanCapture();
+ },{id,t,f,x,y,debug,redactCanvas});
  if(f%60===0 || f===n-1)log.push(await p.evaluate(({id,f})=>({frame:f,state:
   id==='arena'?{seated:LAUNCH_ARENA_DEBUG.state.seated,duplicates:LAUNCH_ARENA_DEBUG.state.duplicates}:
   id==='ops'?OPS_LEDGER_DEBUG.state.scene:

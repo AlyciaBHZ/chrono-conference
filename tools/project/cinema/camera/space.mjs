@@ -65,11 +65,30 @@ export async function install(T,v){
   return {eye,aim:dir.add(new T.Vector3(...eye)).toArray(),fov:50-4*s};
  }
  window.orbitPose=i=>orbital(18+i/30);
+ const curtainWall=new Set();
+ v.content.traverse(object=>{
+  for(const material of [object.material].flat()){
+   if(material?.name==='MBFC Tower 1 bay-facing curtain wall')curtainWall.add(material);
+  }
+ });
+ function drawFlightOffice(p,t){
+  // The original ascent looks back through the office cutaway as it clears the facade.
+  const ceilings=v.roomCeilings;
+  const objects=[...(ceilings??[]).flatMap(ceiling=>ceiling.objects),...curtainWall];
+  const visibility=objects.map(object=>object.visible);
+  if(ceilings)v.roomCeilings=[];
+  for(const object of objects)object.visible=false;
+  try{simplePose({...p,stage:'office'},t)}
+  finally{
+   if(ceilings)v.roomCeilings=ceilings;
+   objects.forEach((object,index)=>{object.visible=visibility[index]});
+  }
+ }
  window.ascentDraw=(p,i)=>{
   const t=i/30,u=smooth(7.38,8.53,t);
   if(u<1){
    v.renderer.toneMappingExposure=window.captureExposure*(1+.32*smooth(2.3,4.3,t));
-   simplePose({...p,stage:'office'},t);
+   drawFlightOffice(p,t);
    if(u>0){dc.globalAlpha=1;dc.drawImage(canvas,0,0)}
   }
   if(u===0)return {camera:v.camera,canvas,phase:'office'};

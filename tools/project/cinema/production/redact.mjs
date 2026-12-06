@@ -11,9 +11,9 @@ export async function blocklist() {
   return [...new Set([...builtin, ...extra])];
 }
 
-export async function installRedaction(page, hide = '') {
+export async function installRedaction(page, hide = '', canvas = false) {
   if (hide) await page.addStyleTag({content:hide + '{display:none!important}'});
-  await page.evaluate(digests => {
+  await page.evaluate(({digests, canvas}) => {
     const blocked = new Set(digests);
     const cache = new Map();
     const encoder = new TextEncoder();
@@ -43,6 +43,30 @@ export async function installRedaction(page, hide = '') {
       }
       return hits;
     }
+    const scrub = (text, hits) => hits.reverse().reduce((value, [a, b]) => value.slice(0, a) + '…' + value.slice(b), text);
+    const pending = new Set();
+    const canvasText = new Map();
+    if (canvas) {
+      for (const method of ['fillText', 'strokeText']) {
+        const draw = CanvasRenderingContext2D.prototype[method];
+        CanvasRenderingContext2D.prototype[method] = function (value, ...args) {
+          const text = String(value);
+          if (!canvasText.has(text)) pending.add(text);
+          return draw.call(this, canvasText.get(text) ?? text, ...args);
+        };
+      }
+    }
+    window.cleanCanvasCapture = async () => {
+      const texts = [...pending];
+      pending.clear();
+      let changed = false;
+      for (const text of texts) {
+        const filtered = scrub(text, await ranges(text));
+        canvasText.set(text, filtered);
+        changed ||= filtered !== text;
+      }
+      return changed;
+    };
     const clean = async () => {
       const tree = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       for (let node; (node = tree.nextNode());) {
@@ -53,11 +77,11 @@ export async function installRedaction(page, hide = '') {
         if (!hits.length || node.data !== text) continue;
         const row = parent.closest('.scifi-log-line,.cell-notice,.fui-corner-telemetry');
         if (row) row.style.setProperty('display', 'none', 'important');
-        else node.data = hits.reverse().reduce((value, [a, b]) => value.slice(0, a) + '…' + value.slice(b), text);
+        else node.data = scrub(text, hits);
       }
     };
     window.cleanCapture = clean;
-  }, await blocklist());
+  }, {digests:await blocklist(), canvas});
   await page.evaluate(() => window.cleanCapture());
 }
 

@@ -13,7 +13,7 @@ function lobbyPose(id,i) {
          aim:lerp([6.05,2.95,2.50],[6.02,1.44,1.13]),fov:58-20*k};
 }
 
-export async function run(page,params){
+export async function run(page,params,mediaUrl){
  const {shots,pose}=await import('./path.mjs');
  const {installDeck,draw}=await import('./rig.mjs');
  const ids=(params.get('ids')||'0,1,2,3,4,5,6,7').split(',').map(Number);
@@ -39,7 +39,7 @@ export async function run(page,params){
    if(ix<4)throw Error('No AVC configuration');
    const configStart=ix+4,configEnd=ix-4+buf.readUInt32BE(ix-4);
    const packets=JSON.parse(execFileSync('ffprobe',['-v','error','-select_streams','v:0','-show_packets','-show_entries','packet=pts_time,pos,size,flags','-of','json',path],{maxBuffer:2**22})).packets.map(p=>[Math.round(Number(p.pts_time)*30),Number(p.pos),Number(p.size),p.flags.includes('K')]);
-   specs.push({file,url:new URL('/cinema-media/'+file,page.url()).href,packets,codec:'avc1.'+buf.subarray(configStart+1,configStart+4).toString('hex'),configStart,configEnd});
+   specs.push({file,url:mediaUrl(path),packets,codec:'avc1.'+buf.subarray(configStart+1,configStart+4).toString('hex'),configStart,configEnd});
   }
   const rig=await page.evaluate(installDeck,{media:specs,id,stage});
   console.log('Projection',id,rig);

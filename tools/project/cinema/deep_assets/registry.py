@@ -7,7 +7,7 @@ SKILLS=[
  ('Repository digest','github-repo-digest','Engineering'),
  ('Finance supervisor','finance-supervisor','Finance'),
  ('Race policy review','deterministic-race-policy-review','Review'),
- ('Calendar operations','lark-calendar-ops','Workplace'),
+ ('Calendar operations','calendar-ops','Workplace'),
  ('Budget variance','budget-variance','Finance'),
 ]
 def plate(a,x,y,r,layer,t):
