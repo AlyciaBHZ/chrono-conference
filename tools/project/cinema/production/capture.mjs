@@ -40,7 +40,7 @@ async function record(id){
  const file=join(output,[1,2,3,4,6].some(n=>names[id].startsWith('ui0'+n))?'raw':'.',names[id]+'.mp4');
  await encode(file, jpegArgs, async write=>{
  const log=[];const n=lengths[id]*30;
- if(id==='obs'){await p.mouse.move(690,515);await p.mouse.down()}
+ if(id==='obs'){await p.mouse.move(...path(keys.obs,0));await p.mouse.down()}
  for(let f=0;f<n;f++){
  const t=f/30,[x,y]=path(keys[id]||[[0,660,380],[lengths[id],940,530]],t);
  if(id==='arena'&&f===105)await click('[data-preset=booking]');

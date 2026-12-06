@@ -74,6 +74,13 @@ export async function shootBooks(output, jpegArgs) {
       await encode(join(output,name+'.mp4'), jpegArgs, async write => {
         for (const [seconds, route, from, to] of beats) {
           await load(page, route);
+          if (route.includes('/viz/')) {
+            await page.waitForFunction(() => typeof window.TRV?.kit?.ready === 'function');
+            await page.evaluate(async () => {
+              await window.TRV.kit.ready();
+              window.TRV.kit.flush();
+            });
+          }
           const target = await page.evaluate(() => ({
             start:window.scrollY, page:document.documentElement.scrollHeight-innerHeight,
           }));
