@@ -24,6 +24,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE/'edit'))
 try:
     import edit as picture
+    from build_feature import mix_chapters
 finally:
     sys.path.pop(0)
 
@@ -198,6 +199,16 @@ class PipelineTests(unittest.TestCase):
 
 
 class SoundTests(unittest.TestCase):
+    def test_taiji_feature_audio_keeps_the_first_sample_and_full_chapter(self):
+        books = np.full((3200,2), .125, dtype='f4')
+        taiji = np.linspace(-.25, .25, 6400, dtype='f4').reshape(-1,2)
+        rows = [{'id': 'M09', 'cues': [{'end': 1200}]},
+                {'id': 'M10', 'cues': [{'end': 1600}]}]
+        mixed = mix_chapters([books,taiji],rows)
+        np.testing.assert_array_equal(mixed[len(books):],taiji)
+        np.testing.assert_array_equal(mixed[:len(books)-960],books[:-960])
+        np.testing.assert_array_equal(mixed[len(books)-1],taiji[0])
+
     def test_books_caption_override_cannot_reach_taiji_united(self):
         books_caption = {'en': 'Violet: paper proofs.', 'zh': '紫标书面证明。'}
         taiji_caption = {'en': 'We build glory together.', 'zh': '与智能体共创荣耀。'}

@@ -8,6 +8,26 @@ from master import chapter_files, chapters, writejson
 from qa import ff, measure, probe, verify
 
 
+def mix_chapters(audios, rows):
+    mixed = np.concatenate(audios)
+    at = 0
+    half = 960
+    angle = np.linspace(0,np.pi/2,half*2)[:,None]
+    for left,right,row,next_row in zip(audios,audios[1:],rows,rows[1:]):
+        if any(cue['end']>len(left)-half for cue in row['cues']):
+            raise ValueError(f"Chapter edge overlaps narration in {row['id']}")
+        at += len(left)
+        if next_row['id']=='M10':
+            # End the join on the Books side so Taiji starts on its first source sample.
+            phase = np.linspace(0,np.pi/2,half)[:,None]
+            mixed[at-half:at] = left[-half:]*np.cos(phase)+right[half-1::-1]*np.sin(phase)
+            continue
+        outgoing = np.concatenate((left[-half:],left[-2:-half-2:-1]))
+        incoming = np.concatenate((right[half:0:-1],right[:half]))
+        mixed[at-half:at+half] = outgoing*np.cos(angle)+incoming*np.sin(angle)
+    return mixed
+
+
 def build():
     work = WORK/'edit'
     destination = work/'feature'
@@ -41,17 +61,7 @@ def build():
     if len(configs)!=1:
         raise ValueError('Chapter AVC configurations differ')
     (destination/'pics.txt').write_text('\n'.join(concat)+'\n',encoding='utf-8')
-    mixed = np.concatenate(audios)
-    at = 0
-    half = 960
-    angle = np.linspace(0,np.pi/2,half*2)[:,None]
-    for left,right,row in zip(audios,audios[1:],rows):
-        if any(cue['end']>len(left)-half for cue in row['cues']):
-            raise ValueError(f"Chapter edge overlaps narration in {row['id']}")
-        at += len(left)
-        outgoing = np.concatenate((left[-half:],left[-2:-half-2:-1]))
-        incoming = np.concatenate((right[half:0:-1],right[:half]))
-        mixed[at-half:at+half] = outgoing*np.cos(angle)+incoming*np.sin(angle)
+    mixed = mix_chapters(audios, rows)
     mixed.astype('<f4',copy=False).tofile(destination/'mix.f32')
     ff('-f','f32le','-ar','48000','-ac','2','-i',destination/'mix.f32','-c:a','pcm_s24le',destination/'mix.wav')
     ff('-i',destination/'mix.wav','-c:a','aac','-ar','48000','-b:a','384k','-movie_timescale','48000',destination/'mix.m4a')
