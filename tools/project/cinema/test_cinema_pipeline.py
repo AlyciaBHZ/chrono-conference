@@ -61,6 +61,22 @@ class CameraTests(unittest.TestCase):
         self.assertEqual(dict((name,int(frames)) for name,frames in matches),SHOTS)
         self.assertEqual(len(matches),8)
 
+    def test_wall_repaint_is_legacy_only_and_uses_native_robots(self):
+        source = (HERE/'camera/look.mjs').read_text()
+        legacy_guard = (
+            r'if\s*\(\s*wallOriginal\.image\.width\s*<=\s*420\s*&&\s*'
+            r'wallOriginal\.image\.height\s*<=\s*300\s*\)\s*\{'
+        )
+        before_guard, guarded = re.split(legacy_guard, source, maxsplit=1)
+        legacy, modern = re.split(r'\}\s*else\s*\{', guarded, maxsplit=1)
+        self.assertIn('new T.CanvasTexture(poster)', legacy)
+        self.assertEqual(legacy.count('mat.map=texture'), 1)
+        self.assertNotIn('mat.map=texture', before_guard + modern)
+        self.assertNotIn('new T.CanvasTexture(poster)', before_guard + modern)
+        self.assertIn('mat.map.anisotropy = Math.min(12, v.renderer.capabilities.getMaxAnisotropy())', modern)
+        self.assertIn('mat.needsUpdate = true', modern)
+        self.assertNotIn('serviceBot', source)
+
     def test_original_path_flight_and_curve_sources(self):
         for filename,expected in ORIGINAL_SHA256.items():
             with self.subTest(filename=filename):
