@@ -57,7 +57,7 @@ def verify(path, width, height, frames, audio=True, chapters=None, scan=False):
             'ffmpeg','-nostdin','-hide_banner','-nostats','-loglevel','info','-threads','3','-i',path,
             '-map','0:v:0','-an','-filter_threads','2','-vf','blackframe=amount=98:threshold=23',
             '-c:v','rawvideo','-threads','2','-fps_mode','passthrough',
-            '-enc_time_base','1/48000','-f','framehash','-',
+            '-enc_time_base','1/48000','-f','framehash','-hash','md5','-',
         ],capture_output=True,text=True,check=True)
         rows = [line.split(',') for line in run.stdout.splitlines() if line and not line.startswith('#')]
         if len(rows)!=frames or any(int(row[2])!=n*1600 or int(row[3])!=1600 for n,row in enumerate(rows)):

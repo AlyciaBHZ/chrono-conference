@@ -18,7 +18,7 @@ import numpy as np
 import common
 import pipeline
 from camera.verify import motion_spikes, scene_delta
-from sound import books_gain, insert
+from sound import books_gain, insert, voice_envelope
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE/'edit'))
@@ -198,6 +198,24 @@ class PipelineTests(unittest.TestCase):
 
 
 class SoundTests(unittest.TestCase):
+    def test_voice_envelope_recovers_gain_under_ducking_and_limiting(self):
+        rng = np.random.default_rng(42)
+        score = rng.uniform(-.3,.3,(4800,2)).astype('f4')
+        prior = rng.uniform(-.2,.2,len(score)).astype('f4')
+        duck = np.linspace(.15,.9,len(score),dtype='f4')
+        gain = np.linspace(1.8,1.25,len(score),dtype='f4')
+        bed = score*duck[:,None]
+        mix = bed+(prior*gain)[:,None]
+        recovered = voice_envelope(score,mix,prior)
+        np.testing.assert_allclose(mix-(prior*recovered)[:,None],bed,atol=3e-5)
+
+    def test_replacement_requires_positive_tail_padding(self):
+        mix = np.zeros((128,2),dtype='f4')
+        dry = np.ones(64,dtype='f4')
+        with self.assertRaisesRegex(ValueError,'1.000x'):
+            insert(mix,20,84,dry,dry,1,1)
+        self.assertFalse(mix.any())
+
     def test_residual_gain_and_surgical_replacement(self):
         random = np.random.default_rng(12)
         score = random.uniform(-.4,.4,(4000,2)).astype('f4')

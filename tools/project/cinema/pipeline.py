@@ -191,12 +191,14 @@ def require(path):
     return path
 
 
-def frozen(work):
+def frozen(work, output=None):
     edit = work/'edit'
     tag = 'v0.4.0-rc.3'
     base = 'launch-keynote_'
-    output = work/('frozen-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
-    with tempfile.TemporaryDirectory(dir=work) as temp:
+    output = output or work/('frozen-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
+    if output.exists():
+        raise FileExistsError(f'Frozen target already exists: {output}')
+    with tempfile.TemporaryDirectory(dir=output.parent) as temp:
         staging = Path(temp)/'media'
         staging.mkdir()
         sources = {
@@ -205,6 +207,7 @@ def frozen(work):
             base+'virtual-launch-2026_cover.jpg':edit/'cover/v11_cover_master.jpg',
             base+'viral-teaser-2026_cover.jpg':edit/'cover/trailer-cover.jpg',
             base+tag+'_chapters.vtt':edit/'feature/chapters.vtt',
+            'chapters.vtt':edit/'feature/chapters.vtt',
         }
         for size in ('1080p','720p'):
             filename = base+f'viral-teaser-2026_{size}.mp4'
@@ -224,6 +227,11 @@ def frozen(work):
             entry['file'] = next(name for name,src in sources.items() if src.name==entry['file'])
         (staging/'feature-manifest.json').write_text(json.dumps(feature,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         shutil.copy2(edit/'trailer/trailer-manifest.json',staging/'trailer-manifest.json')
+        sums = []
+        for path in sorted(staging.iterdir()):
+            with path.open('rb') as handle:
+                sums.append(f"{hashlib.file_digest(handle,'sha256').hexdigest()}  {path.name}")
+        (staging/'SHA256SUMS').write_text('\n'.join(sums)+'\n',encoding='utf-8')
         staging.rename(output)
     return output
 
@@ -231,7 +239,7 @@ def frozen(work):
 def edit(args, work, env):
     seed = Path(env['CINEMA_SEED'])
     for filename in ('audio/modular-timings.json','books/m09-timeline.json','books/M09_mix.wav',
-                     'trailer/edit.json','trailer/picture.mp4','trailer/teaser-premix.wav'):
+                     'trailer/edit.json','trailer/teaser-premix.wav'):
         require(seed/filename)
     for i in range(1,10):
         require(seed/'audio/modules'/f'M{i:02d}_mix.wav')
@@ -242,12 +250,18 @@ def edit(args, work, env):
         folder = args.patched_audio.resolve()
         env['CINEMA_BOOKS_MIX'] = str(require(folder/'M09-patched.wav'))
         env['CINEMA_TRAILER_MIX'] = str(require(folder/'trailer-patched.wav'))
+        if (folder/'M07-patched.wav').is_file():
+            env['CINEMA_OBSERVATORY_MIX'] = str(folder/'M07-patched.wav')
+        env['CINEMA_AUDIO_RECEIPT'] = str(require(folder/'audio-receipt.json'))
+    output = args.output_dir.resolve() if args.output_dir else None
+    if output and (output.exists() or not output.name.startswith('frozen-')):
+        raise ValueError(f'--output-dir must name a new frozen-* directory: {output}')
     env['CINEMA_JOBS'] = str(args.jobs)
     for stage in ('edit','m09_edit','build_feature','build_trailer','visuals','covers'):
         run_script(f'edit/{stage}.py',env)
     files = sorted((work/'edit/feature').glob('launch-keynote_feature-*.mp4'))
     run_script('edit/captions.py',env,*files)
-    print('Frozen media:',frozen(work))
+    print('Frozen media:',frozen(work,output))
 
 
 def mount_local(args):
@@ -256,24 +270,56 @@ def mount_local(args):
         raise ValueError('mount-local needs a built frozen-* directory')
     dest = REPO/'_site/cinema'
     original = (REPO/'static/cinema/index.html').read_text(encoding='utf-8')
-    prefixes = {'v0.4.0-rc.3':'media','v0.4.0-rc.2':'media-rc2','v0.3.0-rc.1':'media-v03'}
-    needed = re.findall(re.escape(STEMS_URL)+r'v0\.4\.0-rc\.3/([\w.-]+)',original)
-    for name in needed:
-        require(source/name)
-    dest.mkdir(parents=True,exist_ok=True)
-    for target,root in (('media',source),('media-rc2',args.rc2_dir),('media-v03',args.v03_dir)):
-        link = dest/target
+    editions = (('v0.4.0-rc.3','media',source),('v0.4.0-rc.2','media-rc2',args.rc2_dir),
+                ('v0.3.0-rc.1','media-v03',args.v03_dir))
+    archives = {
+        'launch-keynote_virtual-launch-2026_narrated_EN_subs_ZH-EN.mp4':'feature/launch-keynote_feature-2026_1080p.mp4',
+        'launch-keynote_virtual-launch-2026_720p_narrated.mp4':'feature/launch-keynote_feature-2026_720p.mp4',
+        'launch-keynote_virtual-launch-2026_cover.jpg':'feature/cover-taiji.jpg',
+        'launch-keynote_viral-teaser-2026_1080p.mp4':'trailer/launch-keynote_viral-teaser-2026_1080p.mp4',
+        'launch-keynote_viral-teaser-2026_720p.mp4':'trailer/launch-keynote_viral-teaser-2026_720p.mp4',
+        'launch-keynote_viral-teaser-2026_cover.jpg':'trailer/trailer-poster.jpg',
+    }
+    links = {}
+    for tag, target, root in editions:
         if root is None:
             continue
         if not root.is_dir():
             raise ValueError(f'Mount source is not a directory: {root}')
-        if link.exists() and not link.is_symlink():
-            raise FileExistsError(f'Existing directory at {link}')
-        temporary = dest/(target+'.pending')
-        temporary.symlink_to(os.path.relpath(root.resolve(),dest),target_is_directory=True)
-        temporary.replace(link)
-    for tag,prefix in prefixes.items():
-        original = original.replace(STEMS_URL+tag+'/',f'./{prefix}/')
+        prefix = STEMS_URL+tag+'/'
+        for name in set(re.findall(re.escape(prefix)+r'([\w.-]+)',original)):
+            path = root/name
+            if target=='media-rc2' and not path.is_file():
+                path = root/archives[name]
+            links[dest/target/name] = require(path).resolve()
+        original = original.replace(prefix,f'./{target}/')
+    for link in links:
+        if not link.parent.is_symlink() and link.exists() and not link.is_symlink():
+            raise FileExistsError(f'Existing file at {link}')
+    dest.mkdir(parents=True,exist_ok=True)
+    for directory in {link.parent for link in links}:
+        if directory.is_symlink():
+            directory.unlink()
+        directory.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=dest) as temp:
+        for link,path in links.items():
+            pending = Path(temp)/link.name
+            pending.symlink_to(os.path.relpath(path,link.parent))
+            pending.replace(link)
+    if source.name=='frozen-v0.5.0-rc.1-steady':
+        original = original.replace('v0.4.0-rc.3 ·','v0.5.0-rc.1 · DEC 6 STEADY ·')
+    manifest = source/'feature-manifest.json'
+    if manifest.is_file():
+        clock = {row['id']:row for row in read_json(manifest)['modules']}
+        match = re.search(r'const modules = (\[.*?\]);',original,re.S)
+        if match is None:
+            raise ValueError('Screening room has no module catalog')
+        modules = json.loads(match[1])
+        for module in modules:
+            row = clock[module['id']]
+            module.update(start_s=row['start_frame']/30,end_s=row['end_frame_exclusive']/30,
+                          duration_frames=row['frame_count'])
+        original = original[:match.start(1)]+json.dumps(modules,ensure_ascii=False,indent=2)+original[match.end(1):]
     temporary = dest/'index.pending.html'
     temporary.write_text(original,encoding='utf-8')
     temporary.replace(dest/'index.html')
@@ -320,12 +366,14 @@ def parser():
     live.add_argument('--site-base',default=SITE_BASE)
     live.add_argument('--blocklist',type=Path)
     live.add_argument('--shot',action='append',choices=LIVE_SHOTS)
-    sound = sub.add_parser('sound-patch',parents=[seed])
-    for name in ('books-voice','trailer-voice','voice-model','books-text','trailer-text','feature-pcm'):
+    sound = sub.add_parser('sound-patch',parents=[seed,metrics])
+    for name in ('books-voice','trailer-voice','voice-model','books-text','trailer-text','feature-pcm',
+                 'model-dir','voice-dir','feature-score'):
         sound.add_argument('--'+name,type=Path)
     sound.add_argument('--voice-command')
     cutting = sub.add_parser('edit',parents=[seed,metrics])
     cutting.add_argument('--patched-audio',type=Path)
+    cutting.add_argument('--output-dir',type=Path)
     cutting.add_argument('--jobs',type=int,choices=range(1,6),default=2)
     mount = sub.add_parser('mount-local')
     mount.add_argument('frozen_dir',type=Path)
@@ -357,6 +405,7 @@ def main(argv=None):
             camera(args,work,env)
         elif args.command=='sound-patch':
             from sound import patch
+            os.environ.update({key:value for key,value in env.items() if key in ('CINEMA_METRICS','CINEMA_LIVE_STATS')})
             patch(args,Path(env['CINEMA_SEED']),work/'sound-patch')
         else:
             edit(args,work,env)

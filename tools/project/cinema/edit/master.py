@@ -4,7 +4,7 @@ import json
 import math
 
 from common import SEED, WORK, read_json
-from edit import bounds, modules, nearest
+from edit import bounds, modules, nearest, update_captions
 
 ZH = [
     '序幕：有血有肉与品味觉醒', '空间数字世界：念起成界',
@@ -33,7 +33,7 @@ def tc(seconds):
 def chapters():
     rows = []
     position = 0
-    books = read_json(SEED/'books/m09-timeline.json')
+    books = update_captions(read_json(SEED/'books/m09-timeline.json'))
     for i, source in enumerate([*modules()[:8],books,modules()[-1]]):
         n = nearest(source['duration_samples']) if i==8 else bounds(source)[1]
         cues = []

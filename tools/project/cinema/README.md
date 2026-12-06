@@ -45,15 +45,28 @@ python "$cinema" edit --stems-dir "$CINEMA_STEMS"
 - `deep-assets` renders the six M03 and M04 plates at 1920 × 1080. `decks` renders seven motion decks as H.264, each in 1920 × 818 and 1920 × 1080. `--number` selects one deck, including both forms.
 - `camera` fetches the requested ref into the work directory, builds the upstream SDK and web viewer, and serves the local Marina Bay scene. It captures the eight original 1920 × 818, 30 fps paths and runs shot verification. `--deep-lobby` adds both v12 chapter-specific projections. `--scene-seq` selects an upstream snapshot sequence when pulling. Use `--ids 7 --scout` for stills from the final orbit. `--viewer-url` and `--three-dir` can use an existing compatible preview and the matching Three.js build.
 - `TILE_CACHE_DIR` is optional. It accepts a `tile-index.json` and files named by the SHA-256 of the full tile URL, either directly or in `tiles/`. Missing tiles use OpenFreeMap live. The Earth ascent samples four separately prepared textures. `--earth-dir` can supply the original `earth.jpg`, `cloud-mask.jpg`, `regionwide.jpg` and `straits.jpg`. The default downloads replacements into the work directory using Earth maps from [Solar System Scope](https://www.solarsystemscope.com/textures/) and regional tiles from [World Imagery](https://www.arcgis.com/home/item.html?id=10df0be9f3504b6ea27c8da48d06a7eb).
-- `edit` renders the feature, chapters, covers, thumbnails, trailer and QA receipts. It leaves the rendered master and trailer under `edit/` and prints a `frozen-*` directory containing the screening-room filenames. The 1920 × 818 feature keeps the full 1238 × 696 UI raster above the caption well, uses horizontal subpixel travel at constant velocity where directed, and centers decks at 1634 × 696.
+- `edit` renders the feature, chapters, native widescreen covers, thumbnails, trailer and QA receipts. It leaves the rendered master and trailer under `edit/` and writes the screening-room media and `SHA256SUMS` to a new `frozen-*` directory. Use `--output-dir` to name that directory. The 1920 × 818 feature keeps the full 1238 × 696 UI raster above the caption well, uses horizontal subpixel travel at constant velocity where directed, and centers decks at 1634 × 696.
 
 ### Dated metrics and redaction
 
-Supply `--metrics dec-06-metrics.json` to both `decks` and `edit` to apply an editorial snapshot. Store integers under `decks` for `rebuilds`, `arena_seats`, `audited_skills`, `encrypted_devices`, `workflows`, `workflow_total`, `tests` and `frozen_theorems`. Use `observatory` for `truth_nodes`, `galaxies`, `departments` and `station_relays`, and `books` for `books`, `lean_verified`, `labs`, `films` and `experiment_cards`. Record the snapshot date, source revision and counting definition with the data. Metrics override the corresponding keys in `live-stats.json`. Without an override, the deck uses the recorded v11 figures for the deck-only fields. The edit uses current book and observatory counts from the capture.
+Supply `--metrics dec-06-metrics.json` to `decks`, `sound-patch` and `edit` to fill gaps in the live figures. Store integers under `decks` for `rebuilds`, `arena_seats`, `audited_skills`, `encrypted_devices`, `workflows`, `workflow_total`, `tests` and `frozen_theorems`. Use `observatory` for `truth_nodes`, `galaxies`, `departments` and `station_relays`, and `books` for `books`, `lean_verified`, `cited_declarations`, `labs`, `films` and `experiment_cards`. Record the snapshot date, source revision and counting definition with the data. When both sources carry a metric, `live-stats.json` supplies the value that appears in the capture.
 
 `capture-live --blocklist PATH` accepts extra lowercase SHA-256 digests separated by whitespace. Hash normalized lowercase letters and numbers with punctuation and spaces removed. The capture checks DOM text, replaces matching text ranges, and hides the requested observatory telemetry. Review archival tape, embedded video and canvas pixels in the Dec 6 acceptance shoot.
 
 ### Optional cue replacement
+
+For the Dec 6 edit, run the existing film TTS pipeline in a temporary directory with the cached ONNX model and voice bank. Install its Python dependencies from `theme/film/requirements.txt`. Supply the original M07 dry voice directory's parent and the modular feature score.
+
+```sh
+python "$cinema" sound-patch --work-dir "$SHOOT" --stems-dir "$CINEMA_STEMS" \
+  --metrics "$SHOOT/dec-06-metrics.json" --model-dir .cache/film/models \
+  --voice-dir "$V12/voice/modules" --feature-score "$V12/audio/feature_score_modular.wav"
+python "$cinema" edit --work-dir "$SHOOT" --stems-dir "$CINEMA_STEMS" \
+  --metrics "$SHOOT/dec-06-metrics.json" --patched-audio "$SHOOT/sound-patch" \
+  --output-dir "$FROZEN"
+```
+
+The audio receipt records the five native-speed takes and carries their bilingual text onto the original cue clock. Each new take must be shorter than its original window. The dry score inputs and PCM samples outside the five windows remain identical.
 
 Supply two native-rate, 48 kHz mono WAV takes. The patch subtracts the original voice gain and adds the replacement inside each fixed cue window. It retains the original PCM samples outside those windows and leaves the score files untouched.
 
@@ -87,7 +100,7 @@ The command mounts the folders under `_site/cinema/` and derives the page from `
 | Seven decks | The original design, digit counters and screen crops render from source. Several lenses show historical product footage. | `c02`, `c04`, `c05`, `p1` and `ui05` |
 | Eight v11 tracks and v12 lobby plates | The v11 path and flight files are byte-identical. The interpolation has the original formulas. The upstream scene needs a compatible web revision, its authorized base snapshot, screen decks and the live `o1` plate. | Both exact original Earth appearance and venue state depend on matching their input assets. |
 | Feature picture | The v12 cue cuts, aperture, track and deck geometry are reproducible with matching picture and timing inputs. The library insert uses the surviving frame schedule and a reconstructed compositor. | Historical `c02`, `p3`, `ui05`, `m2`, `m5` and `m6` footage, plus timing JSON. |
-| Feature sound and trailer | Reuse the v12 natural-speed narration, assembled movement score and trailer rhythm. | Chapter mix WAVs, library mix, trailer premix and the pre-insertion trailer picture. The optional patch uses isolated voice and score stems. |
+| Feature sound and trailer | Reuse the v12 natural-speed narration, assembled movement score and 13-cue trailer rhythm. Cut the trailer picture from the captured shots and the seeded scan-to-world clip. | Chapter mix WAVs, library mix, trailer premix and cue timing. The Dec 6 patch uses isolated voice and score stems. |
 
 Live websites, map imagery, fonts, browser versions and encoder builds affect the rendered bytes. The original capture used a specific venue snapshot and historical assets, and the source pack alone does not establish frame-hash equality with that master. Full live capture and macOS and Linux screening acceptance are pending the Dec 6 shoot.
 
@@ -102,13 +115,12 @@ seed/
   audio/modules/M01_mix.wav ... M09_mix.wav
   books/m09-timeline.json
   books/M09_mix.wav
-  books/{m09_score,M09-08,t11b_books}.wav    optional patch stems
+  books/{m09_score,M09-07,M09-08,M09-10,t11b_books}.wav    patch stems
   trailer/edit.json
-  trailer/picture.mp4                       original 68-second, pre-insertion teaser
   trailer/teaser-premix.wav                  original 74.5-second v12 premix
 ```
 
-The timing files carry original bilingual cue text and exact sample ranges. The trailer edit lists `old_cut`, `drops_old_frame_intervals`, `frame_count` and the `T11b` cue. Use `--seed-archive` in place of `--stems-dir` for a tar or ZIP with this layout. An archive can be local or an HTTPS release asset URL. Pass `--seed-sha256` if you have its published digest. The distribution of stems and archival footage is external to this checkout.
+The timing files carry original bilingual cue text and exact sample ranges. The trailer edit supplies the final frame count, Books insert, closing hold and all 13 narration windows. Use `--seed-archive` in place of `--stems-dir` for a tar or ZIP with this layout. An archive can be local or an HTTPS release asset URL. Pass `--seed-sha256` if you have its published digest. The distribution of stems and archival footage is external to this checkout.
 
 ## Source verification
 

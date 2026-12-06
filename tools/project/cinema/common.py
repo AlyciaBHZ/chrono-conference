@@ -98,8 +98,8 @@ def read_json(path):
 
 
 def metric(section, key, default=None):
-    # A Dec 6 metrics file can override the recorded editorial figures.
-    for name in ('CINEMA_METRICS', 'CINEMA_LIVE_STATS'):
+    # The photographed live counts take precedence over the preparatory snapshot.
+    for name in ('CINEMA_LIVE_STATS', 'CINEMA_METRICS'):
         if os.environ.get(name):
             path = Path(os.environ[name])
             if name == 'CINEMA_LIVE_STATS' and not path.exists():

@@ -6,7 +6,8 @@ from PIL import Image,ImageDraw
 from common import WORK, SEED, font, label_count, media, metric
 
 CAMERA = {'entry':'v11_s01_', 'ascent':'v11_s07_', 'arena':'v11_screen2_arena_spatial',
-          'ops':'v11_screen2_arena_ops', 'bay':'v11_screen3_', 'orbit':'v11_screen4_'}
+          'ops':'v11_screen2_arena_ops', 'bay':'v11_screen3_', 'orbit':'v11_screen4_',
+          'nyxid':'v11_screen1_lobby_nyxid', 'heca':'v11_screen1_lobby_ornn_heca'}
 PLATES = {'lobby3':'m03_screen1_', 'lobby4':'m04_screen1_', 'hub':'m03_ui01_',
           'persona':'m03_ui02_', 'mission':'m03_ui03_', 'fleet':'m04_ui01_',
           'canvas':'m04_ui02_', 'registry':'m04_ui03_'}
@@ -63,12 +64,12 @@ def card(kind):
         index=['intro','honor1','honor2','honor3','honor4'].index(kind)
         header=['ORBITAL ARCHIVE','HONOR   I','HONOR   II','HONOR   III','HONOR   IV'][index]
         title=['Four original breakthroughs','The Refutation Star','The Logic Ratchet','The Endurance Ribbon','The Fellowship Citation'][index]
-        metric=['THE OMEGA INSTITUTE','> 2.00034 ebits','2 frozen theorems','720 unbroken hours','127 decade-old problems'][index]
+        figure=['THE OMEGA INSTITUTE','> 2.00034 ebits','2 frozen theorems','720 unbroken hours','127 decade-old problems'][index]
         detail=[f"{metric('observatory','galaxies')} TRUTH GALAXIES",'766 refutations   /   1,512 proofs','Verified truth persists. Blind spots shrink.',f"{label_count(metric('decks','frozen_theorems',223231))} frozen theorems",'223 scholars   /   32 joint papers   /   oldest 47 years'][index]
         d.rounded_rectangle((84,241,1017,650),radius=13,fill=(5,8,14,222),outline='#326274',width=2)
         d.line((84,282,84,609),fill='#38BDF8',width=5)
         d.text((135,284),header,font=font(25,'mono'),fill='#53D7F5');d.text((134,330),title,font=font(68),fill='#F1F5F9')
-        d.line((135,437,958,437),fill='#315364');d.text((135,461),metric,font=font(48,'sans'),fill='#8AF2CE')
+        d.line((135,437,958,437),fill='#315364');d.text((135,461),figure,font=font(48,'sans'),fill='#8AF2CE')
         d.text((135,566),detail,font=font(29,'sans'),fill='#D8EAF4')
     elif kind=='final':
         d.rectangle((0,0,1919,79),fill='#05080E');d.text((60,35),'◐   CHRONOAI   /   MARINA BAY',font=font(22,'mono'),fill='#D5F5FF',anchor='lm')
@@ -76,7 +77,11 @@ def card(kind):
         d.rectangle((0,492,959,817),fill='#F4F1EE');d.rectangle((960,492,1919,817),fill='#05080E')
         d.line((960,80,960,492),fill='#70DCFA',width=3)
         d.ellipse((921,451,999,529),fill='#F4F1EE',outline='#38BDF8',width=2);d.pieslice((935,465,985,515),90,270,fill='#0B1220');d.ellipse((935,465,985,515),outline='#0B1220',width=2)
-        d.text((58,502),'We build glory together.',font=font(83),fill='#0B1220')
+        title = 'We build glory together.'
+        face = font(83)
+        while face.getlength(title)>842:
+            face = font(face.size-1)
+        d.text((58,524),title,font=face,fill='#0B1220')
         d.text((1012,522),'与智能体共创荣耀',font=font(62,'zh'),fill='#F1F5F9')
         d.rectangle((0,627,1919,817),fill='#05080E')
         d.text((960,661),'Street Corner · Dec 17 · 10:00 a.m. SGT · live.trureturing.org · nyxid.ai · contact@chrono-ai.fun',font=font(27,'mono'),fill='#ADEBFF',anchor='mm')

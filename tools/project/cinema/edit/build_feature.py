@@ -54,7 +54,7 @@ def build():
         mixed[at-half:at+half] = outgoing*np.cos(angle)+incoming*np.sin(angle)
     mixed.astype('<f4',copy=False).tofile(destination/'mix.f32')
     ff('-f','f32le','-ar','48000','-ac','2','-i',destination/'mix.f32','-c:a','pcm_s24le',destination/'mix.wav')
-    ff('-i',destination/'mix.wav','-c:a','aac','-ar','48000','-b:a','256k','-movie_timescale','48000',destination/'mix.m4a')
+    ff('-i',destination/'mix.wav','-c:a','aac','-ar','48000','-b:a','384k','-movie_timescale','48000',destination/'mix.m4a')
     flags = ['-movie_timescale','48000','-video_track_timescale','48000','-movflags','+faststart','-metadata:s:a:0','language=eng']
     hd = destination/'launch-keynote_feature-2026_1080p.mp4'
     web = destination/'launch-keynote_feature-2026_720p.mp4'
@@ -66,7 +66,7 @@ def build():
        '-crf','16','-g','60','-color_range','tv','-colorspace','bt709','-color_primaries','bt709',
        '-color_trc','bt709','-c:a','copy',*flags,web)
     levels = measure(hd)
-    if not (-15 <= float(levels['input_i']) <= -13 and float(levels['input_tp']) < -1):
+    if not (-14.8 <= float(levels['input_i']) <= -13.2 and float(levels['input_tp']) < -1.2):
         raise ValueError(f'Feature loudness is outside the v12 window: {levels}')
     report = {
         label:verify(path,width,height,frames,chapters=10,scan=True)

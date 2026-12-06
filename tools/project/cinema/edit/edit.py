@@ -11,7 +11,22 @@ cv2.setNumThreads(1)
 
 @lru_cache
 def modules():
-    return read_json(SEED/'audio/modular-timings.json')['modules']
+    timeline = read_json(SEED/'audio/modular-timings.json')
+    for module in timeline['modules']:
+        update_captions(module)
+    return timeline['modules']
+
+@lru_cache
+def revised_captions():
+    receipt = os.environ.get('CINEMA_AUDIO_RECEIPT')
+    return read_json(receipt) if receipt else {}
+
+def update_captions(timeline):
+    for cue in timeline['cues']:
+        change = revised_captions().get(cue['id'], {}).get('caption')
+        if change:
+            cue.update(change)
+    return timeline
 
 def nearest(sample): return (sample+800)//1600
 def bounds(m):
@@ -26,19 +41,23 @@ def edit(i):
         q.append((int(end),key,float(a),float(b),fx,fade))
     # Source endpoints in seconds, first included and last excluded.
     if i==1:
-        to(c(5),'entry',0,21.4);to(c(8),'deck00',.5,15.4,'',13);to(N,'entry',17.5,30,'flow',15)
+        to(c(5)-105,'entry',0,21.4);to(c(5),'ui01',1,4.5)
+        to(c(8),'deck00',.5,15.4,'',13);to(N,'entry',17.5,30,'flow',15)
     if i==2:
         to(c(3),'entry',18,30,'glass');to(c(4),'c02',0,5.8,'raw',8)
-        to(c(5),'c02',5.85,26,'rebuild');to(c(6),'deck01',0,13.98,'',8)
+        to(c(5)-95,'c02',5.85,26,'rebuild');to(c(5),'v3',1,4.5)
+        to(c(6),'deck01',0,13.98,'',8)
         to(c(7),'ui02',5,10.8,'live');to(c(8),'ui03',3,9,'live')
         to(c(9),'arena',2,10,'',9);to(N,'m2',28.7,35.7,'',8)
     if i==3:
-        to(c(3),'lobby3',0,13);to(c(6),'hub',0,24)
+        to(c(3)-125,'lobby3',0,13);to(c(3),'nyxid',3,8)
+        to(c(4),'deck02',0,10);to(c(5),'v1',1,13);to(c(6),'hub',0,24)
         to(c(8),'persona',0,11.2);to(c(9),'persona',11.2,21);to(c(10),'persona',21,30)
         to(c(11),'mission',0,11);to(c(12),'mission',11,19)
         to(c(13),'mission',19,23.5);to(c(14),'mission',23.5,28);to(N,'lobby3',12,18,'retreat',12)
     if i==4:
-        to(c(3),'lobby4',0,15);to(c(5),'fleet',0,24)
+        to(c(3)-125,'lobby4',0,15);to(c(3),'heca',2,7)
+        to(c(4),'deck03',0,10);to(c(5),'fleet',0,24)
         to(c(6),'canvas',0,5.5);to(c(7),'canvas',5.5,9)
         to(c(8),'canvas',9,12.7);to(c(9),'canvas',12.7,23.0);to(c(10),'canvas',23,32)
         to(c(10)+125,'fleet',16.6,21);to(c(11),'ui05',8,14.2,'live')
@@ -49,7 +68,8 @@ def edit(i):
     if i==6:
         to(c(3),'ops',0,13.5);to(c(4),'deck05',0,12,'',10)
         to(c(6),'ui04',0,16,'live');to(c(7),'deck05',14,21.95,'',9)
-        to(c(8),'m2',27,35.7,'',10);to(N-540,'entry',12,23.5,'',12)
+        to(c(8),'m2',27,35.7,'',10);to(N-660,'entry',12,23.5,'',12)
+        to(N-540,'v2',0,4)
         to(N,'ascent',0,18,'blue')
     if i==7:
         to(c(2),'ascent',17.5,18,'star');to(c(4),'orbit',0,16,'',12)
@@ -103,7 +123,7 @@ def badge(name):
         elif name == 'station':
             t=f"ORBITAL STATION · EYE OF AKASHA · {metric('observatory','departments')} DEPARTMENTS"
         else:
-            t=f"{metric('observatory','galaxies')} TRUTH GALAXIES · {label_count(metric('observatory','truth_nodes'))} CLICKABLE NODES"
+            t=f"{metric('observatory','galaxies')} TRUTH GALAXIES · {label_count(metric('observatory','truth_nodes'))} LIVE NODES"
         x,y=54,619;width=math.ceil(d.textlength(t,font=ref.font(21,'mono')))+44
         d.rounded_rectangle((x,y,x+width,y+48),8,fill=(4,13,23,216),outline='#385967')
         d.text((x+20,y+23),t,font=ref.font(21,'mono'),fill='#CFECF7',anchor='lm')
@@ -168,7 +188,7 @@ def compose(shot,j):
         return shot.frame(j)
     img=shot.r.sample(a+(b-a)*p)
     if key.startswith('deck'):img=framed_deck(img,key=='deck06')
-    elif key.startswith('ui') or key in ('hub','persona','mission','fleet','canvas','registry','p3','v4'):
+    elif key.startswith('ui') or key in ('hub','persona','mission','fleet','canvas','registry','p3','v1','v2','v3','v4','c08','c02'):
         if key in ('hub','persona','mission','fleet','canvas','registry','p3'):
             m=modules()[2] if key in ('hub','persona','mission') else modules()[3]
             def mark(q):return cueframe(m,m['cues'][q-1])
@@ -183,7 +203,7 @@ def compose(shot,j):
             direction=-1 if key in ('persona','registry','fleet') else 1
             rate=.205 if key=='canvas' else .27
             img=track_ui(img,key!='p3',direction*(j-(lo+hi)/2)*rate)
-        else:img=aperture(img,key not in ('ui06','p3','v4'))
+        else:img=aperture(img,key not in ('ui06','p3','v4','c08'))
     elif img.shape[0]==1080:img=img[125:943].copy()
     else:img=img.copy()
     if key in ('o1','o2','o4'):
@@ -238,6 +258,8 @@ def render(i):
 def module_audio(index):
     if index==10:
         return Path(os.environ.get('CINEMA_BOOKS_MIX', SEED/'books/M09_mix.wav'))
+    if index==7 and 'CINEMA_OBSERVATORY_MIX' in os.environ:
+        return Path(os.environ['CINEMA_OBSERVATORY_MIX'])
     return SEED/'audio/modules'/(modules()[index-1]['id']+'_mix.wav')
 
 def mux_module(path,wav,mid,m,frames):
@@ -250,7 +272,8 @@ def mux_module(path,wav,mid,m,frames):
     audio=probe(wav)['streams'][0]
     assert audio['sample_rate']=='48000' and audio['channels']==2
     assert abs(int(audio['duration_ts'])-m['duration_samples'])<=800
-    sp.run(['ffmpeg','-nostdin','-v','error','-y','-i',path,'-i',wav,'-map','0:v','-map','1:a','-c:v','copy','-af',f'apad=whole_len={samples},atrim=end_sample={samples}','-c:a','aac','-b:a','256k','-ar','48000','-movie_timescale','48000','-video_track_timescale','48000','-movflags','+faststart','-metadata','title='+m['title'],module.with_suffix('.partial.mp4')],check=True)
+    bitrate = '384k' if mid=='M09' else '256k'
+    sp.run(['ffmpeg','-nostdin','-v','error','-y','-i',path,'-i',wav,'-map','0:v','-map','1:a','-c:v','copy','-af',f'apad=whole_len={samples},atrim=end_sample={samples}','-c:a','aac','-b:a',bitrate,'-ar','48000','-movie_timescale','48000','-video_track_timescale','48000','-movflags','+faststart','-metadata','title='+m['title'],module.with_suffix('.partial.mp4')],check=True)
     module.with_suffix('.partial.mp4').replace(module)
     print(f'{mid} delivered {frames} frames',flush=True)
 

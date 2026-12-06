@@ -5,7 +5,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 from common import SEED, WORK, font, label_count, media, metric, read_json
-from edit import band, caption, module_audio, mux_module, nearest, orbital_palette, track_ui
+from edit import band, caption, module_audio, mux_module, nearest, orbital_palette, track_ui, update_captions
 import assemble as ref
 
 # Each source and destination interval is half-open and measured in frames.
@@ -34,7 +34,7 @@ def callout(key, label):
 
 
 def render():
-    timing = read_json(SEED/'books/m09-timeline.json')
+    timing = update_captions(read_json(SEED/'books/m09-timeline.json'))
     n = nearest(timing['duration_samples'])
     if n != CUTS[-1][-1]:
         raise ValueError(f'M09 needs {CUTS[-1][-1]} frames on the v12 timeline, got {n}')
