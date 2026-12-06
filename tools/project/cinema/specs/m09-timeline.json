@@ -1,0 +1,151 @@
+{
+  "sample_rate_hz": 48000,
+  "id": "M09",
+  "title": "books.trureturing.org Deep Dive",
+  "duration_samples": 7690244,
+  "cues": [
+    {
+      "id": "M09-01",
+      "en": "Raw formal proofs inside code repositories are pure gold ore — machine-certain, yet unreadable to almost everyone on Earth.",
+      "zh": "代码库里的原始形式化证明如同纯金矿石——机器确信无疑，绝大多数人类却难以读懂。",
+      "narration_en": "Raw formal proofs inside code repositories are pure gold ore — machine-certain, yet unreadable to almost everyone on Earth.",
+      "tts_input": "Raw formal proofs inside code repositories are pure gold ore — machine-certain, yet unreadable to almost everyone on Earth.",
+      "start_sample": 48000,
+      "end_sample": 424282,
+      "raw_tts_speed": 1.0,
+      "effective_speed_factor": 1.0
+    },
+    {
+      "id": "M09-02",
+      "en": "Meanwhile, paper textbooks freeze living geometry into dead ink. Today anyone can generate a gorgeous fake proof in three seconds.",
+      "zh": "与此同时，传统纸书把鲜活几何压成死图；如今任何人都可能三秒钟生成一段看似华丽的假证明。",
+      "narration_en": "Meanwhile, traditional paper textbooks freeze living geometry into dead ink — and today, anyone can generate a gorgeous fake proof in three seconds.",
+      "tts_input": "Meanwhile, traditional paper textbooks freeze living geometry into dead ink — and today, anyone can generate a gorgeous fake proof in three seconds.",
+      "start_sample": 467482,
+      "end_sample": 931894,
+      "raw_tts_speed": 1.0,
+      "effective_speed_factor": 1.0
+    },
+    {
+      "id": "M09-03",
+      "en": "So The Omega Institute asked a bold question: what happens when a scientific book itself is compiled against a theorem-proving kernel?",
+      "zh": "于是 The Omega Institute 大胆发问：若科学专著本身就由定理证明内核编译，会怎样？",
+      "narration_en": "So The Omega Institute asked a bold question: what happens when a scientific book itself is compiled against a theorem-proving kernel?",
+      "tts_input": "So The Omega Institute asked a bold question: what happens when a scientific book itself is compiled against a theorem-proving kernel?",
+      "start_sample": 977494,
+      "end_sample": 1378012,
+      "raw_tts_speed": 1.0,
+      "effective_speed_factor": 1.0
+    },
+    {
+      "id": "M09-04",
+      "en": "Visit books.trureturing.org: 3 live bilingual monographs on quantum geometry, zero-axiom rationals without ∞ or π, and grand unification limits.",
+      "zh": "books.trureturing.org 三部原创双语活专著：量子几何、无∞无π的零公理有理数学、大统一边界。",
+      "narration_en": "Welcome to books.trureturing.org — three living bilingual monographs spanning quantum geometry, zero-axiom rational mathematics without infinity or pi, and grand unification boundaries.",
+      "tts_input": "Welcome to books dot true re Turing dot org — three living bilingual monographs spanning quantum geometry, zero-axiom rational mathematics without infinity or pie, and grand unification boundaries.",
+      "start_sample": 1426012,
+      "end_sample": 2068486,
+      "raw_tts_speed": 1.0,
+      "effective_speed_factor": 1.0
+    },
+    {
+      "id": "M09-05",
+      "en": "Inside every chapter, color is never decoration — it is a compiler-enforced truth contract.",
+      "zh": "在每一章正文里，颜色绝非装饰——而是由编译器铁面执行的真值契约。",
+      "narration_en": "Inside every chapter, color is never decoration — it is a compiler-enforced truth contract.",
+      "tts_input": "Inside every chapter, color is never decoration — it is a compiler-enforced truth contract.",
+      "start_sample": 2114086,
+      "end_sample": 2402166,
+      "raw_tts_speed": 1.0,
+      "effective_speed_factor": 1.0
+    },
+    {
+      "id": "M09-06",
+      "en": "Blue: bare zero-axiom kernel theorems. Emerald: frozen Lean 4 proofs. Click a badge for its source line. Fakes get a red compiler UNVERIFIED.",
+      "zh": "蓝标为零公理裸内核定理，绿标为冻结的 Lean 4 证明。点标直达源码行，伪造即被编译器标红。",
+      "narration_en": "Blue marks bare zero-axiom kernel theorems; emerald marks frozen Lean 4 proofs. Click any badge to jump straight to the exact source line — fake one, and the compiler stamps red UNVERIFIED.",
+      "tts_input": "Blue marks bare zero-axiom kernel theorems; emerald marks frozen Leen four proofs. Click any badge to jump straight to the exact source line — fake one, and the compiler stamps red unverified.",
+      "start_sample": 2442966,
+      "end_sample": 3045174,
+      "raw_tts_speed": 1.0,
+      "effective_speed_factor": 1.0
+    },
+    {
+      "id": "M09-07",
+      "en": "Violet: paper proofs, DOI, live formalization request. Crimson: open problems. Over 1,100 verified theorem boxes from 3,081 pinned declarations.",
+      "zh": "紫标书面证明附 DOI 和公开形式化请求，红标开放问题。逾1,100个验真定理盒锁定3,081条声明。",
+      "narration_en": "Violet marks paper proofs with a DOI and a live formalization request; crimson isolates open problems honestly — over 1,100 verified theorem boxes backed by 3,081 pinned declarations.",
+      "tts_input": "Violet marks paper proofs with a D O I and a live formalization request; crimson isolates open problems honestly — over eleven hundred verified theorem boxes backed by three thousand eighty-one pinned declarations.",
+      "start_sample": 3095574,
+      "end_sample": 3798908,
+      "raw_tts_speed": 1.0,
+      "effective_speed_factor": 1.0
+    },
+    {
+      "id": "M09-08",
+      "en": "The book comes alive under your fingers. Beside the sentence you just read is a live lab: 135 interactive labs, 725 experiment cards in all.",
+      "zh": "书页在指尖活了起来：刚读完的句子旁就是实时交互实验室。全站共135座实验室、725张实验卡。",
+      "narration_en": "Even better, the book comes alive beneath your fingers. Right beside the sentence you just read sits a live interactive laboratory — 135 labs and 725 experiment cards in total.",
+      "tts_input": "Even better, the book comes alive beneath your fingers. Right beside the sentence you just read sits a live interactive laboratory — one hundred thirty-five labs and seven hundred twenty-five experiment cards in total.",
+      "start_sample": 3844508,
+      "end_sample": 4479222,
+      "raw_tts_speed": 1.0,
+      "effective_speed_factor": 1.0
+    },
+    {
+      "id": "M09-09",
+      "en": "Drag a quantum sphere, switch between zero-axiom rational fractions and classical reals, and feel every mathematical invariant hold firm.",
+      "zh": "亲手拖动量子球体，在零公理有理分数与经典实数间一键切换双透镜，切身感受数学不变量纹丝不动。",
+      "narration_en": "Drag a quantum sphere with your own hands, flip between zero-axiom rational fractions and classical reals, and feel every mathematical invariant refuse to budge.",
+      "tts_input": "Drag a quantum sphere with your own hands, flip between zero-axiom rational fractions and classical reals, and feel every mathematical invariant refuse to budge.",
+      "start_sample": 4522422,
+      "end_sample": 5014356,
+      "raw_tts_speed": 1.0,
+      "effective_speed_factor": 1.0
+    },
+    {
+      "id": "M09-10",
+      "en": "In the prelude, play 83 code-generated bilingual explainers: over 4.5 hours of docs rendered live on Canvas, alongside 241 computed figures.",
+      "zh": "序章点播83部代码生成的双语讲解片：逾4.5小时纪录片在画布上实时演绎，配241张计算图。",
+      "narration_en": "Press play right inside the prelude: 83 code-generated bilingual explainer films — over four and a half hours of documentaries rendered live on Canvas alongside 241 computed figures.",
+      "tts_input": "Press play right inside the prelude: eighty-three code-generated bilingual explainer films — over four and a half hours of documentaries rendered live on Canvas alongside two hundred forty-one computed figures.",
+      "start_sample": 5062356,
+      "end_sample": 5694602,
+      "raw_tts_speed": 1.0,
+      "effective_speed_factor": 1.0
+    },
+    {
+      "id": "M09-11",
+      "en": "1 source-only Git repo auto-builds interactive web, dark screen & white print PDFs, academic preprint, Books app EPUB + live verification ledger.",
+      "zh": "纯源码Git库自动生成互动网页、深色屏显/白底印刷PDF、学术预印本、Books版EPUB及实时验真账。",
+      "narration_en": "Write once in one source-only Git repo, and compile five reading editions automatically: interactive web, dark screen PDF, white print PDF, academic preprint, and EPUB for the Books app — with a live verification ledger.",
+      "tts_input": "Write once in one source-only Git repo, and compile five reading editions automatically: interactive web, dark screen P D F, white print P D F, academic preprint, and E pub for the Books app — with a live verification ledger.",
+      "start_sample": 5740202,
+      "end_sample": 6464906,
+      "raw_tts_speed": 1.0,
+      "effective_speed_factor": 1.0
+    },
+    {
+      "id": "M09-12",
+      "en": "Omega Unification dares to open: 4 model witnesses, 0 shortcut derivations. A clear no is closer to nature’s law than a vague “close enough.”",
+      "zh": "《OMEGA统一》扉页敢言：4项模型见证，0项捷径推导。清楚说不，比含糊说差不多更近自然法则。",
+      "narration_en": "And look at the courage on page one of Omega Unification: four model witnesses, zero shortcut derivations. A sharp no is closer to nature's law than a blurry close enough.",
+      "tts_input": "And look at the courage on page one of Omega Unification: four model witnesses, zero shortcut derivations. A sharp no is closer to nature's law than a blurry close enough.",
+      "start_sample": 6515306,
+      "end_sample": 7064782,
+      "raw_tts_speed": 1.0,
+      "effective_speed_factor": 1.0
+    },
+    {
+      "id": "M09-13",
+      "en": "Best of all, The Omega Institute open-sourced the entire publishing engine that compiled all four bilingual volumes of today’s launch.",
+      "zh": "最妙的是，The Omega Institute 开源了整套出版引擎，今天发布的四卷双语专著都由它编译。",
+      "narration_en": "Best of all, The Omega Institute open-sourced this entire publishing engine — the very same engine that compiled all four bilingual volumes of today's launch.",
+      "tts_input": "Best of all, The Omega Institute open-sourced this entire publishing engine — the very same engine that compiled all four bilingual volumes of today's launch.",
+      "start_sample": 7112782,
+      "end_sample": 7603844,
+      "raw_tts_speed": 1.0,
+      "effective_speed_factor": 1.0
+    }
+  ]
+}

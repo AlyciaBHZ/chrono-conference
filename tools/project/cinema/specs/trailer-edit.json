@@ -1,0 +1,129 @@
+{
+  "frame_count": 2235,
+  "books_start_frame": 1808,
+  "books_frames": 289,
+  "hold_start_frame": 2145,
+  "cues": [
+    {
+      "id": "T01",
+      "start": 19200,
+      "end": 167242,
+      "en": "For thirty years, software obeyed like dead clockwork.",
+      "zh": "三十年来，软件像冰冷发条一样听命行事。",
+      "speed": 1.0,
+      "tts_input": "For thirty years, software obeyed like dead clockwork."
+    },
+    {
+      "id": "T02",
+      "start": 173573,
+      "end": 414421,
+      "en": "We refuse to cage brilliant minds. We treat agents as teammates of flesh and blood.",
+      "zh": "我们拒绝用牢笼束缚智慧，把智能体视作有血有肉的队友。",
+      "speed": 1.0,
+      "tts_input": "We refuse to cage brilliant minds. We treat agents as teammates of flesh and blood."
+    },
+    {
+      "id": "T03",
+      "start": 421640,
+      "end": 668398,
+      "en": "One phone scan — eighty-seven builds — a live global arena rising from the sea.",
+      "zh": "一次手机扫描、八十七次演进，海上全球剧场拔地而起。",
+      "speed": 1.0,
+      "tts_input": "One phone scan — eighty-seven builds — a live global arena rising from the sea."
+    },
+    {
+      "id": "T04",
+      "start": 674729,
+      "end": 903007,
+      "en": "With NyxID, agents everywhere reach all fifty-five of your real services.",
+      "zh": "通过 NyxID，身处各处的智能体无缝连接你的五十五项真实服务。",
+      "speed": 1.0,
+      "tts_input": "With Niks I D, agents everywhere reach all fifty-five of your real services."
+    },
+    {
+      "id": "T05",
+      "start": 909339,
+      "end": 1160953,
+      "en": "Every agent gains persistent memory, its own personality — and genuinely knows you.",
+      "zh": "每个智能体都拥有持久记忆与独立性格，并且真正认识你。",
+      "speed": 1.0,
+      "tts_input": "Every agent gains persistent memory, its own personality — and genuinely knows you."
+    },
+    {
+      "id": "T06",
+      "start": 1167284,
+      "end": 1422866,
+      "en": "With heca, up to thirty-two real dev machines fuse into one live engineering studio.",
+      "zh": "通过 heca，多达三十二台真实开发设备融为一座实时工程指挥台。",
+      "speed": 1.0,
+      "tts_input": "With heh kah, up to thirty-two real dev machines fuse into one live engineering studio."
+    },
+    {
+      "id": "T07",
+      "start": 1431270,
+      "end": 1796660,
+      "en": "Twenty-seven CLI agent classes collaborating side by side — backed by 163 portable skills.",
+      "zh": "二十七类 CLI 智能体并肩协作，搭配一百六十三项可移植技能。",
+      "speed": 1.0,
+      "tts_input": "Twenty-seven C L I agent classes collaborating side by side — backed by one hundred sixty-three portable skills."
+    },
+    {
+      "id": "T08",
+      "start": 1802221,
+      "end": 2069525,
+      "en": "24/7 vision in the physical world. Nine AI roles running a real company.",
+      "zh": "现实世界全天候视觉守护，九大 AI 岗位驱动一家真实公司运转。",
+      "speed": 1.0,
+      "tts_input": "twenty-four seven vision in the physical world. Nine Ay Eye roles running a real company."
+    },
+    {
+      "id": "T09",
+      "start": 2074665,
+      "end": 2123765,
+      "en": "And one more thing.",
+      "zh": "还有最后一件事。",
+      "speed": 1.0,
+      "tts_input": "And one more thing."
+    },
+    {
+      "id": "T10",
+      "start": 2166472,
+      "end": 2492168,
+      "en": "Inside live.trureturing.org, an orbital observatory is expanding pure human science.",
+      "zh": "走进 live.trureturing.org，一座轨道观测站正拓展人类科学疆界。",
+      "speed": 1.0,
+      "tts_input": "Inside live dot true re Turing dot org, an orbital observatory is expanding pure human science."
+    },
+    {
+      "id": "T11",
+      "start": 2514558,
+      "end": 2877552,
+      "en": "223 scholars. 127 decade-old problems cracked — every proof verified by Lean 4.",
+      "zh": "223 位学者同行，攻克 127 道十年难题，每条证明均由 Lean 4 验证。",
+      "speed": 1.0,
+      "tts_input": "two hundred twenty-three scholars. one hundred twenty-seven decade-old problems cracked — every proof verified by Leen four."
+    },
+    {
+      "id": "T11b",
+      "start": 2892800,
+      "end": 3355226,
+      "en": "Explore books.trureturing.org — 135 live laboratories, 83 films, and over 1,100 Lean-verified theorems.",
+      "zh": "走进 books.trureturing.org——135 座实时实验室、83 部内置影片与超千条 Lean 核验定理。",
+      "speed": 1.0,
+      "tts_input": "Explore books dot true re Turing dot org — one hundred thirty-five live laboratories, eighty-three films, and over eleven hundred Leen-verified theorems."
+    },
+    {
+      "id": "T12",
+      "start": 3368146,
+      "end": 3432000,
+      "en": "We build glory together.",
+      "zh": "与智能体共创荣耀。",
+      "speed": 1.0,
+      "tts_input": "We build glory together."
+    }
+  ],
+  "music_phrase_samples": [
+    2538480,
+    3018480
+  ]
+}
