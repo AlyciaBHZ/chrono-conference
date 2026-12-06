@@ -3,7 +3,7 @@ from functools import lru_cache
 import math
 import cv2,numpy as np
 from PIL import Image,ImageDraw
-from common import WORK, SEED, font, label_count, media, metric
+from common import WORK, SEED, archive_media, font, label_count, media, metric
 
 CAMERA = {'entry':'v11_s01_', 'ascent':'v11_s07_', 'arena':'v11_screen2_arena_spatial',
           'ops':'v11_screen2_arena_ops', 'bay':'v11_screen3_', 'orbit':'v11_screen4_',
@@ -19,8 +19,12 @@ def source(key):
         return media(WORK/'deep-assets'/PLATES[key][:3],PLATES[key])
     if key.startswith('deck'):
         return media(WORK/'decks','v11_'+key+'_*_cinema')
-    if key in ('c02','p3','ui05','m2','m5','m6'):
-        return media(SEED/'archive',key+'_')
+    if key in ('c02','ui05'):
+        return archive_media(key)
+    if key in ('p3','m2','m5','m6'):
+        if any((SEED/'archive').glob(key+'_*.mp4')):
+            return media(SEED/'archive',key+'_')
+        return media(WORK/('live-ui' if key=='p3' else 'camera'),key+'_')
     return media(WORK/'live-ui',key+'_')
 cv2.setNumThreads(1)
 def mix(a,b,u):return cv2.addWeighted(a,1-u,b,u,0)

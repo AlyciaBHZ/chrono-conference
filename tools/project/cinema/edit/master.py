@@ -1,9 +1,8 @@
 """Shared 48 kHz chapter clock for the ten-module feature."""
-from pathlib import Path
 import json
 import math
 
-from common import SEED, WORK, read_json
+from common import timing
 from edit import bounds, modules, nearest, update_captions
 
 ZH = [
@@ -33,7 +32,7 @@ def tc(seconds):
 def chapters():
     rows = []
     position = 0
-    books = update_captions(read_json(SEED/'books/m09-timeline.json'))
+    books = update_captions(timing('books'), 'books')
     for i, source in enumerate([*modules()[:8],books,modules()[-1]]):
         n = nearest(source['duration_samples']) if i==8 else bounds(source)[1]
         cues = []

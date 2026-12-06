@@ -13,6 +13,11 @@ const episodes = [
   ['m09_ui03_five_formats_and_template', [
     [16,'',.18,.97], [14,'omega-math/',0,.65],
   ]],
+  ['p3_live_verification_ledger', [
+    [12,'',0,.83],
+    [12,'quantum-geometry/#verification',0,.31],
+    [8,'quantum-geometry/en/ch01-measurement.html#prop-qubit-bloch-core',-.025,.12],
+  ]],
 ];
 
 async function load(page, route) {

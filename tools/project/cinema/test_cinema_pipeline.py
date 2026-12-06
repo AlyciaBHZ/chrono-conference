@@ -166,7 +166,7 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(parser.parse_args([name]).command,name)
         self.assertEqual(parser.parse_args(['mount-local','frozen-cut']).frozen_dir,Path('frozen-cut'))
         self.assertEqual(parser.parse_args(['camera']).metaverse_ref,'dev')
-        self.assertEqual(parser.parse_args(['camera']).ids,list('01234567'))
+        self.assertEqual(parser.parse_args(['camera']).ids,[str(index) for index in range(11)])
         self.assertEqual(parser.parse_args(['capture-live']).site_base,pipeline.SITE_BASE)
         self.assertEqual(parser.parse_args(['capture-live','--shot','obs','--shot','books']).shot,['obs','books'])
 
@@ -198,6 +198,21 @@ class PipelineTests(unittest.TestCase):
 
 
 class SoundTests(unittest.TestCase):
+    def test_books_caption_override_cannot_reach_taiji_united(self):
+        books_caption = {'en': 'Violet: paper proofs.', 'zh': '紫标书面证明。'}
+        taiji_caption = {'en': 'We build glory together.', 'zh': '与智能体共创荣耀。'}
+        taiji = {'id': 'M09', 'title': 'Taiji United', 'cues': [
+            {'id': 'M09-07', **taiji_caption}
+        ]}
+        books = {'id': 'M09', 'title': 'Books', 'cues': [
+            {'id': 'M09-07', 'en': 'Books', 'zh': '书籍'}
+        ]}
+        self.addCleanup(picture.modules.cache_clear)
+        with patch.object(picture,'timing',return_value={'modules': [taiji]}), \
+                patch.object(picture,'revised_captions',return_value={'M09-07': {'caption': books_caption}}):
+            self.assertEqual(picture.modules()[-1]['cues'][0], {'id': 'M09-07', **taiji_caption})
+            self.assertEqual(picture.update_captions(books, 'books')['cues'][0], {'id': 'M09-07', **books_caption})
+
     def test_voice_envelope_recovers_gain_under_ducking_and_limiting(self):
         rng = np.random.default_rng(42)
         score = rng.uniform(-.3,.3,(4800,2)).astype('f4')
@@ -239,14 +254,19 @@ class SoundTests(unittest.TestCase):
 
 
 class CleanlinessTests(unittest.TestCase):
-    def test_source_tree_has_only_text_and_no_blocked_identifiers(self):
+    def test_source_tree_has_only_registered_media_and_no_blocked_identifiers(self):
         blocked = set(json.loads((HERE/'blocked-sha256.json').read_text())['source'])
+        registry = json.loads((common.REPO/'.chrono-harness/filemap.project.json').read_text())['files']
+        assets = {common.REPO/row['path'] for row in registry if row['verification']['role']=='data'}
         home_prefixes = ('/'+'Users'+'/', '/'+'home'+'/', '/'+'private'+'/tmp/')
         for path in sorted(HERE.rglob('*')):
             if not path.is_file() or '__pycache__' in path.parts:
                 continue
             with self.subTest(path=path.relative_to(HERE)):
-                self.assertNotIn(path.suffix.lower(),{'.mp4','.wav','.jpg','.png','.ttf','.onnx'})
+                if path.suffix.lower() in {'.mp4','.mp3','.wav','.jpg','.png','.ttf','.onnx'}:
+                    self.assertEqual(path.parent,HERE/'assets')
+                    self.assertIn(path,assets)
+                    continue
                 source = unicodedata.normalize('NFKC',path.read_text(encoding='utf-8')).lower()
                 self.assertNotIn('\0',source)
                 for prefix in home_prefixes:

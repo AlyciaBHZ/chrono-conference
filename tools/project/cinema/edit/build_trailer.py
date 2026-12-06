@@ -8,7 +8,7 @@ import numpy as np
 
 import assemble as ref
 import books_shot
-from common import SEED, WORK, read_json
+from common import SEED, WORK, timing
 from edit import aperture, band, caption, compose, nearest, orbital_palette, track_ui, update_captions
 from qa import ff, measure
 from trailer_final import finish
@@ -72,7 +72,7 @@ def picture_frames(config):
 def build():
     output = WORK/'edit/trailer'
     output.mkdir(parents=True,exist_ok=True)
-    config = update_captions(read_json(SEED/'trailer/edit.json'))
+    config = update_captions(timing('trailer'), 'trailer')
     if len(config['cues']) != 13 or any(cue['speed']!=1 for cue in config['cues']):
         raise ValueError('Expected the 13 original-speed teaser cue windows')
     frames = config['frame_count']

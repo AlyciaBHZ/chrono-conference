@@ -8,6 +8,8 @@ from common import WORK
 work=out=WORK / "camera"
 names=['v11_s01_daylight_entry_easter_egg','v11_screen1_lobby_nyxid','v11_screen1_lobby_ornn_heca','v11_screen2_arena_spatial','v11_screen2_arena_ops','v11_screen3_bay_nyxbot','v11_s07_sapphire_earth_ascent','v11_screen4_orbit_omega']
 counts=[900,480,420,420,420,480,540,480]
+names += ['m2_live_arena_return','m5_live_grand_return','m6_live_bay_coda']
+counts += [1080,480,780]
 rows,cols,sub=14,24,8
 h,w=rows*sub,cols*sub
 v,u=np.mgrid[:h,:w]

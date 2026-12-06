@@ -10,6 +10,11 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
+CUE_SCOPES = {
+    'observatory': ('M07-08',),
+    'books': ('M09-07', 'M09-08', 'M09-10'),
+    'trailer': ('T11b',),
+}
 
 def read(path, channels):
     audio, rate = sf.read(path,dtype='float32',always_2d=True)
@@ -119,10 +124,13 @@ def numbered_cues(observatory, books, trailer):
         'M09-10': [('83', 'books', 'films')],
         'T11b': [('135', 'books', 'labs'), ('83', 'books', 'films'), ('1,100', 'books', 'lean_verified')],
     }
-    for cue in (*observatory['cues'], *books['cues'], *trailer['cues']):
+    groups = ((observatory, 'observatory'), (books, 'books'), (trailer, 'trailer'))
+    for timeline, scope in groups:
+        for cue in timeline['cues']:
+            if cue['id'] in CUE_SCOPES[scope]:
+                rows[cue['id']] = cue
+    for cue in list(rows.values()):
         name = cue['id']
-        if name not in changes:
-            continue
         caption = {language:cue[language] for language in ('en','zh')}
         if name == 'M09-07':
             caption['en'] = caption['en'].replace('Over ', '').replace('pinned declarations', 'cited declarations')
@@ -177,13 +185,13 @@ def synthesize(model_dir, cues, captions, output):
 
 
 def patch_live(args, seed, output):
-    from common import read_json
+    from common import timing as read_timing
     from hashlib import file_digest
 
-    modules = read_json(seed/'audio/modular-timings.json')['modules']
+    modules = read_timing('feature',seed)['modules']
     observatory = next(m for m in modules if m['id']=='M07')
-    books = read_json(seed/'books/m09-timeline.json')
-    trailer = read_json(seed/'trailer/edit.json')
+    books = read_timing('books',seed)
+    trailer = read_timing('trailer',seed)
     captions = numbered_cues(observatory,books,trailer)
     narration = spoken_cues()
     output.mkdir(parents=True,exist_ok=True)
@@ -242,12 +250,12 @@ def patch(args, seed, output):
         if not args.voice_dir or not args.feature_score:
             raise ValueError('--model-dir needs --voice-dir and --feature-score for the live cue patch')
         return patch_live(args,seed,output)
-    from common import read_json
+    from common import timing as read_timing
     books = seed/'books'
     trailer = seed/'trailer'
-    timing = read_json(books/'m09-timeline.json')
+    timing = read_timing('books',seed)
     bcue = next(c for c in timing['cues'] if c['id']=='M09-08')
-    tcue = next(c for c in read_json(trailer/'edit.json')['cues'] if c['id']=='T11b')
+    tcue = next(c for c in read_timing('trailer',seed)['cues'] if c['id']=='T11b')
     output.mkdir(parents=True,exist_ok=True)
     if not args.books_voice or not args.trailer_voice:
         if not args.voice_command or not args.voice_model:
@@ -272,7 +280,7 @@ def patch(args, seed, output):
         feature = np.memmap(args.feature_pcm,dtype='<f4',mode='r').reshape(-1,2)
         if len(feature)!=29354*1600:
             raise ValueError('Expected 29,354 frames of interleaved stereo float32 feature PCM')
-        modules = read_json(seed/'audio/modular-timings.json')['modules']
+        modules = read_timing('feature',seed)['modules']
         offset = ((modules[7]['global_end_sample']+800)//1600)*1600
         path = output/'feature-patched.wav'
         temporary = path.with_suffix('.partial.wav')

@@ -112,7 +112,7 @@ export async function installDeck(spec) {
   }));return indices;
  };
  window.deckProjection={update,dispose(){for(const r of readers)r.dispose();for(const s of surfaces)s.tex.dispose();if(monitor.material!==window.receptionOriginal){monitor.material.dispose();monitor.material=window.receptionOriginal}}};
- if(spec.id>=6){const {install}=await import('/v9local/space.mjs');await install(T,v);}
+ if(spec.id===6||spec.id===7){const {install}=await import('/v9local/space.mjs');await install(T,v);}
  return {bars,surfaces:surfaces.map(s=>({width:s.canvas.width,height:s.canvas.height,source:s.source,bezel:s.padded?s.bezel:null})),flowers:flowers.children.length,reception:readers.length>1};
 }
 export async function draw({pose,i,id,stage,scout}){

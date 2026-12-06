@@ -5,15 +5,19 @@ from concurrent.futures import ProcessPoolExecutor
 from PIL import Image, ImageDraw
 import cv2, numpy as np
 import assemble as ref
-from common import WORK, SEED, metric, label_count, read_json
+from common import WORK, SEED, metric, label_count, read_json, timing
+from sound import CUE_SCOPES
 
 cv2.setNumThreads(1)
 
 @lru_cache
 def modules():
-    timeline = read_json(SEED/'audio/modular-timings.json')
+    timeline = timing('feature',SEED)
     for module in timeline['modules']:
-        update_captions(module)
+        if module['id'] == 'M07':
+            update_captions(module, 'observatory')
+        if module['title'].startswith('Taiji United'):
+            module['cues'][-1].update(en='We build glory together.', zh='与智能体共创荣耀。')
     return timeline['modules']
 
 @lru_cache
@@ -21,11 +25,15 @@ def revised_captions():
     receipt = os.environ.get('CINEMA_AUDIO_RECEIPT')
     return read_json(receipt) if receipt else {}
 
-def update_captions(timeline):
+def update_captions(timeline, scope):
+    allowed = CUE_SCOPES[scope]
+    changes = revised_captions()
     for cue in timeline['cues']:
-        change = revised_captions().get(cue['id'], {}).get('caption')
+        if cue['id'] not in allowed:
+            continue
+        change = changes.get(cue['id'], {}).get('caption')
         if change:
-            cue.update(change)
+            cue.update(en=change['en'], zh=change['zh'])
     return timeline
 
 def nearest(sample): return (sample+800)//1600

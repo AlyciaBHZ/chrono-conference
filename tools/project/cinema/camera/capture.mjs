@@ -3,6 +3,7 @@ import {encode} from '../encoder.mjs';
 import {work as base} from './world.mjs';
 import {readdir,readFile,writeFile,mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
+import {extraPaths} from './extra-paths.mjs';
 
 function lobbyPose(id,i) {
  let u=i/539;
@@ -24,7 +25,7 @@ export async function run(page,params,mediaUrl){
  ]:[];
  const jobs=[...ids.map(id=>[id]),...lobby],results=[];
  for(const [id,variant,prefix] of jobs){
-  const shot=shots[id], [label,num,count,stage]=shot;
+  const shot=[...shots,...extraPaths][id], [label,num,count,stage]=shot;
   const [name,n]=variant?[variant,540]:[label,count];
   const deckdir=variant?join(base,'../deep-assets',variant.slice(0,3)):join(base,'../decks');
   const egg='o1_stations_radar_cabin_galaxies.mp4';

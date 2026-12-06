@@ -16,7 +16,7 @@ import tempfile
 from urllib.request import Request, urlopen
 import zipfile
 
-from common import BOOKS, HERE, LIVE, METAVERSE, REPO, TILES, WORK, chrome_path, font_path, media, read_json
+from common import BOOKS, HERE, LIVE, METAVERSE, REPO, TILES, WORK, archive_media, chrome_path, font_path, media, read_json
 
 SITE_BASE = 'http://127.0.0.1:8000/chrono-conference'
 NETWORK = (LIVE, BOOKS, TILES)
@@ -166,7 +166,7 @@ def camera(args, work, env):
     require(three/'three.module.js')
     env.update(CINEMA_EARTH=str(earth),CINEMA_THREE=str(three),CINEMA_GPU=args.gpu)
     for take in args.ids:
-        number = [0,2,3,1,5,4,0,6][int(take)]
+        number = [0,2,3,1,5,4,0,6,1,4,4][int(take)]
         media(work/'decks',f'v11_deck{number:02d}_*_screen16x9')
     if any(take in ('0','1','2','6') for take in args.ids) or args.deep_lobby:
         require(work/'live-ui/o1_stations_radar_cabin_galaxies.mp4')
@@ -181,7 +181,7 @@ def camera(args, work, env):
         run_script('camera/session.mjs',env,params)
     if not args.scout:
         run_script('camera/verify.py',env,*args.ids)
-        if len(args.ids)==8:
+        if set('01234567').issubset(args.ids):
             run_script('camera/contact.py',env)
 
 
@@ -238,13 +238,12 @@ def frozen(work, output=None):
 
 def edit(args, work, env):
     seed = Path(env['CINEMA_SEED'])
-    for filename in ('audio/modular-timings.json','books/m09-timeline.json','books/M09_mix.wav',
-                     'trailer/edit.json','trailer/teaser-premix.wav'):
+    for filename in ('books/M09_mix.wav','trailer/teaser-premix.wav'):
         require(seed/filename)
     for i in range(1,10):
         require(seed/'audio/modules'/f'M{i:02d}_mix.wav')
-    for key in ('c02','p3','ui05','m2','m5','m6'):
-        media(seed/'archive',key+'_')
+    for key in ('c02','ui05'):
+        archive_media(key,seed)
     require(Path(env['CINEMA_LIVE_STATS']))
     if args.patched_audio:
         folder = args.patched_audio.resolve()
@@ -359,7 +358,8 @@ def parser():
     cam.add_argument('--viewer-url',type=str)
     cam.add_argument('--three-dir',type=Path)
     cam.add_argument('--earth-dir',type=Path)
-    cam.add_argument('--ids',nargs='+',choices=tuple('01234567'),default=list('01234567'))
+    takes = [str(index) for index in range(11)]
+    cam.add_argument('--ids',nargs='+',choices=takes,default=takes)
     cam.add_argument('--scout',action='store_true')
     cam.add_argument('--deep-lobby',action='store_true',help='Also shoot the two v12 chapter-specific lobby plates')
     live = sub.add_parser('capture-live',parents=[parser_common,gpu])

@@ -16,6 +16,13 @@ TILES = 'https://tiles.openfreemap.org/planet'
 METAVERSE = 'https://github.com/ChronoAIProject/chrono-metaverse.git'
 WORK = Path(os.environ.get('CINEMA_WORK', REPO / '.cache' / 'cinema')).resolve()
 SEED = Path(os.environ.get('CINEMA_SEED', WORK / 'seed')).resolve()
+ASSETS = HERE/'assets'
+SPECS = HERE/'specs'
+TIMINGS = {
+    'feature': ('audio/modular-timings.json', 'modular-timings.json'),
+    'books': ('books/m09-timeline.json', 'm09-timeline.json'),
+    'trailer': ('trailer/edit.json', 'trailer-edit.json'),
+}
 
 FONT_FILES = {
     'zh': ('NotoSansSC-Regular.otf', 'NotoSansSC-Regular.ttf'),
@@ -95,6 +102,18 @@ def media(folder, prefix):
 
 def read_json(path):
     return json.loads(Path(path).read_text(encoding='utf-8'))
+
+
+def timing(scope, seed=SEED):
+    legacy, bundled = TIMINGS[scope]
+    original = seed/legacy
+    return read_json(original if original.is_file() else SPECS/bundled)
+
+
+def archive_media(key, seed=SEED):
+    if any((seed/'archive').glob(key+'_*.mp4')):
+        return media(seed/'archive', key+'_')
+    return media(ASSETS, key+'_')
 
 
 def metric(section, key, default=None):

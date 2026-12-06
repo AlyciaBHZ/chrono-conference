@@ -1,6 +1,6 @@
 # Keynote cinema pipeline
 
-Use `pipeline.py` to capture the eight v11 venue takes and rebuild the ten-chapter v12 edit. The work directory defaults to `.cache/cinema`. Each stage puts its inputs and outputs there or reads the explicitly supplied seed directory. Use one work directory per shoot.
+Use `pipeline.py` to capture the eight v11 venue takes and rebuild the ten-chapter v12 edit. The work directory defaults to `.cache/cinema`. The checkout includes the edit clocks and the archival inputs. Each stage writes its output to the work directory. Use one work directory per shoot.
 
 ## Setup
 
@@ -30,26 +30,28 @@ Use the registered publication build to serve the conference pages on port 8000.
 ./tbook serve --port 8000
 ```
 
-In a second shell with the same Python environment, set `CINEMA_STEMS` to a prepared seed directory. Set `CINEMA_METAVERSE_SHARE_URL` to the venue's authorized share URL if the checkout needs to pull the exact base scene. A separately authenticated upstream SDK can also pull it. Set `METAVERSE_REF` to the viewer revision used for the shoot, or `dev` to try the current upstream development branch.
+In a second shell, activate the cinema Python environment. Run the voice synthesis step below before editing. Set `CINEMA_METAVERSE_SHARE_URL` to the share URL issued for the Marina Bay workspace and set `METAVERSE_REF` to a compatible viewer revision. The capture records live counters for overlays.
+
+The Marina Bay checkout contains the workspace configuration and requires a snapshot pull. A credential-free `pull --assets` with the stock configuration exits 1 at the NyxID token lookup. For an external shoot, obtain a read-enabled share URL for the workspace's configured space ID, in the form `https://HOST/s/SPACE#share=TOKEN`. The SDK's `pull --share … --assets` reads public snapshots and their assets without a NyxID login. For the Dec 6 scene, use viewer revision `b71976ebaf9d5ea33321aecb1f8c4432ec02fe92` and a share that grants access to snapshot 339. Put the URL in the environment or use `--share-url`. An already authenticated SDK session is an alternative.
 
 ```sh
 cinema=tools/project/cinema/pipeline.py
 python "$cinema" capture-live
 python "$cinema" deep-assets
-python "$cinema" decks --stems-dir "$CINEMA_STEMS"
-python "$cinema" camera --metaverse-ref "${METAVERSE_REF:-dev}" --deep-lobby
-python "$cinema" edit --stems-dir "$CINEMA_STEMS"
+python "$cinema" decks
+python "$cinema" camera --metaverse-ref "$METAVERSE_REF" --scene-seq 339 --deep-lobby
+python "$cinema" edit
 ```
 
-- `capture-live` takes 1920 × 1080 pictures at 30 fps. Use `--site-base` for a different build URL and repeat `--shot` for individual takes. `obs` is the v11 four-mode sequence. `observatory` is the 3D station and galaxy sequence. `books` produces the 32 s, 38 s and 30 s library plates. It writes book totals to `live-stats.json`, alongside the observatory counters recorded from the live scene. Experiment-card counts use distinct published preset IDs per lab.
+- `capture-live` takes 1920 × 1080 pictures at 30 fps. Use `--site-base` for a different build URL and repeat `--shot` for individual takes. `obs` is the v11 four-mode sequence. `observatory` is the 3D station and galaxy sequence. `books` produces the 32 s, 38 s and 30 s library plates. The same stage shoots the 32 s M08 verification-ledger take. It writes book totals to `live-stats.json`, alongside the observatory counters recorded from the live scene. Experiment-card counts use distinct published preset IDs per lab.
 - `deep-assets` renders the six M03 and M04 plates at 1920 × 1080. `decks` renders seven motion decks as H.264, each in 1920 × 818 and 1920 × 1080. `--number` selects one deck, including both forms.
-- `camera` fetches the requested ref into the work directory, builds the upstream SDK and web viewer, and serves the local Marina Bay scene. It captures the eight original 1920 × 818, 30 fps paths and runs shot verification. `--deep-lobby` adds both v12 chapter-specific projections. `--scene-seq` selects an upstream snapshot sequence when pulling. Use `--ids 7 --scout` for stills from the final orbit. `--viewer-url` and `--three-dir` can use an existing compatible preview and the matching Three.js build.
+- `camera` fetches the requested ref into the work directory, builds the upstream SDK and web viewer, and serves the local Marina Bay scene. It captures the eight original 1920 × 818, 30 fps paths and three additional continuous takes for the arena return, bay descent and coda. IDs 8–10 select the additional takes. Shot verification runs on the selected tracks. `--deep-lobby` adds both v12 chapter-specific projections. `--scene-seq` selects an upstream snapshot sequence when pulling. Use `--ids 7 --scout` for stills from the final orbit. `--viewer-url` and `--three-dir` can use an existing compatible preview and the matching Three.js build.
 - `TILE_CACHE_DIR` is optional. It accepts a `tile-index.json` and files named by the SHA-256 of the full tile URL, either directly or in `tiles/`. Missing tiles use OpenFreeMap live. The Earth ascent samples four separately prepared textures. `--earth-dir` can supply the original `earth.jpg`, `cloud-mask.jpg`, `regionwide.jpg` and `straits.jpg`. The default downloads replacements into the work directory using Earth maps from [Solar System Scope](https://www.solarsystemscope.com/textures/) and regional tiles from [World Imagery](https://www.arcgis.com/home/item.html?id=10df0be9f3504b6ea27c8da48d06a7eb).
 - `edit` renders the feature, chapters, native widescreen covers, thumbnails, trailer and QA receipts. It leaves the rendered master and trailer under `edit/` and writes the screening-room media and `SHA256SUMS` to a new `frozen-*` directory. Use `--output-dir` to name that directory. The 1920 × 818 feature keeps the full 1238 × 696 UI raster above the caption well, uses horizontal subpixel travel at constant velocity where directed, and centers decks at 1634 × 696.
 
 ### Dated metrics and redaction
 
-Supply `--metrics dec-06-metrics.json` to `decks`, `sound-patch` and `edit` to fill gaps in the live figures. Store integers under `decks` for `rebuilds`, `arena_seats`, `audited_skills`, `encrypted_devices`, `workflows`, `workflow_total`, `tests` and `frozen_theorems`. Use `observatory` for `truth_nodes`, `galaxies`, `departments` and `station_relays`, and `books` for `books`, `lean_verified`, `cited_declarations`, `labs`, `films` and `experiment_cards`. Record the snapshot date, source revision and counting definition with the data. When both sources carry a metric, `live-stats.json` supplies the value that appears in the capture.
+Supply `--metrics "$METRICS"` to `decks`, `sound-patch` and `edit` to fill gaps in the live figures. Store integers under `decks` for `rebuilds`, `arena_seats`, `audited_skills`, `encrypted_devices`, `workflows`, `workflow_total`, `tests` and `frozen_theorems`. Use `observatory` for `truth_nodes`, `galaxies`, `departments` and `station_relays`, and `books` for `books`, `lean_verified`, `cited_declarations`, `labs`, `films` and `experiment_cards`. Record the snapshot date, source revision and counting definition with the data. When both sources carry a metric, `live-stats.json` supplies the value that appears in the capture.
 
 `capture-live --blocklist PATH` accepts extra lowercase SHA-256 digests separated by whitespace. Hash normalized lowercase letters and numbers with punctuation and spaces removed. The capture checks DOM text, replaces matching text ranges, and hides the requested observatory telemetry. Review archival tape, embedded video and canvas pixels in the Dec 6 acceptance shoot.
 
@@ -89,38 +91,45 @@ python "$cinema" mount-local .cache/cinema/frozen-YYYYMMDDTHHMMSSZ \
 
 The command mounts the folders under `_site/cinema/` and derives the page from `static/cinema/index.html`. Release prefixes become `./media/`, `./media-rc2/` and `./media-v03/`. Serve the result with `./tbook serve --port 8000`.
 
-## Reproducibility matrix
+## Rebuild inputs
 
-| Stage | Fresh-clone inputs and result | External seed inputs for the 16:18 master |
-| --- | --- | --- |
-| M03 and M04 graphic plates | Six silent 1920 × 1080 plates render entirely from source with the installed fonts and encoders. | None |
-| Local conference takes | The checked-out site's build and its live dependencies supply arena, portal, operations, DAG and three supporting visualizations. | None for these takes |
-| Public observatory | The v11 four-mode gestures and the frame-indexed station and galaxy camera render against the current live page. The 3D API and data must be compatible. | None for these live takes |
-| Public library | The current catalog and lab pages supply all three timed plates. The browser choreography was rebuilt from the surviving v12 visual record. | None for these live takes |
-| Seven decks | The original design, digit counters and screen crops render from source. Several lenses show historical product footage. | `c02`, `c04`, `c05`, `p1` and `ui05` |
-| Eight v11 tracks and v12 lobby plates | The v11 path and flight files are byte-identical. The interpolation has the original formulas. The upstream scene needs a compatible web revision, its authorized base snapshot, screen decks and the live `o1` plate. | Both exact original Earth appearance and venue state depend on matching their input assets. |
-| Feature picture | The v12 cue cuts, aperture, track and deck geometry are reproducible with matching picture and timing inputs. The library insert uses the surviving frame schedule and a reconstructed compositor. | Historical `c02`, `p3`, `ui05`, `m2`, `m5` and `m6` footage, plus timing JSON. |
-| Feature sound and trailer | Reuse the v12 natural-speed narration, assembled movement score and 13-cue trailer rhythm. Cut the trailer picture from the captured shots and the seeded scan-to-world clip. | Chapter mix WAVs, library mix, trailer premix and cue timing. The Dec 6 patch uses isolated voice and score stems. |
+`specs/` supplies the three bilingual edit clocks. Feature timing uses 48 kHz sample offsets and trailer picture uses 30 Hz frame offsets. The modular file preserves the original source identity for the Taiji mix, `audio/modules/M09_mix.wav`. Its `feature_id` is M10. The separate Books timeline owns M09 in the finished feature and uses `books/M09_mix.wav`. Only that timeline receives Books caption changes.
 
-Live websites, map imagery, fonts, browser versions and encoder builds affect the rendered bytes. The original capture used a specific venue snapshot and historical assets, and the source pack alone does not establish frame-hash equality with that master. Full live capture and macOS and Linux screening acceptance are pending the Dec 6 shoot.
+### Narration and music
 
-### Seed directory or release archive
+Install the film dependencies and download the local voice assets using the existing setup entry point. The following command writes the ten chapter mixes and trailer premix needed by `edit`.
 
-Use this layout. Give archival clips the named prefix, followed by an underscore and any descriptive suffix. Keep one clip per prefix. Use recordings with the original durations and framing for the v11 lens crops and v12 edit ranges.
-
-```text
-seed/
-  archive/{c02,c04,c05,p1,p3,ui05,m2,m5,m6}_*.mp4
-  audio/modular-timings.json
-  audio/modules/M01_mix.wav ... M09_mix.wav
-  books/m09-timeline.json
-  books/M09_mix.wav
-  books/{m09_score,M09-07,M09-08,M09-10,t11b_books}.wav    patch stems
-  trailer/edit.json
-  trailer/teaser-premix.wav                  original 74.5-second v12 premix
+```sh
+theme/film/setup.sh
+.cache/film/venv/bin/python tools/project/cinema/audio_voice.py --model-dir .cache/film/models
 ```
 
-The timing files carry original bilingual cue text and exact sample ranges. The trailer edit supplies the final frame count, Books insert, closing hold and all 13 narration windows. Use `--seed-archive` in place of `--stems-dir` for a tar or ZIP with this layout. An archive can be local or an HTTPS release asset URL. Pass `--seed-sha256` if you have its published digest. The distribution of stems and archival footage is external to this checkout.
+`audio_voice.py` reads the three specs, synthesizes 105 feature and 13 trailer cues through the film ONNX pipeline at 1.000×, and places the takes on the sample clock. It mixes the repository's keynote `music/score.mp3` with feature narration, and `assets/trailer_score.mp3` with trailer narration. The script conforms the trailer score to the edit before ducking music under speech. `--score` and `--trailer-score` accept alternate beds with the same timing. `--output` defaults to `.cache/cinema/seed`. Use `--stems-dir` on `edit` when you write the mixes to another directory.
+
+`audio_score.py` reconstructs the earlier eight-minute five-movement arrangement. It supplies the movement prompts, tempos, durations and seeds to a locally installed GPU instrumental generator. Give `generate` a command after `--`. The command must accept `--output`, `--duration`, `--bpm`, `--key`, `--seed` and `--caption` and emit exact-length 48 kHz stereo PCM. The default take selection generates the five base movements. To generate the optional alternate take, select `--take 3-alt` and pass `--third-seed`. The mastering command includes the original movement clock.
+
+```sh
+python tools/project/cinema/audio_score.py generate -- "$GPU_INSTRUMENTAL_GENERATOR"
+python tools/project/cinema/audio_score.py master --output .cache/cinema/score/score.mp3
+```
+
+Use the film Python environment or install SciPy for the audio commands. The GPU backend and its weights are external dependencies. Different generators or weights can produce different waveforms from the same prompts and seeds. The eight-minute arrangement predates the ten-chapter cut, which uses the checked-in 16:18 score.
+
+### Archival footage
+
+The clips under `assets/` are historical recordings used by the decks and the edit. The offsets below are half-open windows on the original recordings.
+
+| Input | Original interval | Encoded raster and use |
+| --- | --- | --- |
+| `c04_heca_multidevice_docker.mp4` | 2–18.4 s | 848 × 282 for the 847 × 282 engine lens |
+| `c05_daily_life_chef_supervision.mp4` | 18.1–23.6 s | Two 414 × 170 views packed side by side for the 414 × 169 lenses |
+| `p1_nyxid_live.mp4` | 22–36 s | 890 × 210 CLI lens with its three original crops |
+| `ui05_ornn_heca_live.mp4` | 0–16 s | 1238 × 696 for the M04 aperture and the Ornn / heca lens |
+| `c02_metaverse_scan_to_world.mp4` | 0–26 s | 1920 × 1080 for M02, the trailer and deck01 |
+
+For a repeat of the frozen shoot, `--stems-dir` or `--seed-archive` can supply original timeline JSON and archived camera or browser takes. Put optional originals under `archive/` with one MP4 per original key prefix. Original files use their original offsets and crops. Bundled trims use the offsets and geometry in `decks/screens.py`.
+
+Live data, scene revision, map imagery, fonts and encoder builds affect the rendered bytes. An external shoot reconstructs the edit and motion from the available scene, while the frozen shoot used its pinned snapshots and previously recorded tracks.
 
 ## Source verification
 
