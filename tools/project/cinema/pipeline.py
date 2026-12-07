@@ -22,6 +22,7 @@ SITE_BASE = 'http://127.0.0.1:8000/chrono-conference'
 NETWORK = (LIVE, BOOKS, TILES)
 DEPS = ('numpy','PIL','cv2','skia','soundfile')
 STEMS_URL = 'https://github.com/ChronoAIProject/chrono-conference/releases/download/'
+RELEASE_TAG = 'v0.5.0-rc.1'
 LIVE_SHOTS = ('site','arena','portal','ops','v1','v2','v3','v4','obs','observatory','books')
 
 
@@ -193,7 +194,7 @@ def require(path):
 
 def frozen(work, output=None):
     edit = work/'edit'
-    tag = 'v0.4.0-rc.3'
+    tag = RELEASE_TAG
     base = 'launch-keynote_'
     output = output or work/('frozen-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
     if output.exists():
@@ -267,10 +268,17 @@ def mount_local(args):
     source = args.frozen_dir.resolve()
     if not source.is_dir() or not source.name.startswith('frozen-'):
         raise ValueError('mount-local needs a built frozen-* directory')
-    dest = REPO/'_site/cinema'
+    dest = REPO.resolve()/'_site/cinema'
     original = (REPO/'static/cinema/index.html').read_text(encoding='utf-8')
-    editions = (('v0.4.0-rc.3','media',source),('v0.4.0-rc.2','media-rc2',args.rc2_dir),
+    editions = ((RELEASE_TAG,'media',source),('v0.4.0-rc.2','media-rc2',args.rc2_dir),
                 ('v0.3.0-rc.1','media-v03',args.v03_dir))
+    manifest = source/'feature-manifest.json'
+    clock = {row['id']:row for row in read_json(manifest)['modules']} if manifest.is_file() else None
+    primary_files = {f'launch-keynote_{RELEASE_TAG}_chapters.vtt':'chapters.vtt'}
+    for module_id, row in (clock or {}).items():
+        for suffix, field in (('mp4','file'),('jpg','thumbnail')):
+            name = f'launch-keynote_{RELEASE_TAG}_{module_id}.{suffix}'
+            primary_files[name] = Path(row.get(field,name)).name
     archives = {
         'launch-keynote_virtual-launch-2026_narrated_EN_subs_ZH-EN.mp4':'feature/launch-keynote_feature-2026_1080p.mp4',
         'launch-keynote_virtual-launch-2026_720p_narrated.mp4':'feature/launch-keynote_feature-2026_720p.mp4',
@@ -288,8 +296,11 @@ def mount_local(args):
         prefix = STEMS_URL+tag+'/'
         for name in set(re.findall(re.escape(prefix)+r'([\w.-]+)',original)):
             path = root/name
-            if target=='media-rc2' and not path.is_file():
-                path = root/archives[name]
+            if not path.is_file():
+                if target=='media':
+                    path = root/primary_files.get(name,name)
+                elif target=='media-rc2':
+                    path = root/archives[name]
             links[dest/target/name] = require(path).resolve()
         original = original.replace(prefix,f'./{target}/')
     for link in links:
@@ -305,11 +316,7 @@ def mount_local(args):
             pending = Path(temp)/link.name
             pending.symlink_to(os.path.relpath(path,link.parent))
             pending.replace(link)
-    if source.name=='frozen-v0.5.0-rc.1-steady':
-        original = original.replace('v0.4.0-rc.3 ·','v0.5.0-rc.1 · DEC 6 STEADY ·')
-    manifest = source/'feature-manifest.json'
-    if manifest.is_file():
-        clock = {row['id']:row for row in read_json(manifest)['modules']}
+    if clock is not None:
         match = re.search(r'const modules = (\[.*?\]);',original,re.S)
         if match is None:
             raise ValueError('Screening room has no module catalog')

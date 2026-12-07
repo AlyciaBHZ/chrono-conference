@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unicodedata
 import unittest
@@ -186,6 +187,47 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(parser.parse_args(['camera']).ids,[str(index) for index in range(11)])
         self.assertEqual(parser.parse_args(['capture-live']).site_base,pipeline.SITE_BASE)
         self.assertEqual(parser.parse_args(['capture-live','--shot','obs','--shot','books']).shot,['obs','books'])
+
+    def test_mount_local_uses_release_names_for_frozen_media(self):
+        release = 'v0.5.0-rc.1'
+        prefix = f'https://github.com/ChronoAIProject/chrono-conference/releases/download/{release}/'
+        video = f'launch-keynote_{release}_M01.mp4'
+        thumbnail = f'launch-keynote_{release}_M01.jpg'
+        chapters = f'launch-keynote_{release}_chapters.vtt'
+        for source_tag in (release, 'v0.4.0-rc.3'):
+            with self.subTest(source_tag=source_tag), TemporaryDirectory() as temp:
+                repo = Path(temp)
+                static = repo/'static/cinema'
+                static.mkdir(parents=True)
+                catalog = [{'id': 'M01', 'file': prefix+video, 'thumbnail': prefix+thumbnail}]
+                (static/'index.html').write_text(
+                    f'<a href="{prefix}{chapters}">Chapters</a>\nconst modules = {json.dumps(catalog)};',
+                    encoding='utf-8',
+                )
+                source = repo/'frozen-cut'
+                source.mkdir()
+                paths = {
+                    video: source/video.replace(release, source_tag),
+                    thumbnail: source/thumbnail.replace(release, source_tag),
+                    chapters: source/(chapters if source_tag==release else 'chapters.vtt'),
+                }
+                for path in paths.values():
+                    path.touch()
+                clock = dict(id='M01', start_frame=0, end_frame_exclusive=31, frame_count=31,
+                             file=paths[video].name, thumbnail=paths[thumbnail].name)
+                (source/'feature-manifest.json').write_text(json.dumps({'modules': [clock]}), encoding='utf-8')
+                with patch.object(pipeline, 'REPO', repo), redirect_stdout(io.StringIO()):
+                    status = pipeline.main(['mount-local', str(source)])
+                self.assertEqual(status, 0)
+                dest = repo/'_site/cinema'
+                page = (dest/'index.html').read_text(encoding='utf-8')
+                for name, path in paths.items():
+                    self.assertIn('./media/'+name, page)
+                    link = dest/'media'/name
+                    self.assertTrue(link.is_symlink())
+                    self.assertEqual(link.resolve(strict=True), path.resolve(strict=True))
+                modules = json.loads(re.search(r'const modules = (\[.*?\]);', page, re.S)[1])
+                self.assertEqual(modules[0]['end_s'], 31/30)
 
     def test_doctor_dry_run_executes_no_probes(self):
         out = io.StringIO()
