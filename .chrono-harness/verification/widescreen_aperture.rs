@@ -35,7 +35,7 @@ fn main() {
             &["\"master_resolution\": \"1920x818@30\""]),
         ("static/cinema/index.html",
             include_str!("../../static/cinema/index.html"),
-            &["aspect-ratio: 1920/818", "v0.4.0-rc.3"]),
+            &["aspect-ratio: 1920/818", "v0.5.0-rc.1"]),
     ];
     for &(path, compiled, expected) in cases {
         assert_eq!(std::fs::read(path).expect(path), compiled.as_bytes(), "{path} changed since compilation");
