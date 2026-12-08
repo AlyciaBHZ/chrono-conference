@@ -31,8 +31,8 @@ def measure(path):
     return json.loads(result.stderr[result.stderr.rindex('{'):result.stderr.rindex('}')+1])
 
 
-def verify(path, width, height, frames, audio=True, chapters=None, scan=False):
-    data = probe(path)
+def verify(path, width, height, frames, audio=True, chapters=None, scan=False, info=None):
+    data = info if info is not None else probe(path)
     video = next(s for s in data['streams'] if s['codec_type']=='video')
     expected = (width, height, str(frames), '30/1', '30/1', 'yuv420p', 'bt709')
     fields = ('width','height','nb_frames','avg_frame_rate','r_frame_rate','pix_fmt','color_space')

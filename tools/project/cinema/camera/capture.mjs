@@ -14,7 +14,7 @@ function lobbyPose(id,i) {
          aim:lerp([6.05,2.95,2.50],[6.02,1.44,1.13]),fov:58-20*k};
 }
 
-export async function run(page,params,mediaUrl){
+export async function run(page,params,mediaUrl,lighting){
  const {shots,pose}=await import('./path.mjs');
  const {installDeck,draw}=await import('./rig.mjs');
  const ids=(params.get('ids')||'0,1,2,3,4,5,6,7').split(',').map(Number);
@@ -40,7 +40,7 @@ export async function run(page,params,mediaUrl){
    if(ix<4)throw Error('No AVC configuration');
    const configStart=ix+4,configEnd=ix-4+buf.readUInt32BE(ix-4);
    const packets=JSON.parse(execFileSync('ffprobe',['-v','error','-select_streams','v:0','-show_packets','-show_entries','packet=pts_time,pos,size,flags','-of','json',path],{maxBuffer:2**22})).packets.map(p=>[Math.round(Number(p.pts_time)*30),Number(p.pos),Number(p.size),p.flags.includes('K')]);
-   specs.push({file,url:mediaUrl(path),packets,codec:'avc1.'+buf.subarray(configStart+1,configStart+4).toString('hex'),configStart,configEnd});
+   specs.push({file,url:mediaUrl(path),size:buf.length,packets,codec:'avc1.'+buf.subarray(configStart+1,configStart+4).toString('hex'),configStart,configEnd});
   }
   const rig=await page.evaluate(installDeck,{media:specs,id,stage});
   console.log('Projection',id,rig);
@@ -54,13 +54,13 @@ export async function run(page,params,mediaUrl){
    for(const i of frames){
     const result=await page.evaluate(draw,{pose:variant?lobbyPose(id,i):pose(shot,i),i,id,stage,scout});
     const bytes=Buffer.from(result.jpg,'base64');states.push(result.state);
-    if(scout)await writeFile(join(folder,take+'-'+String(i).padStart(3,'0')+'.jpg'),bytes);
+    if(scout)await writeFile(join(folder,'scout-'+take+'-'+String(i).padStart(3,'0')+'.jpg'),bytes);
     else await write(bytes);
    }
   };
   if(scout)await capture();
   else await encode(join(directory,name+'.mp4'),['-f','image2pipe','-framerate','30','-c:v',id>=6?'png':'mjpeg','-i','pipe:0','-an','-vf',id>=6?'scale=in_range=full:out_range=tv:out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int+bicubic,format=yuv420p,setsar=1':'scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p,setsar=1','-c:v','libx264','-threads','8','-preset','fast','-b:v','36M','-minrate','36M','-maxrate','36M','-bufsize','8M','-x264-params','nal-hrd=cbr:force-cfr=1:keyint=60','-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart'],capture);
-  await writeFile(join(base,(scout?'scout-':'take-')+take+'.json'),JSON.stringify({media:specs.map(s=>({file:s.file,frames:s.packets.length})),id,stage,rig,states}));
+  await writeFile(join(base,(scout?'scout-':'take-')+take+'.json'),JSON.stringify({media:specs.map(s=>({file:s.file,frames:s.packets.length})),id,stage,rig,lighting,states}));
   console.log('Finished',name,frames.length);results.push({name,frames:frames.length});
  }
  return results;

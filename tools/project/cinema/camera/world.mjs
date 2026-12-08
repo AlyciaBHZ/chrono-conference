@@ -1,12 +1,36 @@
-import {launch} from '../browser.mjs';
 import {fileURLToPath} from 'node:url';
 import {join,dirname} from 'node:path';
 import {existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 export const source=dirname(fileURLToPath(import.meta.url));
-export const out=join(process.env.CINEMA_WORK,'camera'), work=out;
+export const out=join(process.env.CINEMA_WORK || '.cache/cinema','camera'), work=out;
 const review=process.env.TILE_CACHE_DIR;
+
+export function viewerUrl(raw, look='day') {
+ const url = new URL(raw);
+ url.searchParams.set('view', 'extended');
+ if (look !== 'day') url.searchParams.set('look', look);
+ return url.href;
+}
+
+export function redactUrl(raw) {
+ return String(raw).replace(/((?:#|&)share=)[^&#\s"'<>]*/gi, '$1[redacted]');
+}
+
+export function redactViewerLog(raw) {
+ let message = redactUrl(raw);
+ const hash = process.env.CINEMA_VIEWER?.split('#', 2)[1];
+ const share = new URLSearchParams(hash).get('share');
+ if (share) {
+  for (const value of new Set([share, encodeURIComponent(share)])) {
+   message = message.replaceAll(value, '[redacted]');
+  }
+ }
+ return message;
+}
+
 export async function viewer(look='day'){
+ const {launch}=await import('../browser.mjs');
  const browser=await launch();
  let ctx;
  try{
@@ -29,12 +53,12 @@ export async function viewer(look='day'){
   else await route.fulfill({response:await route.fetch({url:tile}),headers:{'Access-Control-Allow-Origin':'*'}});
  });
  await page.route(/\/embed\//,r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Stage</title>'}));
- page.on('requestfailed',r=>{if(r.resourceType()==='script')console.log('script failed',r.url(),r.failure())});
- page.on('console',m=>{if(m.type()==='error'&&m.text().includes('module'))console.log('module',m.text())});
- page.on('pageerror',e=>console.error('Viewer:',e.message));
- await page.goto(process.env.CINEMA_VIEWER+(process.env.CINEMA_VIEWER.includes('?')?'&':'?')+'view=extended'+(look==='day'?'':'&look='+look),{waitUntil:'domcontentloaded'});
+ page.on('requestfailed',r=>{if(r.resourceType()==='script')console.log('script failed',redactViewerLog(r.url()),redactViewerLog(r.failure()?.errorText))});
+ page.on('console',m=>{if(m.type()==='error'&&m.text().includes('module'))console.log('module',redactViewerLog(m.text()))});
+ page.on('pageerror',e=>console.error('Viewer:',redactViewerLog(e.message)));
+ await page.goto(viewerUrl(process.env.CINEMA_VIEWER,look),{waitUntil:'domcontentloaded'});
  const view=page.locator('.viewer'); await view.waitFor({timeout:45000});
- console.log('Entry',look,await view.evaluate(e=>({...e.dataset})));
+ console.log('Entry',look,redactViewerLog(JSON.stringify(await view.evaluate(e=>({...e.dataset})))));
  if(look==='day' && await view.getAttribute('data-mode')!=='extended'){
    const ext=page.locator('button[data-mode="extended"]').first();if(await ext.count())await ext.click();
  }
@@ -56,7 +80,11 @@ export async function viewer(look='day'){
   const gl=v.renderer.getContext(),x=gl.getExtension('WEBGL_debug_renderer_info');
   return {dataset:{...document.querySelector('.viewer').dataset},gpu:gl.getParameter(x?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER),canvas:[gl.drawingBufferWidth,gl.drawingBufferHeight],stages:[...(v.broadcast?.stages||[])].map(([id,s])=>[id,s.root.matrixWorld.elements]),protos:Object.keys(v),layers:v.scene.children.map(c=>[c.name,c.type,c.children.length]),screens:document.querySelectorAll('.viewer__live-screens iframe').length};
  });
- console.log('Scene',look,JSON.stringify(data));
+ console.log('Scene',look,redactViewerLog(JSON.stringify(data)));
  return {browser,ctx,page,data,cdp:await ctx.newCDPSession(page)};
- }catch(e){console.error('Load failure',page.url(),await page.locator('body').innerText({timeout:1500}).catch(()=>''));await browser.close();throw e}
+ }catch(error){
+  console.error('Load failure',redactViewerLog(page.url()));
+  await browser.close();
+  throw error;
+ }
 }

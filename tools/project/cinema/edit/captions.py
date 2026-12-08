@@ -1,15 +1,15 @@
 """Compare the visible caption well with the chapter's bilingual cue templates."""
+import argparse
+from pathlib import Path
 import subprocess as sp
 import cv2
 import numpy as np
-import sys
-
-from common import WORK
+from common import WORK, read_json
 from edit import caption
 from master import chapters, writejson
 
 
-def check(path):
+def check(path, rows=None, out_dir=WORK/'edit'):
     width,height = 960,61
     cmd = ['ffmpeg','-v','error','-threads','3','-i',path,'-map','0:v',
            '-filter_threads','1','-vf','scale=960:409:flags=area,format=gray,crop=960:61:0:348',
@@ -17,7 +17,7 @@ def check(path):
     verified = []
     blank = faults = 0
     with sp.Popen(cmd,stdout=sp.PIPE) as proc:
-        for chapter in chapters():
+        for chapter in rows if rows is not None else chapters():
             span = np.full(chapter['frame_count'],-1,'i4')
             templates = []
             for ix,cue in enumerate(chapter['cues']):
@@ -49,13 +49,19 @@ def check(path):
         if proc.stdout.read(1) or proc.wait():
             raise ValueError('Caption scan did not end at chapter boundary: '+str(path))
     report = dict(file=path.name,blank_frames=blank,blank_frames_with_glyphs=faults,cues=verified)
-    writejson(WORK/'edit'/(path.stem+'.captions.json'),report)
+    writejson(out_dir/(path.stem+'.captions.json'),report)
     if min(r['minimum_recall'] for r in verified)<.65:
         raise ValueError('Visible caption recall below threshold in '+str(path))
     return report
 
 
 if __name__=='__main__':
-    from pathlib import Path
-    for name in sys.argv[1:]:
-        check(Path(name))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('videos', nargs='+', type=Path)
+    parser.add_argument('--manifest', type=Path)
+    parser.add_argument('--out-dir', type=Path, default=WORK/'edit')
+    args = parser.parse_args()
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    manifest_rows = read_json(args.manifest)['modules'] if args.manifest else None
+    for video in args.videos:
+        check(video, manifest_rows, args.out_dir)

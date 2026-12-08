@@ -1,7 +1,7 @@
-from pathlib import Path
+import argparse
 from concurrent.futures import ThreadPoolExecutor
 import subprocess as sp
-import json,sys,hashlib
+import json,hashlib
 import cv2
 import numpy as np
 from common import WORK
@@ -10,6 +10,10 @@ names=['v11_s01_daylight_entry_easter_egg','v11_screen1_lobby_nyxid','v11_screen
 counts=[900,480,420,420,420,480,540,480]
 names += ['m2_live_arena_return','m5_live_grand_return','m6_live_bay_coda']
 counts += [1080,480,780]
+DEEP_LOBBIES = {
+    1: 'm03_screen1_lobby_nyxid_soul',
+    2: 'm04_screen1_lobby_heca_fleet',
+}
 rows,cols,sub=14,24,8
 h,w=rows*sub,cols*sub
 v,u=np.mgrid[:h,:w]
@@ -71,9 +75,12 @@ def motion_spikes(values):
             spikes.append({'frame':index+1,'delta':round(value,3),'local_median':round(local,3)})
     return spikes
 
-def verify(idx):
-    file=out/(names[idx]+'.mp4');n=counts[idx]
-    take=json.loads((work/f'take-{idx}.json').read_text())
+def verify(idx, variant=None):
+    directory = WORK/'deep-assets'/variant[:3] if variant else out
+    name, n = (variant, 540) if variant else (names[idx], counts[idx])
+    file = directory/(name+'.mp4')
+    take_id = variant or idx
+    take = json.loads((work/f'take-{take_id}.json').read_text())
     meta=json.loads(sp.check_output(['ffprobe','-v','error','-show_entries','stream=codec_type,width,height,avg_frame_rate,r_frame_rate,pix_fmt,codec_name,time_base,duration,nb_frames,color_space,color_range:frame=best_effort_timestamp','-of','json',file]))
     s,=meta['streams']
     assert (s['width'],s['height'],s['avg_frame_rate'],s['r_frame_rate'],s['codec_name'],s['pix_fmt'],int(s['nb_frames']),round(float(s['duration'])*30))==(1920,818,'30/1','30/1','h264','yuv420p',n,n)
@@ -86,7 +93,10 @@ def verify(idx):
     angles=np.rad2deg(2*np.arccos(np.clip(abs((quats[:-1]*quats[1:]).sum(1)),0,1)))
     ref=[]
     for m in media:
-        base=out.parent/'decks' if m['file'].startswith('v11_') else out.parent/'live-ui'
+        if m['file'] == 'o1_stations_radar_cabin_galaxies.mp4':
+            base = WORK/'live-ui'
+        else:
+            base = directory if variant else WORK/'decks'
         raw=sp.check_output(['ffmpeg','-v','error','-threads','3','-i',base/m['file'],'-vf',f'extractplanes=y,scale={w}:{h}:flags=area','-pix_fmt','gray','-f','rawvideo','pipe:1'])
         frames=np.frombuffer(raw,np.uint8).reshape(-1,rows,sub,cols,sub).mean(axis=(2,4))
         assert len(frames)==m['frames']
@@ -120,15 +130,30 @@ def verify(idx):
     report['full_picture_motion_spikes']=full_picture_spikes
     if idx in (3,4):
         report['arena_focus_max_distance_m']=round(float(np.linalg.norm(np.array([s['eye'] for s in states])-[5.75,0,7.75],axis=1).max()),4)
-    (work/f'qa-{idx}.json').write_text(json.dumps(report,indent=2))
+    (work/f'qa-{take_id}.json').write_text(json.dumps(report,indent=2))
     if black or dup or spikes:
         raise ValueError(f'{file.name}: {len(black)} black frames, {len(dup)} duplicate frames, {len(spikes)} motion spikes')
-    print(idx,report['screen_projection'],'black',intervals(black),'dup',intervals(dup),'motion',spikes,'angle',report['peak_camera_rotation_deg_per_frame'],flush=True)
+    print(take_id,report['screen_projection'],'black',intervals(black),'dup',intervals(dup),'motion',spikes,'angle',report['peak_camera_rotation_deg_per_frame'],flush=True)
 def intervals(ks):
     groups=[]
     for k in ks:
         if groups and k==groups[-1][1]+1:groups[-1][1]=k
         else:groups.append([k,k])
     return groups
+def main(argv=None):
+    parser = argparse.ArgumentParser(description='Verify the selected camera takes.')
+    parser.add_argument('ids', type=int, nargs='*', metavar='ID')
+    parser.add_argument('--deep-lobby', action='store_true')
+    args = parser.parse_args(argv)
+    if any(index not in range(len(names)) for index in args.ids):
+        parser.error(f'IDs must be between 0 and {len(names)-1}')
+    takes = [(index, None) for index in (args.ids or range(len(names)))]
+    if args.deep_lobby:
+        takes.extend(DEEP_LOBBIES.items())
+    with ThreadPoolExecutor(max_workers=3) as executor:
+        for task in [executor.submit(verify, *take) for take in takes]:
+            task.result()
+
+
 if __name__=='__main__':
-    with ThreadPoolExecutor(max_workers=3) as executor:list(executor.map(verify,map(int,sys.argv[1:])))
+    main()

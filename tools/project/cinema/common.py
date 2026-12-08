@@ -117,17 +117,15 @@ def archive_media(key, seed=SEED):
 
 
 def metric(section, key, default=None):
-    # The photographed live counts take precedence over the preparatory snapshot.
-    for name in ('CINEMA_LIVE_STATS', 'CINEMA_METRICS'):
-        if os.environ.get(name):
-            path = Path(os.environ[name])
-            if name == 'CINEMA_LIVE_STATS' and not path.exists():
-                continue
+    paths = [Path(name) for key in ('CINEMA_LIVE_STATS', 'CINEMA_METRICS')
+             if (name := os.environ.get(key))]
+    for path in (*paths, SPECS/'metrics.json'):
+        if path.is_file():
             value = read_json(path).get(section, {}).get(key)
             if value is not None:
                 return value
     if default is None:
-        raise ValueError(f'Missing {section}.{key} in live-stats.json or --metrics')
+        raise ValueError(f'Missing cinema metric {section}.{key}')
     return default
 
 
