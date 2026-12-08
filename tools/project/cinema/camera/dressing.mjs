@@ -1,10 +1,27 @@
 // Executed in the capture tab. Reuse the published Flower Town basket and floral shapes.
+export async function snapshot(space, address = location, request = fetch) {
+ const path = '/api/public/spaces/' + encodeURIComponent(space);
+ const share = new URLSearchParams(address.hash.replace(/^#/, '')).get('share');
+ const get = async (url, options) => {
+  const response = await request(url, options);
+  if (!response.ok) throw Error(`Snapshot request for ${space} returned HTTP ${response.status}`);
+  return response.json();
+ };
+ if (!share) return get(path + '/snapshot');
+ const universe = address.pathname.match(/\/s\/([^/]+)/)?.[1];
+ if (!universe) throw Error('Share URL has no universe');
+ const query = 'universe=' + encodeURIComponent(universe);
+ const options = {headers: {Authorization: 'Share ' + share}};
+ const {seq} = await get(path + '/head?' + query, options);
+ if (!Number.isSafeInteger(seq) || seq < 0) throw Error('Invalid snapshot sequence for ' + space);
+ return get(path + '/snapshot?' + query + '&seq=' + seq, options);
+}
+
 export async function dress(T,v){
  const member=v.content.children.find(g=>g.name.endsWith('/flower-town'));
  const source=member?.children.find(g=>g.userData.entities?.some(x=>x.entity?.entityId==='cashier-basket'));
  if(!source)throw Error('Flower Town sample basket unavailable');
- const api='/api/public/spaces/';
- const [shop,lobby]=await Promise.all(['flower-town','chronoai-lobby'].map(async s=>(await fetch(api+s+'/snapshot')).json()));
+ const [shop,lobby]=await Promise.all(['flower-town','chronoai-lobby'].map(space=>snapshot(space)));
  const anchors=lobby.anchors.filter(a=>/^basket-\d\d$/.test(a.anchorId));
  if(anchors.length!==18)throw Error('Basket placements '+anchors.length);
  const flowers=shop.entities.filter(e=>['rose-white','rose-pink','hydrangea-blue','hydrangea-lilac','hydrangea-pink'].includes(e.id)).map(e=>{

@@ -107,10 +107,11 @@
       "id": "T11b",
       "start": 2892800,
       "end": 3355226,
-      "en": "Explore books.trureturing.org — 135 live laboratories, 83 films, and over 1,100 Lean-verified theorems.",
-      "zh": "走进 books.trureturing.org——135 座实时实验室、83 部内置影片与超千条 Lean 核验定理。",
+      "en": "Explore books.trureturing.org — 155 live laboratories, 84 films, and over 1,300 Lean-verified theorems.",
+      "zh": "走进 books.trureturing.org——155 座实时实验室、84 部内置影片与逾1,300条 Lean 核验定理。",
       "speed": 1.0,
-      "tts_input": "Explore books dot true re Turing dot org — one hundred thirty-five live laboratories, eighty-three films, and over eleven hundred Leen-verified theorems."
+      "tts_input": "Books dot True Re-Turing dot org, 155 live laboratories, 84 films, and over 13 hundred Lean-verified theorems.",
+      "narration_en": "Books dot True Re-Turing dot org, 155 live laboratories, 84 films, and over 13 hundred Lean-verified theorems."
     },
     {
       "id": "T12",

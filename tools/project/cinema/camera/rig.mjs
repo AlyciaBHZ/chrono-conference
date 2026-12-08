@@ -16,9 +16,18 @@ export async function installDeck(spec) {
  if(arena&&veilMaterials.size!==1)throw Error('Cannot isolate the arena veil');
  for(const m of veilMaterials)m.visible=!arena;
  async function reader(spec){
- const response=await fetch(spec.url);
- if(!response.ok)throw Error('Missing deck '+spec.file);
- const bytes=new Uint8Array(await response.arrayBuffer());
+ const bytes = new Uint8Array(spec.size);
+ const chunkSize = 4*1024*1024;
+ for (let start = 0; start < bytes.length; start += chunkSize) {
+  const end = Math.min(start+chunkSize, bytes.length)-1;
+  const response = await fetch(spec.url, {headers: {Range: `bytes=${start}-${end}`}});
+  if (response.status !== 206 || response.headers.get('Content-Range') !== `bytes ${start}-${end}/${bytes.length}`) {
+   throw Error('Capture plate range unavailable: ' + spec.file);
+  }
+  const chunk = new Uint8Array(await response.arrayBuffer());
+  if (chunk.length !== end-start+1) throw Error('Incomplete capture plate: ' + spec.file);
+  bytes.set(chunk, start);
+ }
  const config={codec:spec.codec,description:bytes.slice(spec.configStart,spec.configEnd),hardwareAcceleration:'prefer-software'};
  let cache=new Map(),decoder,nextPacket=0,want=0,signal=null,flush=null,err=null,last=-1;
  function reset(index){

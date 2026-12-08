@@ -20,5 +20,5 @@ if (wallOriginal.image.width <= 420 && wallOriginal.image.height <= 300) {
 const art=document.createElement('canvas');art.width=1536;art.height=816;let a=art.getContext('2d');let bg=a.createLinearGradient(0,0,1536,816);bg.addColorStop(0,'#152d46');bg.addColorStop(.53,'#255365');bg.addColorStop(1,'#101f38');a.fillStyle=bg;a.fillRect(0,0,1536,816);
 for(let j=0;j<165;j++){a.beginPath();for(let x=0;x<=1540;x+=5){let u=x/1536,y=485+135*Math.sin(6*u+j*.009)+59*Math.sin(10*u-j*.009)+(j-80)*(.35+.68*Math.sin(2.8*u)**2);if(!x)a.moveTo(x,y);else a.lineTo(x,y)}a.strokeStyle='rgba('+Math.round(101+j*.53)+','+Math.round(169+j*.13)+',199,'+(.14+.34*Math.sin(j/165*Math.PI))+')';a.lineWidth=1.1;a.stroke()}
 let at=new T.CanvasTexture(art);at.colorSpace=T.SRGBColorSpace;at.anisotropy=12;for(const [,m] of screens){m.material.map=at;m.material.needsUpdate=true}
-return 'wall texture and LED artwork ready';
+return {wallTex: mat.map.image.width+'x'+mat.map.image.height};
 });

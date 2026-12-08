@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-07",
+  "observatory": {
+    "truth_nodes": 24537,
+    "galaxies": 8,
+    "departments": 8,
+    "station_relays": 8
+  },
+  "books": {
+    "books": 3,
+    "lean_verified": 1315,
+    "cited_declarations": 2533,
+    "labs": 155,
+    "films": 84,
+    "experiment_cards": 823,
+    "scripted_figures": 241
+  },
+  "decks": {
+    "rebuilds": 87,
+    "arena_seats": 1108,
+    "audited_skills": 163,
+    "encrypted_devices": 32,
+    "workflows": 102,
+    "workflow_total": 120,
+    "tests": 931,
+    "frozen_theorems": 223231
+  }
+}

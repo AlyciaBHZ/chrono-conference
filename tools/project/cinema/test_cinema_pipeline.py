@@ -18,6 +18,7 @@ import numpy as np
 
 import common
 import pipeline
+from camera import verify as camera_checks
 from camera.verify import motion_spikes, scene_delta
 from sound import books_gain, insert, voice_envelope
 
@@ -26,6 +27,7 @@ sys.path.insert(0,str(HERE/'edit'))
 try:
     import edit as picture
     from build_feature import mix_chapters
+    import verify_master
 finally:
     sys.path.pop(0)
 
@@ -47,6 +49,14 @@ ORIGINAL_SHA256 = {
 
 
 class CameraTests(unittest.TestCase):
+    def test_deep_lobby_uses_both_named_variants_with_selected_takes(self):
+        with patch.object(camera_checks, 'verify') as inspect:
+            camera_checks.main(['0', '10', '--deep-lobby'])
+        self.assertCountEqual([call.args for call in inspect.call_args_list], [
+            (0, None), (10, None),
+            (1, 'm03_screen1_lobby_nyxid_soul'), (2, 'm04_screen1_lobby_heca_fleet'),
+        ])
+
     def test_projected_cut_keeps_venue_motion_check_active(self):
         state = {'projected': [{'corners': [[25,26,0],[75,26,0],[75,76,0],[25,76,0]]}]}
         change = np.full((20,20), 1.)
@@ -176,11 +186,25 @@ class ResolverTests(unittest.TestCase):
         with patch.object(Path,'is_file',lambda path:path==font):
             self.assertEqual(common.font_path('mono',Path('/checkout'),'darwin'),font)
 
+    def test_metrics_fall_back_per_key(self):
+        with TemporaryDirectory() as temp:
+            live, override = (Path(temp)/name for name in ('live.json', 'override.json'))
+            live.write_text('{"books":{"labs":160}}')
+            override.write_text('{"books":{"labs":157,"films":85}}')
+            with patch.dict(os.environ, CINEMA_LIVE_STATS=str(live), CINEMA_METRICS=str(override)):
+                self.assertEqual(common.metric('books', 'labs'), 160)
+                self.assertEqual(common.metric('books', 'films'), 85)
+                self.assertEqual(common.metric('books', 'scripted_figures'), 241)
+                self.assertEqual(common.metric('books', 'unmeasured', 0), 0)
+                live.unlink()
+                self.assertEqual(common.metric('books', 'labs'), 157)
+
 
 class PipelineTests(unittest.TestCase):
     def test_cli_commands_and_defaults(self):
         parser = pipeline.parser()
-        for name in ('doctor','deep-assets','decks','camera','capture-live','sound-patch','edit'):
+        for name in ('doctor','deep-assets','decks','camera','capture-live','sound-patch','edit',
+                     'catalog','voice','verify-site','build','clean'):
             self.assertEqual(parser.parse_args([name]).command,name)
         self.assertEqual(parser.parse_args(['mount-local','frozen-cut']).frozen_dir,Path('frozen-cut'))
         self.assertEqual(parser.parse_args(['camera']).metaverse_ref,'dev')
@@ -255,8 +279,177 @@ class PipelineTests(unittest.TestCase):
                 patch.object(pipeline,'chrome_path',return_value=None):
             self.assertEqual(pipeline.main(['capture-live','--shot','v4']),1)
 
+    def test_catalog_counts_published_sources_and_registered_media(self):
+        output = io.StringIO()
+        with redirect_stdout(output), patch.object(pipeline.subprocess, 'run') as cli:
+            self.assertEqual(pipeline.main(['catalog', '--json']), 0)
+        cli.assert_not_called()
+        report = json.loads(output.getvalue())
+        self.assertEqual(report['video_count'], 20)
+        self.assertEqual(len(report['book_films']), 6)
+        self.assertNotIn('example-monograph', [film['book'] for film in report['book_films']])
+        self.assertTrue(all('./tbook build films --book ' in film['command'] for film in report['book_films']))
+        self.assertEqual({row['title'] for row in report['cinema_masters']}, {
+            'Feature 1080p', 'Feature 720p', 'Teaser 1080p', 'Teaser 720p',
+            *(f'M{i:02d}' for i in range(1,11)),
+        })
+        self.assertEqual(len(report['archival_clips']), 5)
+        self.assertEqual(len(report['scores']), 2)
+
+    def test_online_camera_installs_three_once_and_keeps_address_in_environment(self):
+        address = 'https://example.org/s/street-corner#' + 'share=<SHARE_TOKEN>'
+        with TemporaryDirectory() as temp, patch.dict(os.environ, CINEMA_VIEWER_URL=address):
+            work = Path(temp).resolve()
+            three = work/'three-runtime/node_modules/three/build/three.module.js'
+            def execute(cmd, **kwargs):
+                self.assertTrue(kwargs['check'])
+                if cmd[0] == 'npm':
+                    three.parent.mkdir(parents=True)
+                    three.touch()
+            with patch.object(pipeline.subprocess, 'run', side_effect=execute) as cli, \
+                    patch.object(pipeline, 'chrome_path', return_value=None), \
+                    patch.object(pipeline, 'media'), patch.object(pipeline, 'require', side_effect=lambda path: path), \
+                    patch('venue.build_metaverse') as local:
+                args = ['camera', '--work-dir', temp, '--ids', '0', '--deep-lobby']
+                self.assertEqual(pipeline.main(args), 0)
+                self.assertEqual(pipeline.main([*args, '--scout']), 0)
+            local.assert_not_called()
+        install, capture, validation, scout = cli.call_args_list
+        self.assertEqual(install.args[0], ['npm', 'install', '--prefix', work/'three-runtime',
+                                          '--no-save', '--no-audit', '--no-fund', 'three@0.184.0'])
+        self.assertNotIn('CINEMA_VIEWER_URL', install.kwargs['env'])
+        for call in (capture, scout):
+            self.assertNotIn(address, call.args[0])
+            self.assertEqual(call.kwargs['env']['CINEMA_VIEWER'], address)
+            self.assertEqual(call.kwargs['env']['CINEMA_THREE'], str(three.parent))
+        self.assertEqual(validation.args[0], [sys.executable, HERE/'camera/verify.py', '0', '--deep-lobby'])
+
+    def test_voice_runs_with_its_interpreter_and_score_overrides(self):
+        with TemporaryDirectory() as temp, patch.object(pipeline, 'voice_python', return_value='/env/python'), \
+                patch.object(pipeline.subprocess, 'run') as cli:
+            self.assertEqual(pipeline.main(['voice', '--work-dir', temp, '--score', 'score.mp3',
+                                            '--trailer-score', 'teaser.mp3']), 0)
+        self.assertEqual(cli.call_args.args[0], [
+            '/env/python', HERE/'audio_voice.py', '--model-dir', str(common.REPO/'.cache/film/models'),
+            '--output', str(Path(temp).resolve()/'seed'), '--score', str(Path('score.mp3').resolve()),
+            '--trailer-score', str(Path('teaser.mp3').resolve()),
+        ])
+
+    def test_voice_selects_film_runtime_only_when_dependencies_are_missing(self):
+        cached = pipeline.REPO/'.cache/film/venv/bin/python'
+        with patch.object(Path, 'is_file', return_value=True):
+            with patch.object(pipeline.importlib.metadata, 'version', return_value='1'):
+                self.assertEqual(pipeline.voice_python(), sys.executable)
+            with patch.object(pipeline.importlib.metadata, 'version',
+                              side_effect=pipeline.importlib.metadata.PackageNotFoundError):
+                self.assertEqual(pipeline.voice_python(), str(cached))
+
+    def test_verify_runs_master_and_manifest_caption_checks(self):
+        feature = {'feature': {key: {'file': value} for key, value in pipeline.FEATURE_MASTERS.items()}}
+        with patch.object(pipeline, 'read_json', return_value=feature), \
+                patch.object(pipeline.subprocess, 'run') as cli:
+            self.assertEqual(pipeline.main(['verify','frozen-edit','--out-dir','qa','--ocr-bin','reader']), 0)
+            self.assertEqual(pipeline.main(['verify','frozen-edit','--skip-captions']), 0)
+        master, captions, master_only = [call.args[0] for call in cli.call_args_list]
+        self.assertEqual(master[1], HERE/'edit/verify_master.py')
+        self.assertEqual(master[-2:], ['--ocr-bin', str(Path('reader').resolve())])
+        self.assertEqual(captions[1:4], [HERE/'edit/captions.py', '--manifest',
+                                        str(Path('frozen-edit/feature-manifest.json').resolve())])
+        self.assertEqual(captions[-2:], [str(Path('frozen-edit', file).resolve())
+                                         for file in pipeline.FEATURE_MASTERS.values()])
+        self.assertEqual(master_only[1], master[1])
+
+    def test_verify_site_passes_token_variable_name_and_local_output(self):
+        with patch.object(pipeline, 'chrome_path', return_value=None), patch.object(pipeline.subprocess, 'run') as cli:
+            self.assertEqual(pipeline.main(['verify-site','--url','http://localhost:8000/cinema/',
+                                            '--out-dir','qa','--github-token-env','RELEASE_TOKEN']), 0)
+        self.assertEqual(cli.call_args.args[0], [
+            'node', HERE/'verify_site.mjs', '--url', 'http://localhost:8000/cinema/',
+            '--out-dir', str(Path('qa').resolve()), '--github-token-env', 'RELEASE_TOKEN',
+        ])
+
+    def test_build_runs_all_stages_in_order_and_mounts_verified_cut(self):
+        with TemporaryDirectory() as temp:
+            work = Path(temp).resolve()
+            frozen = work/'frozen-test'
+            calls = []
+            with patch.object(pipeline, 'chrome_path', return_value=None), \
+                    patch.object(pipeline, 'capture_live', side_effect=lambda *a: calls.append('live')), \
+                    patch.object(pipeline, 'run_script', side_effect=lambda name,*a: calls.append(name)), \
+                    patch.object(pipeline, 'camera', side_effect=lambda *a: calls.append('camera')) as camera, \
+                    patch.object(pipeline, 'voice', side_effect=lambda *a: calls.append('voice') or work/'seed'), \
+                    patch.object(pipeline, 'edit', side_effect=lambda *a,**kw: calls.append('edit') or frozen), \
+                    patch.object(pipeline, 'verify', side_effect=lambda *a: calls.append('verify')) as verify, \
+                    patch.object(pipeline, 'mount_local', side_effect=lambda *a: calls.append('mount')):
+                self.assertEqual(pipeline.main(['build','--work-dir',temp,'--mount-local']), 0)
+            self.assertTrue(camera.call_args.args[0].deep_lobby)
+            self.assertEqual(verify.call_args.args[0].frozen_dir, frozen)
+        self.assertEqual(calls, ['live','deep_assets/render.py','decks/decks.py','camera','voice',
+                                 'edit','verify','mount'])
+
+    def test_clean_checks_tracked_paths_and_never_follows_mount_symlinks(self):
+        with TemporaryDirectory() as temp:
+            repo = Path(temp).resolve()
+            work = repo/'.cache/shoot'
+            archive = work/'frozen-archive'
+            site = repo/'_site/cinema/media'
+            out = repo/'books/volume/films/film/out'
+            for directory in (archive, work/'camera', site, out):
+                directory.mkdir(parents=True)
+            (out.parent/'film.json').touch()
+            (archive/'source.mp4').touch()
+            (site/'link.mp4').symlink_to(archive/'source.mp4')
+            (site/'regular.mp4').touch()
+            tracked = b'.cache/shoot/frozen-archive/source.mp4\0books/volume/films/film/out/keep.mp4\0'
+            with patch.object(pipeline, 'REPO', repo), redirect_stdout(io.StringIO()), \
+                    patch.object(pipeline.subprocess, 'check_output', return_value=tracked) as git:
+                options = ['clean','--work-dir',str(work),'--book-out','--site-media']
+                self.assertEqual(pipeline.main([*options,'--dry-run']), 0)
+                self.assertTrue((work/'camera').exists() and (site/'link.mp4').is_symlink())
+                self.assertEqual(pipeline.main(options), 0)
+                git.assert_called_with(['git', 'ls-files', '-z'], cwd=repo)
+            self.assertFalse((work/'camera').exists() or (site/'link.mp4').is_symlink())
+            self.assertTrue((archive/'source.mp4').is_file() and out.is_dir() and (site/'regular.mp4').is_file())
+
+
+class MasterTests(unittest.TestCase):
+    def test_checksums_reject_unlisted_video(self):
+        with TemporaryDirectory() as temp:
+            path = Path(temp)
+            (path/'feature.mp4').write_bytes(b'media')
+            (path/'SHA256SUMS').write_text(hashlib.sha256(b'media').hexdigest()+'  feature.mp4\n')
+            self.assertEqual(verify_master.checksums(path, {'feature.mp4'}), 1)
+            with self.assertRaisesRegex(ValueError, 'Missing SHA256SUMS'):
+                verify_master.checksums(path, {'feature.mp4', 'teaser.mp4'})
+
+    def test_mp4_faststart_requires_metadata_before_media(self):
+        with TemporaryDirectory() as temp:
+            path = Path(temp)/'movie.mp4'
+            path.write_bytes(b'\0\0\0\x08moov\0\0\0\x08mdat')
+            self.assertTrue(verify_master.faststart(path))
+            path.write_bytes(b'\0\0\0\x08mdat\0\0\0\x08moov')
+            self.assertFalse(verify_master.faststart(path))
+            path.write_bytes(b'\0\0\0\x20moov')
+            self.assertFalse(verify_master.faststart(path))
+
 
 class SoundTests(unittest.TestCase):
+    def test_release_cues_keep_bilingual_counts_and_native_speed(self):
+        modular = common.read_json(common.SPECS/'modular-timings.json')['modules']
+        books = common.read_json(common.SPECS/'m09-timeline.json')
+        teaser = common.read_json(common.SPECS/'trailer-edit.json')
+        rows = {cue['id']: cue for group in [books, *modular[:-1], teaser] for cue in group['cues']}
+        revisions = {'M07-08': ('24,537',), 'M09-07': ('1,315', '2,533'),
+                     'M09-08': ('155', '823'), 'M09-10': ('84', '241'),
+                     'T11b': ('155', '84', '1,300')}
+        for key, counts in revisions.items():
+            with self.subTest(cue=key):
+                row = rows[key]
+                self.assertTrue(all(value in row[language] for value in counts for language in ('en', 'zh')))
+                self.assertEqual(row['narration_en'], row['tts_input'])
+                self.assertEqual(row.get('effective_speed_factor', row.get('speed')), 1)
+                self.assertIn('13 hundred' if key == 'T11b' else counts[0], row['tts_input'])
+
     def test_taiji_feature_audio_keeps_the_first_sample_and_full_chapter(self):
         books = np.full((3200,2), .125, dtype='f4')
         taiji = np.linspace(-.25, .25, 6400, dtype='f4').reshape(-1,2)
