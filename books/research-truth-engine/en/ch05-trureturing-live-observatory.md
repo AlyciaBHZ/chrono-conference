@@ -67,8 +67,8 @@ As of **December 9, 2026 at 04:29 UTC**, the Live public inventory includes **21
 <!-- research-sync:live:end -->
 
 <!-- research-sync:activity:begin -->
-**Continuous research activity.** From **October 28, 2026 at 00:00 UTC** through **December 9, 2026 at 04:00 UTC**, the record spans **42 days and 4 hours**, with commits in **1,012 / 1,012 complete UTC hours (100.0%)**. The `dev` history of `the-omega-institute/trureturing` at snapshot `60157564`, grouped by UTC committer timestamp, recorded **47,486 commits** over that period, with a median of **46 commits per hour**. GitHub recorded **9,812 PRs merged into `dev`** during the same period, averaging approximately **233 per day**.
-<!-- research-sync:evidence {"observed_at": "2026-12-09T04:57:49Z", "start": "2026-10-28T00:00:00Z", "end": "2026-12-09T04:00:00Z", "sha": "601575647e4902766fe9b5313db4f5c0819e0c56"} -->
+**Continuous research activity.** From **October 28, 2026 at 00:00 UTC** through **December 9, 2026 at 16:00 UTC**, the record spans **42 days and 16 hours**, with commits in **1,024 / 1,024 complete UTC hours (100.0%)**. The `dev` history of `the-omega-institute/trureturing` at snapshot `41c5344a`, grouped by UTC committer timestamp, recorded **47,859 commits** over that period, with a median of **46 commits per hour**. GitHub recorded **9,914 PRs merged into `dev`** during the same period, averaging approximately **232 per day**.
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "sha": "41c5344a019199d264301558d26a21f7685f650a", "start": "2026-10-28T00:00:00Z", "end": "2026-12-09T16:00:00Z"} -->
 <!-- research-sync:activity:end -->
 
 ## Why a Glass House Outruns a Black Box

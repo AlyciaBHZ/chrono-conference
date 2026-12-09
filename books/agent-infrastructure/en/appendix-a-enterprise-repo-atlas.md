@@ -16,6 +16,32 @@ To ground every claim in the ChronoAI 2026 Virtual Launch edition, we enumerated
 
 > **Dated engineering cadence snapshots (cutoff windows preserved verbatim):** Across `2026-09-20` to `2026-11-19` (`60` days), **`74` active repositories** logged **`141,624` commits** (`90,295` in the final 30 days, maintained by ~15 human engineers plus agents; local repos have accumulated >`13,700` additional commits since `2026-11-19`). Across the `2026-09-08` to `2026-11-07` 69-repo explicit bot/agent split, explicit bot/agent accounts accounted for **`36,819 / 105,363` (`34.9%`, ~`35%` lower bound)**.
 
+## Public Data Update
+
+This update uses GitHub’s public repository counts and lists public releases for core repositories.
+
+<!-- research-sync:ecosystem:begin -->
+As of **December 9, 2026 at 16:48 UTC**, GitHub reports **1,760 public repositories** across the organizations below.
+
+| GitHub organization | Public repositories |
+| --- | ---: |
+| `ChronoAIProject` | 57 |
+| `chrono-harness` | 26 |
+| `getheca` | 3 |
+| `aevatarAI` | 26 |
+| `the-omega-institute` | 60 |
+| `mathesis-papers` | 290 |
+| `lean4human` | 1,298 |
+
+| Core repository | Latest public stable release tag | Commit |
+| --- | --- | --- |
+| `ChronoAIProject/NyxID` | `v0.79.0` | `976a8c137b713be16973e4b78268e1a634361b83` |
+| `ChronoAIProject/Ornn` | `v0.18.0` | `c93036d6be7cb19c7ca3294da930594978714fd6` |
+| `ChronoAIProject/cma` | `v0.12.0` | `8f5ba69408321dce6be7ab5cd1de87f1f1b2b395` |
+| `chrono-harness/chrono-harness-runner` | `v0.1.41` | `65a1ae478798e0fd4057c9cc0d8b282bcdd37d61` |
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z"} -->
+<!-- research-sync:ecosystem:end -->
+
 ## Mapping From Source Repos to the Four Conference Volumes
 
 1. **Volume I (*Build for What Comes Next*)**: Synthesizes `chrono-company-slides` (`data/facts.json`, `BP.md`), `Branding`, `chrono-goals` (`goals/chronoai-launch-event.yaml`), `chrono-metaverse`, and `trureturing` headline telemetry.

@@ -198,3 +198,4 @@ Issue 分类、工作分支命名、PR 标题、关联与关闭时机遵循本�
 4. **四部书与验证入口**：
    - 书籍目录顺序：`launch-keynote`（主书与全程讲稿）、`agent-infrastructure`（整车工程与安全架构）、`research-truth-engine`（真理引擎与开放数学前沿）、`ai-employee-operations`（AI 员工运营与商户上手）；隐藏 `example-*`。
    - 常规验证入口：`./tbook check`、`./tbook artifacts check`、`./tbook test --list` 与 `./tbook build html pdf epub slides viz films site`。
+   - 公开统计同步用 `./refresh-data`，写入已登记的双语区块并运行书库检查。用 `./refresh-data --dry-run` 预览差异，`./refresh-data --test` 运行单元测试。[来源、章节与统计口径](docs/project/research-sync.md)。

@@ -19,13 +19,13 @@ As of **`2026-11-27T21:31Z`** (`catalog@293dc68c37`), the open publication organ
 The figures above are the `2026-11-27` catalogue readings. The current readings of the Mathesis catalogue and the public publication index follow, refreshed by a daily sync.
 
 <!-- research-sync:mathesis:begin -->
-The Mathesis catalogue snapshot at **December 9, 2026 at 03:38 UTC** contains **281 public papers**, including **281 with DOIs** and **275 linked to Lean source**, with **1,764 registered mathematical statements**. Readers can trace a paper to individual claims, its source text and supporting materials.
-<!-- research-sync:evidence {"observed_at": "2026-12-09T04:57:49Z", "sha": "c1c87ec1ff94c4b20c4feb926f69678c2f198d91", "snapshot_time": "2026-12-09T03:38:56.336813911Z"} -->
+The Mathesis catalogue snapshot at **December 9, 2026 at 13:56 UTC** contains **281 public papers**, including **281 with DOIs** and **275 linked to Lean source**, with **1,764 registered mathematical statements**. Readers can trace a paper to individual claims, its source text and supporting materials.
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "sha": "1c747de5de0c7b68e43d6f9976d5cd1f1c096b7e", "snapshot_time": "2026-12-09T13:56:52.151339469Z"} -->
 <!-- research-sync:mathesis:end -->
 
 <!-- research-sync:publications:begin -->
 The public publication index connects **276 research notes** to **368 distinct research questions**, with every note linking to an exact Mathesis version. A reader can move from a paper to its question, inspect the evidence and use the result in further research.
-<!-- research-sync:evidence {"observed_at": "2026-12-09T04:57:49Z", "at": "2026-12-07T04:56:39.197289+00:00"} -->
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "at": "2026-12-07T04:56:39.197289+00:00"} -->
 <!-- research-sync:publications:end -->
 
 Now write the numbers most launch decks would bury in a footnote straight across the center of the chalkboard—not one `0`, but **double-zero honesty**:

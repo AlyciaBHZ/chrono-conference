@@ -7,8 +7,8 @@ Across **`81` calendar days (`2026-09-08` to `2026-11-27`)** at `the-omega-insti
 The figures above are the `2026-11-27` frozen snapshot, deduplicated by `trureturing` problem record. Research has continued since then. The paragraph below gives the current entry count of the public results catalogue, refreshed by a daily sync; the two figures follow separate counting rules.
 
 <!-- research-sync:pages:begin -->
-The public Pages catalogue displays **2,705 mathematical problem resolutions** in its release snapshot from source commit `9795781f`, including **1,815 proofs** and **890 refutations**. Each result retains its question, exact statement and proof materials.
-<!-- research-sync:evidence {"observed_at": "2026-12-09T04:57:49Z", "sha": "9795781f1354bff4f15bcc6cfada5bbf48003cb2"} -->
+The public Pages catalogue displays **2,721 mathematical problem resolutions** in its release snapshot from source commit `7f990361`, including **1,827 proofs** and **894 refutations**. Each result retains its question, exact statement and proof materials.
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "sha": "7f990361d4087d6793c81699ed596f39ca041443"} -->
 <!-- research-sync:pages:end -->
 
 Notice the weight of those **`766` refutations**: **a prover that only flatters existing conjectures is a yes-man; a genuine ratchet snaps false idols.** Whether cracking the Fredkin integer ceiling at the fourth decimal place (`2.00034… > 2`) or severing universal Jordan compatibility at dimension $d = 4$, an exact counterexample carries every ounce of dignity that the five positive proofs below do. Split all 2,278 resolutions (and 2,305 dossiers) by published source, and the footprint spans five distinct arenas:

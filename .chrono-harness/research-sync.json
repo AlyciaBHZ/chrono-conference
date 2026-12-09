@@ -4,19 +4,27 @@
     {"book": "books/launch-keynote", "chapter": "ch05-the-open-star.md", "blocks": ["live", "activity", "pages", "mathesis", "publications"]},
     {"book": "books/research-truth-engine", "chapter": "ch04-flagship-literature-resolutions.md", "blocks": ["pages"]},
     {"book": "books/research-truth-engine", "chapter": "ch05-trureturing-live-observatory.md", "blocks": ["live", "activity"]},
-    {"book": "books/research-truth-engine", "chapter": "ch06-mathesis-books-and-rh.md", "blocks": ["mathesis", "publications"]}
+    {"book": "books/research-truth-engine", "chapter": "ch06-mathesis-books-and-rh.md", "blocks": ["mathesis", "publications"]},
+    {"book": "books/launch-keynote", "chapter": "appendix-b-evidence-and-claims.md", "blocks": ["ecosystem", "lean4human", "monographs", "pages", "mathesis", "publications", "activity"]},
+    {"book": "books/agent-infrastructure", "chapter": "appendix-a-enterprise-repo-atlas.md", "blocks": ["ecosystem"]}
   ],
   "maintenance": {
     "owner": "conference-editors",
-    "consumer": "launch-keynote chapter 5 and research-truth-engine chapters 4-6 in zh/en",
-    "entry": "python3 tools/project/research_sync.py",
-    "write_entry": "python3 tools/project/research_sync.py --write",
-    "test_entry": "python3 -m unittest discover -s tools/project -p test_research_sync.py",
+    "consumer": "launch-keynote chapter 5 and appendix B, agent-infrastructure appendix A, and research-truth-engine chapters 4–6 in zh/en",
+    "entry": "./refresh-data",
+    "dry_run_entry": "./refresh-data --dry-run",
+    "test_entry": "./refresh-data --test",
     "test": "tools/project/test_research_sync.py",
     "workflow": ".github/workflows/research-sync.yml",
     "instructions": "docs/project/research-sync.md",
-    "dependencies": ["Python >= 3.11", "curl", "authenticated gh", "public source APIs"],
-    "cost": "one public-source collection and one GraphQL query per 24 complete UTC hours, plus pinned head and full-window count checks; runtime varies with upstream latency"
+    "dependencies": [
+      "Python >= 3.11",
+      "curl",
+      "authenticated gh",
+      "public source APIs",
+      "./tbook check (local write mode)"
+    ],
+    "cost": "one request per public snapshot, bounded release and lock lookups, one GraphQL query per 24 complete UTC hours, plus pinned head and full-window count checks"
   },
   "sources": {
     "live_inventory": "https://live.trureturing.org/data/snapshot.json",
@@ -28,7 +36,27 @@
     "mathesis_ref": "main",
     "activity_repository": "the-omega-institute/trureturing",
     "activity_branch": "dev",
-    "activity_start": "2026-10-28T00:00:00Z"
+    "activity_start": "2026-10-28T00:00:00Z",
+    "lean4human": "https://lean4human.org/api/v1/problems/overview",
+    "monograph_repositories": [
+      "the-omega-institute/trureturing-books",
+      "the-omega-institute/mmm-books"
+    ],
+    "ecosystem_organizations": [
+      "ChronoAIProject",
+      "chrono-harness",
+      "getheca",
+      "aevatarAI",
+      "the-omega-institute",
+      "mathesis-papers",
+      "lean4human"
+    ],
+    "ecosystem_repositories": [
+      "ChronoAIProject/NyxID",
+      "ChronoAIProject/Ornn",
+      "ChronoAIProject/cma",
+      "chrono-harness/chrono-harness-runner"
+    ]
   },
   "selected_examples": [
     "hiai-ruskai-2015-cq-contraction-coefficients",
