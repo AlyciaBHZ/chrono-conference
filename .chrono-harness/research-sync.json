@@ -20,7 +20,7 @@
   },
   "sources": {
     "live_inventory": "https://live.trureturing.org/data/snapshot.json",
-    "live_stream": "https://trureturing-live-reader.vercel.app/api/live",
+    "live_stream": "https://raw.githubusercontent.com/the-omega-institute/trureturing-live/live-data/live.json",
     "pages_catalog": "https://www.trureturing.org/assets/research-catalog.json",
     "pages_ranking": "https://www.trureturing.org/assets/contribution-index.json",
     "pages_publications": "https://www.trureturing.org/assets/publication-index.json",

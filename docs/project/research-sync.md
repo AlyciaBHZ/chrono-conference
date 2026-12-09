@@ -35,7 +35,7 @@ python3 tools/project/research_sync.py --write  # 同步登记章节的中英文
 | 来源 | 地址／查询 | 使用内容 |
 | --- | --- | --- |
 | Live 公共目录 | `https://live.trureturing.org/data/snapshot.json` | `collected_at`、`repositories[].available`；统计可访问公开仓库数。历史截图及其节点数保持原日期。 |
-| Live 发布流 | `https://trureturing-live-reader.vercel.app/api/live` | `schema`、`publication_sha`、`observed_at`、`organization.departments`；统计当前部门数并记录发布指针。`messages`、运行和任务样本不用于累计活动统计。 |
+| Live 发布流 | `https://raw.githubusercontent.com/the-omega-institute/trureturing-live/live-data/live.json` | `schema`、`observed_at`、`organization.departments`；统计当前部门数并记录数据文件的观测时间。数据文件由 `trureturing-live` 的 `live-data` 分支公开提供。`messages`、运行和任务样本不用于累计活动统计。 |
 | Pages 成果目录 | `https://www.trureturing.org/assets/research-catalog.json` | `source_commit`、`families[].id/kind`；去重题解数及 proved/refuted 分类。 |
 | Pages 排序 | `https://www.trureturing.org/assets/contribution-index.json` | `contribution-ranking.v4`、`source_commit`、有序 `results[].id`；与成果目录核对同源及覆盖，前三项变化时提示编辑重新选例，不自动改写数学解释。排名表示站点既定标准。 |
 | Pages 出版索引 | `https://www.trureturing.org/assets/publication-index.json` | `updated_at`、`notes[].id/problem_ids/mathesis_url`；研究短文数、不同问题数及确切版本链接。 |
