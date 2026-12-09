@@ -19,13 +19,13 @@ As of **`2026-11-27T21:31Z`** (`catalog@293dc68c37`), the open publication organ
 The figures above are the `2026-11-27` catalogue readings. The current readings of the Mathesis catalogue and the public publication index follow, refreshed by a daily sync.
 
 <!-- research-sync:mathesis:begin -->
-The Mathesis catalogue snapshot at **December 4, 2026 at 03:35 UTC** contains **271 public papers**, including **271 with DOIs** and **267 linked to Lean source**, with **1,719 registered mathematical statements**. Readers can trace a paper to individual claims, its source text and supporting materials.
-<!-- research-sync:evidence {"observed_at": "2026-12-04T05:37:08Z", "sha": "d74fb0191b772bc6b1d945a1005f870208433693", "snapshot_time": "2026-12-04T03:35:17.347021064Z"} -->
+The Mathesis catalogue snapshot at **December 9, 2026 at 03:38 UTC** contains **281 public papers**, including **281 with DOIs** and **275 linked to Lean source**, with **1,764 registered mathematical statements**. Readers can trace a paper to individual claims, its source text and supporting materials.
+<!-- research-sync:evidence {"observed_at": "2026-12-09T04:57:49Z", "sha": "c1c87ec1ff94c4b20c4feb926f69678c2f198d91", "snapshot_time": "2026-12-09T03:38:56.336813911Z"} -->
 <!-- research-sync:mathesis:end -->
 
 <!-- research-sync:publications:begin -->
-The public publication index connects **266 research notes** to **356 distinct research questions**, with every note linking to an exact Mathesis version. A reader can move from a paper to its question, inspect the evidence and use the result in further research.
-<!-- research-sync:evidence {"observed_at": "2026-12-04T05:37:08Z", "at": "2026-12-03T23:51:38.244518+00:00"} -->
+The public publication index connects **276 research notes** to **368 distinct research questions**, with every note linking to an exact Mathesis version. A reader can move from a paper to its question, inspect the evidence and use the result in further research.
+<!-- research-sync:evidence {"observed_at": "2026-12-09T04:57:49Z", "at": "2026-12-07T04:56:39.197289+00:00"} -->
 <!-- research-sync:publications:end -->
 
 Now write the numbers most launch decks would bury in a footnote straight across the center of the chalkboard—not one `0`, but **double-zero honesty**:
