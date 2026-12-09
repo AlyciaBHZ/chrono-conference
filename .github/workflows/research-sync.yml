@@ -39,11 +39,13 @@ jobs:
       contents: write
       pull-requests: write
     env:
-      GH_TOKEN: ${{ github.token }}
+      # 默认 GITHUB_TOKEN 创建的 PR 不会触发 CI；仓库配置了 BOT_TOKEN 时改用它（与 trureturing-bump.yml 相同）。
+      GH_TOKEN: ${{ secrets.BOT_TOKEN || github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ needs.test.outputs.revision }}
+          token: ${{ secrets.BOT_TOKEN || github.token }}
           fetch-depth: 0
       - name: Collect public sources and update designated paragraphs
         run: python3 tools/project/research_sync.py --write > "$RUNNER_TEMP/research-facts.json"
@@ -64,7 +66,8 @@ jobs:
           if [ -n "$remote_sha" ]; then
             git fetch origin "$branch"
             authors="$(git log origin/dev..FETCH_HEAD --format='%ae' | sort -u)"
-            if [ "$authors" != '41898282+github-actions[bot]@users.noreply.github.com' ]; then
+            # 上一次的统计 PR 合入后分支仍在时，它相对 dev 没有新提交，作者列表为空，可以直接复用。
+            if [ -n "$authors" ] && [ "$authors" != '41898282+github-actions[bot]@users.noreply.github.com' ]; then
               echo 'The existing statistics branch contains human commits; preserving it.' >&2
               exit 1
             fi
@@ -86,7 +89,7 @@ jobs:
           验证：同步脚本单元测试、公开接口实际采集、提交差异检查。正文与构建由本 PR 的适用 CI 验证；本工作流不自动合并。
           """
           body += f"\n<!-- chrono-agent:v6 event={event} parent=- task={task} -->\n"
-          body += f"**Agent** `research-statistics-sync` · **session** `{session}` · **model** `unknown` · **action** `pr` · **state** `pending` · **target** `self` · **machine** `github-actions`\n"
+          body += f"**Agent** `research-statistics-sync` · **session** `{session}` · **model** `unknown` · **action** `pr` · **state** `succeeded` · **target** `self` · **machine** `github-actions`\n"
           body += f"<!-- /chrono-agent:v6 event={event} -->\n"
           Path(sys.argv[1]).write_text(body)
           PY
@@ -94,5 +97,8 @@ jobs:
           if [ -n "$pr" ]; then
             gh pr edit "$pr" --body-file "$RUNNER_TEMP/research-pr.txt"
           else
-            gh pr create --base dev --head "$branch" --title 'chore(keynote): 同步公开科研统计' --body-file "$RUNNER_TEMP/research-pr.txt"
+            if ! gh pr create --base dev --head "$branch" --title 'chore(keynote): 同步公开科研统计' --body-file "$RUNNER_TEMP/research-pr.txt"; then
+              echo "::error title=Research statistics sync::统计已采集并推送到 $branch，但未能创建 PR。使用 GITHUB_TOKEN 时须在 Settings → Actions → General 开启 Allow GitHub Actions to create and approve pull requests，或配置 BOT_TOKEN secret。"
+              exit 1
+            fi
           fi
