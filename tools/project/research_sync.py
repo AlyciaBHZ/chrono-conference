@@ -142,8 +142,7 @@ def collect(config, end):
         raise ValueError("publication notes require exact Mathesis version links")
     return dict(observed_at=stamp(datetime.now(timezone.utc)),
                 live=dict(at=live["collected_at"], repositories=sum(r.get("available") is True for r in live["repositories"]),
-                          departments=len(stream["organization"]["departments"]), publication_sha=stream["publication_sha"],
-                          stream_at=stream["observed_at"]),
+                          departments=len(stream["organization"]["departments"]), stream_at=stream["observed_at"]),
                 pages=dict(sha=catalog["source_commit"], total=len(families), proved=kinds["proved"], refuted=kinds["refuted"],
                            top_ids=[r["id"] for r in ranking["results"][:3]]),
                 mathesis=dict(sha=math_sha, **math),
@@ -193,7 +192,7 @@ def update(config, data, root=ROOT, write=False):
             path = root / target["book"] / lang / target["chapter"]
             before = text = path.read_text()
             for key in target["blocks"]:
-                evidence = {"observed_at": data["observed_at"], **{k: v for k, v in data[key].items() if k in ("sha", "at", "publication_sha", "stream_at", "snapshot_time", "start", "end")}}
+                evidence = {"observed_at": data["observed_at"], **{k: v for k, v in data[key].items() if k in ("sha", "at", "stream_at", "snapshot_time", "start", "end")}}
                 text = replace_block(text, key, rendered[key] + "\n<!-- research-sync:evidence " + json.dumps(evidence) + " -->")
             if text != before:
                 changes[path] = text
