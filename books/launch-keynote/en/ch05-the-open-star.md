@@ -26,8 +26,8 @@ As of **December 9, 2026 at 04:29 UTC**, the Live public inventory includes **21
 <!-- research-sync:live:end -->
 
 <!-- research-sync:activity:begin -->
-**Continuous research activity.** From **October 28, 2026 at 00:00 UTC** through **December 9, 2026 at 04:00 UTC**, the record spans **42 days and 4 hours**, with commits in **1,012 / 1,012 complete UTC hours (100.0%)**. The `dev` history of `the-omega-institute/trureturing` at snapshot `60157564`, grouped by UTC committer timestamp, recorded **47,486 commits** over that period, with a median of **46 commits per hour**. GitHub recorded **9,812 PRs merged into `dev`** during the same period, averaging approximately **233 per day**.
-<!-- research-sync:evidence {"observed_at": "2026-12-09T04:57:49Z", "start": "2026-10-28T00:00:00Z", "end": "2026-12-09T04:00:00Z", "sha": "601575647e4902766fe9b5313db4f5c0819e0c56"} -->
+**Continuous research activity.** From **October 28, 2026 at 00:00 UTC** through **December 9, 2026 at 16:00 UTC**, the record spans **42 days and 16 hours**, with commits in **1,024 / 1,024 complete UTC hours (100.0%)**. The `dev` history of `the-omega-institute/trureturing` at snapshot `41c5344a`, grouped by UTC committer timestamp, recorded **47,859 commits** over that period, with a median of **46 commits per hour**. GitHub recorded **9,914 PRs merged into `dev`** during the same period, averaging approximately **232 per day**.
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "sha": "41c5344a019199d264301558d26a21f7685f650a", "start": "2026-10-28T00:00:00Z", "end": "2026-12-09T16:00:00Z"} -->
 <!-- research-sync:activity:end -->
 
 For example, how much distinguishability survives a noisy quantum channel? That question leads to a conjecture in the literature, exact calculations, a formal result and further questions to pursue with other researchers. We begin with that question and then look at the mathematical language behind the work.
@@ -101,8 +101,8 @@ This formal language supplies reusable foundations. We now turn from abstract st
 ## From accumulated results to significant questions
 
 <!-- research-sync:pages:begin -->
-The public Pages catalogue displays **2,705 mathematical problem resolutions** in its release snapshot from source commit `9795781f`, including **1,815 proofs** and **890 refutations**. Each result retains its question, exact statement and proof materials.
-<!-- research-sync:evidence {"observed_at": "2026-12-09T04:57:49Z", "sha": "9795781f1354bff4f15bcc6cfada5bbf48003cb2"} -->
+The public Pages catalogue displays **2,721 mathematical problem resolutions** in its release snapshot from source commit `7f990361`, including **1,827 proofs** and **894 refutations**. Each result retains its question, exact statement and proof materials.
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "sha": "7f990361d4087d6793c81699ed596f39ca041443"} -->
 <!-- research-sync:pages:end -->
 
 The frozen November 27 snapshot at `548388cd` preserves a more detailed historical record.
@@ -144,15 +144,15 @@ Collaborative results extend to other areas. Arnav Krishnan, Haobo Ma and Wenlin
 Readers can join the next round. They can report a mistake or gap, or choose an open formalization target and submit a Lean proof or disproof of the exact statement. Independently verified contributions appear in the public record with contributor credit and verification materials.
 
 <!-- research-sync:mathesis:begin -->
-The Mathesis catalogue snapshot at **December 9, 2026 at 03:38 UTC** contains **281 public papers**, including **281 with DOIs** and **275 linked to Lean source**, with **1,764 registered mathematical statements**. Readers can trace a paper to individual claims, its source text and supporting materials.
-<!-- research-sync:evidence {"observed_at": "2026-12-09T04:57:49Z", "sha": "c1c87ec1ff94c4b20c4feb926f69678c2f198d91", "snapshot_time": "2026-12-09T03:38:56.336813911Z"} -->
+The Mathesis catalogue snapshot at **December 9, 2026 at 13:56 UTC** contains **281 public papers**, including **281 with DOIs** and **275 linked to Lean source**, with **1,764 registered mathematical statements**. Readers can trace a paper to individual claims, its source text and supporting materials.
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "sha": "1c747de5de0c7b68e43d6f9976d5cd1f1c096b7e", "snapshot_time": "2026-12-09T13:56:52.151339469Z"} -->
 <!-- research-sync:mathesis:end -->
 
 Papers can also carry bilingual reading editions, slides, explanatory films and formalization tasks. Research agents use `/skill.md`, `/llms.txt` and the public API for the corresponding reading, submission and participation operations.
 
 <!-- research-sync:publications:begin -->
 The public publication index connects **276 research notes** to **368 distinct research questions**, with every note linking to an exact Mathesis version. A reader can move from a paper to its question, inspect the evidence and use the result in further research.
-<!-- research-sync:evidence {"observed_at": "2026-12-09T04:57:49Z", "at": "2026-12-07T04:56:39.197289+00:00"} -->
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "at": "2026-12-07T04:56:39.197289+00:00"} -->
 <!-- research-sync:publications:end -->
 
 ## Study the collaboration through a methodology paper

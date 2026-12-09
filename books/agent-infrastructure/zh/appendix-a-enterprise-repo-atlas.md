@@ -16,6 +16,32 @@
 
 > **带明确截止日的工程节奏快照（保留原统计窗口，绝不混拼新旧口径）：** 在 `2026-09-20` 至 `2026-11-19` 的 60 天统计窗口内，跨 `74` 个活跃仓库合计产生 **`141,624` 次提交**（后 30 天 `90,295` 次，由约 15 名人类工程师与智能体协作维护；`2026-11-19` 之后本地仓库另已新增超过 `13,700` 次提交）；在 `2026-09-08` 至 `2026-11-07` 的 69 仓显式机器人身份拆分中，显式 Bot/Agent 账号占 **`36,819 / 105,363`（`34.9%`，约 `35%`，下界估计）**。
 
+## 公开数据更新
+
+本节按 GitHub 的公开仓库口径补充上述审计，并列出核心仓库的公开发布版本。
+
+<!-- research-sync:ecosystem:begin -->
+截至 **2026 年 12 月 9 日 16:48 UTC**，GitHub 报告下列组织共有 **1,760 个公开仓库**。
+
+| GitHub 组织 | 公开仓库数 |
+| --- | ---: |
+| `ChronoAIProject` | 57 |
+| `chrono-harness` | 26 |
+| `getheca` | 3 |
+| `aevatarAI` | 26 |
+| `the-omega-institute` | 60 |
+| `mathesis-papers` | 290 |
+| `lean4human` | 1,298 |
+
+| 核心仓库 | 最新公开稳定版标签 | 提交 |
+| --- | --- | --- |
+| `ChronoAIProject/NyxID` | `v0.79.0` | `976a8c137b713be16973e4b78268e1a634361b83` |
+| `ChronoAIProject/Ornn` | `v0.18.0` | `c93036d6be7cb19c7ca3294da930594978714fd6` |
+| `ChronoAIProject/cma` | `v0.12.0` | `8f5ba69408321dce6be7ab5cd1de87f1f1b2b395` |
+| `chrono-harness/chrono-harness-runner` | `v0.1.41` | `65a1ae478798e0fd4057c9cc0d8b282bcdd37d61` |
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z"} -->
+<!-- research-sync:ecosystem:end -->
+
 ## 发布会四大专著与核心源仓映射
 
 1. **第一卷《面向未来的造物》**：汇总 `chrono-company-slides`（`data/facts.json` 与 `BP.md`）、`Branding`、`chrono-goals`（`goals/chronoai-launch-event.yaml`）、`chrono-metaverse` 与 `trureturing` 主线数据。

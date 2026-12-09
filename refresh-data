@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+
+case "$#:${1-}" in
+    0:)
+        python3 tools/project/research_sync.py --write
+        exec ./tbook check
+        ;;
+    1:--dry-run)
+        exec python3 tools/project/research_sync.py --dry-run
+        ;;
+    1:--test)
+        exec python3 -m unittest discover -s tools/project -p test_research_sync.py
+        ;;
+    1:--help|1:-h)
+        printf '%s\n' 'Usage: ./refresh-data [--dry-run | --test]'
+        ;;
+    *)
+        printf '%s\n' 'Usage: ./refresh-data [--dry-run | --test]' >&2
+        exit 2
+        ;;
+esac

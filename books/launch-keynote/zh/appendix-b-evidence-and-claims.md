@@ -24,6 +24,67 @@
 | 黎曼猜想归属边界 | 古典 RH 归属、分片重放与红区 | `2026-11-20` **Levent Alpöge** 发布 Lean `4.33.1` 5 定理证明（`175,187` 模块、`1,737 万`行，`leanprover-community/riemann-hypothesis`）；`11-21` Lean/Mathlib 社区联合认证古典 `RiemannHypothesis`，独立五定理核查覆盖狄利克雷 GRH；**`the-omega-institute/riemann-hypothesis@c2dabc97`** 构建 **`8,490` 分片 CI & `./verify` 重放**（`8,558` `.tar.zst`）；`riemann-hypothesis-book@ebd24a4d` 为双语导读伴书；`trureturing` 本仓仅证整系数 Hankel 等价桥；**Extended RH、Grand RH、零点单重性与对关联仍为 `OPEN`** | `the-omega-institute/riemann-hypothesis@c2dabc97` & `riemann-hypothesis-book@ebd24a4d` | 2026-11-27 |
 | AI 员工运营 | 九岗覆盖、11-27 彩排与商业阶段 | **6 核心岗 `82 / 99`（`82.8%`**，周环比 `+27 pp`）：Donna `14/15`（`@chronoai_frontdesk_bot` / `@flowerassis_bot`）、财务 `24/28`（`34 min` 干净装机、`17` 项永久人工）、社媒 `12/14`（`11-25` 首条 LinkedIn 实发、`11-26` `55 min` 零人工视频）、社群 `10/12`、**HR `14/20`（由 `15/20` 严审下调）**、行政 `8/10`；**+ 3 独立监看岗**（#7 舆情 `6/7`、#8 知识库 `3/3`、#9 周一复盘分析员 `11/11`）= **9 岗 `102 / 120`（`85.0%`）**；全量审计 `15` 代理 / `89` 定时任务 / `931` 通过测试；`11-27` 全流程彩排 **`11/12`**（`4` 人类动作、Donna `29 s` 中位 / `0` 丢单、Lark `65–70 min` 卡顿 `NyxID#2534` 经 `3.0 min` 一次性任务绕行）；**外部付费商户仍为 `0`** | `nyxid-nyxbot-trials@df5ef47` & `chrono-goals@35d7cfd` | 2026-11-27 |
 
+## 公开数据更新
+
+这里汇总公开来源的后续读数。每项使用自己的采集日期和统计范围。
+
+<!-- research-sync:ecosystem:begin -->
+截至 **2026 年 12 月 9 日 16:48 UTC**，GitHub 报告下列组织共有 **1,760 个公开仓库**。
+
+| GitHub 组织 | 公开仓库数 |
+| --- | ---: |
+| `ChronoAIProject` | 57 |
+| `chrono-harness` | 26 |
+| `getheca` | 3 |
+| `aevatarAI` | 26 |
+| `the-omega-institute` | 60 |
+| `mathesis-papers` | 290 |
+| `lean4human` | 1,298 |
+
+| 核心仓库 | 最新公开稳定版标签 | 提交 |
+| --- | --- | --- |
+| `ChronoAIProject/NyxID` | `v0.79.0` | `976a8c137b713be16973e4b78268e1a634361b83` |
+| `ChronoAIProject/Ornn` | `v0.18.0` | `c93036d6be7cb19c7ca3294da930594978714fd6` |
+| `ChronoAIProject/cma` | `v0.12.0` | `8f5ba69408321dce6be7ab5cd1de87f1f1b2b395` |
+| `chrono-harness/chrono-harness-runner` | `v0.1.41` | `65a1ae478798e0fd4057c9cc0d8b282bcdd37d61` |
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z"} -->
+<!-- research-sync:ecosystem:end -->
+
+<!-- research-sync:lean4human:begin -->
+Lean4Human 在 **2026 年 12 月 9 日 16:40 UTC** 更新的公开总览收录 **1,128 个问题**，其中 **286 个待证明**、**565 个已证明**、**277 个已反驳**。平台登记了 **4 位入铭发现者**。
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "updatedAt": "2026-12-09T16:40:00.001Z"} -->
+<!-- research-sync:lean4human:end -->
+
+<!-- research-sync:monographs:begin -->
+下表记录 **2026 年 12 月 9 日 16:48 UTC** 读取的专著仓库修订和各自锁定的 Lean 修订。声明数按锁文件中的唯一标识统计，定理数是其中的定理条目数。
+
+| 专著仓库 | 书稿提交 | Lean 源仓与锁定提交 | 冻结声明 | 其中定理 |
+| --- | --- | --- | ---: | ---: |
+| `the-omega-institute/trureturing-books` | `43054590890d0dda14bbd030661bdf1394232dc9` | `the-omega-institute/trureturing@3097d2a7c2222f95ba2f7c1dc87ecb5cae4c8cd4` | 3,942 | 3,700 |
+| `the-omega-institute/mmm-books` | `0bd7a3ec3f81039f863f9996bbcc65bad3709bb9` | `the-omega-institute/trureturing@9edc8c95a8ca61c47febf9807c2cb4b1da6ba202` | 464 | 464 |
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z"} -->
+<!-- research-sync:monographs:end -->
+
+<!-- research-sync:pages:begin -->
+Pages 的公开成果目录在源提交 `7f990361` 的发布快照中展示了 **2,721 项数学题解**，其中 **1,827 项证明**、**894 项反驳**。每项结果对应一个问题及其精确陈述和证明材料。
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "sha": "7f990361d4087d6793c81699ed596f39ca041443"} -->
+<!-- research-sync:pages:end -->
+
+<!-- research-sync:mathesis:begin -->
+Mathesis 的 **2026 年 12 月 9 日 13:56 UTC** 目录快照收录 **281 篇公开论文**，其中 **281 篇有 DOI、275 篇关联 Lean 源码**，登记 **1,764 条结构化数学陈述**。读者可以从论文定位到具体命题、源文和证明材料。
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "sha": "1c747de5de0c7b68e43d6f9976d5cd1f1c096b7e", "snapshot_time": "2026-12-09T13:56:52.151339469Z"} -->
+<!-- research-sync:mathesis:end -->
+
+<!-- research-sync:publications:begin -->
+公开出版索引已把 **276 份研究短文**关联到 **368 个不同的研究问题**，每份短文都链接到 Mathesis 的确切版本。一个新读者可以从论文进入问题，从问题找到证据，再把它用到自己的研究中。
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "at": "2026-12-07T04:56:39.197289+00:00"} -->
+<!-- research-sync:publications:end -->
+
+<!-- research-sync:activity:begin -->
+**持续运行的研究记录。** 从 **2026 年 10 月 28 日 00:00 UTC** 起，到 **2026 年 12 月 9 日 16:00 UTC**，这条研究记录已延续 **42 天 16 小时**，其中 **1,024 / 1,024 个完整 UTC 小时有提交记录（100.0%）**。按 `the-omega-institute/trureturing` 的 `dev` 主线快照 `41c5344a`，以 UTC 提交时间统计，同期累计 **47,859 次提交**，每小时提交数中位数为 **46 次**；GitHub 记录 **9,914 个 PR 合入 `dev`**，日均约 **232 个**。
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "sha": "41c5344a019199d264301558d26a21f7685f650a", "start": "2026-10-28T00:00:00Z", "end": "2026-12-09T16:00:00Z"} -->
+<!-- research-sync:activity:end -->
+
 ## 不可逾越的对外红线（供全员、Donna 与媒体对照）
 
 1. **零融资与零预算披露**：本仓库及所有演讲、书稿、图件、幻灯片与短片均不披露任何融资金额、预算数字或可反推资本规模的口径。

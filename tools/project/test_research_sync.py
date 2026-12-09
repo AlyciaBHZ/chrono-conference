@@ -1,5 +1,7 @@
+import io
 import json
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 import unittest
@@ -101,6 +103,179 @@ class ResearchSyncTest(unittest.TestCase):
             self.assertIn("en pages", two)
             self.assertIn('"sha": "P"', two)
             self.assertTrue(one.startswith("story stays\n") and two.startswith("story stays\n"))
+
+
+AT = "2026-12-09T15:40:00Z"
+SHA, LEAN_SHA = "a" * 40, "b" * 40
+OVERVIEW = {"updatedAt": AT, "totalProblems": 11, "unprovedProblems": 2,
+            "provedProblems": 6, "disprovedProblems": 3, "inscribedDiscoverers": 4}
+
+
+class SourceAndTargetTest(unittest.TestCase):
+
+    def setUp(self):
+        self.addCleanup(patch.stopall)
+        self.run = patch.object(sync.subprocess, "run").start()
+
+    @staticmethod
+    def response(body):
+        return subprocess.CompletedProcess([], 0, json.dumps(body), "")
+
+    def test_live_uses_inventory_when_stream_transport_fails(self):
+        inventory = {"schema": "trureturing-live.v1", "collected_at": AT,
+                     "repositories": [{"available": True}, {"available": False}]}
+        stream = {"schema": "trureturing-live-stream.v1",
+                  "observed_at": AT, "organization": {"departments": [{"id": "research"}]}}
+        sources = {"live_inventory": "https://example.org/inventory",
+                   "live_stream": "https://example.org/stream"}
+        self.run.side_effect = [self.response(inventory), self.response(stream)]
+        self.assertEqual(sync.collect_live(sources),
+                         dict(at=AT, repositories=1, stream_status="available", departments=1, stream_at=AT))
+        self.assertEqual(self.run.call_args.args[0][-3:], ["--max-time", "10", sources["live_stream"]])
+        for failure in (subprocess.CalledProcessError(56, "curl", stderr="connection reset"),
+                        subprocess.TimeoutExpired("curl", 10)):
+            with self.subTest(failure=failure), patch.object(sync.sys, "stderr", io.StringIO()):
+                self.run.side_effect = [self.response(inventory), failure]
+                result = sync.collect_live(sources)
+                self.assertEqual(result, {"at": AT, "repositories": 1, "stream_status": "unavailable"})
+                self.assertIn("Department data was unavailable", sync.render_live(result, "en"))
+                self.assertIn("未取得发布流的部门数据", sync.render_live(result, "zh"))
+        stream["organization"]["departments"] = {"research": {}}
+        self.run.side_effect = [self.response(inventory), self.response(stream)]
+        with self.assertRaisesRegex(ValueError, "departments"):
+            sync.collect_live(sources)
+        self.run.side_effect = [self.response(inventory | {"repositories": [{"available": "true"}]})]
+        with self.assertRaisesRegex(ValueError, "available"):
+            sync.collect_live(sources)
+
+    def test_lean4human_overview_requires_balanced_typed_counts_and_timestamp(self):
+        url = "https://lean4human.org/api/v1/problems/overview"
+        self.run.return_value = self.response(OVERVIEW)
+        self.assertEqual(sync.collect_lean4human(url), OVERVIEW)
+        self.assertEqual(self.run.call_args.args[0][-1], url)
+        for change in ({"totalProblems": 12}, {"inscribedDiscoverers": True},
+                       {"updatedAt": "2026-12-09"}, {"provedProblems": -1}):
+            with self.subTest(change=change):
+                self.run.return_value = self.response(OVERVIEW | change)
+                with self.assertRaises(ValueError):
+                    sync.collect_lean4human(url)
+
+    def test_monograph_counts_use_lock_at_each_pinned_book_revision(self):
+        repos = ("the-omega-institute/trureturing-books", "the-omega-institute/mmm-books")
+        lock = {"schema": "trureturing-books.lock.v1", "repo": "the-omega-institute/trureturing",
+                "commit": LEAN_SHA, "branch": "dev",
+                "declarations": {"A": {"kind": "theorem"}, "B": {"kind": "def"}}}
+
+        def inputs(repo):
+            return [self.response({"full_name": repo, "private": False, "default_branch": "main"}),
+                    self.response({"sha": SHA})]
+
+        self.run.side_effect = [*inputs(repos[0]), self.response(lock), *inputs(repos[1]),
+                                self.response(lock | {"declarations": {"C": {"kind": "theorem"}}})]
+        books = sync.collect_monographs(repos)
+        self.assertEqual([(b["repo"], b["commit"], b["lean_commit"]) for b in books],
+                         [(repo, SHA, LEAN_SHA) for repo in repos])
+        self.assertEqual([(b["declarations"], b["theorems"]) for b in books], [(2, 1), (1, 1)])
+        for index, repo in enumerate(repos):
+            self.assertEqual(self.run.call_args_list[index * 3 + 1].args[0][-1], f"repos/{repo}/commits/main")
+            self.assertEqual(self.run.call_args_list[index * 3 + 2].args[0][-1],
+                             f"https://raw.githubusercontent.com/{repo}/{SHA}/trureturing.lock.json")
+        for invalid in (lock | {"declarations": []}, lock | {"commit": "c1234"},
+                        lock | {"declarations": {"A": {"kind": None}}},
+                        lock | {"mode": "lean-source"}):
+            with self.subTest(invalid=invalid):
+                self.run.side_effect = [*inputs(repos[0]), self.response(invalid)]
+                with self.assertRaises(ValueError):
+                    sync.collect_monographs(repos[:1])
+
+    def test_ecosystem_reports_public_count_and_resolves_an_annotated_tag(self):
+        org, repo = "ChronoAIProject", "ChronoAIProject/NyxID"
+        organization = self.response({"login": org, "public_repos": 42, "total_private_repos": 60})
+        public = self.response({"full_name": repo, "private": False, "default_branch": "main"})
+        release = self.response({"tag_name": "v1.0.0", "draft": False, "prerelease": False})
+        ref = self.response({"ref": "refs/tags/v1.0.0", "object": {"type": "tag", "sha": LEAN_SHA}})
+        annotated = self.response({"sha": LEAN_SHA, "object": {"type": "commit", "sha": SHA}})
+        self.run.side_effect = [organization, public, release, ref, annotated]
+        self.assertEqual(sync.collect_ecosystem([org], [repo]), {
+            "organizations": {org: 42},
+            "releases": [{"repo": repo, "commit": SHA, "tag": "v1.0.0"}],
+        })
+        self.assertEqual([call.args[0][-1] for call in self.run.call_args_list],
+                         [f"orgs/{org}", f"repos/{repo}", f"repos/{repo}/releases/latest",
+                          f"repos/{repo}/git/ref/tags/v1.0.0", f"repos/{repo}/git/tags/{LEAN_SHA}"])
+        missing = subprocess.CalledProcessError(1, "gh", stderr="gh: Not Found (HTTP 404)")
+        self.run.side_effect = [organization, public, missing, self.response({"sha": SHA})]
+        self.assertEqual(sync.collect_ecosystem([org], [repo])["releases"],
+                         [{"repo": repo, "commit": SHA, "tag": None}])
+
+    def test_ecosystem_rejects_private_data_and_api_errors(self):
+        repo = "ChronoAIProject/NyxID"
+        self.run.return_value = self.response({"full_name": repo, "private": True, "default_branch": "main"})
+        with self.assertRaisesRegex(ValueError, "public repository"):
+            sync.collect_release(repo)
+        public = self.response({"full_name": repo, "private": False, "default_branch": "main"})
+        for failure in (subprocess.CalledProcessError(1, "gh", stderr="gh: Forbidden (HTTP 403)"),
+                        subprocess.TimeoutExpired("gh", 120)):
+            self.run.side_effect = [public, failure]
+            with self.assertRaises(subprocess.SubprocessError):
+                sync.collect_release(repo)
+        self.run.side_effect = None
+        self.run.return_value = self.response({"login": "ChronoAIProject", "public_repos": False})
+        with self.assertRaises(ValueError):
+            sync.collect_ecosystem(["ChronoAIProject"], [repo])
+
+    def test_real_targets_preview_and_update_preserve_bilingual_structure(self):
+        config = json.loads(sync.CONFIG.read_text(encoding="utf-8"))
+        data = {
+            "observed_at": AT, "activity": dict(start=AT, end=AT, hours=10, active_hours=9,
+                commits=33, median=3, merged_prs=1, prs_per_day=2, sha=SHA),
+            "pages": dict(sha=SHA, total=7, proved=4, refuted=3),
+            "mathesis": dict(snapshot_time=AT, public_papers=20, papers_with_doi=18,
+                papers_with_lean_source=19, registered_statements=40, sha=SHA),
+            "publications": dict(at=AT, notes=7, problems=9),
+            "live": dict(at=AT, repositories=17, stream_status="available",
+                stream_at=AT, departments=8),
+            "ecosystem": dict(organizations={"ChronoAIProject": 42, "lean4human": 2},
+                releases=[dict(repo="ChronoAIProject/NyxID", tag="v1.0.0", commit=SHA)]),
+            "monographs": dict(books=[dict(repo="the-omega-institute/mmm-books", commit=SHA,
+                lean_repo="the-omega-institute/trureturing", lean_commit=LEAN_SHA,
+                declarations=42, theorems=40)]),
+            "lean4human": OVERVIEW,
+        }
+        pattern = re.compile(r"<!-- research-sync:([a-z0-9]+):begin -->.*?"
+                             r"<!-- research-sync:\1:end -->", re.S)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            originals = {}
+            for target in config["targets"]:
+                for lang in ("zh", "en"):
+                    relative = Path(target["book"]) / lang / target["chapter"]
+                    path = root / relative
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes((sync.ROOT / relative).read_bytes())
+                    originals[path] = path.read_text(encoding="utf-8")
+
+            preview = sync.update(config, data, root=root)
+            self.assertEqual(len(preview), 12)
+            self.assertEqual(originals, {p: p.read_text(encoding="utf-8") for p in originals})
+            self.assertEqual(sync.update(config, data, root=root, write=True), preview)
+            self.assertEqual(sync.update(config, data, root=root, write=True), {})
+            for target in config["targets"]:
+                expected = target["blocks"]
+                for lang in ("zh", "en"):
+                    path = root / target["book"] / lang / target["chapter"]
+                    new = path.read_text(encoding="utf-8")
+                    self.assertEqual(new, preview[path])
+                    self.assertEqual(pattern.sub("", new), pattern.sub("", originals[path]))
+                    self.assertEqual(pattern.findall(new), expected)
+                    for key in expected:
+                        self.assertIn(sync.render(data, lang)[key], new)
+
+    def test_replacement_detects_reversed_or_nested_markers(self):
+        begin, end = "<!-- research-sync:x:begin -->", "<!-- research-sync:x:end -->"
+        for source in (end + begin, begin + "<!-- research-sync:y:begin -->" + end):
+            with self.assertRaises(ValueError):
+                sync.replace_block(source, "x", "new")
 
 
 if __name__ == "__main__":

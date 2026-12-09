@@ -24,6 +24,67 @@ This appendix consolidates every headline metric cited across the four conferenc
 | RH Provenance & Frontier | Classical RH credit, replay & red zone | Nov 20, 2026 **Levent Alpöge** released his Lean `4.33.1` 5-theorem proof (`175,187` modules, `17.37M` lines, `leanprover-community/riemann-hypothesis`); Nov 21 Lean/Mathlib communities certified classical `RiemannHypothesis`, while independent 5-theorem audits checked Dirichlet GRH; **`the-omega-institute/riemann-hypothesis@c2dabc97`** built the **`8,490`-shard CI & `./verify` replay** (`8,558` `.tar.zst` assets); `riemann-hypothesis-book@ebd24a4d` is the bilingual companion guide; inside `trureturing` only the integer Hankel equivalence is proved; **Extended RH, Grand RH, zero simplicity, and pair correlation remain `OPEN`** | `the-omega-institute/riemann-hypothesis@c2dabc97` & `riemann-hypothesis-book@ebd24a4d` | 2026-11-27 |
 | AI Employee Ops | Nine roles, Nov 27 rehearsal & stage | **6 core roles `82 / 99` (`82.8%`**, `+27 pp` WoW): Donna `14/15` (`@chronoai_frontdesk_bot` / `@flowerassis_bot`), Finance `24/28` (`34-min` clean install, `17` permanently human), Social `12/14` (Nov 25 first LinkedIn post, Nov 26 `55-min` zero-human video), Community `10/12`, **HR `14/20` (honestly audited down from `15/20`)**, Admin `8/10`; **+ 3 standalone watchdogs** (#7 Sentiment `6/7`, #8 KB `3/3`, #9 Monday Retrospective Analyst `11/11`) = **9 roles `102 / 120` (`85.0%`)**; full audit `15` live agents / `89` scheduled tasks / `931` passing tests; Nov 27 full-flow rehearsal **`11/12`** (`4` human actions, Donna `29 s` median / `0` dropped, Lark `65–70 min` stall `NyxID#2534` bypassed in `3.0 min`); **`0` external paying merchants yet** | `nyxid-nyxbot-trials@df5ef47` & `chrono-goals@35d7cfd` | 2026-11-27 |
 
+## Public Data Update
+
+This section reports subsequent readings from public sources. Each figure has its own date and scope.
+
+<!-- research-sync:ecosystem:begin -->
+As of **December 9, 2026 at 16:48 UTC**, GitHub reports **1,760 public repositories** across the organizations below.
+
+| GitHub organization | Public repositories |
+| --- | ---: |
+| `ChronoAIProject` | 57 |
+| `chrono-harness` | 26 |
+| `getheca` | 3 |
+| `aevatarAI` | 26 |
+| `the-omega-institute` | 60 |
+| `mathesis-papers` | 290 |
+| `lean4human` | 1,298 |
+
+| Core repository | Latest public stable release tag | Commit |
+| --- | --- | --- |
+| `ChronoAIProject/NyxID` | `v0.79.0` | `976a8c137b713be16973e4b78268e1a634361b83` |
+| `ChronoAIProject/Ornn` | `v0.18.0` | `c93036d6be7cb19c7ca3294da930594978714fd6` |
+| `ChronoAIProject/cma` | `v0.12.0` | `8f5ba69408321dce6be7ab5cd1de87f1f1b2b395` |
+| `chrono-harness/chrono-harness-runner` | `v0.1.41` | `65a1ae478798e0fd4057c9cc0d8b282bcdd37d61` |
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z"} -->
+<!-- research-sync:ecosystem:end -->
+
+<!-- research-sync:lean4human:begin -->
+Lean4Human's public overview, updated at **December 9, 2026 at 16:40 UTC**, records **1,128 problems**, with **286 unproved**, **565 proved**, and **277 disproved**. The platform lists **4 inscribed discoverers**.
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "updatedAt": "2026-12-09T16:40:00.001Z"} -->
+<!-- research-sync:lean4human:end -->
+
+<!-- research-sync:monographs:begin -->
+The table records the monograph revisions and their Lean pins retrieved at **December 9, 2026 at 16:48 UTC**. The declaration count uses unique lockfile identifiers and includes the theorem entries.
+
+| Monograph repository | Book commit | Pinned Lean repository and commit | Frozen declarations | Theorems |
+| --- | --- | --- | ---: | ---: |
+| `the-omega-institute/trureturing-books` | `43054590890d0dda14bbd030661bdf1394232dc9` | `the-omega-institute/trureturing@3097d2a7c2222f95ba2f7c1dc87ecb5cae4c8cd4` | 3,942 | 3,700 |
+| `the-omega-institute/mmm-books` | `0bd7a3ec3f81039f863f9996bbcc65bad3709bb9` | `the-omega-institute/trureturing@9edc8c95a8ca61c47febf9807c2cb4b1da6ba202` | 464 | 464 |
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z"} -->
+<!-- research-sync:monographs:end -->
+
+<!-- research-sync:pages:begin -->
+The public Pages catalogue displays **2,721 mathematical problem resolutions** in its release snapshot from source commit `7f990361`, including **1,827 proofs** and **894 refutations**. Each result retains its question, exact statement and proof materials.
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "sha": "7f990361d4087d6793c81699ed596f39ca041443"} -->
+<!-- research-sync:pages:end -->
+
+<!-- research-sync:mathesis:begin -->
+The Mathesis catalogue snapshot at **December 9, 2026 at 13:56 UTC** contains **281 public papers**, including **281 with DOIs** and **275 linked to Lean source**, with **1,764 registered mathematical statements**. Readers can trace a paper to individual claims, its source text and supporting materials.
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "sha": "1c747de5de0c7b68e43d6f9976d5cd1f1c096b7e", "snapshot_time": "2026-12-09T13:56:52.151339469Z"} -->
+<!-- research-sync:mathesis:end -->
+
+<!-- research-sync:publications:begin -->
+The public publication index connects **276 research notes** to **368 distinct research questions**, with every note linking to an exact Mathesis version. A reader can move from a paper to its question, inspect the evidence and use the result in further research.
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "at": "2026-12-07T04:56:39.197289+00:00"} -->
+<!-- research-sync:publications:end -->
+
+<!-- research-sync:activity:begin -->
+**Continuous research activity.** From **October 28, 2026 at 00:00 UTC** through **December 9, 2026 at 16:00 UTC**, the record spans **42 days and 16 hours**, with commits in **1,024 / 1,024 complete UTC hours (100.0%)**. The `dev` history of `the-omega-institute/trureturing` at snapshot `41c5344a`, grouped by UTC committer timestamp, recorded **47,859 commits** over that period, with a median of **46 commits per hour**. GitHub recorded **9,914 PRs merged into `dev`** during the same period, averaging approximately **232 per day**.
+<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "sha": "41c5344a019199d264301558d26a21f7685f650a", "start": "2026-10-28T00:00:00Z", "end": "2026-12-09T16:00:00Z"} -->
+<!-- research-sync:activity:end -->
+
 ## Non-Negotiable Public Disclosure Guardrails
 
 1. **Zero funding or budget figures**: No chapter, slide deck, figure, visualization, film, or live concierge response discloses fundraising totals, operating budgets, or figures from which capital scale can be inferred.
