@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "548388cde9b27d282a17a3ead04870288e40d197",
-  "pinned_at": "2026-11-27T22:39:20Z",
+  "commit": "e2e9f583943868171565ee297b653d737eea72ae",
+  "pinned_at": "2026-12-09T21:22:37Z",
   "declarations": {
     "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes": {
       "module": "D5/S0/Automata/BinaryZeckendorfLanguage",
@@ -17,7 +17,7 @@
       "module": "D5/S1/Deficit/DeficitThreeValued",
       "name": "D5.S1.Deficit.deficit_three_valued",
       "kind": "theorem",
-      "statement_id": "sha256:a18c73d6f977137b4ea75d8a7f4d4d973a4c07659a11b78922c6ca4361c7f0bd",
+      "statement_id": "sha256:4d54dca7c3292ed3d41ae29ab2223e08e25e21513afdc4c49a063eec773d60e9",
       "line": 264,
       "signature": "theorem deficit_three_valued (v₁ v₂ : ℕ) : deficit v₁ v₂ = -1 ∨ deficit v₁ v₂ = 0 ∨ deficit v₁ v₂ = 1"
     },
@@ -45,6 +45,40 @@
       "line": 91,
       "signature": "theorem result : (∀ (p h e : ℕ), p.Prime → e ≤ h → ∀ x y : ℤ, (∀ b : ℤ, Int.gcd (x + (p : ℤ) ^ e * b) ((p : ℤ) ^ h) = Int.gcd (y + (p : ℤ) ^ e * b) ((p : ℤ) ^ h)) ↔ psi p h e x = psi p h e y) ∧ (∀ (H : ℕ), 0 < H → ∀ w : ℕ × ℕ, (∀ W : List Bool, ∃ k : ℕ, ∃ t : ℕ × ℕ, residue H t ∈ graftSpace H w ∧ ∀ v : ℕ × ℕ, run w W v = step^[k] v + t) ∧ (∀ v :"
     },
+    "D5/S3/ConceptDynamics/Decision/ArbitraryPredictionOppositeOptima.arbitrary_prediction_opposite_unique_optima": {
+      "module": "D5/S3/ConceptDynamics/Decision/ArbitraryPredictionOppositeOptima",
+      "name": "D5.S3.ConceptDynamics.Decision.ArbitraryPredictionOppositeOptima.arbitrary_prediction_opposite_unique_optima",
+      "kind": "theorem",
+      "statement_id": "sha256:32a9f197654a535143d51c5cdda2b1d18788d3408cb9779db20f4d55f9607a52",
+      "line": 27,
+      "signature": "theorem arbitrary_prediction_opposite_unique_optima {X Outcome : Type*} [MeasurableSpace Outcome] [MeasurableSingletonClass Outcome] (prediction : X -> PMF Outcome) : let lossFalse : Bool -> Outcome -> Real"
+    },
+    "D5/S3/ConceptDynamics/Decision/ScarceBudgetValueSelection.result": {
+      "module": "D5/S3/ConceptDynamics/Decision/ScarceBudgetValueSelection",
+      "name": "D5.S3.ConceptDynamics.Decision.ScarceBudgetValueSelection.result",
+      "kind": "theorem",
+      "statement_id": "sha256:553722690f3f9b54d415597fb5a46c11baf1c76bd44fa2dfd777594e6e509b99",
+      "line": 286,
+      "signature": "theorem result (cost : T → ℕ) (budget : ℕ) : (∀ bundle : Finset T, Maximal (Affordable cost budget) bundle ↔ UniqueBest (Affordable cost budget) (indicatorValue bundle) bundle) ∧ (∀ panel : Finset (T → ℕ), {bundle : Finset T | ∃ value ∈ panel, UniqueBest (Affordable cost budget) value bundle}.Finite ∧ {bundle : Finset T | ∃ value ∈ panel, UniqueBest (Affordable cost budget) value bundle}.ncard ≤ panel.card) ∧ ((∃ left right : Finset T, left ≠ right ∧ Maximal (Affordable cost budget) left ∧ Maximal (Affordable cost budget) right) ↔ {t | cost t = 0}.Finite ∧ ¬∃ bundle : Finset T, Affordable cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/ConceptDynamics/Decision/ScarceBudgetValueSelection.scarce_pair_exclusion_and_opposite_uniqueBest": {
+      "module": "D5/S3/ConceptDynamics/Decision/ScarceBudgetValueSelection",
+      "name": "D5.S3.ConceptDynamics.Decision.ScarceBudgetValueSelection.scarce_pair_exclusion_and_opposite_uniqueBest",
+      "kind": "theorem",
+      "statement_id": "sha256:553722690f3f9b54d415597fb5a46c11baf1c76bd44fa2dfd777594e6e509b99",
+      "line": 187,
+      "signature": "theorem scarce_pair_exclusion_and_opposite_uniqueBest (cost : T → ℕ) (budget : ℕ) {first second : T} (distinct : first ≠ second) : (budget < cost first + cost second ↔ ∀ bundle : Finset T, Affordable cost budget bundle → ¬(first ∈ bundle ∧ second ∈ bundle)) ∧ ({target | cost target = 0}.Finite → cost first ≤ budget → cost second ≤ budget → budget < cost first + cost second → ∃ (firstValue secondValue : T → ℕ) (firstBundle secondBundle : Finset T), UniqueBest (Affordable cost budget) firstValue firstBundle ∧ UniqueBest (Affordable cost budget) secondValue secondBundle ∧ first ∈ firstBundle ∧ se",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/ConceptDynamics/Gluing/LocalLawGluingObstruction.compatible_local_laws_can_lack_global_state": {
       "module": "D5/S3/ConceptDynamics/Gluing/LocalLawGluingObstruction",
       "name": "D5.S3.ConceptDynamics.Gluing.LocalLawGluingObstruction.compatible_local_laws_can_lack_global_state",
@@ -52,6 +86,14 @@
       "statement_id": "sha256:7123aed7e74f15670604b087e56759439b746e50dfa42b83e36aca164fd76226",
       "line": 28,
       "signature": "theorem compatible_local_laws_can_lack_global_state : let sameLaw : Set (Bool × Bool)"
+    },
+    "D5/S3/ConceptDynamics/Governance/FiniteAcyclicJudgingGraphRoot.finite_acyclic_judging_graph_has_root": {
+      "module": "D5/S3/ConceptDynamics/Governance/FiniteAcyclicJudgingGraphRoot",
+      "name": "D5.S3.ConceptDynamics.Governance.FiniteAcyclicJudgingGraphRoot.finite_acyclic_judging_graph_has_root",
+      "kind": "theorem",
+      "statement_id": "sha256:766f677eb41f6b4780dbbbd4318228f34b7871bea1d3bd28ab7b1cc81ea5970c",
+      "line": 33,
+      "signature": "theorem finite_acyclic_judging_graph_has_root {V : Type*} [Finite V] [Nonempty V] (judges : V -> V -> Prop) (acyclic : AcyclicEdge judges) : exists root : V, forall judge : V, ¬ judges judge root"
     },
     "D5/S3/ConceptDynamics/InformationEscape/CatalogKernel.jointKernel_antitone": {
       "module": "D5/S3/ConceptDynamics/InformationEscape/CatalogKernel",
@@ -93,6 +135,38 @@
       "line": 253,
       "signature": "theorem same_kernel_both_zero {arena : Arena.{u}} (catalog : Catalog.{u, v, w} arena) (first second : catalog.Index) (distinct : first ≠ second) (sameKernel : ∀ left right, (catalog.theoremAt first).primitives.agrees left right ↔ (catalog.theoremAt second).primitives.agrees left right) : catalog.uniqueCaptureCount first = 0 ∧ catalog.uniqueCaptureCount second = 0"
     },
+    "D5/S3/ConceptDynamics/InstitutionalCapture/CommonSourceCaptureCollapse.common_source_capture_number_eq_one": {
+      "module": "D5/S3/ConceptDynamics/InstitutionalCapture/CommonSourceCaptureCollapse",
+      "name": "D5.S3.ConceptDynamics.InstitutionalCapture.CommonSourceCaptureCollapse.common_source_capture_number_eq_one",
+      "kind": "theorem",
+      "statement_id": "sha256:93860470d77def9b1310046ea1bcbdf65be78bbdd49a07ff42b39d9beec2e8e8",
+      "line": 62,
+      "signature": "theorem common_source_capture_number_eq_one {Source State Signal Branch Result : Type*} [Nonempty Branch] (channel : Source -> Concept State Signal) (output : Branch -> Concept State Result) (source : Source) (commonSource : forall branch, (output branch).FactorsThrough (channel source)) : captureNumber channel output = 1"
+    },
+    "D5/S3/ConceptDynamics/Promotion/ResearchPromotionLoop.classWall_stable": {
+      "module": "D5/S3/ConceptDynamics/Promotion/ResearchPromotionLoop",
+      "name": "D5.S3.ConceptDynamics.Promotion.ResearchPromotionLoop.classWall_stable",
+      "kind": "theorem",
+      "statement_id": "sha256:b775ba815cdb2be646472ab931ddddac6298f40d0e79371b20295a2e09779e40",
+      "line": 101,
+      "signature": "theorem classWall_stable {Candidate : Type uCandidate} {Falsifier : Type uFalsifier} (cls : Finset Candidate) {ledger ledger' : Finset Falsifier} (kills : Falsifier → Candidate → Bool) (wall : ClassWall cls ledger kills) (growth : ledger ⊆ ledger') : ClassWall cls ledger' kills"
+    },
+    "D5/S3/ConceptDynamics/Promotion/ResearchPromotionLoop.survivors_antitone": {
+      "module": "D5/S3/ConceptDynamics/Promotion/ResearchPromotionLoop",
+      "name": "D5.S3.ConceptDynamics.Promotion.ResearchPromotionLoop.survivors_antitone",
+      "kind": "theorem",
+      "statement_id": "sha256:b775ba815cdb2be646472ab931ddddac6298f40d0e79371b20295a2e09779e40",
+      "line": 81,
+      "signature": "theorem survivors_antitone {Candidate : Type uCandidate} {Falsifier : Type uFalsifier} [DecidableEq Candidate] (pool : Finset Candidate) {ledger ledger' : Finset Falsifier} (kills : Falsifier → Candidate → Bool) (growth : ledger ⊆ ledger') : survivors pool ledger' kills ⊆ survivors pool ledger kills"
+    },
+    "D5/S3/ConceptDynamics/Reversibility/WaitingValueReversibility.waiting_value_from_information_and_option_preservation": {
+      "module": "D5/S3/ConceptDynamics/Reversibility/WaitingValueReversibility",
+      "name": "D5.S3.ConceptDynamics.Reversibility.WaitingValueReversibility.waiting_value_from_information_and_option_preservation",
+      "kind": "theorem",
+      "statement_id": "sha256:a5053470e0938f46f29f93b965e74b936f5df30d2a2391cf1cbf3826df522649",
+      "line": 41,
+      "signature": "theorem waiting_value_from_information_and_option_preservation : (∀ {State Evidence Action : Type*} (expectation : Concept (State -> Real) Real) (observe : Concept State Evidence) (worldAfterObservation : Evidence -> State -> State) (utility : Concept State (Action -> Real)) (actionsBeforeObservation : Set Action) (actionsAfterObservation : Evidence -> S"
+    },
     "D5/S3/Divergence/CoherenceL1RelativeEntropyBound.result": {
       "module": "D5/S3/Divergence/CoherenceL1RelativeEntropyBound",
       "name": "D5.S3.Divergence.CoherenceL1RelativeEntropyBound.result",
@@ -100,6 +174,17 @@
       "statement_id": "sha256:4fd64d7dbc92bb0134150c8bacfdbe38cf3c078e8eb4380e3a295429c085c978",
       "line": 636,
       "signature": "theorem result : claim"
+    },
+    "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape": {
+      "module": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon",
+      "name": "D5.S3.Quantum.AURICOmega.OmegaArithmeticHorizon.euclid_prime_escape",
+      "kind": "theorem",
+      "statement_id": "sha256:cf13994966c73ae4148cc939e7cc9c77ad9b4a9687090d315eefe834b457cf0a",
+      "line": 20,
+      "signature": "public theorem euclid_prime_escape (s : NatList) (hs : Nat.lt Nat.zero s.prod) : Exists (fun p => And (IsPrime p) (And (Dvd p s.prod.succ) (Not (NatList.Mem p s))))",
+      "axioms": [
+        "propext"
+      ]
     },
     "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff": {
       "module": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness",

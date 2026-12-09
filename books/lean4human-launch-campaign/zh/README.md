@@ -8,7 +8,7 @@
 
 很多技术团队做宣发时最容易犯的错误，是同时撒出七八篇角度分散、彼此抢戏的平庸通稿，把原本就不充裕的公众注意力稀释殆尽。为此，本卷严格采用**“多维资料托底 + 唯一核心主文章破局”**的编排架构：
 
-- **直接阅读唯一核心首发主文章**：请直奔[第五章](ch05-tier1-launch-articles.md)——全文约 2,800 字，围绕“看似优势，实则等死”的时代叩问、`erdosproblems.com` 十月撤榜留下的历史级空窗、1849 浓酸试金石以及睡前闲置 Token 挂机破题的极简契约一气呵成，可直接作为核心首发定稿及海外媒体深度主稿的统一母本。
+- **直接阅读唯一核心首发主文章**：请直奔[第五章](ch05-tier1-launch-articles.md)——全文约 2,660 字，以“AI 不只在证数学定理，已经在检验量子物理期刊上的猜想”为大标题，围绕“看似优势，实则等死”的时代叩问、`erdosproblems.com` 十月撤榜留下的历史级空窗、1849 浓酸试金石、“车可以量产，去处不能”的方向与意义立论、“机器跑出图案，人看见后再发问”的循环，以及“挂一晚”与“掀开引擎盖”两种坐法一气呵成，可直接作为核心首发定稿及海外媒体深度主稿的统一母本。
 - **核对战略取舍与受众心理**：阅读[第一章](ch01-single-spearhead-strategy.md)，复盘 12 月 9 日策划会议确立的“单点主推 `Lean4Human`、公司基础设施顺带托底、抢占岁末休假闲置算力窗口”核心共识。
 - **查阅全球对标数据与爆款方法论**：阅读[第二章](ch02-global-benchmarks-and-traffic-vacuum.md)与[第四章](ch04-four-viral-writing-archetypes.md)，查看四大相邻赛道六个全球标杆项目的真实流量漏斗与四套经过验证的高转化写作母版。
 - **执行渠道排期、冷启动与配套物料**：阅读[第三章](ch03-channel-matrix-and-cold-start-pacing.md)、[第六章](ch06-developer-and-first-blood-dispatches.md)、[附录 A](appendix-a-social-kol-and-video-scripts.md) 与[附录 B](appendix-b-meeting-decisions-and-redlines.md)，获取海外科技与开发者媒体排期、50–100 名种子用户冷启动清单、三文件极客上手指南、First-Blood 反例破题素材库、独立社媒账号联动包与实机录屏分镜脚本。
