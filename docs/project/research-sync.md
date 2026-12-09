@@ -28,7 +28,7 @@ python3 tools/project/research_sync.py --write  # 同步登记章节的中英文
 
 退出 0 表示此次采集和校验完成；网络、接口、统计口径或标记错误时退出 1。脚本先准备两种语言的全部改动，来源不全或任一版本缺少标记时保留原正文。数字只写入各登记章节里 `research-sync` 注释包围的区块，保留原文的比喻、哲学表达、定理证明、RH、案例解释及 Mathesis 平台能力介绍。源码里的证据注释保存采集时间、来源修订或上游快照时间，网页不展示这些内部字段。
 
-`.github/workflows/research-sync.yml` 每日 03:23 UTC 及手动触发时，从 `dev` 采集并向当前仓库的 `dev` 提统计更新 PR，不自动合并。它复用 `chore/research-statistics` 分支及一个未结 PR；分支中出现人工提交时保留原分支并报错。工作流进入默认分支、脚本及标记进入 `dev`，且仓库启用 Actions 后，定时运行才会生效；仅提交到个人功能分支不等于已经启用。GitHub Actions 必须允许创建 PR；未允许时会保留已推送分支并明确报错，不重复把失败说成采集失败。用默认 GITHUB_TOKEN 创建的 PR 可能不会触发其他工作流，合并前须确认实际检查状态，必要时由维护者触发现有 CI。
+`.github/workflows/research-sync.yml` 每日 03:23 UTC 及手动触发时，从 `dev` 采集并向当前仓库的 `dev` 提统计更新 PR，不自动合并。它复用 `chore/research-statistics` 分支及一个未结 PR；上一次的统计 PR 合入后分支仍在时直接复用，分支中出现人工提交时保留原分支并报错。工作流进入默认分支、脚本及标记进入 `dev`，且仓库启用 Actions 后，定时运行才会生效；仅提交到个人功能分支不等于已经启用。创建 PR 需要仓库管理员二选一：在 Settings → Actions → General 开启 “Allow GitHub Actions to create and approve pull requests”，或配置 `BOT_TOKEN` secret（细粒度令牌，Contents 与 Pull requests 读写，与 `trureturing-bump.yml` 共用）。两者都没有时，工作流保留已推送的分支并明确报错，不把失败说成采集失败；这时可由维护者从该分支手动创建 PR。用默认 GITHUB_TOKEN 创建的 PR 不会触发其他工作流，合并前须确认实际检查状态，必要时由维护者触发现有 CI；配置了 `BOT_TOKEN` 时 CI 自动运行。
 
 ## 抓取地址与统计内容
 
