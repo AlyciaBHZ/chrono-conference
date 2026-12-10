@@ -19,13 +19,13 @@
 以上是 `2026-11-27` 的目录读数。Mathesis 目录与公开出版索引的当前读数如下，由每日同步更新。
 
 <!-- research-sync:mathesis:begin -->
-Mathesis 的 **2026 年 12 月 9 日 13:56 UTC** 目录快照收录 **281 篇公开论文**，其中 **281 篇有 DOI、275 篇关联 Lean 源码**，登记 **1,764 条结构化数学陈述**。读者可以从论文定位到具体命题、源文和证明材料。
-<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "sha": "1c747de5de0c7b68e43d6f9976d5cd1f1c096b7e", "snapshot_time": "2026-12-09T13:56:52.151339469Z"} -->
+Mathesis 的 **2026 年 12 月 10 日 07:44 UTC** 目录快照收录 **281 篇公开论文**，其中 **280 篇有 DOI、275 篇关联 Lean 源码**，登记 **1,765 条结构化数学陈述**。读者可以从论文定位到具体命题、源文和证明材料。
+<!-- research-sync:evidence {"observed_at": "2026-12-10T10:57:50Z", "sha": "1d497ff8cd848817205a92e5d586254922c6f558", "snapshot_time": "2026-12-10T07:44:13.657832105Z"} -->
 <!-- research-sync:mathesis:end -->
 
 <!-- research-sync:publications:begin -->
 公开出版索引已把 **276 份研究短文**关联到 **368 个不同的研究问题**，每份短文都链接到 Mathesis 的确切版本。一个新读者可以从论文进入问题，从问题找到证据，再把它用到自己的研究中。
-<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "at": "2026-12-07T04:56:39.197289+00:00"} -->
+<!-- research-sync:evidence {"observed_at": "2026-12-10T10:57:50Z", "at": "2026-12-10T07:48:32.995505+00:00"} -->
 <!-- research-sync:publications:end -->
 
 现在，把大多数公关稿会藏进脚注的数字用大号红字拍在黑板正中央——这里不是一个 `0`，而是**两枚并排发烫的 `0`**：

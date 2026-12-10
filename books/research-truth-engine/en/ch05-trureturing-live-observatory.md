@@ -62,13 +62,13 @@ Keep your eyes on the bottom row: **`StrataLint`**. Just as `chrono-harness` (no
 The table above is fixed at the `2026-11-27` snapshot and the 30-day audit window before it. The current readings of the observatory inventory and the main repository follow, refreshed by a daily sync.
 
 <!-- research-sync:live:begin -->
-As of **December 9, 2026 at 04:29 UTC**, the Live public inventory includes **21 accessible repositories**, while the research station presents collaboration across **8 departments**.
-<!-- research-sync:evidence {"observed_at": "2026-12-09T04:57:49Z", "at": "2026-12-09T04:29:11Z", "stream_at": "2026-12-09T04:57:36.183248793Z"} -->
+As of **December 10, 2026 at 10:27 UTC**, the Live public inventory lists **21 accessible repositories**. The publication stream at **December 10, 2026 at 10:56 UTC** lists **8 departments**.
+<!-- research-sync:evidence {"observed_at": "2026-12-10T10:57:50Z", "at": "2026-12-10T10:27:09Z", "stream_at": "2026-12-10T10:56:42.922571350Z", "stream_status": "available"} -->
 <!-- research-sync:live:end -->
 
 <!-- research-sync:activity:begin -->
-**Continuous research activity.** From **October 28, 2026 at 00:00 UTC** through **December 9, 2026 at 16:00 UTC**, the record spans **42 days and 16 hours**, with commits in **1,024 / 1,024 complete UTC hours (100.0%)**. The `dev` history of `the-omega-institute/trureturing` at snapshot `41c5344a`, grouped by UTC committer timestamp, recorded **47,859 commits** over that period, with a median of **46 commits per hour**. GitHub recorded **9,914 PRs merged into `dev`** during the same period, averaging approximately **232 per day**.
-<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "sha": "41c5344a019199d264301558d26a21f7685f650a", "start": "2026-10-28T00:00:00Z", "end": "2026-12-09T16:00:00Z"} -->
+**Continuous research activity.** From **October 28, 2026 at 00:00 UTC** through **December 10, 2026 at 10:00 UTC**, the record spans **43 days and 10 hours**, with commits in **1,042 / 1,042 complete UTC hours (100.0%)**. The `dev` history of `the-omega-institute/trureturing` at snapshot `a275974e`, grouped by UTC committer timestamp, recorded **48,638 commits** over that period, with a median of **45 commits per hour**. GitHub recorded **10,136 PRs merged into `dev`** during the same period, averaging approximately **233 per day**.
+<!-- research-sync:evidence {"observed_at": "2026-12-10T10:57:50Z", "sha": "a275974ef9366855d03efb0bc9545cca8446d5a2", "start": "2026-10-28T00:00:00Z", "end": "2026-12-10T10:00:00Z"} -->
 <!-- research-sync:activity:end -->
 
 ## Why a Glass House Outruns a Black Box

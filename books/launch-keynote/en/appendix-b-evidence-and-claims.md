@@ -29,7 +29,7 @@ This appendix consolidates every headline metric cited across the four conferenc
 This section reports subsequent readings from public sources. Each figure has its own date and scope.
 
 <!-- research-sync:ecosystem:begin -->
-As of **December 9, 2026 at 16:48 UTC**, GitHub reports **1,760 public repositories** across the organizations below.
+As of **December 10, 2026 at 10:57 UTC**, GitHub reports **3,118 public repositories** across the organizations below.
 
 | GitHub organization | Public repositories |
 | --- | ---: |
@@ -39,7 +39,7 @@ As of **December 9, 2026 at 16:48 UTC**, GitHub reports **1,760 public repositor
 | `aevatarAI` | 26 |
 | `the-omega-institute` | 60 |
 | `mathesis-papers` | 290 |
-| `lean4human` | 1,298 |
+| `lean4human` | 2,656 |
 
 | Core repository | Latest public stable release tag | Commit |
 | --- | --- | --- |
@@ -47,42 +47,42 @@ As of **December 9, 2026 at 16:48 UTC**, GitHub reports **1,760 public repositor
 | `ChronoAIProject/Ornn` | `v0.18.0` | `c93036d6be7cb19c7ca3294da930594978714fd6` |
 | `ChronoAIProject/cma` | `v0.12.0` | `8f5ba69408321dce6be7ab5cd1de87f1f1b2b395` |
 | `chrono-harness/chrono-harness-runner` | `v0.1.41` | `65a1ae478798e0fd4057c9cc0d8b282bcdd37d61` |
-<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z"} -->
+<!-- research-sync:evidence {"observed_at": "2026-12-10T10:57:50Z"} -->
 <!-- research-sync:ecosystem:end -->
 
 <!-- research-sync:lean4human:begin -->
-Lean4Human's public overview, updated at **December 9, 2026 at 16:40 UTC**, records **1,128 problems**, with **286 unproved**, **565 proved**, and **277 disproved**. The platform lists **4 inscribed discoverers**.
-<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "updatedAt": "2026-12-09T16:40:00.001Z"} -->
+Lean4Human's public overview, updated at **December 10, 2026 at 10:56 UTC**, records **1,706 problems**, with **433 unproved**, **778 proved**, and **495 disproved**. The platform lists **7 inscribed discoverers**.
+<!-- research-sync:evidence {"observed_at": "2026-12-10T10:57:50Z", "updatedAt": "2026-12-10T10:56:25.669Z"} -->
 <!-- research-sync:lean4human:end -->
 
 <!-- research-sync:monographs:begin -->
-The table records the monograph revisions and their Lean pins retrieved at **December 9, 2026 at 16:48 UTC**. The declaration count uses unique lockfile identifiers and includes the theorem entries.
+The table records the monograph revisions and their Lean pins retrieved at **December 10, 2026 at 10:57 UTC**. The declaration count uses unique lockfile identifiers and includes the theorem entries.
 
 | Monograph repository | Book commit | Pinned Lean repository and commit | Frozen declarations | Theorems |
 | --- | --- | --- | ---: | ---: |
-| `the-omega-institute/trureturing-books` | `43054590890d0dda14bbd030661bdf1394232dc9` | `the-omega-institute/trureturing@3097d2a7c2222f95ba2f7c1dc87ecb5cae4c8cd4` | 3,942 | 3,700 |
+| `the-omega-institute/trureturing-books` | `19409d953240245a8564563cdc5e613214330697` | `the-omega-institute/trureturing@6aa43be79671d2c0030c0ab205e0313aabeb6d16` | 4,063 | 3,821 |
 | `the-omega-institute/mmm-books` | `0bd7a3ec3f81039f863f9996bbcc65bad3709bb9` | `the-omega-institute/trureturing@9edc8c95a8ca61c47febf9807c2cb4b1da6ba202` | 464 | 464 |
-<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z"} -->
+<!-- research-sync:evidence {"observed_at": "2026-12-10T10:57:50Z"} -->
 <!-- research-sync:monographs:end -->
 
 <!-- research-sync:pages:begin -->
-The public Pages catalogue displays **2,721 mathematical problem resolutions** in its release snapshot from source commit `7f990361`, including **1,827 proofs** and **894 refutations**. Each result retains its question, exact statement and proof materials.
-<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "sha": "7f990361d4087d6793c81699ed596f39ca041443"} -->
+The public Pages catalogue displays **2,723 mathematical problem resolutions** in its release snapshot from source commit `a1d32b5d`, including **1,829 proofs** and **894 refutations**. Each result retains its question, exact statement and proof materials.
+<!-- research-sync:evidence {"observed_at": "2026-12-10T10:57:50Z", "sha": "a1d32b5d070bb55525b43c169cf95a3546cf72f4"} -->
 <!-- research-sync:pages:end -->
 
 <!-- research-sync:mathesis:begin -->
-The Mathesis catalogue snapshot at **December 9, 2026 at 13:56 UTC** contains **281 public papers**, including **281 with DOIs** and **275 linked to Lean source**, with **1,764 registered mathematical statements**. Readers can trace a paper to individual claims, its source text and supporting materials.
-<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "sha": "1c747de5de0c7b68e43d6f9976d5cd1f1c096b7e", "snapshot_time": "2026-12-09T13:56:52.151339469Z"} -->
+The Mathesis catalogue snapshot at **December 10, 2026 at 07:44 UTC** contains **281 public papers**, including **280 with DOIs** and **275 linked to Lean source**, with **1,765 registered mathematical statements**. Readers can trace a paper to individual claims, its source text and supporting materials.
+<!-- research-sync:evidence {"observed_at": "2026-12-10T10:57:50Z", "sha": "1d497ff8cd848817205a92e5d586254922c6f558", "snapshot_time": "2026-12-10T07:44:13.657832105Z"} -->
 <!-- research-sync:mathesis:end -->
 
 <!-- research-sync:publications:begin -->
 The public publication index connects **276 research notes** to **368 distinct research questions**, with every note linking to an exact Mathesis version. A reader can move from a paper to its question, inspect the evidence and use the result in further research.
-<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "at": "2026-12-07T04:56:39.197289+00:00"} -->
+<!-- research-sync:evidence {"observed_at": "2026-12-10T10:57:50Z", "at": "2026-12-10T07:48:32.995505+00:00"} -->
 <!-- research-sync:publications:end -->
 
 <!-- research-sync:activity:begin -->
-**Continuous research activity.** From **October 28, 2026 at 00:00 UTC** through **December 9, 2026 at 16:00 UTC**, the record spans **42 days and 16 hours**, with commits in **1,024 / 1,024 complete UTC hours (100.0%)**. The `dev` history of `the-omega-institute/trureturing` at snapshot `41c5344a`, grouped by UTC committer timestamp, recorded **47,859 commits** over that period, with a median of **46 commits per hour**. GitHub recorded **9,914 PRs merged into `dev`** during the same period, averaging approximately **232 per day**.
-<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z", "sha": "41c5344a019199d264301558d26a21f7685f650a", "start": "2026-10-28T00:00:00Z", "end": "2026-12-09T16:00:00Z"} -->
+**Continuous research activity.** From **October 28, 2026 at 00:00 UTC** through **December 10, 2026 at 10:00 UTC**, the record spans **43 days and 10 hours**, with commits in **1,042 / 1,042 complete UTC hours (100.0%)**. The `dev` history of `the-omega-institute/trureturing` at snapshot `a275974e`, grouped by UTC committer timestamp, recorded **48,638 commits** over that period, with a median of **45 commits per hour**. GitHub recorded **10,136 PRs merged into `dev`** during the same period, averaging approximately **233 per day**.
+<!-- research-sync:evidence {"observed_at": "2026-12-10T10:57:50Z", "sha": "a275974ef9366855d03efb0bc9545cca8446d5a2", "start": "2026-10-28T00:00:00Z", "end": "2026-12-10T10:00:00Z"} -->
 <!-- research-sync:activity:end -->
 
 ## Non-Negotiable Public Disclosure Guardrails
