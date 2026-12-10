@@ -21,7 +21,7 @@
 本节按 GitHub 的公开仓库口径补充上述审计，并列出核心仓库的公开发布版本。
 
 <!-- research-sync:ecosystem:begin -->
-截至 **2026 年 12 月 9 日 16:48 UTC**，GitHub 报告下列组织共有 **1,760 个公开仓库**。
+截至 **2026 年 12 月 10 日 10:57 UTC**，GitHub 报告下列组织共有 **3,118 个公开仓库**。
 
 | GitHub 组织 | 公开仓库数 |
 | --- | ---: |
@@ -31,7 +31,7 @@
 | `aevatarAI` | 26 |
 | `the-omega-institute` | 60 |
 | `mathesis-papers` | 290 |
-| `lean4human` | 1,298 |
+| `lean4human` | 2,656 |
 
 | 核心仓库 | 最新公开稳定版标签 | 提交 |
 | --- | --- | --- |
@@ -39,7 +39,7 @@
 | `ChronoAIProject/Ornn` | `v0.18.0` | `c93036d6be7cb19c7ca3294da930594978714fd6` |
 | `ChronoAIProject/cma` | `v0.12.0` | `8f5ba69408321dce6be7ab5cd1de87f1f1b2b395` |
 | `chrono-harness/chrono-harness-runner` | `v0.1.41` | `65a1ae478798e0fd4057c9cc0d8b282bcdd37d61` |
-<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z"} -->
+<!-- research-sync:evidence {"observed_at": "2026-12-10T10:57:50Z"} -->
 <!-- research-sync:ecosystem:end -->
 
 ## 发布会四大专著与核心源仓映射

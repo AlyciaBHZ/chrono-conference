@@ -21,7 +21,7 @@ To ground every claim in the ChronoAI 2026 Virtual Launch edition, we enumerated
 This update uses GitHub’s public repository counts and lists public releases for core repositories.
 
 <!-- research-sync:ecosystem:begin -->
-As of **December 9, 2026 at 16:48 UTC**, GitHub reports **1,760 public repositories** across the organizations below.
+As of **December 10, 2026 at 10:57 UTC**, GitHub reports **3,118 public repositories** across the organizations below.
 
 | GitHub organization | Public repositories |
 | --- | ---: |
@@ -31,7 +31,7 @@ As of **December 9, 2026 at 16:48 UTC**, GitHub reports **1,760 public repositor
 | `aevatarAI` | 26 |
 | `the-omega-institute` | 60 |
 | `mathesis-papers` | 290 |
-| `lean4human` | 1,298 |
+| `lean4human` | 2,656 |
 
 | Core repository | Latest public stable release tag | Commit |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ As of **December 9, 2026 at 16:48 UTC**, GitHub reports **1,760 public repositor
 | `ChronoAIProject/Ornn` | `v0.18.0` | `c93036d6be7cb19c7ca3294da930594978714fd6` |
 | `ChronoAIProject/cma` | `v0.12.0` | `8f5ba69408321dce6be7ab5cd1de87f1f1b2b395` |
 | `chrono-harness/chrono-harness-runner` | `v0.1.41` | `65a1ae478798e0fd4057c9cc0d8b282bcdd37d61` |
-<!-- research-sync:evidence {"observed_at": "2026-12-09T16:48:13Z"} -->
+<!-- research-sync:evidence {"observed_at": "2026-12-10T10:57:50Z"} -->
 <!-- research-sync:ecosystem:end -->
 
 ## Mapping From Source Repos to the Four Conference Volumes
