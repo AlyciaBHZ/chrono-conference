@@ -18,6 +18,8 @@ When interviewing candidate agencies tonight, ignore vanity slides listing influ
 
 ## II. Dedicated `@Lean4Human` X Profile Kit (Bio, Location, Avatar, Banner) and December 17 Pinned Thread {#x-profile-kit}
 
+> **Account Status (Updated December 11, 2026):** The official X account [`@lean4human`](https://x.com/lean4human) is now registered and its **Blue Checkmark is currently under review**, so profile-photo updates are temporarily locked by X. Upload the finalized avatar below as soon as review finishes (ideally locked in before December 15 to avoid triggering a second verification hold ahead of the December 17 launch). Bio, Location, Website (`https://lean4human.org`), and the `1500×500` Banner can be configured immediately.
+>
 > **Platform Limits & Metric Basis:** X enforces a hard **160-character** limit on profile Bios (put `https://lean4human.org` in X's dedicated Website field so it does not consume Bio characters), a **30-character** limit on Location, **`800×800` px (`1:1`, circular crop)** recommended for high-DPI Profile Avatars, and **`1500×500` px (`3:1`)** for Header Banners. All copy and visuals below follow the December 11, 2026 live readings: **`2,700+` resolved** (`2,756` in the `trureturing.org` catalog at source commit `d7417e4e`) and **`3,200+` propositions / `990+` open problems** (`3,280` total, `992` open at `lean4human.org/api/v1/problems/overview`, 2026-12-11 09:16 UTC, spanning mathematics, quantum information, statistical mechanics, information theory, and computational complexity—not limited to pure math). Independent research attribution belongs strictly to **The Omega Institute**, never conflated with `ChronoAI`.
 
 ### Account Bio (≤160 Characters)
@@ -41,7 +43,7 @@ Avoid setting `@Lean4Human`'s Location to `Singapore`: a city name makes a borde
 | **Option 3 (Global Open Access)** | `Open on GitHub · Worldwide` | 26 chars | Highlights borderless, zero-gatekeeping global participation for broader tech-media readers and students |
 | **Option 4 (Klein Topology)** | `On the Klein Surface · GitHub` | 29 chars | Echoes the homepage's figure-eight Klein surface ("no inside or outside") for unmistakable visual and philosophical identity *(Analogy)* |
 
-### Account Profile Avatar (800×800 px)
+### Account Profile Avatar (800×800 px · Upload After Blue-Check Review)
 
 On X timelines, profile avatars display at roughly `40–48 px` inside a circular mask, so small text becomes unreadable. Both **`800×800` px** high-DPI avatars feature the standalone official **`Lean4Human` double-octagon turnstile mark (`⊢→`)** optically centered inside the inner `62%` circular safe zone so corners are never clipped:
 
