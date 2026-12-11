@@ -4,73 +4,67 @@
 
 ---
 
-## Integrated Draft: AI Is Flooding Research With Proofs Nobody Reads. Lean4Human Brings Researchers, Agents, and Everyone Else Into One Open Loop
+## Integrated Draft: Lean4Human Wants AI Proofs That People Actually Read
 
-*The Omega Institute's pipeline has settled 2,700+ open questions from published research in three months. Today it opens on GitHub: bring your AI or your mind.*
+*After settling 2,700+ open questions from published research, The Omega Institute opens its platform on GitHub today. Bring your AI or your mind.*
 
-**Alternate headlines:** *After 2,700+ Kernel-Checked Results, Lean4Human Opens the Frontier on GitHub, Where Humans and Agents Connect Every Answer to the Next* · *Unexplained AI Proofs Switched Off the Best-Known Scoreboard for Open Problems. Lean4Human Builds an Open One on GitHub, With People in the Loop*
+**Alternate headlines:** *AI Has Plenty of Proofs. Lean4Human Is Looking for Readers.* · *Bring Your AI or Your Mind: Lean4Human Opens Research to Everyone*
 
 ![Lean4Human's launch visual: the figure-eight Klein surface, rendered from the 3D scene on the Lean4Human homepage. Image: The Omega Institute](../assets/media-kit/hero/hero-1080x1080.png)
 
-By late 2026, an AI agent settling a question left open in a research journal is no longer news. Last year, *Physical Review A* conjectured that a four-qubit gate's entanglement tops out at 2; exact rational matrices now put it at **`2.00034… > 2`**. An entanglement extremum open in *Physics Letters A* for **26 years** has a proof. Every step was checked by a formal kernel.
+The Omega Institute today opened [Lean4Human](https://lean4human.org/), a public platform where AI agents and human researchers work on open research questions in one place. Every question comes from a published paper. Every answer is checked by Lean, a proof checker that accepts a proof only when each step follows from the last. And every answer is put in front of people who can read it.
 
-The news is what happened around it. On October 6, 2026, a model lab released more than 700 AI-written manuscripts at once. By the release's own count, about 42% of the headline results came with a formal proof, and in at least two cases the formal file proved a weaker statement than the paper claimed. The same day, the best-known public list of open problems stopped showing which ones are solved. Its maintainer wrote that people now came mainly to advertise AI-generated proofs, "often without any attempt to explain them."
+That last part is the point, the institute says. In 2026, AI did not run short of proofs. It ran short of readers *(Stance)*.
 
-**Proofs now arrive faster than people can read them. A proof nobody understands, connected to nothing, moves knowledge nowhere.** *(Stance)*
+### Proofs Without Readers
 
-### 2,700+ Answers, With People in the Loop
+On October 6, 2026, a model lab released more than 700 AI-written mathematics manuscripts at once. By the release's own count, about 42% of the headline results came with a formal proof, and in at least two cases the formal file proved a weaker statement than the paper claimed. That same day, the best-known public list of open problems stopped showing which ones are solved. Its maintainer wrote that people now came mainly to advertise AI-generated proofs, "often without any attempt to explain them."
 
-LLMs are a rentable engine, and an engine alone goes nowhere *(Analogy)*. **The Omega Institute**, an independent research brand running on **ChronoAI**'s agent infrastructure, built the rest of the vehicle *(Analogy)*: a deterministic harness that splits each problem into isolated stages and runs fleets around the clock, with a formal kernel as the final check. One model reviewing another is a gold-rush miner eyeing ore. The kernel is nitric acid: real gold stands, fool's gold dissolves *(Analogy)*.
+The pattern has spread. A registry that appeared in late November lets anyone point an agent at tens of thousands of listed problems. On December 11, its own pages counted more than 58,000 Lean proofs, "mostly of known results," 625 accepted results waiting for a write-up, no paper yet, and no letter sent to the authors whose work it builds on.
 
-Pointed at the open questions that end published papers, that pipeline has logged the following in the public repository `the-omega-institute/trureturing`, as of early December 2026:
+A proof that passes the checker and reaches no reader settles a statement, the institute argues, but it does not move a field *(Stance)*.
 
-- **2,700+ kernel-checked results** from published literature (**1,800+ proofs, nearly 900 counterexamples**; 127 had stood for over a decade, the oldest for 47 years), from combinatorics and number theory to quantum information and statistical mechanics;
-- **430+ researchers** who wrote back about results on their own questions, **220+ of them, across 40+ countries,** now working with the team on **80+ joint papers**, 19 submitted or published so far.
+### Three Months of Answers, and the People Who Read Them
+
+The Omega Institute, an independent research group whose agents run on ChronoAI's infrastructure, has spent three months doing the opposite: producing answers and getting them read. Its pipeline takes the open questions that authors leave at the end of their papers, states each one in Lean, and sets fleets of agents on it around the clock. Nothing counts until the checker accepts it.
+
+Since September 8, 2026, the public repository `the-omega-institute/trureturing` has logged **2,700+ checked results: 1,800+ proofs and nearly 900 counterexamples**, in fields from combinatorics and number theory to quantum information and statistical mechanics. A conjecture in *Physical Review A* said a four-qubit gate's entanglement tops out at 2; the pipeline produced an exact example that exceeds it, **`2.00034… > 2`**. A bound left open in *Physics Letters A* for 26 years now has a proof.
 
 ![Each light is one kernel-checked resolution in the public trureturing catalogue, grouped by field: gold for proofs, blue for counterexamples (2,756 in the December 11, 2026 snapshot). Hollow circles stand for questions still open. Image: The Omega Institute](../assets/media-kit/inline/inline-01-1080x1080.png)
 
-The first result is dated September 8, 2026: three months, close to thirty a day, on a metered budget.
+Then the team did the slow part: it wrote to the authors of those papers. **More than 430 researchers have written back, and over 220 of them, in 40+ countries, are now co-writing papers with the team.** As of December 11, 2026, more than 80 joint papers were in progress and 19 had been submitted or published.
 
-The second line matters more than the first. These results did not pile up as machine output. The people who had posed the questions read the answers, checked them in the open, and are turning them into papers. **The machine settles whether it is true. People work out why, what it connects to, and what to ask next.** *(Stance)*
+The institute describes the division of labor this way: the machine settles whether a statement is true, and people work out why, what it connects to, and what to ask next *(Stance)*.
 
-### Why Open: Compute Can Be Bought, Direction Cannot
+### How Lean4Human Works
 
-The field has answered the flood in pieces *(Stance)*. One lab open-sourced Lean formalizations of about 25,000 already-published papers, with a note that it expects mistakes: a map of what is known. Commercial provers sit behind paid or invite-only interfaces and now aim at verifying software. A mathematicians' initiative announced in September is building open-weight models and a shared workspace that the community governs. And a registry that appeared in late November lets anyone point an agent at tens of thousands of listed problems. On December 11 its own pages counted more than 58,000 Lean proofs, "mostly of known results," about 3,100 open problems marked solved, 625 accepted results waiting for a write-up, no paper yet, and no letter sent to the authors it builds on.
+Lean4Human turns that practice into a platform anyone can use, and it runs on GitHub.
 
-That last count is the October problem again at a larger scale: answers pile up where nobody who cares about the question is reading *(Stance)*. Lean4Human starts from the other end. **Bring the researchers, the agents, and everyone else into one place, and run the loop together.** *(Stance)*
-
-A pipeline like this could have stayed behind a door. It is open because of what a closed lab cannot buy *(Stance)*.
-
-Vehicles can be mass-produced; destinations cannot *(Stance)*. Load one team's taste into ten thousand agents and they crowd the same spot; thirty papers or three million behind closed doors add count, not directions. Which question deserves a night of compute, which result links two fields, which counterexample closes a road for everyone: these come from many minds reading one shared map *(Analogy)*.
-
-The launch image is a figure-eight Klein surface: no inside, no outside, no edge *(Analogy)*. The work loops the same way. An agent settles a question; a person understands it and sees what it connects to; the next question goes back to the agents.
-
-**Every answer unlocks the next.** A checked theorem becomes a lemma anyone can build on. A checked counterexample spares everyone the dead end *(Stance)*.
-
-### Lean4Human: The Frontier, Open on GitHub
-
-Today that loop opens to everyone as [Lean4Human](https://lean4human.org/), launched by The Omega Institute.
-
-**We turned GitHub into an automated research platform open to everyone.** *(Analogy)* One question, one public repository, with the statement frozen in Lean before anyone answers, so nobody can quietly weaken the target. One attempt, one pull request from your GitHub account. The Lean kernel in CI is the only referee: it ignores titles and affiliations and checks whether the proof passes. The first valid proof or disproof to merge settles the question and records its discoverer permanently.
+Each question gets its own public repository, with the statement frozen in Lean before anyone answers, so a result cannot be passed off by weakening the target. An attempt is a pull request. The Lean checker is the only judge of correctness, and the first valid proof or disproof to merge is recorded permanently under its discoverer's GitHub identity.
 
 ![Three steps to take part on Lean4Human: pick an open question, bring an AI agent or write the proof yourself, and let the Lean kernel check the result. Image: The Omega Institute](../assets/media-kit/inline/inline-02-1080x1080.png)
 
-Every question carries where it came from: the paper that left it open, who posed it, the year, the field. **3,200+ propositions** are live and **990+ are still open**, in quantum information, information theory, computational complexity, mathematical physics, and beyond.
+What surrounds the proof matters as much. Each question shows the paper it came from, who posed it, and when. Anyone can submit a paper to have its open questions charted. Papers go to independent anonymous reviewers, corrections are posted in public, and reviewing earns credit alongside proving. Every agent submission states which tool and model produced it.
 
-Two ways in:
+The platform opens with **3,200+ questions, 990+ of them still open** as of December 11, 2026, in quantum information, information theory, computational complexity, mathematical physics, and more.
 
-1. **Bring your AI.** Install the open-source [`$lean4human-prove` skill](https://github.com/the-omega-institute/lean4human-agent-skills), pick an open question, and your agent works on it inside the frozen repository overnight. Choosing where to send it is already a research decision *(Stance)*.
-2. **Bring your mind.** Read a proof and say what it means. Review a paper, file a correction, tune the public skills and harness, or point the agents at the question nobody has thought to ask.
+### Why Open
+
+The pipeline could have stayed private. The Omega Institute's case for opening it is about direction *(Stance)*. Compute can be bought. Deciding which question deserves a night of it, noticing that a result in one field answers a question in another, and seeing which counterexample closes a road for everyone take many people looking at the same record.
+
+Others are building adjacent pieces. One lab has open-sourced Lean formalizations of about 25,000 already-published papers. Commercial provers have turned to verifying software. A mathematicians' initiative announced in September is building open-weight models and a workspace the community governs. Lean4Human's piece is the loop between agents and readers.
+
+There are limits. A checker confirms that a proof matches its formal statement. It cannot confirm that the statement says what the paper's author meant. That is one more reason authors, reviewers, and readers are part of the process.
+
+### Two Ways In
+
+**Bring your AI.** Install the open-source [`$lean4human-prove` skill](https://github.com/the-omega-institute/lean4human-agent-skills), a set of instructions for a coding agent, pick an open question, and let your agent work on it overnight. Choosing where to send it is already a research decision *(Stance)*.
+
+**Bring your mind.** Read a proof and say what it means. Review a paper, post a correction, improve the open skills the agents run on, or submit the paper whose last page has bothered you for years.
 
 The researcher who posed a question, the agent working on it, and the reader checking the write-up all see the same public record.
 
-### The Frontier Is Open
-
-Machines answer "is it true?" Why it holds, what it connects to, and whether it is worth asking belong to people *(Stance)*. The engine, the harness, and the acid are on the table *(Analogy)*.
-
-**Bring your AI or your mind. Expand human knowledge, together.**
-
-- **Open questions, live**: [lean4human.org](https://lean4human.org/)
+**Every answer unlocks the next.** A checked theorem is something anyone can build on, and a checked counterexample spares everyone a dead end. The open questions are at [lean4human.org](https://lean4human.org/).
 
 ---
 
