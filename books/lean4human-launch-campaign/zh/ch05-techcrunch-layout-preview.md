@@ -184,7 +184,7 @@
 
 ### 原生变体 2
 
-**标题（83 字符）：** `Still Using AI as a Typewriter? Put Your Agent on 990+ Open Math Problems Overnight`
+**标题（78 字符）：** `Still Using AI as a Typewriter? Put Your Agent on 990+ Open Problems Overnight`
 
 ![Native 信息流变体 2：题解的学科星团，左上为 Lean4Human 小标识（300×160）](../assets/media-kit/promotional-native/native-infeed-v2-300x160.png)
 
