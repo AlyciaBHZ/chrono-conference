@@ -66,12 +66,12 @@ Method: launch views and quote totals for Axiom, Tavus, Humalike, and Zaro were 
 | Lean field and collaborating scholars | 8 active Lean and formalization people on X; 20 scholars we have worked with through automated research (lists in Appendix D) | Email or X DM before December 12 with the site and one problem; ask them to run it with their own AI first and, if they like it, post on the evening of December 17. Unpaid, and fine to say we asked. Collaborators are contacted through existing email threads. Facts only (human review, open source, anyone can check), no manifesto | After 22:00 | Lexa |
 | Reply thread | Team of 4 | Answer every substantive question within 10 minutes; if asked whether the buzz is bought, say plainly that paid posts are labeled | 22:00–02:00 | Team |
 | PR Newswire release | PR Newswire | English factual release under 400 words: open source, Lean-checked, credit to contributors, numbers anyone can count on the site; the manifesto as one quoted line. Distribution: US national (including the AP News release page), Canada English and French, the Cision US tech reporter list, Western Europe, the Gulf states, plus one international photo. PR Newswire translates; we recommend delivering English copy on December 14 so all languages go out together on December 17 | 21:00 | Ada |
-| TechCrunch | Existing contact; Aditya Mehta wrote Axiom's newsroom story | Sponsored package (sponsored article with native and social promotion, December 17 to January 16, 2027), labeled as sponsored, final confirmation due December 11. The newsroom pitch goes ahead separately: news tip plus demo, embargo around 21:00, offer founder interviews on December 15–16 | 21:00 | Ada |
+| TechCrunch | Existing contact; Aditya Mehta wrote Axiom's newsroom story | Sponsored package (sponsored article with native and social promotion, December 17 to January 16, 2027), labeled as sponsored; going ahead. The newsroom pitch goes ahead separately: news tip plus demo, embargo around 21:00, offer founder interviews on December 15–16 | 21:00 | Ada |
 | Other English media | First the five outlets from Axiom's October launch cycle: TechCrunch, TLDR AI (free, optional), Unite.AI, Hacker News, IEEE Spectrum; tips to reporters who covered Axiom before (list in Appendix D) | Launch angle: anyone can use their own AI to formalize a theorem in Lean, cross-review, and climb the leaderboard, open source. A second round on December 19 with real post-launch data | Tips from 12-12; embargo 21:00 | Ada |
-| Chinese AI accounts | Xinzhiyuan December 17 solo lead slot; QbitAI December 17 solo second slot; Synced awaiting a quote | Copy labeled "advertisement", same manifesto line, same demo | 12-17 | Lexa, Ada |
+| Chinese AI accounts | Xinzhiyuan December 17 solo lead slot (we supply the draft, they write it); QbitAI December 17 solo second slot; same day as the X main post; Synced has no slot before December 20 and is on the waitlist, they will contact us if a slot opens | Copy labeled "advertisement", same manifesto line, same demo. Three conditions before paying: the contract requires the "advertisement" label; `lean4human.org` opens in mainland China and a problem runs end to end on a domestic model; a lawyer confirms in writing that it can run. If a condition fails, decide on December 15 where that goes instead. Xinzhiyuan warns that ByteDance's Force conference on December 16–17 may bury Chinese coverage (dates not verified) | 12-17 | Lexa, Ada |
 | Entertainment short video | 27 suitable Collabstr creators, 14 contacted first (Appendix D); topped up from Launchpoint pay-per-view to reach 40 | Demo plus manifesto, each with #ad and a spoken disclosure, `lean4human.org` in the profile link for at least 7 days | After 22:00, by 12-18 at the latest | Lexa writes the brief |
 | AI builder video | Passionfroot picks: AI LABS, Mark Kashef, Eric Tech, Paul Couvert (X post) | Run a problem on camera: copy the prompt, paste into their own AI, Lean compiles, onto the leaderboard; #ad and spoken disclosure | From 22:00 through 12-21 | Lexa writes the brief |
-| Paid boost | X ads, TikTok Spark Ads | The main post and the best quotes and short videos; the data post on December 19 | 12-17 to 12-19 | Ada |
+| Paid boost (optional) | X ads, TikTok Spark Ads | The main post and the best quotes and short videos; the data post on December 19 | 12-17 to 12-19 | Ada |
 | Demo assets | Lexa, in-house | 60-second vertical and 3-minute landscape cuts with Chinese and English subtitles, shared across channels; shots: open a problem, copy the prompt, paste into your own AI, Lean compiles, onto the leaderboard | Delivered 12-15 | Lexa |
 | Not doing | Vote-rigging on HN; copy that targets any company; Singapore local media; Douyin, Xiaohongshu, Bilibili in mainland China | HN and Reddit text is written by the posters themselves, no vote requests; account setup, "advertisement" labeling, and model access on the three mainland platforms are unverified | — | — |
 
@@ -83,42 +83,44 @@ The table follows the countdown on the team's promotion page: December 11–13 a
 
 | Date | What |
 | --- | --- |
-| 12-11–13 Channels | Official [`@lean4human`](https://x.com/lean4human) X account registered December 11, 2026 (blue checkmark currently under review; upload the finalized avatar immediately after review completes and freeze avatar/display name by December 15 to avoid a second verification lock before launch); open an X ads account (Bio, Location options, `800×800` Avatar, and `1500×500` Banner assets in [Appendix A](appendix-a-social-kol-and-video-scripts.md#x-profile-kit)) |
-| | Reply to PR Newswire: choose the delivery option (option A recommended), confirm full distribution and 8 a.m. US Eastern on December 17 (21:00 Singapore); publishing starts only after payment is activated. Ask whether a failed test allows a free reschedule |
+| 12-11–13 Channels | Done (December 11): official [`@lean4human`](https://x.com/lean4human) X account registered and X ads account open. Blue checkmark under review; upload the finalized avatar as soon as review completes and freeze avatar/display name from December 15 to avoid a second verification lock (Bio, Location options, `800×800` Avatar, and `1500×500` Banner assets in [Appendix A](appendix-a-social-kol-and-video-scripts.md#x-profile-kit)) |
+| | Done (December 11): PR Newswire replied and is paid; delivery option A, full distribution, publishing 21:00 Singapore on December 17 |
 | | TechCrunch sponsored package: sponsored article and images delivered December 11 |
 | | DM X accounts for quotes (price, whether they can post within 60 minutes after 22:00 Singapore on December 17, whether they will add the Paid Partnership label): ask every account that can be asked (about 100 individual accounts plus the Chesny 20-account bundle); decide how many to buy when quotes return; lists in Appendix D |
 | | Invite collaborating scholars to try `lean4Human`; prepare internally so they receive free tokens to use the platform (internal support: Lim Kai Wei, Wang Shining) |
 | | Send tips to the Wired and MIT Technology Review reporters who covered Axiom before; a long shot |
 | | Wait for Passionfroot Amplify's phased proposal (X first, YouTube video later): which creators, expected results, time to launch |
-| | Chinese accounts: Xinzhiyuan's December 17 solo lead and QbitAI's December 17 solo second slot are available; Synced awaiting a quote. Copy labeled "advertisement" |
+| | Xinzhiyuan and QbitAI purchases confirmed; agreements go through the usual process; publishing December 17 |
 | 12-11–13 Content | Briefs for X quote accounts, Collabstr, and Passionfroot creators (manifesto, things not to say, paid disclosure) |
 | | Launch-day content for the official X account in Axiom's format: manifesto line plus a 3-minute landscape demo, native upload, no link in the body; 4 self-replies in the same minute. The 60-second vertical cut goes to paid accounts and short video |
 | | Every day December 11–16: the Omega and `Lean4Human` X accounts post 1–2 short posts and engage, on how AI output gets verified, Lean and formalization, and open checkability, to warm up the accounts; name no company |
 | | Book creators on Collabstr and Passionfroot; production can start before December 17 |
 | 12-14 (Mon) | Final English release to PR Newswire (option A: they review and translate; all languages go out together on December 17) |
+| | Lexa delivers the Xinzhiyuan draft; they write from it and send it back for review by December 16; QbitAI copy goes the same day as they require |
 | | X quote deadline; Lexa compiles quotes and fixes the final account list |
 | | Brief to paid X accounts (exact post time, four angles); check Collabstr and Passionfroot status (drafts, posts already live, their numbers) |
 | 12-15 (Tue) | All-hands test results compiled |
 | | Official launch-day assets delivered |
 | 12-16 (Wed) | Confirm every partner's content status and the posting schedule |
+| | Approve final Xinzhiyuan and QbitAI copy; decide whether to use Xinzhiyuan's written version |
 | | Embargoed note to The Neuron (free, optional) |
 | | Confirm the X ads account works |
 | **12-17 (Thu)** | 10:00 ChronoAI launch premiere |
-| | 21:00 PR Newswire release; TechCrunch and English media publish; Xinzhiyuan lead and QbitAI second slot go out, Synced if booked |
+| | 21:00 PR Newswire release; TechCrunch and English media publish; Xinzhiyuan lead and QbitAI second slot go out (at the times they schedule) |
 | | 22:00 `Lean4Human` main X post |
 | | 22:00–23:00 paid accounts quote; the Lean field and collaborating scholars post voluntarily |
 | | Team watches the replies until 02:00 |
-| 12-18 (Fri) | Paid boost for the best posts and videos |
+| 12-18 (Fri) | (Optional) X paid boost for the best posts and videos |
 | | Collabstr and Passionfroot content keeps going live |
 | | `Lean4Human` X posts real output: in the morning, repost or quote the first problems solved by outside users; around 18:00, a "day one numbers" post |
 | | Optional: the founder or team runs an X live stream or Space, solving a problem live and answering replies |
-| 12-19 (Sat) | `Lean4Human` X data post: real site numbers with a leaderboard screenshot, boosted; the boost ends |
+| 12-19 (Sat) | `Lean4Human` X data post: real site numbers with a leaderboard screenshot (optional boost); the boost ends |
 | | Technical thread: how cross-review stops score gaming, what a Lean compile actually proves |
 | | Repost feedback from the Lean field and collaborating scholars; creator content keeps going live |
 | | Second media round: the same data to Axios, New Scientist, Latent Space, and others |
 | 12-20 (Sun) | `Lean4Human` X posts two pieces: the founder on "why we built `Lean4Human`"; one real person's story (the first outside user on the leaderboard, with consent) |
 | | "You asked, we did it": add a batch of problems or change one rule based on the most common replies, and post about it |
-| | 72-hour readout: main post views, each account's quote views and multiplier, site visits, prompt copies, first submissions (totals) |
+| | 72-hour readout: main post views, each account's quote views and multiplier, total site visits, total submissions |
 
 If the December 15 test fails, the main post, paid accounts, and short videos move; check first whether PR Newswire and TechCrunch can move for free.
 
@@ -128,7 +130,7 @@ If the December 15 test fails, the main post, paid accounts, and short videos mo
 | --- | --- | --- |
 | 10:00 | ChronoAI | Company launch premiere (same day; the team is on the launch by day and switches to `Lean4Human` at night) |
 | 21:00 | PR Newswire; TechCrunch and English media | Release goes out (8 a.m. US Eastern); agreed stories lift embargo |
-| 21:00 | Xinzhiyuan, QbitAI, Synced (if booked) | Publish at the agreed time |
+| As they schedule | Xinzhiyuan, QbitAI | Publish |
 | 21:30 | Team of 4 | Online; final check of the site, prompt, and cross-review |
 | **22:00** | Official `lean4Human` X account | **Main post** (no link in the body), 4 self-replies in the same minute, the first with the site, GitHub repository, and write-up links |
 | 22:02 | Omega X account, founder's personal account | Quote the main post with their own view |
@@ -137,8 +139,8 @@ If the December 15 test fails, the main post, paid accounts, and short videos mo
 | From 22:00 | Short video, AI builder video | Go live |
 | 22:00–02:00 | Team of 4 | Watch replies on the main post and quotes |
 | 22:41, 23:00, 02:00 | Ada | Record readings |
-| From 12-18 | Ada | Paid boost for the posts and videos that perform |
-| 12-19 | Main account | Data post: how many strangers' AIs submitted how many formalizations, how many passed cross-review, with a leaderboard screenshot; boosted; the same data goes to media round two |
+| From 12-18 | Ada | (Optional) paid boost for the posts and videos that perform |
+| 12-19 | Main account | Data post: how many strangers' AIs submitted how many formalizations, how many passed cross-review, with a leaderboard screenshot; optionally boosted; the same data goes to media round two |
 
 ## Holding the Traffic for Three Days
 
@@ -161,7 +163,7 @@ In the three days after launch, none of the successful accounts posted another p
 | 12-18 morning | Repost or quote the first problems solved by outside users (screenshot, link, tag the person) | Axiom's small result every 1–3 days; ours are problems outsiders actually solved |
 | 12-18 around 18:00 | "Day one numbers": how many submitted, how many passed Lean, the fastest solve | Humalike's "20 hours live" numbers post |
 | 12-18 optional | Founder or team X live stream or Space, solving a problem live and answering replies | CodeRabbit and Humalike day-one streams |
-| 12-19 | Data post (real numbers with a leaderboard screenshot, boosted); technical thread on how cross-review stops score gaming and what a Lean compile proves; repost feedback from the Lean field and scholars | Skyfall and CodeRabbit day-two technical posts; Axiom reposting math feedback |
+| 12-19 | Data post (real numbers with a leaderboard screenshot, optionally boosted); technical thread on how cross-review stops score gaming and what a Lean compile proves; repost feedback from the Lean field and scholars | Skyfall and CodeRabbit day-two technical posts; Axiom reposting math feedback |
 | 12-20 | Founder on "why we built `Lean4Human`"; one real person's story (the first outside user on the leaderboard, with consent); add problems or change a rule based on the most common replies, and post about it | Tacit's founder post and user story; Axiom's "We heard you. Here they are. Eleven more." |
 
 Method: on December 11 we pulled four days of timelines after each launch via `api.fxtwitter.com`; Axiom's account timeline returned 404 that day, so we used the December 10 record (`Research/2026-12-10-axiom-launch-path.md`). Numbers in parentheses are views. The endpoint sometimes misses posts, so "—" does not mean nothing was posted.
@@ -191,10 +193,10 @@ Sources: Doomers AI and Passionfroot Amplify from conversations on December 11; 
 | --- | --- | --- | --- |
 | 41 min after the post | Quotes, and quote-to-like ratio | 102, about 1:5 | At least 40 quotes, better than 1:10 |
 | 60 min | Paid accounts that posted on time | 9 traced | At least 15 |
-| 4 h | Main post views | 693,000 | At least 200,000; under 100,000, shift the boost to the best quotes and short videos |
-| 72 h | Main post views; site visits, prompt copies, first submissions | 3.78M (final) | 0.5–3M views; no conversion baseline yet, record it |
+| 4 h | Main post views | 693,000 | At least 200,000; under 100,000, if boosting, shift the boost to the best quotes and short videos |
+| 72 h | Main post views; total site visits, total submissions | 3.78M (final) | 0.5–3M views; no conversion baseline yet, record it |
 
-No per-channel tracking links: visits and conversion are read from site totals, each account's effect from its quote views.
+The readout uses only total site visits and total submissions, with no per-channel split; each account's effect is read from its quote views.
 
 ## Most Likely Failures
 
@@ -208,8 +210,6 @@ No per-channel tracking links: visits and conversion are read from site totals, 
 
 ## Open Decisions
 
-- **Who funds the TechCrunch sponsored package**: not decided.
-- **Who writes the Xinzhiyuan lead piece**: we recommend writing it ourselves. We control the framing (checked facts only, no company named, labeled "advertisement"), at the cost of Lexa delivering a long Chinese piece by December 15; theirs saves effort but tends toward overclaiming, and revisions could slip to December 16.
 - **Math creators on the paid short-video list**: we recommend leaving them out of the first batch. Collabstr lists a university math professor, a school math teacher, and a physics PhD; mathematicians push back hard on "AI doing math", and paid promotion invites exposure. Keep them in tier B and revisit after December 19.
 - **Framing for reporters**: we recommend the fact version only. Open source, Lean-checked, credit to contributors, countable site numbers, the manifesto as one quoted line.
 - **Whether to use an agency, and which**: Doomers AI, Passionfroot Amplify, and AISC are all pending; see "How the Four Agencies Work".

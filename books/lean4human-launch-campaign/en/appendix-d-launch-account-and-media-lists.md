@@ -245,7 +245,7 @@ Two groups. Group 1 covered Axiom around its October 27 CFSG and November 4 Stac
 
 | Outlet | Date and event | How Axiom got in | What we can do | When |
 | --- | --- | --- | --- | --- |
-| TechCrunch | 11-05, about 23 hours after the Stacks post | Newsroom story by Aditya Mehta, results plus CEO interview, no sponsorship label | Sponsored package pending final confirmation on December 11; for the newsroom, Ada's existing contact plus Aditya Mehta (X @ady_mehtaa, verified), embargo around 21:00 on December 17 | Confirm 12-11; tip 12-12 |
+| TechCrunch | 11-05, about 23 hours after the Stacks post | Newsroom story by Aditya Mehta, results plus CEO interview, no sponsorship label | Sponsored package going ahead; for the newsroom, Ada's existing contact plus Aditya Mehta (X @ady_mehtaa, verified), embargo around 21:00 on December 17 | Tip 12-12 |
 | TLDR AI (newsletter) | Two issues, 10-28 and 11-05 | Editor-curated, no sponsor tag on the item | Free, optional: no public submission route; publish an English long read on `lean4human.org` on December 17 and wait for pickup | 12-17 |
 | Unite.AI | 10-27, same day | News brief, labeled as written by an AI research agent and edited | No separate pitch; see whether the PR Newswire release gets picked up | Watch after 21:00 on 12-17 |
 | Hacker News | 10-27 (243 points), 11-05 (97 points) | Third-party submissions of the official blog | Submit ourselves, title and first comment written by the poster, no vote requests | After 22:00 on 12-17 |
