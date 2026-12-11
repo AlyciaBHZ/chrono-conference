@@ -294,7 +294,14 @@ TechCrunch 推广位默认对每类素材跑 **2–3 套变体（标题 + 配图
 | **Instagram** | Image Ad 规范（2–3 套文案 + 配图） | 方图 `1080×1080`（`1:1`）或竖图 `1080×1350`（`4:5`），`JPG`/`PNG`，边缘留安全区 | `social-instagram-v1.png` … `v3.png` |
 | **LinkedIn** | Image Ad 规范（2–3 套文案 + 配图） | 单图横版 `1200×627`（`1.91:1`）或方图 `1200×1200`（`1:1`），`JPG`/`PNG`，边缘干净 | `social-linkedin-v1.png` … `v3.png` |
 
-- **当前选型状态**：`待渠道拍板（确定 Facebook / Instagram / LinkedIn 其中之一后，在此处补充最终 2–3 套社媒投放文案并上传配图）。`
+- **当前选型状态**：`平台待渠道拍板。` 候选素材先按 LinkedIn 单图横版（`1200×627`）备好三套配图与文案；改投 Facebook 横图（`1200×628`）时同一画面重新出图即可，Facebook 或 Instagram 方图可直接用 `1080×1080` 的头图与两张行内配图。
+- **LinkedIn 候选文案**（英文投放；引导语按 ≤150 字符、标题按 ≤70 字符控制，最终上传前按平台后台最新规范复核）：
+
+| 变体编号 | 配图 | 引导语 Introductory text | 标题 Headline |
+| --- | --- | --- | --- |
+| **Social-V1** | `social-linkedin-v1.png` | `Bring your AI or your mind.`（27 字符） | `Expand human knowledge. Together.`（33 字符） |
+| **Social-V2** | `social-linkedin-v2.png` | `Others sent theirs to the frontier. 2,700+ open questions already fell.`（71 字符） | `Still using AI as a typewriter?`（31 字符） |
+| **Social-V3** | `social-linkedin-v3.png` | `2,700+ open questions fell in three months. The next one could be yours.`（72 字符） | `Every answer unlocks the next.`（30 字符） |
 
 ### 同事补图入库目录与提交检查清单
 
@@ -304,14 +311,53 @@ TechCrunch 推广位默认对每类素材跑 **2–3 套变体（标题 + 配图
 2. **放入预置目录**：将成品文件放入 `books/lean4human-launch-campaign/assets/media-kit/` 下对应子目录（`hero/`、`inline/`、`promotional-native/` 或 `promotional-social/`），文件名使用全小写英文 kebab-case。
 3. **登记并同步引用（CI 必需）**：
    - 在 `.chrono-harness/filemap.project.json` 为每个新增文件各加一行登记（`"owner": "publication"`、`"surface": "product"`、`"edges": [{"kind": "test-execution", "to": "test:tbook"}]`、`"verification": {"role": "data", "roots": []}`）。
-   - 在**中文版与英文版**附录 C 的相同位置取消下方占位注释并填写有意义的图注（不能只写编号），保证 `./tbook check` 识别为已使用素材且双语媒体序列一致。
+   - 在**中文版与英文版**附录 C「已入库素材」一节的相同位置加入图片引用并填写有意义的图注（不能只写编号），保证 `./tbook check` 识别为已使用素材且双语媒体序列一致。
 4. **本地轻量校验后提 PR**：运行 `./tbook check --book lean4human-launch-campaign` 与 `./tbook artifacts check`（要求 0 错误、0 警告），以 `docs(campaign): <摘要>` 为 PR 标题提交至 `dev`。
 
-<!-- 待补视觉素材占位区 —— 同事将定稿图片与配图定位 PDF 放入对应目录并在 .chrono-harness/filemap.project.json 登记后，在 zh/ 与 en/ 附录 C 同步取消以下对应行注释并完善图注：
-![TechCrunch 1,200 词首发文章头图（1080x1080，边缘无文字）](../assets/media-kit/hero/hero-1080x1080.png)
-![可选行内配图 01（1080x1080）](../assets/media-kit/inline/inline-01-1080x1080.png)
-- [行内配图插入位置说明 PDF](../assets/media-kit/inline/inline-placement-guide.pdf)
-![Native 信息流推广配图变体 1（300x160）](../assets/media-kit/promotional-native/native-infeed-v1-300x160.png)
-![Native 右侧栏推广配图变体 1（300x225）](../assets/media-kit/promotional-native/native-rightrail-v1-300x225.png)
-![Social 选定平台单图广告变体 1](../assets/media-kit/promotional-social/social-selected-v1.png)
--->
+### 已入库素材（2026-12-11）
+
+全部图片带 Lean4Human 标识。头图、行内配图与 Social 图另有一行大标题、一句正文和 “Join in” 按钮，文字都避开边缘；六张 Native 图只放标识。配色与字体取自 Lean4Human 首页。共用三种画面：
+
+| 画面 | 用在 | Social 图上的文案 | 数据与来源 |
+| --- | --- | --- | --- |
+| 8 字克莱因曲面 | 头图、行内配图 02、Native v1、Social v1 | `Expand human knowledge. Together.` 与 `Bring your AI or your mind.` | 由 Lean4Human 首页三维场景的 `klein` 结构渲染（公开仓库 `the-omega-institute/lean4human` 的 `web/src/mathModels.ts` 与 `web/src/observatoryGl.ts`）；出图时加密了曲面网格，去掉了天空的边缘渐隐 |
+| 学科星团 | 行内配图 01、Native v2、Social v2 | `Still using AI as a typewriter?` 与 `Others sent theirs to the frontier. 2,700+ open questions already fell.` | `https://www.trureturing.org/assets/research-catalog.json`，源提交 `d7417e4e`，2026-12-11 读取：2,756 项题解，1,859 项证明（金）、897 项反驳（蓝）。每个光点一项，按该项声明在形式化库中的目录归入学科星团；星团内的位置随机排布，外圈空心圆代表尚未解决的问题 |
+| 依赖树 | Native v3、Social v3 | `Every answer unlocks the next.` 与 `2,700+ open questions fell in three months. The next one could be yours.` | 示意图，不对应具体数据：实心点代表已核验的结果，连线代表依赖关系，最上一排空心点代表尚未解决的问题，高亮链路代表一项新结果所依赖的前序结果 |
+
+**图上的数字。** “2,700+” 即上表成果目录的读数（2026-12-11 为 2,756 项），“three months” 从 2026-09-08 第一批题解记起。行内配图 02 上的 “990+” 是 `https://lean4human.org/api/v1/problems/overview` 在 2026-12-11 09:16 UTC 的待证明数：3,280 个问题中的 992 个。两项读数每天变化，外发当天需重新出图。
+
+**外发前核对数字。** 版本 A 至 D 与 Native-H2 写的是“1,100 余道命题、近 300 道开放难题”；同一接口在 2026-12-10 10:56 UTC 的读数是 1,706 个问题、433 个待证明，在 2026-12-11 09:16 UTC 是 3,280 个问题、992 个待证明。定稿外发当天按当日读数统一正文、标题与图注。
+
+**头图与行内配图（`1080×1080`）**
+
+![TechCrunch 首发文章头图：大标题 “Expand human knowledge. Together.” 与正文 “Bring your AI or your mind.” 位于 8 字克莱因曲面上方，左下标注三个月内 2,700+ 个开放问题得到解答（1080×1080）](../assets/media-kit/hero/hero-1080x1080.png)
+
+![行内配图 01 按学科分布的 2,700+ 项结果：每个光点是公开成果目录里的一项题解，金色为证明，蓝色为反驳，按学科聚成带标注的星团，共 2,756 项（源提交 d7417e4e，2026-12-11 读取）](../assets/media-kit/inline/inline-01-1080x1080.png)
+
+![行内配图 02 参与方式：选一个开放问题，带上你的 AI 或自己动手，由 Lean 内核核验；配 8 字克莱因曲面与 990+ 个开放问题的读数（2026-12-11 09:16 UTC）](../assets/media-kit/inline/inline-02-1080x1080.png)
+
+- [行内配图插入位置说明 PDF](../assets/media-kit/inline/inline-placement-guide.pdf)：两张行内配图在版本 A 与版本 B 中的插入位置、建议图注与署名（英文，随图一并发给媒体）。
+
+**Native 信息流（`300×160`）**
+
+![Native 信息流变体 1：8 字克莱因曲面，左上为 Lean4Human 小标识（300×160）](../assets/media-kit/promotional-native/native-infeed-v1-300x160.png)
+
+![Native 信息流变体 2：题解的学科星团，左上为 Lean4Human 小标识（300×160）](../assets/media-kit/promotional-native/native-infeed-v2-300x160.png)
+
+![Native 信息流变体 3：依赖树，左上为 Lean4Human 小标识（300×160）](../assets/media-kit/promotional-native/native-infeed-v3-300x160.png)
+
+**Native 右侧栏（`300×225`）**
+
+![Native 右侧栏变体 1：8 字克莱因曲面，左上为 Lean4Human 小标识（300×225）](../assets/media-kit/promotional-native/native-rightrail-v1-300x225.png)
+
+![Native 右侧栏变体 2：题解的学科星团，左上为 Lean4Human 小标识（300×225）](../assets/media-kit/promotional-native/native-rightrail-v2-300x225.png)
+
+![Native 右侧栏变体 3：依赖树，左上为 Lean4Human 小标识（300×225）](../assets/media-kit/promotional-native/native-rightrail-v3-300x225.png)
+
+**Social（LinkedIn 单图横版 `1200×627`，平台待拍板）**
+
+![Social 变体 1：“Expand human knowledge. Together.” 配 8 字克莱因曲面（LinkedIn 单图横版 1200×627）](../assets/media-kit/promotional-social/social-linkedin-v1.png)
+
+![Social 变体 2：“Still using AI as a typewriter?” 配题解的学科星团（LinkedIn 单图横版 1200×627）](../assets/media-kit/promotional-social/social-linkedin-v2.png)
+
+![Social 变体 3：“Every answer unlocks the next.” 与 2,700+ 的读数配依赖树（LinkedIn 单图横版 1200×627）](../assets/media-kit/promotional-social/social-linkedin-v3.png)

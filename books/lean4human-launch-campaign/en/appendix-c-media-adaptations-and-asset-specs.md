@@ -294,7 +294,14 @@ Select **one** social platform from the three options below, then submit **2–3
 | **Instagram** | Image Ad specs (2–3 copy + image variants) | Feed square `1080×1080` (`1:1`) or portrait `1080×1350` (`4:5`), `JPG`/`PNG`, safe edge margins | `social-instagram-v1.png` … `v3.png` |
 | **LinkedIn** | Image Ad specs (2–3 copy + image variants) | Single-image landscape `1200×627` (`1.91:1`) or square `1200×1200` (`1:1`), `JPG`/`PNG`, clean edges | `social-linkedin-v1.png` … `v3.png` |
 
-- **Current Selection Status**: `Pending channel sign-off (choose 1 of Facebook / Instagram / LinkedIn and record finalized 2–3 ad copy variants here once selected).`
+- **Current Selection Status**: `Platform pending channel sign-off.` Candidate assets are prepared for LinkedIn single-image landscape (`1200×627`) in three image and copy variants. For Facebook landscape (`1200×628`) the same scenes can be re-rendered; for a Facebook or Instagram square, the `1080×1080` hero and the two in-line images can be used as they are.
+- **LinkedIn Candidate Copy** (introductory text kept to ≤150 characters and headline to ≤70 characters; confirm live platform specs before upload):
+
+| Variant | Image | Introductory text | Headline |
+| --- | --- | --- | --- |
+| **Social-V1** | `social-linkedin-v1.png` | `Bring your AI or your mind.` (27 chars) | `Expand human knowledge. Together.` (33 chars) |
+| **Social-V2** | `social-linkedin-v2.png` | `Others sent theirs to the frontier. 2,700+ open questions already fell.` (71 chars) | `Still using AI as a typewriter?` (31 chars) |
+| **Social-V3** | `social-linkedin-v3.png` | `2,700+ open questions fell in three months. The next one could be yours.` (72 chars) | `Every answer unlocks the next.` (30 chars) |
 
 ### Contributor Drop-In Checklist and Image Placeholders
 
@@ -304,14 +311,53 @@ When colleagues finish designing images or the in-line placement PDF, submit the
 2. **Place Files in Staging Directories**: Drop finalized files into the matching folder under `books/lean4human-launch-campaign/assets/media-kit/` (`hero/`, `inline/`, `promotional-native/`, or `promotional-social/`) using lowercase kebab-case filenames.
 3. **Register & Cite (Required for CI)**:
    - Add one entry per new file in `.chrono-harness/filemap.project.json` (`"owner": "publication"`, `"surface": "product"`, `"edges": [{"kind": "test-execution", "to": "test:tbook"}]`, `"verification": {"role": "data", "roots": []}`).
-   - Uncomment (and fill descriptive alt text for) the matching placeholder lines below in **both** `zh/` and `en/` copies of Appendix C so `./tbook check` recognizes each asset as used and keeps both editions strictly aligned.
+   - Add the image references, with descriptive alt text, at the same position of the "Assets on File" section in **both** `zh/` and `en/` copies of Appendix C so `./tbook check` recognizes each asset as used and keeps both editions strictly aligned.
 4. **Local Check Before PR**: Run `./tbook check --book lean4human-launch-campaign` and `./tbook artifacts check` (0 errors, 0 warnings), then open a PR titled `docs(campaign): <summary>` targeting `dev`.
 
-<!-- Pending Visual Assets — uncomment in BOTH zh/ and en/ Appendix C once finalized files are added and registered in .chrono-harness/filemap.project.json:
-![Hero image for TechCrunch 1,200-word launch article (1080x1080, text-free edges)](../assets/media-kit/hero/hero-1080x1080.png)
-![Optional in-line article image 01 (1080x1080)](../assets/media-kit/inline/inline-01-1080x1080.png)
-- [In-line image placement guide PDF](../assets/media-kit/inline/inline-placement-guide.pdf)
-![Native in-feed promotional ad variant 1 (300x160)](../assets/media-kit/promotional-native/native-infeed-v1-300x160.png)
-![Native right-rail promotional ad variant 1 (300x225)](../assets/media-kit/promotional-native/native-rightrail-v1-300x225.png)
-![Social image ad variant 1](../assets/media-kit/promotional-social/social-selected-v1.png)
--->
+### Assets on File (2026-12-11)
+
+Every image carries the Lean4Human mark. The hero, in-line and social images also carry a headline, one line of copy and a "Join in" button, all kept clear of the edges; the six Native images carry the mark only. The palette and typefaces come from the Lean4Human homepage. Three scenes are used:
+
+| Scene | Used in | Copy on the social image | Data and source |
+| --- | --- | --- | --- |
+| Figure-eight Klein surface | Hero, in-line 02, Native v1, Social v1 | `Expand human knowledge. Together.` and `Bring your AI or your mind.` | Rendered from the `klein` structure of the Lean4Human homepage 3D scene (`web/src/mathModels.ts` and `web/src/observatoryGl.ts` in the public repository `the-omega-institute/lean4human`), with a denser surface mesh and without the sky's edge fade |
+| Field clusters | In-line 01, Native v2, Social v2 | `Still using AI as a typewriter?` and `Others sent theirs to the frontier. 2,700+ open questions already fell.` | `https://www.trureturing.org/assets/research-catalog.json`, source commit `d7417e4e`, read on 2026-12-11: 2,756 resolutions, of which 1,859 proofs (gold) and 897 refutations (blue). One light per resolution, grouped by the directory of its declaration in the formal library; positions inside a cluster are arbitrary, and the hollow circles around the rim stand for questions still open |
+| Dependency tree | Native v3, Social v3 | `Every answer unlocks the next.` and `2,700+ open questions fell in three months. The next one could be yours.` | Schematic, not drawn from specific data: solid dots stand for checked results, lines for dependencies, the hollow dots in the top row for questions still open, and the highlighted path for the chain of earlier results that one new result rests on |
+
+**Figures on the images.** "2,700+" is the research-catalogue count above (2,756 on 2026-12-11), and "three months" counts from the first recorded results of 2026-09-08. "990+" on in-line image 02 is the unproved count from `https://lean4human.org/api/v1/problems/overview` as updated at 2026-12-11 09:16 UTC: 992 of 3,280 problems. Both counts change daily, so re-render the images on the day of submission.
+
+**Check the figures before sending.** Variants A to D and Native-H2 say "1,100+ propositions, nearly 300 open problems"; the same endpoint reported 1,706 problems with 433 unproved at 2026-12-10 10:56 UTC, and 3,280 problems with 992 unproved at 2026-12-11 09:16 UTC. On the day of submission, align the article text, headlines, and captions with that day's reading.
+
+**Hero and in-line images (`1080×1080`)**
+
+![Hero image for the TechCrunch launch article: the headline "Expand human knowledge. Together." and the line "Bring your AI or your mind." above the figure-eight Klein surface, with the count of 2,700+ open questions answered in three months (1080×1080)](../assets/media-kit/hero/hero-1080x1080.png)
+
+![In-line image 01, 2,700+ open questions answered, by field: each light is one resolution in the public catalogue, gold for proofs and blue for refutations, grouped into labelled field clusters, 2,756 in total (source commit d7417e4e, read on 2026-12-11)](../assets/media-kit/inline/inline-01-1080x1080.png)
+
+![In-line image 02, how anyone can join in: pick an open question, bring your AI or your mind, and the Lean kernel checks it; shown with the figure-eight Klein surface and the count of 990+ open questions (reading of 2026-12-11 09:16 UTC)](../assets/media-kit/inline/inline-02-1080x1080.png)
+
+- [In-line image placement guide PDF](../assets/media-kit/inline/inline-placement-guide.pdf): where the two in-line images go in Variant A and Variant B, with suggested captions and credit (in English, to be sent to the outlet with the images).
+
+**Native in-feed (`300×160`)**
+
+![Native in-feed variant 1: the figure-eight Klein surface with a small Lean4Human mark (300×160)](../assets/media-kit/promotional-native/native-infeed-v1-300x160.png)
+
+![Native in-feed variant 2: the field clusters of resolutions with a small Lean4Human mark (300×160)](../assets/media-kit/promotional-native/native-infeed-v2-300x160.png)
+
+![Native in-feed variant 3: the dependency tree with a small Lean4Human mark (300×160)](../assets/media-kit/promotional-native/native-infeed-v3-300x160.png)
+
+**Native right rail (`300×225`)**
+
+![Native right-rail variant 1: the figure-eight Klein surface with a small Lean4Human mark (300×225)](../assets/media-kit/promotional-native/native-rightrail-v1-300x225.png)
+
+![Native right-rail variant 2: the field clusters of resolutions with a small Lean4Human mark (300×225)](../assets/media-kit/promotional-native/native-rightrail-v2-300x225.png)
+
+![Native right-rail variant 3: the dependency tree with a small Lean4Human mark (300×225)](../assets/media-kit/promotional-native/native-rightrail-v3-300x225.png)
+
+**Social (LinkedIn single-image landscape `1200×627`, platform pending)**
+
+![Social variant 1: "Expand human knowledge. Together." beside the figure-eight Klein surface (LinkedIn single-image landscape 1200×627)](../assets/media-kit/promotional-social/social-linkedin-v1.png)
+
+![Social variant 2: "Still using AI as a typewriter?" beside the field clusters of resolutions (LinkedIn single-image landscape 1200×627)](../assets/media-kit/promotional-social/social-linkedin-v2.png)
+
+![Social variant 3: "Every answer unlocks the next." and the count of 2,700+ beside the dependency tree (LinkedIn single-image landscape 1200×627)](../assets/media-kit/promotional-social/social-linkedin-v3.png)
