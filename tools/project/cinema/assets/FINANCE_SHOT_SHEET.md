@@ -19,6 +19,14 @@
 
 ---
 
+## Hero Centerpiece Film (`16:9` · `1920×1080` · 45s Voiced + Official NyxID Brand + Bilingual Subtitles)
+
+| # | Filename | Duration | Size | Loudness / Peak | SHA-256 | Editorial Role |
+|---|---|---:|---:|---|---|---|
+| 0 | `fin00_finance_hero_cinema.mp4` (+ `.srt`) | `45.00s` | `25,436,685 B` (`24.26 MB`) | `-14.26 LUFS` / `-1.38 dBTP` | `3e5d39d26e1a00e171a70e8a7fd7c4675fabb787c6e1cdb3fe61828c25acf896` | Flagship 45s 3D Cinema Hero Film fusing all 8 verified Finance milestones + real sanitized live UI (`fin05` & `fin04`): 0–10s one-message Finance Team (`09:12` / `11:17`) + 6-stage autonomous 3D gyroscope (`Plan → Execute → Verify → Audit → Recover → Deliver`) + official NyxID branding & `nyxid.ai/assistant` CTA, 10–32s arrival scan / 3-min PDF / cloud `$0.00` variance / live UI / `58/60` / NyxID `403` spark shatter, 32–45s silky violet-to-white bloom → `Drafts only. You pay.` → `09:12 / 08:30 / $0` → rock-solid `nyxid.ai/assistant` finale. |
+
+---
+
 ## Shot Manifest (Batch 1 · Voiced)
 
 | # | Filename | Duration | Size | Loudness / Peak | SHA-256 | Editorial Role |

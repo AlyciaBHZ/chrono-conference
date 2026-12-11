@@ -1,0 +1,64 @@
+1
+00:00:00,140 --> 00:00:03,050
+只需一句话，即刻拥有一支完整的 AI 财务团队。
+One message gives you an entire AI finance team.
+
+2
+00:00:03,160 --> 00:00:04,940
+9 分钟财务主管到岗，11 分钟首笔实测入账。
+Ready in nine minutes. First entry booked in eleven.
+
+3
+00:00:05,040 --> 00:00:09,060
+自主规划、实施、测试校验、审查、自愈修复到自主交付，全链路自驱闭环。
+Plan, execute, verify, audit, recover, deliver — all on its own.
+
+4
+00:00:09,180 --> 00:00:10,420
+由 NyxID 驱动：先你一步工作，永不触碰你的资金。
+Built on NyxID · Works before you ask, never touches your money.
+
+5
+00:00:10,580 --> 00:00:14,116
+每张发票入账即刻光学扫描，自动拦截涨价、新供应商与临期风险。
+Every invoice scanned for price spikes, new vendors, and deadlines.
+
+6
+00:00:14,560 --> 00:00:18,420
+供应商 PDF 三分钟自动送审，云账单波动精确对账至 0.00。
+Three-minute PDF approvals. Cloud bills reconciled to $0.00.
+
+7
+00:00:18,650 --> 00:00:21,450
+真实系统实录：写入你的账本前，必先请示确认。
+Real workspace. Before it writes to your books, it asks.
+
+8
+00:00:21,650 --> 00:00:24,847
+当发票备注要求更换收款账户，它会当场叫停并给出理由。
+And when a bill asks for a new bank account, it pushes back.
+
+9
+00:00:25,120 --> 00:00:27,921
+三轮独立盲测 58/60，零漏记、零重复、零金额错。
+58 of 60 across three blind runs · Zero amount errors.
+
+10
+00:00:28,650 --> 00:00:32,300
+跨店数据访问在 NyxID 网关前被 403 硬隔离粉碎。
+Cross-shop access shatters against a NyxID 403 wall.
+
+11
+00:00:33,000 --> 00:00:36,459
+只出付款草稿，由你亲自打款。系统永不持有支付密钥。
+Drafts only. You pay. No payment keys, ever held.
+
+12
+00:00:37,220 --> 00:00:40,720
+9 分钟财务团队到岗，每日 8:30 自动巡检，零擅自打款。
+Ready in nine minutes. Daily 08:30 patrol. Zero unauthorized transfers.
+
+13
+00:00:40,950 --> 00:00:44,750
+立即访问 nyxid.ai/assistant，一句话启动你的 AI 财务团队。
+Start your finance team today at nyxid.ai/assistant.
