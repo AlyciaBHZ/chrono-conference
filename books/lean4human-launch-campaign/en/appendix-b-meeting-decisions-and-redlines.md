@@ -1,5 +1,7 @@
 # Appendix B December 9 Strategy Ledger, Pitfall Triage, and Compliance Redlines
 
+> This appendix records the December 9 decisions. The current plan from December 10 onward is in [Chapter 7](ch07-x-launch-roadmap.md); where the two differ, Chapter 7 applies. The compliance redlines in Section 3 still apply.
+
 This appendix consolidates the locked executive decisions from the December 9, 2026 planning review and post-meeting audit—contrasting cancelled B2B PR traps against our viral community launch plan and enforcing mandatory public disclosure redlines.
 
 ## I. Locked Decisions vs. Cancelled Traps

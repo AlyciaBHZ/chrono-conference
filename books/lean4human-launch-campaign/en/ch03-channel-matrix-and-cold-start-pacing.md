@@ -1,5 +1,7 @@
 # Chapter 3 Channel Matrix, Pitfall Elimination, and the Eight-Day Countdown
 
+> This chapter records the December 9 plan. The current plan from December 10 onward is in [Chapter 7](ch07-x-launch-roadmap.md); where the two differ, Chapter 7 applies.
+
 Auditing the execution details from the December 9 planning session reveals one urgent priority: the win does not come from buying every media package on the spreadsheet—it comes from **stopping three conversion-killing B2B PR traps before signing a single invoice**, concentrating every ounce of firepower where developers actually live.
 
 ## Three Execution Traps Eliminated Before Signing Invoices
