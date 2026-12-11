@@ -5,7 +5,7 @@ This chapter is the current execution roadmap for the December 17 `Lean4Human` l
 Conventions:
 
 - All times are Singapore time. Launch day is Thursday, December 17; the main X post goes out at 22:00 (14:00 UTC, 9 a.m. US Eastern).
-- This book is published, so under the disclosure redlines in `PROJECT.md` it contains no budget, quote, or purchase amounts. Amounts, quotes, and the budget calculator live only on the team's internal promotion page.
+- Received creator rates, network bundles and examples are collected in [X Creator Rates](ch07-x-quotes.md). Fundraising amounts and internal budgets remain outside this book.
 - Account, creator, and media lists are in [Appendix D](appendix-d-launch-account-and-media-lists.md).
 - Anything marked "pending" has not been decided.
 

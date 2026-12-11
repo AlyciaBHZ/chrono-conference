@@ -1,6 +1,6 @@
 # Appendix D X Quote Accounts, Creators, and Media Lists
 
-This appendix holds the lists used in [Chapter 7](ch07-x-launch-roadmap.md), taken from the team's promotion page as of December 11, 2026. Under the disclosure redlines in `PROJECT.md`, it contains no quotes, price ceilings, or budgets; those stay on the internal promotion page. These are candidates only: anyone not yet contacted has not agreed to anything.
+This appendix holds the lists used in [Chapter 7](ch07-x-launch-roadmap.md), taken from the team's promotion page as of December 11, 2026. For received rates, bundles and examples, see [X Creator Rates](ch07-x-quotes.md). This appendix retains candidate research; internal budgets and price ceilings remain outside this book. These are candidates only: anyone not yet contacted has not agreed to anything.
 
 ## I. X Quote Accounts
 
