@@ -7,6 +7,7 @@
 - [Chapter 3 Channel Matrix, Pitfall Elimination, and the Eight-Day Countdown](ch03-channel-matrix-and-cold-start-pacing.md)
 - [Chapter 4 Anatomy of Viral Proof Journalism: Four High-Conversion Archetypes](ch04-four-viral-writing-archetypes.md)
 - [Chapter 5 The December 17 Flagship Article: Apparent Advantage, Quiet Obsolescence](ch05-tier1-launch-articles.md)
+  - [5.1 TechCrunch Submission Layout: Article, Images, and Ad Placements](ch05-techcrunch-layout-preview.md)
 - [Chapter 6 Minimalist Builder Quickstart and First-Blood Reference Cases](ch06-developer-and-first-blood-dispatches.md)
 - [Chapter 7 The December 17 X Launch Roadmap](ch07-x-launch-roadmap.md)
 - [Appendix A Dedicated Social Playbook, Agency Filter Questions, and Video Scripts](appendix-a-social-kol-and-video-scripts.md)

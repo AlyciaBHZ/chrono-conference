@@ -7,6 +7,7 @@
 - [第三章 渠道矩阵、排坑纠偏与倒计时八天作战节奏](ch03-channel-matrix-and-cold-start-pacing.md)
 - [第四章 爆款叙事拆解：四大高转化写作母版](ch04-four-viral-writing-archetypes.md)
 - [第五章 12-17 全球首发主文章：看似优势，实则等死](ch05-tier1-launch-articles.md)
+  - [5.1 TechCrunch 投稿合排：文章、配图与推广位](ch05-techcrunch-layout-preview.md)
 - [第六章 极客上手契约与 First-Blood 破题参考库](ch06-developer-and-first-blood-dispatches.md)
 - [第七章 12-17 X 首发执行路线图](ch07-x-launch-roadmap.md)
 - [附录 A 独立社媒冷启动、Agency 三道筛子题与实机视频脚本](appendix-a-social-kol-and-video-scripts.md)
