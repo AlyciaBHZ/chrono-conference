@@ -1,5 +1,9 @@
 {
   "files": [
+    {"path": "books/agent-infrastructure/films/the-second-reply/film.json", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/agent-infrastructure/films/the-second-reply/poster.jpg", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/agent-infrastructure/films/the-second-reply/scenes.js", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/agent-infrastructure/films/the-second-reply/script.json", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/agent-infrastructure/zh/ch03-ornn-skill-lifecycle.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/agent-infrastructure/en/ch03-ornn-skill-lifecycle.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/agent-infrastructure/films/next-friday/assets/ornn-forge.jpg", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},

@@ -228,6 +228,7 @@ nav a:hover {border-color:var(--cyan)}
 .ornn-film {display:flex;align-items:center;gap:clamp(14px,3vw,38px);background:var(--surface);border:1px solid var(--line);color:var(--cyan);padding-right:16px;text-decoration:none}
 .ornn-film:is(:hover,:focus-visible) {border-color:var(--cyan)}
 .ornn-film img {width:40%;max-width:380px;height:auto;display:block}
+.ornn-film + .ornn-film {margin-top:14px}
 .ornn-film strong {font-size:clamp(1rem,2vw,1.65rem)}
 </style>
 </head>
@@ -273,10 +274,14 @@ nav a:hover {border-color:var(--cyan)}
   <div id="module-grid" class="grid"></div>
 </section>
 <section id="ornn" class="section" aria-labelledby="ornn-title">
-  <header class="heading"><div><p class="kicker">Product short · 产品短片</p><h2 id="ornn-title">Next Friday, with Ornn</h2><p class="sub" lang="zh-CN">下周五，再用一次 · 英文旁白 / 中英字幕</p></div><p class="count">00:58.5</p></header>
+  <header class="heading"><div><p class="kicker">产品短片</p><h2 id="ornn-title">Ornn Product Shorts</h2></div></header>
+  <a class="ornn-film" id="the-second-reply" href="../agent-infrastructure/films/the-second-reply/player.html">
+    <img src="../agent-infrastructure/films/the-second-reply/poster.jpg" width="1280" height="720" loading="lazy" alt="">
+    <span><strong>The Second Reply <span aria-hidden="true">▶</span></strong><br>Teach your agent how to reply to a damaged order.<br><small>00:45 · English audio · Chinese subtitles</small></span>
+  </a>
   <a class="ornn-film" href="../agent-infrastructure/films/next-friday/player.html">
     <img src="../agent-infrastructure/films/next-friday/poster.jpg" width="1280" height="720" loading="lazy" alt="">
-    <span><strong>Watch the Ornn short <span aria-hidden="true">▶</span></strong><br><span lang="zh-CN">播放 Ornn 短片</span></span>
+    <span><strong>Next Friday, with Ornn <span aria-hidden="true">▶</span></strong><br><span lang="zh-CN">下周五，再用一次</span><br><small>00:58.5 · 英文旁白 / 中英字幕</small></span>
   </a>
 </section>
 <section id="archive" class="section" aria-labelledby="archive-title">

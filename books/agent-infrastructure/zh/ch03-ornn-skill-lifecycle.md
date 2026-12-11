@@ -26,6 +26,12 @@
 4. **绑定 `NyxID` 服务作用域（Service Binding）**：技能包自身不携带任何明文密钥，只声明它需要哪几项 `NyxID` 代理服务（`setskillnyxidservice`），让管理员在安装前一眼看清最小权限面。
 5. **闭合包拉取与使用遥测（Agent Pull & Telemetry）**：借助官方 TypeScript SDK（`v0.4.0`）与 Python SDK（`v0.2.0`），云端 `CMA`、本地 `heca` 与 `NyxBot` 均可按精确版本号拉取传递依赖闭合包（`getskillclosure`），并留下完整调用与拉取遥测。
 
+把处理破损订单的做法告诉 Ornn，就能生成可复用的回信技能。用一封带订单号的来信试写，看看智能体会怎样回复。
+
+::: {.film src="the-second-reply"}
+第二封回信
+:::
+
 ## 实测工程厚度：18.7 万行代码与 286 份测试文件
 
 检验一套基础设施是真锻造炉还是展厅宣传册，有一个最粗暴也最管用的土办法：别听功能清单，直接数它的类型化接口与测试文件。以下是 `ChronoAIProject/Ornn` 与 `ChronoAIProject/nyx-skills` 截至 **2026 年 11 月 27 日**的实测账本：

@@ -1,0 +1,24 @@
+{
+  "title": "The Second Reply",
+  "title_zh": "第二封回信",
+  "publication_basis": "pinned",
+  "released": "2026-12-11",
+  "duration": "0:45",
+  "resolution": "1280x720@30",
+  "style": "Illustrated English walkthrough with Chinese subtitles",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh"
+  ],
+  "lean": [],
+  "outputs": {
+    "narrated_720p": "agent-infrastructure_the-second-reply_720p_narrated.mp4",
+    "cover": "agent-infrastructure_the-second-reply_cover.jpg"
+  },
+  "summary": "Describe how you handle a damaged order, generate a reusable Ornn skill, and try it on a customer message.",
+  "summary_zh": "说出你处理破损订单的习惯，让 Ornn 做成技能。拿一封来信试写，就能看见它是否照你的做法回复。"
+}

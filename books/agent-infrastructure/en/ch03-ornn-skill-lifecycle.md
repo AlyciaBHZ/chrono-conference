@@ -26,6 +26,12 @@ Trace how those five gates turn loose prompts into sealed, auditable cartridges:
 4. **`NyxID` Service Binding**: A skill package carries zero plaintext keys; it declares strictly which scoped `NyxID` services it requires (`setskillnyxidservice`), making permission review legible before installation.
 5. **Closure Pulls & Telemetry**: Using official TypeScript (`v0.4.0`) and Python (`v0.2.0`) SDKs, cloud `CMA`, local `heca`, and `NyxBot` fetch exact transitive skill closures (`getskillclosure`) while emitting full pull and usage telemetry.
 
+In Ornn, describe how to handle a damaged order and turn the instructions into a reusable reply skill. Try it with a message that already includes the order number.
+
+::: {.film src="the-second-reply"}
+The Second Reply
+:::
+
 ## Verified Engineering Footprint: 187k LOC and 286 Test Files
 
 There is one blunt bench test for separating a real forge from a launch-week mockup: ignore the feature bullets and count the typed surface and test suite. Measured directly from `ChronoAIProject/Ornn` and `ChronoAIProject/nyx-skills` through **November 27, 2026**:

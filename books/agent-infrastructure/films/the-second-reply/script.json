@@ -1,0 +1,74 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {
+    "Ornn": "Orn"
+  },
+  "music": {
+    "style": "minimalist",
+    "progression": "daylight-warm",
+    "bpm": 92
+  },
+  "scenes": [
+    {
+      "id": "create",
+      "name": "Turn a routine into a skill",
+      "lead": 0.48,
+      "tail": 0.55,
+      "lines": [
+        [
+          "Do you explain the same rules to your AI every time you need a customer reply?",
+          "你每次让 AI 回客服邮件，都得重新交代一遍规矩吗？"
+        ],
+        [
+          "In Ornn, describe your routine once and turn it into a skill you can use again.",
+          "在 Ornn，说一次你的做法，就能把它做成下次还能用的技能。"
+        ]
+      ]
+    },
+    {
+      "id": "method",
+      "name": "Give Ornn your instructions",
+      "lead": 0.22,
+      "tail": 0.55,
+      "lines": [
+        [
+          "Say this. For damaged orders, offer a refund or a replacement. Ask for the order number only if it's missing.",
+          "比如告诉 Ornn：货物破损就让顾客选退款或换货。没给订单号时才问。"
+        ],
+        [
+          "Generate the skill. Call it Damaged Order Replies.",
+          "点「生成技能」，给它起名叫「破损订单回信」。"
+        ]
+      ]
+    },
+    {
+      "id": "trial",
+      "name": "Try a customer message",
+      "lead": 0.22,
+      "tail": 0.55,
+      "lines": [
+        [
+          "Now try it in Ornn. Paste a sample message: my mug arrived broken. Order forty-eight twenty-one.",
+          "在 Ornn 里试一封来信：“我的杯子碎了，订单号是 4821。”"
+        ],
+        [
+          "The draft uses that number and asks which option the customer prefers.",
+          "草稿直接用上了 4821，问顾客想退款还是换货。"
+        ]
+      ]
+    },
+    {
+      "id": "reuse",
+      "name": "Use the skill again",
+      "lead": 0.22,
+      "tail": 1.35,
+      "lines": [
+        [
+          "Keep the skill. When the next message comes in, ask your agent to draft a reply using it. Your instructions are already there.",
+          "留下这个技能。下次来信，让智能体用它起草回信，你的规矩已经在里面了。"
+        ]
+      ]
+    }
+  ]
+}
