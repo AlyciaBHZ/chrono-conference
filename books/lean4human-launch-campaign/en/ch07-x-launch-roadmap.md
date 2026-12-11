@@ -83,7 +83,7 @@ The table follows the countdown on the team's promotion page: December 11–13 a
 
 | Date | What |
 | --- | --- |
-| 12-11–13 Channels | Register the `lean4Human` X account; open an X ads account |
+| 12-11–13 Channels | Register the `lean4Human` X account; open an X ads account (Bio, Location options, and `1500×500` Banner assets in [Appendix A](appendix-a-social-kol-and-video-scripts.md#x-profile-kit)) |
 | | Reply to PR Newswire: choose the delivery option (option A recommended), confirm full distribution and 8 a.m. US Eastern on December 17 (21:00 Singapore); publishing starts only after payment is activated. Ask whether a failed test allows a free reschedule |
 | | TechCrunch sponsored package: sponsored article and images delivered December 11 |
 | | DM X accounts for quotes (price, whether they can post within 60 minutes after 22:00 Singapore on December 17, whether they will add the Paid Partnership label): ask every account that can be asked (about 100 individual accounts plus the Chesny 20-account bundle); decide how many to buy when quotes return; lists in Appendix D |

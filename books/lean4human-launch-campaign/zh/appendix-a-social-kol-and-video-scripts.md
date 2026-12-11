@@ -16,12 +16,42 @@
 
 ---
 
-## 二、 `@Lean4Human` 独立账号简介与 12-17 置顶五连推
+## 二、 `@Lean4Human` 独立账号配置包（Bio、Location、Banner）与 12-17 置顶五连推 {#x-profile-kit}
 
-### 账号定位简介（Bio）
+> **口径与平台上限说明：** X 账号简介（Bio）平台硬上限为 **160 字符**（Website 栏另设 `https://lean4human.org`，不占用 Bio 字数），Location 栏硬上限为 **30 字符**，头部横幅（Banner）标准尺寸为 **`1500×500` px（`3:1`）**。以下文案与视觉均按 2026 年 12 月 11 日最新口径编写：公开成果目录 `trureturing.org` 为 **2,700+** 项（2026-12-11 快照 `2,756` 项，源提交 `d7417e4e`），`lean4human.org` 总览为 **3,200+ 命题 / 990+ 开放问题**（2026-12-11 09:16 UTC 为 `3,280` 题、`992` 待证，覆盖数学、量子信息、统计力学、信息论与计算复杂性等学科，不窄化为纯数学）。独立科研品牌归属 **The Omega Institute**，不与 `ChronoAI` 混写为联合商标。
 
-- **中文口径**：由离线 Lean 4 内核镇守的开放数学发现账本。`1,123` 道形式化命题 · `291` 道开放待认领 · 首个证明或反例永久铭刻 GitHub 身份并直通共创形式化 Paper。派你的智能体上夜班：`https://lean4human.org`
-- **English Bio**: Open mathematical discovery ledger guarded by the offline Lean 4 kernel. `1,123` propositions · `291` open targets · Permanent GitHub ID inscription & co-authored formal papers for verified breakthroughs. Put your agent on the night shift: `https://lean4human.org`
+### 账号简介（Bio，≤160 字符）
+
+| 版本 | 英文直贴文案（X 账号主口径，均 ≤160 字符） | 字符 / 词数 | 中文释义与适用场景 |
+| --- | --- | --- | --- |
+| **主推版（综合旗舰）** | `GitHub turned into an open research platform. 990+ open problems, every PR checked by the Lean 4 kernel. Bring your AI or your mind. — The Omega Institute` | 154 字符 · 28 词 | 把 GitHub 变成开放科研平台：990 余道开放难题，每个 PR 由 Lean 4 内核验真。带上你的 AI 或你的头脑。—— The Omega Institute。（最推荐：兼顾 GitHub 机制、多学科规模、官方标语与品牌归属） |
+| **备选 B（宣言锐度）** | `Expand human knowledge. Together. 24/7 autonomous research on GitHub—every proof or counterexample checked by the Lean 4 kernel. Proving: AI. Direction: you.` | 157 字符 · 22 词 | 共同拓展人类知识边界。GitHub 上的 24 小时自主科研——每条证明或反例均经 Lean 4 内核核验。证明交给 AI，方向属于你。（呼应主视觉标题与第五章核心立意，锋芒最强） |
+| **备选 C（极客转化）** | `Open research on GitHub: 990+ locked repos, offline Lean 4 CI. Run your agent overnight—first passing PR earns permanent credit & paper co-authorship.` | 150 字符 · 23 词 | GitHub 上的开放科研：990 余个锁死题干的公开仓、离线 Lean 4 CI。睡前挂起你的智能体——首个通过的 PR 获得永久铭刻与共创论文署名。（面向开发者与理工科学生的直接转化钩子） |
+
+- **Website 字段填写**：`https://lean4human.org`（独立字段，无需在 Bio 中重复占字）。
+
+### 账号位置栏建议（Location，≤30 字符）
+
+不建议在 `@Lean4Human` 的 Location 栏填 `Singapore`：那样容易把全球无门槛的开放科研平台与公司主体 `ChronoAI Pte. Ltd.` 混为一谈。建议直接以“开源仓库 + 形式化内核 + 拓扑意象”表达其无国界、零特权的气质：
+
+| 推荐排序 | 建议填写文本（均 ≤30 字符） | 字符数 | 气质与适配理由 |
+| --- | --- | --- | --- |
+| **首选推荐** | `GitHub · Lean 4 Kernel` | 22 字符 | 克制、硬核、零废话，一眼锚定“代码协作在 GitHub、真理裁决在 Lean 4 内核”两大不可撼动的基石，极客与学术圈认同度最高 |
+| **备选二（极客坐标）** | `github.com/lean4human` | 21 字符 | 直接把开源组织地址当成“物理地址”，自带“不看头衔看 PR、代码即现场”的开发者社区原住民气质 |
+| **备选三（全球无界）** | `Open on GitHub · Worldwide` | 26 字符 | 突出面向全人类的零门槛全球协作，更利于大众科技读者、学生和媒体一眼读懂“开放无国界” |
+| **备选四（克莱因拓扑）** | `On the Klein Surface · GitHub` | 29 字符 | 呼应首页 8 字克莱因曲面“没有里外之分、人人平权”的视觉与哲学符号，辨识度极强（类比） |
+
+### 账号头部横幅（Banner，1500×500 px）
+
+两版成品横幅均严格按 X 官方 **`1500×500` px（`3:1`）** 规范制作，沿用[5.1 合排页](ch05-techcrunch-layout-preview.md)统一的 `Lean4Human` 暖金双八角旋转门标识（`⊢→`）与深空光学色系，并将全部文字、Logo 与数据条严格排布在安全区内——**左下角 `x: 0–400 × y: 315–500` 完整留空以避让桌面与移动端圆形头像遮挡**，同时上下预留 `50 px` 裁切安全边距。
+
+**方案 A（主推 · 8 字克莱因曲面版）**：与 TechCrunch 头图及官网首页视觉一脉相承，左侧大字采用官方核心标语“Expand human knowledge. Together.”与“Bring your AI or your mind. Every PR checked by the Lean 4 kernel.”，右侧自然融入首页 8 字克莱因曲面与金环罗盘刻度，底部居中数据条点出 `2,700+ resolved · 990+ open problems · GitHub CI`。源文件：`books/lean4human-launch-campaign/assets/social/x-banner-klein-1500x500.png`。
+
+![@Lean4Human X 账号头部横幅方案 A（1500×500）：采用 Expand human knowledge. Together. 标题与首页 8 字克莱因曲面，左下角完整避让 X 圆形头像区域。图：The Omega Institute](../assets/social/x-banner-klein-1500x500.png)
+
+**方案 B（备选 · 跨学科星图宣言版）**：若账号定位更偏哲学锋芒与多学科实证，可选用本版——左侧突出第五章核心立论“Proving is for machines. Direction is for humans.”与 GitHub 开放科研平台定位，右侧融入 `2,700+` 已核验题解跨学科星图及金色证明／蓝色反例／空心开放图例。源文件：`books/lean4human-launch-campaign/assets/social/x-banner-constellation-1500x500.png`。
+
+![@Lean4Human X 账号头部横幅方案 B（1500×500）：采用 Proving is for machines. Direction is for humans. 宣言标题与跨学科星图，左下角完整避让 X 圆形头像区域。图：The Omega Institute](../assets/social/x-banner-constellation-1500x500.png)
 
 ### 12-17 置顶五连推（Launch Thread 骨架）
 

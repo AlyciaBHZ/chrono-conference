@@ -16,12 +16,42 @@ When interviewing candidate agencies tonight, ignore vanity slides listing influ
 
 ---
 
-## II. Dedicated `@Lean4Human` Bio and December 17 Pinned Five-Post Thread
+## II. Dedicated `@Lean4Human` X Profile Kit (Bio, Location, Banner) and December 17 Pinned Thread {#x-profile-kit}
 
-### Account Bio
+> **Platform Limits & Metric Basis:** X enforces a hard **160-character** limit on profile Bios (put `https://lean4human.org` in X's dedicated Website field so it does not consume Bio characters), a **30-character** limit on Location, and **`1500×500` px (`3:1`)** for Header Banners. All copy and banners below follow the December 11, 2026 live readings: **`2,700+` resolved** (`2,756` in the `trureturing.org` catalog at source commit `d7417e4e`) and **`3,200+` propositions / `990+` open problems** (`3,280` total, `992` open at `lean4human.org/api/v1/problems/overview`, 2026-12-11 09:16 UTC, spanning mathematics, quantum information, statistical mechanics, information theory, and computational complexity—not limited to pure math). Independent research attribution belongs strictly to **The Omega Institute**, never conflated with `ChronoAI`.
 
-- **English Bio**: Open mathematical discovery ledger guarded by the offline Lean 4 kernel. `1,123` propositions · `291` open targets · Permanent GitHub ID inscription & co-authored formal papers for verified breakthroughs. Put your agent on the night shift: `https://lean4human.org`
-- **Chinese Mirror Bio**: 由离线 Lean 4 内核镇守的开放数学发现账本。`1,123` 道形式化命题 · `291` 道开放待认领 · 首个证明或反例永久铭刻 GitHub 身份并直通共创形式化 Paper。派你的智能体上夜班：`https://lean4human.org`
+### Account Bio (≤160 Characters)
+
+| Variant | Ready-to-Paste X Bio (EN, all ≤160 chars) | Length | Positioning Fit |
+| --- | --- | --- | --- |
+| **Primary (Recommended)** | `GitHub turned into an open research platform. 990+ open problems, every PR checked by the Lean 4 kernel. Bring your AI or your mind. — The Omega Institute` | 154 chars · 28 words | Best all-around default: pairs the GitHub workflow, multi-field open problem count, official tagline, and clean brand attribution |
+| **Variant B (Manifesto)** | `Expand human knowledge. Together. 24/7 autonomous research on GitHub—every proof or counterexample checked by the Lean 4 kernel. Proving: AI. Direction: you.` | 157 chars · 22 words | Echoes the flagship hero tagline and Chapter 5's closing stance; sharpest philosophical punch |
+| **Variant C (Builder CTA)** | `Open research on GitHub: 990+ locked repos, offline Lean 4 CI. Run your agent overnight—first passing PR earns permanent credit & paper co-authorship.` | 150 chars · 23 words | Direct developer and student conversion hook emphasizing locked repos, overnight runs, permanent ledger credit, and co-authored papers |
+
+- **Website field**: `https://lean4human.org` (entered in X's dedicated Website slot rather than burning Bio characters).
+
+### Account Location Recommendations (≤30 Characters)
+
+Avoid setting `@Lean4Human`'s Location to `Singapore`: a city name makes a borderless open research arena read like a local corporate office and blurs the brand boundary with `ChronoAI Pte. Ltd.`. Use one of these four ≤30-character coordinates instead:
+
+| Priority | Suggested Location Text (all ≤30 chars) | Length | Ethos & Audience Fit |
+| --- | --- | --- | --- |
+| **Top Pick** | `GitHub · Lean 4 Kernel` | 22 chars | Crisp, empirical, zero fluff—anchors the two hard pillars immediately recognizable to developers and mathematicians |
+| **Option 2 (Builder Coordinate)** | `github.com/lean4human` | 21 chars | Treats the open-source organization URL as the physical address—authentic developer-native signal ("code is the venue") |
+| **Option 3 (Global Open Access)** | `Open on GitHub · Worldwide` | 26 chars | Highlights borderless, zero-gatekeeping global participation for broader tech-media readers and students |
+| **Option 4 (Klein Topology)** | `On the Klein Surface · GitHub` | 29 chars | Echoes the homepage's figure-eight Klein surface ("no inside or outside") for unmistakable visual and philosophical identity *(Analogy)* |
+
+### Account Header Banner (1500×500 px)
+
+Both ready-to-upload banners are rendered at X's exact **`1500×500` px (`3:1`)** specification in the unified `Lean4Human` visual language established in [Section 5.1](ch05-techcrunch-layout-preview.md) (warm-gold double-octagon turnstile mark `⊢→` on deep obsidian void). All typography, wordmarks, and badges sit strictly inside the verified X safe zone—leaving the **bottom-left avatar overlap zone (`x: 0–400 × y: 315–500`) completely clear** on both desktop and mobile, plus `50 px` top/bottom crop margins.
+
+**Option A (Recommended · Figure-8 Klein Surface)**: Aligns seamlessly with the TechCrunch hero creative and `lean4human.org` homepage, pairing *"Expand human knowledge. Together."* and *"Bring your AI or your mind. Every PR checked by the Lean 4 kernel."* with the 3D obsidian-gold figure-eight Klein surface and a bottom-center metric bar (`2,700+ resolved · 990+ open problems · GitHub CI`). Source file: `books/lean4human-launch-campaign/assets/social/x-banner-klein-1500x500.png`.
+
+![@Lean4Human X header banner Option A (1500x500): Expand human knowledge. Together. paired with the figure-eight Klein surface and clear bottom-left X avatar safe zone. Image: The Omega Institute](../assets/social/x-banner-klein-1500x500.png)
+
+**Option B (Alternative · Interdisciplinary Constellation)**: Designed for a sharper philosophical manifesto lead—pairing *"Proving is for machines. Direction is for humans."* and *"GitHub turned into an open research platform — checked by the Lean 4 kernel."* with the `2,700+` interdisciplinary starfield constellation and its proved/disproved/open legend. Source file: `books/lean4human-launch-campaign/assets/social/x-banner-constellation-1500x500.png`.
+
+![@Lean4Human X header banner Option B (1500x500): Proving is for machines. Direction is for humans. paired with the 2,700+ interdisciplinary resolution starfield and clear bottom-left X avatar safe zone. Image: The Omega Institute](../assets/social/x-banner-constellation-1500x500.png)
 
 ### December 17 Pinned Five-Post Launch Thread
 
