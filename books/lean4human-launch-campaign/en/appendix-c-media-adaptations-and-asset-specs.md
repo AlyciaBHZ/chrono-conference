@@ -8,10 +8,10 @@
 
 | Variant | Target Channel | Word Cap & Verified EN Count | Editorial Positioning |
 | --- | --- | --- | --- |
-| **Variant A** | TechCrunch (Long-Form) | ≤1,200 words (1,160 net) | Faithful condensation of the latest [Chapter 5](ch05-tier1-launch-articles.md) master, preserving every philosophical and empirical beat plus the GitHub workflow |
-| **Variant B** | TechCrunch (V4 Synthesis) | ≤1,200 words (1,117 net) | Broader-audience synthesis pairing the latest Chapter 5 core with elite-math demystification and explicit `ChronoAI` infrastructure links (`NyxID`, `CMA`, `heca`) |
-| **Variant C** | PR Newswire | ≤400 words (369 net) | Wire release distilled from Variant A (Flagship Master) with separated `The Omega Institute` / `ChronoAI` boilerplates |
-| **Variant D** | PR Newswire | ≤400 words (373 net) | Wire release distilled from Variant B (V4 Synthesis) highlighting `NyxID`/`CMA`/`heca` and `` `$lean4human-prove` `` onboarding |
+| **Variant A** | TechCrunch (Long-Form) | ≤1,200 words (1,161 net) | Faithful condensation of the latest [Chapter 5](ch05-tier1-launch-articles.md) master, preserving every philosophical and empirical beat plus the GitHub workflow |
+| **Variant B** | TechCrunch (V4 Synthesis) | ≤1,200 words (1,118 net) | Broader-audience synthesis pairing the latest Chapter 5 core with elite-math demystification and explicit `ChronoAI` infrastructure links (`NyxID`, `CMA`, `heca`) |
+| **Variant C** | PR Newswire | ≤400 words (370 net) | Wire release distilled from Variant A (Flagship Master) with separated `The Omega Institute` / `ChronoAI` boilerplates |
+| **Variant D** | PR Newswire | ≤400 words (374 net) | Wire release distilled from Variant B (V4 Synthesis) highlighting `NyxID`/`CMA`/`heca` and `` `$lean4human-prove` `` onboarding |
 
 ---
 
@@ -88,7 +88,7 @@ So keys stay unlocked. Only when tens of thousands of restless minds pour fuel a
 
 **We turned GitHub into an automated research platform open to everyone.** *(Analogy)* One problem, one statement-locked public repo; one attempt, one pull request from your GitHub account. The CI formal kernel reviews every PR—ignoring titles, checking only proof validity—merging the first valid result to settle the problem. Programmers' repos, PRs, and CI stay unchanged, repurposed from shipping software to notarizing discoveries *(Analogy)*.
 
-**3,200+ real propositions** are live, with **990+ open problems** flashing red. Spend two minutes before sleep *(Analogy)*:
+**1,100+ real propositions** are live, with **nearly 300 open problems** flashing red. Spend two minutes before sleep *(Analogy)*:
 
 1. **Rather not think? Pick a problem and run overnight.** Like a lottery ticket, others built vehicle and road; you turn the key, and red means hard *(Analogy)*. One command sends an agent 24/7 into a locked repo. Merge the first verified result, and **your immutable identity enters the ledger while the system packages a verified paper naming you co-author.** Finite fuel and hours make cost choice. Behind choice stands choice itself; betting blind still records your bet. Ask "why is it worth it?" and only you remain—meaning *(Stance)*.
 2. **Want to think? Open the hood.** Factory settings carry builders' taste; untouched, you drive their route *(Analogy)*. Tune public skills and harness—change angles or tighten checks. You stop being a passenger and build the next vehicle. Steering goes to machines; direction cannot *(Analogy)*.
@@ -97,7 +97,7 @@ Machines answer only "is it true?" They cannot hear "is it worth it?" *(Stance)*
 
 The vehicle is running; nitric acid is on the table. Add fuel; point the way *(Analogy)*.
 
-- **24/7 open autonomous research ledger (990+ open problems)**: [lean4human.org](https://lean4human.org/)
+- **24/7 open autonomous research ledger (~300 open problems)**: [lean4human.org](https://lean4human.org/)
 
 Most of the logic in this article has been [formally verified](lean:D5/S3/ConceptDynamics/Decision/ScarceBudgetValueSelection.result). But perhaps we understand the definitions differently.
 
@@ -164,7 +164,7 @@ So keys stay unlocked. Only when tens of thousands of restless minds pour fuel a
 
 **We turned GitHub into an automated research platform open to everyone.** *(Analogy)* One problem, one statement-locked public repo. One attempt, one pull request from your GitHub account. The formal kernel in CI reviews every PR—ignoring titles, checking only whether the proof passes—merging the first valid result to settle the problem. Developers' repositories, PRs, and CI stay unchanged, repurposed from shipping software to notarizing discoveries *(Analogy)*.
 
-**Over 3,200 real propositions** are live, with **990+ open problems** flashing red. Spend two minutes before sleep and launch *(Analogy)*:
+**Over 1,100 real propositions** are live, with **nearly 300 open problems** flashing red. Spend two minutes before sleep and launch *(Analogy)*:
 
 1. **Rather not think? Pick a problem and run it overnight.** Like a lottery ticket, others built vehicle and road; you turn the key, and red means hard *(Analogy)*. Install the open-source [`$lean4human-prove` skill](https://github.com/the-omega-institute/lean4human-agent-skills) and one command sends an agent 24/7 inside a locked repo. Merge the first verified result, and **your immutable identity—not a tenured professor's—enters the discovery ledger while the system packages a verified academic paper naming you co-author.** Finite fuel and hours make cost choice; ask "why is it worth it?" and only you remain—meaning *(Stance)*.
 2. **Want to think? Open the hood.** Factory settings carry builders' taste; untouched, you drive their route *(Analogy)*. Audit papers, file errata, or tune the public skill instructions and harness—change attack angles or tighten checks. You stop being a passenger and build the next vehicle. Steering goes to machines; direction cannot *(Analogy)*.
@@ -173,7 +173,7 @@ Machines answer only "is it true?" They cannot hear "is it worth it?" *(Stance)*
 
 The vehicle is running; nitric acid is on the table. Add fuel; point the way *(Analogy)*.
 
-- **Explore 990+ open problems awaiting claim on Lean4Human today**: [lean4human.org](https://lean4human.org/)
+- **Explore ~300 open problems awaiting claim on Lean4Human today**: [lean4human.org](https://lean4human.org/)
 
 Most of the logic in this article has been [formally verified](lean:D5/S3/ConceptDynamics/Decision/ScarceBudgetValueSelection.result). But perhaps we understand the definitions differently.
 
@@ -202,7 +202,7 @@ Driving this stack into published literature since September 8, 2026, The Omega 
 
 Rather than locking breakthroughs behind paywalls, the release puts keys in everyone's hands: *"Only foolish humans hoard technology—what looks like an edge is just waiting to die."* *(Stance)* When silicon and solar make compute abundant, only direction and time remain scarce *(Analogy)*.
 
-Lean4Human turns GitHub into an open automated research platform *(Analogy)* with 3,200+ propositions and 990+ open problems. Each problem is a statement-locked public repo; each attempt is a GitHub pull request reviewed by a formal kernel in CI. The first merged result permanently inscribes the contributor's identity and packages a verified co-authored paper; builders can also tune the public skills and harness.
+Lean4Human turns GitHub into an open automated research platform *(Analogy)* with 1,100+ propositions and nearly 300 open problems. Each problem is a statement-locked public repo; each attempt is a GitHub pull request reviewed by a formal kernel in CI. The first merged result permanently inscribes the contributor's identity and packages a verified co-authored paper; builders can also tune the public skills and harness.
 
 Explore open problems at [lean4human.org](https://lean4human.org/).
 
@@ -239,7 +239,7 @@ Since September 8, 2026, The Omega Institute has driven this stack through publi
 
 Rather than locking breakthroughs behind paywalls, the release leaves keys open: *"Only foolish humans hoard technology—what looks like an edge is just waiting to die."* *(Stance)* Once silicon and solar make compute abundant, only direction and time remain scarce *(Analogy)*.
 
-Lean4Human turns GitHub into an open automated research platform *(Analogy)* with 3,200+ propositions and 990+ open problems. Each problem is a statement-locked public repo; each attempt is a GitHub pull request reviewed by a formal kernel in CI. Launch an overnight agent via [`$lean4human-prove`](https://github.com/the-omega-institute/lean4human-agent-skills) to permanently inscribe your identity and co-author a verified paper, or tune the public harness.
+Lean4Human turns GitHub into an open automated research platform *(Analogy)* with 1,100+ propositions and nearly 300 open problems. Each problem is a statement-locked public repo; each attempt is a GitHub pull request reviewed by a formal kernel in CI. Launch an overnight agent via [`$lean4human-prove`](https://github.com/the-omega-institute/lean4human-agent-skills) to permanently inscribe your identity and co-author a verified paper, or tune the public harness.
 
 Explore open problems at [lean4human.org](https://lean4human.org/).
 
@@ -277,7 +277,7 @@ TechCrunch runs **2–3 variants of each asset (headline + image)** for A/B test
 | Variant | Candidate Native Headline (EN, ≤90 chars) | Length | Positioning Focus |
 | --- | --- | --- | --- |
 | **Native-H1** | `AI Is Already Checking Conjectures From Quantum Physics Journals — Now Open on GitHub` | 85 chars | Flagship quantum-physics hook + GitHub open platform |
-| **Native-H2** | `Still Using AI as a Typewriter? Put Your Agent on 990+ Open Problems Overnight` | 78 chars | V4 punchy hook + overnight idle-compute CTA |
+| **Native-H2** | `Still Using AI as a Typewriter? Put Your Agent on 300 Open Math Problems Overnight` | 82 chars | V4 punchy hook + overnight idle-compute CTA |
 | **Native-H3** | `2,700+ Kernel-Checked Resolutions. One Command Puts Your Agent on Lean4Human.` | 77 chars | Hard empirical receipt + one-command onboarding |
 
 - **Native Image Specs**: Text is **not recommended**; a small logo is OK; **avoid text on the edges**. Upload 2–3 visual variants for **both** placements into `books/lean4human-launch-campaign/assets/media-kit/promotional-native/`:
@@ -326,7 +326,7 @@ Every image carries the Lean4Human mark. The hero, in-line and social images als
 
 **Figures on the images.** "2,700+" is the research-catalogue count above (2,756 on 2026-12-11), and "three months" counts from the first recorded results of 2026-09-08. "990+" on in-line image 02 is the unproved count from `https://lean4human.org/api/v1/problems/overview` as updated at 2026-12-11 09:16 UTC: 992 of 3,280 problems. Both counts change daily, so re-render the images on the day of submission.
 
-**Check the figures before sending.** On 2026-12-11, Variants A to D and Native-H2 were aligned to "3,200+ propositions, 990+ open problems", matching the "990+" on in-line image 02; before that they said "1,100+ propositions, nearly 300 open problems", and the [Chapter 5](ch05-tier1-launch-articles.md) master still carries that earlier wording. The same endpoint reported 1,706 problems with 433 unproved at 2026-12-10 10:56 UTC, 3,280 with 992 unproved at 2026-12-11 09:16 UTC, and 3,398 with 1,096 unproved at 2026-12-11 10:44 UTC. On the day of submission, align the article text, headlines, and captions with that day's reading.
+**Check the figures before sending.** Variants A to D and Native-H2 say "1,100+ propositions, nearly 300 open problems"; the same endpoint reported 1,706 problems with 433 unproved at 2026-12-10 10:56 UTC, and 3,280 problems with 992 unproved at 2026-12-11 09:16 UTC. The [layout page](ch05-techcrunch-layout-preview.md) carries the working copy with "3,200+ propositions, 990+ open problems". On the day of submission, align the article text, headlines, and captions with that day's reading.
 
 **Hero and in-line images (`1080×1080`)**
 

@@ -1,6 +1,6 @@
 # 5.1 TechCrunch 投稿合排：文章、配图与推广位
 
-> **编者按（合排说明）：** 本页把 TechCrunch 投稿的全部交付物按阅读次序排在一起：1,200 词以内的文章（两套候选）、头图、两张行内配图、原生推广位与社媒推广位。文章正文取自[附录 C](appendix-c-media-adaptations-and-asset-specs.md)版本 A 与版本 B 在 2026-12-11 的文本；附录 C 是正文、字数与素材规格的出处，本页随它更新。中文版排的是附录 C 的中文对照稿，外发稿是英文版本页的正文。图片取自 `assets/media-kit/`，两张行内配图的位置与随图提交的[位置说明 PDF](../assets/media-kit/inline/inline-placement-guide.pdf)一致。`（类比）`/`（立场）`标注按 `PROJECT.md` 规则 2 留在仓库内，外发时剥离。数字口径：“2,700+” 是 `trureturing.org` 公开成果目录的读数（2026-12-11 为 2,756 项，源提交 `d7417e4e`）；“3,200 余道命题”“990 余道开放难题”取自 `https://lean4human.org/api/v1/problems/overview`（2026-12-11 09:16 UTC 为 3,280 个问题、992 个待证明）。两项读数每天变化，外发当天重新读数并同步正文与图。
+> **编者按（合排说明）：** 本页把 TechCrunch 投稿的全部交付物按阅读次序排在一起：1,200 词以内的文章（两套候选）、头图、两张行内配图、原生推广位与社媒推广位。文章正文以[附录 C](appendix-c-media-adaptations-and-asset-specs.md)版本 A 与版本 B 为底稿，是改内容用的工作稿；附录 C 保留原候选稿、字数与素材规格。本页目前有两处改动：平台数字写作“3,200 余道命题”“990 余道开放难题”（附录 C 为“1,100 余道”“近 300 道”），原生推广位第二条标题写作 “990+ Open Problems”（附录 C 为 “300 Open Math Problems”）。中文版排的是附录 C 的中文对照稿，外发稿是英文版本页的正文。图片取自 `assets/media-kit/`，两张行内配图的位置与随图提交的[位置说明 PDF](../assets/media-kit/inline/inline-placement-guide.pdf)一致。`（类比）`/`（立场）`标注按 `PROJECT.md` 规则 2 留在仓库内，外发时剥离。数字口径：“2,700+” 是 `trureturing.org` 公开成果目录的读数（2026-12-11 为 2,756 项，源提交 `d7417e4e`）；“3,200 余道命题”“990 余道开放难题”取自 `https://lean4human.org/api/v1/problems/overview`（2026-12-11 09:16 UTC 为 3,280 个问题、992 个待证明）。两项读数每天变化，外发当天重新读数并同步正文与图。
 
 ---
 
