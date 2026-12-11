@@ -225,6 +225,10 @@ nav a:hover {border-color:var(--cyan)}
 .start-film span {color:var(--light); background:#0b161deb; border:1px solid var(--cyan); padding:8px 13px; font:600 .85rem var(--sans)}
 .start-film:is(:hover,:focus-visible) span {color:#0c2228; background:var(--cyan)}
 .start-film[hidden] {display:none}
+.ornn-film {display:flex;align-items:center;gap:clamp(14px,3vw,38px);background:var(--surface);border:1px solid var(--line);color:var(--cyan);padding-right:16px;text-decoration:none}
+.ornn-film:is(:hover,:focus-visible) {border-color:var(--cyan)}
+.ornn-film img {width:40%;max-width:380px;height:auto;display:block}
+.ornn-film strong {font-size:clamp(1rem,2vw,1.65rem)}
 </style>
 </head>
 <body>
@@ -235,7 +239,7 @@ nav a:hover {border-color:var(--cyan)}
     <span class="desk">DIRECTOR SCREENING ROOM<br><em>v0.5.0-rc.1 · WIDESCREEN 1920×818</em></span>
   </a>
   <div class="navigation"><nav class="backlinks" aria-label="Conference"><a href="../">← 发布会书库首页 / Conference Home</a><a href="../launch-keynote/films/virtual-launch-2026/">第一卷标准影片页 ↗</a></nav>
-  <nav aria-label="Screening room" lang="zh-CN"><a href="#trailer">预告片 01:14.5 · 宽屏</a><a href="#feature">完整大影片 16:18 · 宽屏</a><a href="#modules">10 大深水模块 M01–M10</a><a href="#archive">历史版本对比 rc.2 / v0.3</a></nav></div>
+  <nav aria-label="Screening room" lang="zh-CN"><a href="#trailer">预告片 01:14.5 · 宽屏</a><a href="#feature">完整大影片 16:18 · 宽屏</a><a href="#modules">10 大深水模块 M01–M10</a><a href="#ornn">Ornn 产品短片</a><a href="#archive">历史版本对比 rc.2 / v0.3</a></nav></div>
 </div></header>
 <main class="wrap">
 <section class="hero" id="trailer" aria-labelledby="trailer-title">
@@ -267,6 +271,13 @@ nav a:hover {border-color:var(--cyan)}
 <section id="modules" class="section" aria-labelledby="modules-title">
   <header class="heading"><div><p class="kicker">Standalone films · M01–M10</p><h2 id="modules-title">10 Independent Deep-Dive Modules</h2><p class="sub" lang="zh-CN">独立播放，或跳转至完整影片中的对应章节。</p></div><p class="count">1920×818<br>WIDESCREEN · 30 FPS</p></header>
   <div id="module-grid" class="grid"></div>
+</section>
+<section id="ornn" class="section" aria-labelledby="ornn-title">
+  <header class="heading"><div><p class="kicker">Product short · 产品短片</p><h2 id="ornn-title">Next Friday, with Ornn</h2><p class="sub" lang="zh-CN">下周五，再用一次 · 英文旁白 / 中英字幕</p></div><p class="count">00:58.5</p></header>
+  <a class="ornn-film" href="../agent-infrastructure/films/next-friday/player.html">
+    <img src="../agent-infrastructure/films/next-friday/poster.jpg" width="1280" height="720" loading="lazy" alt="">
+    <span><strong>Watch the Ornn short <span aria-hidden="true">▶</span></strong><br><span lang="zh-CN">播放 Ornn 短片</span></span>
+  </a>
 </section>
 <section id="archive" class="section" aria-labelledby="archive-title">
   <header class="heading"><div><p class="kicker" lang="zh-CN">历史版本对比</p><h2 id="archive-title">Archived Editions</h2><p class="sub">Open both editions for side-by-side playback.</p></div></header>
