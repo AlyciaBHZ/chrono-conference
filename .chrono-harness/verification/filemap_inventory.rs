@@ -137,6 +137,7 @@ fn main() {
     assert!(matching_driver(&image, &package.to_owned(), &locked.to_owned()),
         "Playwright image {image}, npm package {package}, and npm lock {locked} must match");
     for (path, compiled) in [
+        (".chrono-harness/ci/bootstrap.sh", include_bytes!("../ci/bootstrap.sh").as_slice()),
         ("package.json", include_bytes!("../../package.json").as_slice()),
         ("package-lock.json", include_bytes!("../../package-lock.json").as_slice()),
         ("tools/container/Dockerfile", recipe.as_bytes()),
