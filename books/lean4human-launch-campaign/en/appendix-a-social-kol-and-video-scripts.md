@@ -16,9 +16,9 @@ When interviewing candidate agencies tonight, ignore vanity slides listing influ
 
 ---
 
-## II. Dedicated `@Lean4Human` X Profile Kit (Bio, Location, Banner) and December 17 Pinned Thread {#x-profile-kit}
+## II. Dedicated `@Lean4Human` X Profile Kit (Bio, Location, Avatar, Banner) and December 17 Pinned Thread {#x-profile-kit}
 
-> **Platform Limits & Metric Basis:** X enforces a hard **160-character** limit on profile Bios (put `https://lean4human.org` in X's dedicated Website field so it does not consume Bio characters), a **30-character** limit on Location, and **`1500×500` px (`3:1`)** for Header Banners. All copy and banners below follow the December 11, 2026 live readings: **`2,700+` resolved** (`2,756` in the `trureturing.org` catalog at source commit `d7417e4e`) and **`3,200+` propositions / `990+` open problems** (`3,280` total, `992` open at `lean4human.org/api/v1/problems/overview`, 2026-12-11 09:16 UTC, spanning mathematics, quantum information, statistical mechanics, information theory, and computational complexity—not limited to pure math). Independent research attribution belongs strictly to **The Omega Institute**, never conflated with `ChronoAI`.
+> **Platform Limits & Metric Basis:** X enforces a hard **160-character** limit on profile Bios (put `https://lean4human.org` in X's dedicated Website field so it does not consume Bio characters), a **30-character** limit on Location, **`800×800` px (`1:1`, circular crop)** recommended for high-DPI Profile Avatars, and **`1500×500` px (`3:1`)** for Header Banners. All copy and visuals below follow the December 11, 2026 live readings: **`2,700+` resolved** (`2,756` in the `trureturing.org` catalog at source commit `d7417e4e`) and **`3,200+` propositions / `990+` open problems** (`3,280` total, `992` open at `lean4human.org/api/v1/problems/overview`, 2026-12-11 09:16 UTC, spanning mathematics, quantum information, statistical mechanics, information theory, and computational complexity—not limited to pure math). Independent research attribution belongs strictly to **The Omega Institute**, never conflated with `ChronoAI`.
 
 ### Account Bio (≤160 Characters)
 
@@ -40,6 +40,18 @@ Avoid setting `@Lean4Human`'s Location to `Singapore`: a city name makes a borde
 | **Option 2 (Builder Coordinate)** | `github.com/lean4human` | 21 chars | Treats the open-source organization URL as the physical address—authentic developer-native signal ("code is the venue") |
 | **Option 3 (Global Open Access)** | `Open on GitHub · Worldwide` | 26 chars | Highlights borderless, zero-gatekeeping global participation for broader tech-media readers and students |
 | **Option 4 (Klein Topology)** | `On the Klein Surface · GitHub` | 29 chars | Echoes the homepage's figure-eight Klein surface ("no inside or outside") for unmistakable visual and philosophical identity *(Analogy)* |
+
+### Account Profile Avatar (800×800 px)
+
+On X timelines, profile avatars display at roughly `40–48 px` inside a circular mask, so small text becomes unreadable. Both **`800×800` px** high-DPI avatars feature the standalone official **`Lean4Human` double-octagon turnstile mark (`⊢→`)** optically centered inside the inner `62%` circular safe zone so corners are never clipped:
+
+**Avatar Option A (Recommended · Obsidian Gold Mark)**: Deep-space obsidian field with the warm-gold double-octagon `⊢→` emblem and a delicate outer compass reticle ring echoing the Klein banner—blends seamlessly with the dark profile header while staying crisp on both dark and light timelines. Source file: `books/lean4human-launch-campaign/assets/social/x-avatar-mark-800x800.png`.
+
+![@Lean4Human X profile avatar Option A (800x800): warm-gold double-octagon turnstile mark on deep obsidian with subtle compass ring sized for circular crop. Image: The Omega Institute](../assets/social/x-avatar-mark-800x800.png)
+
+**Avatar Option B (Alternative · High-Contrast Champagne Gold)**: Brushed champagne-gold field with the deep-obsidian `⊢→` double-octagon mark, engineered for instant scroll-stopping contrast on X Dark Mode timelines at `44 px`. Source file: `books/lean4human-launch-campaign/assets/social/x-avatar-gold-800x800.png`.
+
+![@Lean4Human X profile avatar Option B (800x800): deep-obsidian double-octagon turnstile mark on warm champagne gold for high contrast on X Dark Mode feeds. Image: The Omega Institute](../assets/social/x-avatar-gold-800x800.png)
 
 ### Account Header Banner (1500×500 px)
 
