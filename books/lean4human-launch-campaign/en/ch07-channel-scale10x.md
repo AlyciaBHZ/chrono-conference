@@ -1,6 +1,6 @@
 # scale10X Two-Account Bundle
 
-[Back to all rates](ch07-x-quotes.md)
+[Back to networks and bundles](ch07-channel-bundles.md)
 
 | Account | Followers | Price | Availability | X Paid Partnership label | Notes |
 | --- | --- | --- | --- | --- | --- |

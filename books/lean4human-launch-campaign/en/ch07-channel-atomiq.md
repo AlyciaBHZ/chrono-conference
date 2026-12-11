@@ -1,6 +1,6 @@
 # ATOMIQ MEDIA Network and Bundles
 
-[Back to all rates](ch07-x-quotes.md)
+[Back to networks and bundles](ch07-channel-bundles.md)
 
 | Materials | Details |
 | --- | --- |

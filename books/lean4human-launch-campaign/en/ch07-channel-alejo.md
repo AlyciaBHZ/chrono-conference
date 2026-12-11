@@ -1,6 +1,6 @@
 # Alejo Creator Network
 
-[Back to all rates](ch07-x-quotes.md)
+[Back to networks and bundles](ch07-channel-bundles.md)
 
 | Service | Details |
 | --- | --- |

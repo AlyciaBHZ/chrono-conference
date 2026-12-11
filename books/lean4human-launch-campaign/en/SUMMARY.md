@@ -11,6 +11,7 @@
 - [Chapter 6 Minimalist Builder Quickstart and First-Blood Reference Cases](ch06-developer-and-first-blood-dispatches.md)
 - [Chapter 7 The December 17 X Launch Roadmap](ch07-x-launch-roadmap.md)
   - [7.1 X Creator Rates](ch07-x-quotes.md)
+  - [7.2 Creator Networks and Bundles](ch07-channel-bundles.md)
     - [Chesny Network and Bundles](ch07-channel-chesny.md)
     - [AISC Network and Bundles](ch07-channel-aisc.md)
     - [ATOMIQ MEDIA Network and Bundles](ch07-channel-atomiq.md)

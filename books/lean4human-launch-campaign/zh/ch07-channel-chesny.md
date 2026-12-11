@@ -1,6 +1,6 @@
 # Chesny 渠道与套餐
 
-[返回报价总表](ch07-x-quotes.md)
+[返回渠道服务与套餐](ch07-channel-bundles.md)
 
 | 项目 | 内容 |
 | --- | --- |

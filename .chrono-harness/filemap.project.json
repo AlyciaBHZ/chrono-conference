@@ -186,6 +186,8 @@
     {"path": "books/lean4human-launch-campaign/en/ch07-channel-aaliyah.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/lean4human-launch-campaign/en/ch07-channel-godofprompt.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/lean4human-launch-campaign/en/ch07-channel-ben.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
-    {"path": "books/lean4human-launch-campaign/en/ch07-channel-paulmit.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}}
+    {"path": "books/lean4human-launch-campaign/en/ch07-channel-paulmit.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/lean4human-launch-campaign/zh/ch07-channel-bundles.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/lean4human-launch-campaign/en/ch07-channel-bundles.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}}
   ]
 }

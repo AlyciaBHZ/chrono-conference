@@ -1,6 +1,6 @@
 # Alejo 创作者网络
 
-[返回报价总表](ch07-x-quotes.md)
+[返回渠道服务与套餐](ch07-channel-bundles.md)
 
 | 服务 | 内容 |
 | --- | --- |

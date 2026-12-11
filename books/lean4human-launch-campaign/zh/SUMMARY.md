@@ -11,6 +11,7 @@
 - [第六章 极客上手契约与 First-Blood 破题参考库](ch06-developer-and-first-blood-dispatches.md)
 - [第七章 12-17 X 首发执行路线图](ch07-x-launch-roadmap.md)
   - [7.1 X 创作者报价](ch07-x-quotes.md)
+  - [7.2 渠道服务与套餐](ch07-channel-bundles.md)
     - [Chesny 渠道与套餐](ch07-channel-chesny.md)
     - [AISC 渠道与套餐](ch07-channel-aisc.md)
     - [ATOMIQ MEDIA 渠道与套餐](ch07-channel-atomiq.md)
