@@ -1,0 +1,312 @@
+{
+  "M03": {
+    "id": "M03",
+    "scene_id": "m03_nyxid",
+    "title": "NyxID: Everywhere Access, Persistent Memory & Soul",
+    "title_zh": "NyxID 深度篇：无处不在的连接、持久记忆与鲜活灵魂",
+    "fps": "30/1",
+    "width": 1920,
+    "height": 818,
+    "total_frames": 4101,
+    "score_offset_samples": 5318816,
+    "shots": [
+      {
+        "id": "s01_tabs",
+        "cue_id": "M03-01",
+        "start_frame": 0,
+        "end_frame": 234,
+        "cue_lead_s": 0.9,
+        "polarity": "dark",
+        "en": "Most people still treat AI like a chat window you close and forget — not a teammate.",
+        "zh": "多数人仍把 AI 当作用完即关的聊天窗口，而不是真正的队友。",
+        "tts_input": "Most people still treat AI like a chat window you close and forget — not a teammate.",
+        "foley": [
+          {
+            "offset_s": 2.4,
+            "kind": "click_matte",
+            "gain": 0.28
+          },
+          {
+            "offset_s": 5.0,
+            "kind": "click_matte",
+            "gain": 0.25
+          }
+        ]
+      },
+      {
+        "id": "s02_stranger",
+        "cue_id": "M03-02",
+        "start_frame": 234,
+        "end_frame": 489,
+        "cue_lead_s": 0.6,
+        "polarity": "dark",
+        "en": "Every new tab meets a stranger that cannot reach your tools, does not know you, and starts from zero.",
+        "zh": "每开一个新窗口，面对的都是陌生人：接不上你的工具，也不了解你，一切从零开始。",
+        "tts_input": "Every new tab meets a stranger that cannot reach your tools, does not know you, and starts from zero.",
+        "vacuum": {
+          "start_s": 15.65,
+          "end_s": 16.05
+        },
+        "foley": [
+          {
+            "offset_s": 8.28,
+            "kind": "shimmer_cut",
+            "gain": 0.42
+          }
+        ]
+      },
+      {
+        "id": "s03_team",
+        "cue_id": "M03-03",
+        "start_frame": 489,
+        "end_frame": 744,
+        "cue_lead_s": 0.5,
+        "polarity": "light",
+        "en": "NyxID changes that. Meet NyxBot, your chief of staff, and the specialists you build around it.",
+        "zh": "NyxID 改变了这一切。认识 NyxBot——你的幕僚长，以及你围绕它打造的专才团队。",
+        "tts_input": "Niks I D changes that. Meet Niks Bot, your chief of staff, and the specialists you build around it.",
+        "foley": [
+          {
+            "offset_s": 0.05,
+            "kind": "whoosh_glass",
+            "gain": 0.26
+          }
+        ]
+      },
+      {
+        "id": "s04_thread",
+        "cue_id": "M03-04",
+        "start_frame": 744,
+        "end_frame": 1089,
+        "cue_lead_s": 0.55,
+        "polarity": "light",
+        "en": "Talk to them in the browser, on your phone and watch, or in the team chats you already use — every private chat continues the same thread.",
+        "zh": "在浏览器、手机和手表上与它们对话，或在你常用的团队聊天里——每个私聊都延续同一段对话。",
+        "tts_input": "Talk to them in the browser, on your phone and watch, or in the team chats you already use — every private chat continues the same thread.",
+        "foley": [
+          {
+            "offset_s": 1.5,
+            "kind": "whoosh_glass",
+            "gain": 0.22
+          },
+          {
+            "offset_s": 6.4,
+            "kind": "data_ping",
+            "gain": 0.26
+          }
+        ]
+      },
+      {
+        "id": "s05_connect",
+        "cue_id": "M03-05",
+        "start_frame": 1089,
+        "end_frame": 1419,
+        "cue_lead_s": 0.55,
+        "polarity": "light",
+        "en": "Choose from dozens of services. Connect each one once. Keys stay sealed in NyxID; agents use them without ever seeing them.",
+        "zh": "数十项服务可选，每项只需连接一次。密钥封存在 NyxID 中，智能体直接调用，却从不经手。",
+        "tts_input": "Choose from dozens of services. Connect each one once. Keys stay sealed in Niks I D; agents use them without ever seeing them.",
+        "foley": [
+          {
+            "offset_s": 4.0,
+            "kind": "click_matte",
+            "gain": 0.36
+          },
+          {
+            "offset_s": 4.2,
+            "kind": "whoosh_glass",
+            "gain": 0.2
+          }
+        ]
+      },
+      {
+        "id": "s06_persona",
+        "cue_id": "M03-06",
+        "start_frame": 1419,
+        "end_frame": 1701,
+        "cue_lead_s": 0.55,
+        "polarity": "light",
+        "en": "Each specialist has its own name, its own personality, its own memory, and only the services you grant it.",
+        "zh": "每位专才都有自己的名字、性格和记忆，只能使用你授权给它的服务。",
+        "tts_input": "Each specialist has its own name, its own personality, its own memory, and only the services you grant it.",
+        "foley": [
+          {
+            "offset_s": 4.7,
+            "kind": "whoosh_glass",
+            "gain": 0.22
+          }
+        ]
+      },
+      {
+        "id": "s07_memory_breath",
+        "cue_id": "M03-07",
+        "start_frame": 1701,
+        "end_frame": 1965,
+        "cue_lead_s": 0.7,
+        "polarity": "light",
+        "quiet_breath": true,
+        "en": "Tell one of them how you like your reports, and it remembers — today, next week, wherever you ask.",
+        "zh": "告诉它你喜欢怎样的报告，它就会记住——今天、下周，无论你在哪里问起。",
+        "tts_input": "Tell one of them how you like your reports, and it remembers — today, next week, wherever you ask.",
+        "foley": [
+          {
+            "offset_s": 4.0,
+            "kind": "chime_warm",
+            "gain": 0.32
+          }
+        ]
+      },
+      {
+        "id": "s08_crew",
+        "cue_id": "M03-08",
+        "start_frame": 1965,
+        "end_frame": 2235,
+        "cue_lead_s": 0.55,
+        "polarity": "light",
+        "en": "Put them in one group chat and they hand work to each other by name, while NyxBot keeps the whole picture.",
+        "zh": "把它们拉进同一个群聊，它们会点名交接工作，由 NyxBot 统揽全局。",
+        "tts_input": "Put them in one group chat and they hand work to each other by name, while Niks Bot keeps the whole picture.",
+        "foley": [
+          {
+            "offset_s": 3.8,
+            "kind": "data_ping",
+            "gain": 0.3
+          }
+        ]
+      },
+      {
+        "id": "s09_billing",
+        "cue_id": "M03-09",
+        "start_frame": 2235,
+        "end_frame": 2541,
+        "cue_lead_s": 0.55,
+        "polarity": "light",
+        "en": "Every specialist and every turn draws from one credit balance, with metered usage shown transparently, line by line.",
+        "zh": "每位专才与每一轮对话共用一个额度余额，计量消耗逐条清晰可查。",
+        "tts_input": "Every specialist and every turn draws from one credit balance, with metered usage shown transparently, line by line.",
+        "foley": [
+          {
+            "offset_s": 4.9,
+            "kind": "click_matte",
+            "gain": 0.28
+          }
+        ]
+      },
+      {
+        "id": "s10_automation",
+        "cue_id": "M03-10",
+        "start_frame": 2541,
+        "end_frame": 2907,
+        "cue_lead_s": 0.55,
+        "polarity": "light",
+        "en": "Automations keep working while you are away: every weekday at eight, your research specialist gathers the news you follow and has a brief waiting, written your way.",
+        "zh": "自动化在你离开时照常运转：每个工作日早上八点，研究专才汇总你关注的新闻，按你的格式备好简报。",
+        "tts_input": "Automations keep working while you are away: every weekday at eight, your research specialist gathers the news you follow and has a brief waiting, written your way.",
+        "foley": [
+          {
+            "offset_s": 4.2,
+            "kind": "data_ping",
+            "gain": 0.25
+          },
+          {
+            "offset_s": 6.4,
+            "kind": "click_matte",
+            "gain": 0.34
+          },
+          {
+            "offset_s": 6.8,
+            "kind": "chime_warm",
+            "gain": 0.22
+          }
+        ]
+      },
+      {
+        "id": "s11_machines",
+        "cue_id": "M03-11",
+        "start_frame": 2907,
+        "end_frame": 3207,
+        "cue_lead_s": 0.55,
+        "polarity": "light",
+        "en": "Give an agent a machine — your own computer, a remote VM, or a container — with isolated execution built in.",
+        "zh": "给智能体一台机器——你自己的电脑、远程虚拟机或容器——内置隔离运行环境。",
+        "tts_input": "Give an agent a machine — your own computer, a remote V M, or a container — with isolated execution built in.",
+        "foley": [
+          {
+            "offset_s": 3.4,
+            "kind": "click_matte",
+            "gain": 0.24
+          },
+          {
+            "offset_s": 5.2,
+            "kind": "click_matte",
+            "gain": 0.24
+          }
+        ]
+      },
+      {
+        "id": "s12_vault_200",
+        "cue_id": "M03-12",
+        "start_frame": 3207,
+        "end_frame": 3537,
+        "cue_lead_s": 0.55,
+        "polarity": "dark",
+        "en": "Underneath sits zero-secret trust: real credentials never leave the vault, and services that ask can verify who sent each agent.",
+        "zh": "底层是零密钥信任：真实凭证永不出库，需要验证的服务能确认每个智能体由谁派出。",
+        "tts_input": "Underneath sits zero-secret trust: real credentials never leave the vault, and services that ask can verify who sent each agent.",
+        "foley": [
+          {
+            "offset_s": 0.02,
+            "kind": "shimmer_cut",
+            "gain": 0.4
+          },
+          {
+            "offset_s": 3.1,
+            "kind": "data_ping",
+            "gain": 0.3
+          }
+        ]
+      },
+      {
+        "id": "s13_revoke_401",
+        "cue_id": "M03-13",
+        "start_frame": 3537,
+        "end_frame": 3837,
+        "cue_lead_s": 0.55,
+        "polarity": "dark",
+        "en": "When the work is done, revoke the key and access ends everywhere at once — the very next call gets HTTP 401.",
+        "zh": "工作结束时，撤销密钥，所有地方的访问同时终止——下一次调用直接返回 HTTP 401。",
+        "tts_input": "When the work is done, revoke the key and access ends everywhere at once — the very next call gets H T T P four oh one.",
+        "foley": [
+          {
+            "offset_s": 3.8,
+            "kind": "click_matte",
+            "gain": 0.38
+          },
+          {
+            "offset_s": 4.5,
+            "kind": "lock_snap",
+            "gain": 0.46
+          }
+        ]
+      },
+      {
+        "id": "s14_finale",
+        "cue_id": "M03-14",
+        "start_frame": 3837,
+        "end_frame": 4101,
+        "cue_lead_s": 0.6,
+        "polarity": "light",
+        "en": "Every agent connected. Every teammate remembering who you are. That is how AI starts belonging to your life.",
+        "zh": "每个智能体都连接到位，每位队友都记得你是谁。AI 由此不再只是工具，而真正融入你的生活。",
+        "tts_input": "Every agent connected. Every teammate remembering who you are. That is how AI starts belonging to your life.",
+        "foley": [
+          {
+            "offset_s": 0.05,
+            "kind": "chime_warm",
+            "gain": 0.3
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>M03 — NyxID: Everywhere Access, Persistent Memory &amp; Soul</title>
+<style>
+  @font-face {
+    font-family: "NotoSansSC";
+    src: url("../assets/fonts/NotoSansSC-Regular.otf") format("opentype");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "NotoSansSC";
+    src: url("../assets/fonts/NotoSansSC-Bold.otf") format("opentype");
+    font-weight: 700;
+  }
+  @font-face {
+    font-family: "JetBrainsMono";
+    src: url("../assets/fonts/JetBrainsMono-Regular.ttf") format("truetype");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "JetBrainsMono";
+    src: url("../assets/fonts/JetBrainsMono-Bold.ttf") format("truetype");
+    font-weight: 700;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 818px;
+    overflow: hidden;
+    background: #07090F;
+    font-family: system-ui, "SF Pro Display", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 818px;
+    overflow: hidden;
+  }
+
+  /* ── World Polarity Backdrops ──────────────────────────────────────── */
+  .world-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    will-change: opacity;
+  }
+  #bg-dark {
+    background: radial-gradient(ellipse 90% 85% at 50% 42%, #0F1426 0%, #070A12 68%, #04060B 100%);
+  }
+  #bg-light {
+    background: radial-gradient(ellipse 95% 90% at 24% 16%, #FFFFFF 0%, #F5F6FB 52%, #EAEBF4 100%);
+    opacity: 0;
+  }
+  .aura-host {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  canvas.backdrop-tex {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 818px;
+    pointer-events: none;
+  }
+
+  /* ── Shot Containers ──────────────────────────────────────────────── */
+  .shot {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    will-change: opacity, transform;
+  }
+
+  /* ── Floating Optical Studio Surfaces ─────────────────────────────── */
+  .ui-plane {
+    position: absolute;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.075);
+    box-shadow:
+      0 2px 6px rgba(15, 23, 42, 0.04),
+      0 22px 54px rgba(15, 23, 42, 0.11),
+      0 46px 110px rgba(109, 40, 217, 0.07);
+    transform-origin: center center;
+    will-change: transform, opacity, filter;
+  }
+  .ui-plane img {
+    display: block;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .dark-plane {
+    position: absolute;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #0B1220;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.06) inset,
+      0 26px 70px rgba(0, 0, 0, 0.58),
+      0 0 90px rgba(124, 58, 237, 0.14);
+    transform-origin: center center;
+    will-change: transform, opacity, filter;
+  }
+
+  /* ── Sculpted Titanium Phone Frame ────────────────────────────────── */
+  .phone-shell {
+    position: absolute;
+    width: 392px;
+    height: 646px;
+    border-radius: 48px;
+    padding: 10px;
+    background: linear-gradient(145deg, #3A3F4B 0%, #1F232C 45%, #2D323E 100%);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.22) inset,
+      0 24px 64px rgba(15, 23, 42, 0.26),
+      0 48px 100px rgba(109, 40, 217, 0.12);
+    will-change: transform, opacity;
+  }
+  .phone-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 38px;
+    overflow: hidden;
+    background: #F5F6F8;
+  }
+  .phone-island {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96px;
+    height: 22px;
+    border-radius: 999px;
+    background: #0D1017;
+    z-index: 5;
+  }
+
+  /* ── Quiet UI Callout Pills (Ultra-Clean, Zero PPT) ─────────────── */
+  .quiet-pill {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    will-change: transform, opacity;
+  }
+  .quiet-light {
+    background: rgba(255, 255, 255, 0.84);
+    color: #1E1B4B;
+    border: 1px solid rgba(109, 40, 217, 0.14);
+    box-shadow: 0 8px 26px rgba(15, 23, 42, 0.08);
+  }
+  .quiet-dark {
+    background: rgba(15, 23, 42, 0.78);
+    color: #E2E8F0;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  }
+  .quiet-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── Shot 01: Cold Disposable Tabs ────────────────────────────────── */
+  .ghost-tab {
+    position: absolute;
+    width: 520px;
+    height: 310px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(30, 38, 60, 0.94) 0%, rgba(16, 21, 36, 0.96) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 28px 70px rgba(0, 0, 0, 0.62);
+    overflow: hidden;
+    will-change: transform, opacity;
+  }
+  .ghost-tab-bar {
+    height: 38px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.055);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    font-family: "JetBrainsMono", monospace;
+    font-size: 12.5px;
+    color: rgba(203, 213, 225, 0.82);
+  }
+  .ghost-tab-body {
+    padding: 46px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .ghost-prompt {
+    width: 100%;
+    height: 46px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    color: rgba(203, 213, 225, 0.72);
+    font-size: 14.5px;
+  }
+  .ghost-caret {
+    display: inline-block;
+    width: 2px;
+    height: 16px;
+    background: rgba(148, 163, 184, 0.72);
+    margin-left: 6px;
+  }
+
+  /* ── Shot 02: Stranger Fractures & Violet Thread Ignition ─────────── */
+  .void-chip {
+    position: absolute;
+    padding: 16px 32px;
+    border-radius: 999px;
+    background: rgba(24, 31, 52, 0.90);
+    border: 1px solid rgba(148, 163, 184, 0.30);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.10) inset, 0 20px 50px rgba(0, 0, 0, 0.55);
+    color: rgba(226, 232, 240, 0.92);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    will-change: transform, opacity;
+  }
+  .void-x {
+    font-family: "JetBrainsMono", monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: #F87171;
+  }
+  #ignition-beam {
+    position: absolute;
+    left: 0;
+    top: 368px;
+    width: 1920px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent 0%, #8B5CF6 22%, #FFFFFF 50%, #38BDF8 78%, transparent 100%);
+    box-shadow: 0 0 36px 8px rgba(139, 92, 246, 0.65), 0 0 80px 16px rgba(56, 189, 248, 0.35);
+    transform-origin: center center;
+    opacity: 0;
+    z-index: 1;
+  }
+  #ignition-mark {
+    position: absolute;
+    left: 50%;
+    top: 344px;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 48px;
+    border-radius: 24px;
+    background: radial-gradient(ellipse at center, rgba(7, 10, 18, 0.92) 0%, rgba(7, 10, 18, 0) 76%);
+    z-index: 4;
+    opacity: 0;
+  }
+  .nyx-lockup-dark {
+    height: 84px;
+    width: auto;
+    display: block;
+  }
+  .nyx-lockup-light {
+    height: 98px;
+    width: auto;
+    display: block;
+  }
+
+  /* ── Kinetic Vector Pointer & Ripple ───────────────────────────────── */
+  #ptr-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+  }
+  #ptr-arrow {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 28px;
+    height: 28px;
+    opacity: 0;
+    filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.32));
+    will-change: transform, opacity;
+  }
+  #ptr-ripple {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 60px;
+    height: 60px;
+    margin-left: -30px;
+    margin-top: -30px;
+    border-radius: 50%;
+    border: 2px solid #7C3AED;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  /* ── Silky Adaptive Bilingual Subtitles (Safe Zone y=696..818) ────── */
+  #sub-scrim {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 158px;
+    background: linear-gradient(
+      to bottom,
+      rgba(6, 9, 17, 0.0) 0%,
+      rgba(6, 9, 17, 0.56) 36%,
+      rgba(6, 9, 17, 0.84) 76%,
+      rgba(6, 9, 17, 0.92) 100%
+    );
+    pointer-events: none;
+    opacity: 0;
+    z-index: 50;
+    will-change: opacity;
+  }
+  #sub-wrap {
+    position: absolute;
+    left: 48px;
+    right: 48px;
+    top: 698px;
+    height: 114px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    text-align: center;
+    pointer-events: none;
+    z-index: 55;
+    opacity: 0;
+    will-change: opacity, transform;
+  }
+  #sub-zh {
+    font-family: "NotoSansSC", "PingFang SC", sans-serif;
+    font-size: 31px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #F8FAFC;
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65), 0 1px 2px rgba(0, 0, 0, 0.85);
+    white-space: nowrap;
+  }
+  #sub-en {
+    font-family: system-ui, "SF Pro Display", sans-serif;
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1.25;
+    color: rgba(226, 232, 240, 0.94);
+    letter-spacing: 0.005em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.68), 0 1px 2px rgba(0, 0, 0, 0.85);
+    white-space: nowrap;
+  }
+
+  /* ── Terminal Window Header (s12 & s13) ───────────────────────────── */
+  .term-bar {
+    height: 38px;
+    padding: 0 16px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.11);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .term-dots { display: flex; gap: 7px; }
+  .term-dots span { width: 10px; height: 10px; border-radius: 50%; background: rgba(148, 163, 184, 0.25); }
+  .term-title {
+    font-family: "JetBrainsMono", monospace;
+    font-size: 12px;
+    color: rgba(148, 163, 184, 0.72);
+    letter-spacing: 0.03em;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- Polarity World Backdrops -->
+  <div id="bg-dark" class="world-bg">
+    <div id="aura-dark" class="aura-host"></div>
+    <canvas id="tex-dark" class="backdrop-tex"></canvas>
+  </div>
+  <div id="bg-light" class="world-bg">
+    <div id="aura-light" class="aura-host"></div>
+    <canvas id="tex-light" class="backdrop-tex"></canvas>
+  </div>
+
+  <!-- ═══ SHOT 01: Cold Disposable Tabs (Dark) ═══ -->
+  <div id="s01_tabs" class="shot">
+    <div id="s01-tab-0" class="ghost-tab" style="left:210px; top:160px;">
+      <div class="ghost-tab-bar"><span>New chat</span><span>×</span></div>
+      <div class="ghost-tab-body">
+        <div style="font-size:13px; color:rgba(148,163,184,0.45); font-family:JetBrainsMono,monospace;">0 messages · ephemeral</div>
+        <div class="ghost-prompt">Ask anything…<span class="ghost-caret"></span></div>
+      </div>
+    </div>
+    <div id="s01-tab-1" class="ghost-tab" style="left:700px; top:200px;">
+      <div class="ghost-tab-bar"><span>Untitled session</span><span>×</span></div>
+      <div class="ghost-tab-body">
+        <div style="font-size:13px; color:rgba(148,163,184,0.45); font-family:JetBrainsMono,monospace;">0 tools connected</div>
+        <div class="ghost-prompt">Start over from scratch…<span class="ghost-caret"></span></div>
+      </div>
+    </div>
+    <div id="s01-tab-2" class="ghost-tab" style="left:1180px; top:145px;">
+      <div class="ghost-tab-bar"><span>New tab</span><span>×</span></div>
+      <div class="ghost-tab-body">
+        <div style="font-size:13px; color:rgba(148,163,184,0.45); font-family:JetBrainsMono,monospace;">memory cleared</div>
+        <div class="ghost-prompt">Wait — how did I want this formatted?<span class="ghost-caret"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SHOT 02: Stranger Problem → Optical Thread Ignition (Dark) ═══ -->
+  <div id="s02_stranger" class="shot">
+    <div id="s02-chip-0" class="void-chip" style="left:360px; top:305px;"><span class="void-x">✕</span><span>No tools</span></div>
+    <div id="s02-chip-1" class="void-chip" style="left:820px; top:305px;"><span class="void-x">✕</span><span>No memory</span></div>
+    <div id="s02-chip-2" class="void-chip" style="left:1265px; top:305px;"><span class="void-x">✕</span><span>Starts from zero</span></div>
+    <div id="s02-zero" style="position:absolute; left:50%; top:335px; transform:translate(-50%,-50%); font-family:JetBrainsMono,monospace; font-size:210px; font-weight:700; color:rgba(148,163,184,0.13); letter-spacing:-0.04em;">0</div>
+    <div id="ignition-beam"></div>
+    <div id="ignition-mark">
+      <img class="nyx-lockup-dark" src="../assets/brand/nyxid-coloured-logo.svg" alt="NyxID" />
+    </div>
+  </div>
+
+  <!-- ═══ SHOT 03: Meet NyxBot & Specialists (Daylight) ═══ -->
+  <div id="s03_team" class="shot">
+    <div id="s03-frame" class="ui-plane" style="left:210px; top:44px; width:1500px; height:598px;">
+      <img id="s03-img" src="../assets/stills_clean/team_full_clean.png" style="width:100%; height:100%;" />
+      <!-- Subtle directional light sweep highlighting active NyxBot sidebar row -->
+      <svg id="s03-sweep-svg" width="1500" height="598" style="position:absolute; inset:0; pointer-events:none;">
+        <defs>
+          <linearGradient id="violetSweep" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#7C3AED" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#7C3AED" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.85"/>
+          </linearGradient>
+        </defs>
+        <rect id="s03-sweep-rect" x="11" y="432" width="248" height="39" rx="10" fill="none" stroke="url(#violetSweep)" stroke-width="2.4" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- ═══ SHOT 04: One Continuous Thread Across Surfaces (Match-Cut) ═══ -->
+  <div id="s04_thread" class="shot">
+    <!-- Desktop chat column cleanly framed (zero sliced sidebar) -->
+    <div id="s04-desktop" class="ui-plane" style="left:72px; top:70px; width:840px; height:544px;">
+      <img src="../assets/stills_clean/team_chat_clean.png" style="width:100%; height:100%;" />
+    </div>
+    <!-- Connecting optical thread SVG -->
+    <svg id="s04-arc-svg" width="1920" height="818" style="position:absolute; inset:0; pointer-events:none; z-index:4;">
+      <defs>
+        <linearGradient id="threadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.15"/>
+          <stop offset="50%" stop-color="#7C3AED" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.85"/>
+        </linearGradient>
+      </defs>
+      <path id="s04-thread-path" d="M 620 340 C 780 265, 920 295, 1040 340" fill="none" stroke="url(#threadGrad)" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <!-- Channels settings gliding in on second beat -->
+    <div id="s04-channels" class="ui-plane" style="left:1296px; top:70px; width:536px; height:542px; z-index:5;">
+      <img src="../assets/stills_clean/settings_channels_clean.png" style="width:100%; height:100%;" />
+    </div>
+    <!-- Larger readable hero phone foreground -->
+    <div id="s04-phone" class="phone-shell" style="left:764px; top:22px; z-index:8;">
+      <div class="phone-screen">
+        <div class="phone-island"></div>
+        <img src="../assets/stills_clean/phone_clean.png" style="width:372px; height:579px; margin-top:36px;" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SHOT 05: Connect a Service Once (Catalog → Notion Routing) ═══ -->
+  <div id="s05_connect" class="shot">
+    <div id="s05-catalog" class="ui-plane" style="left:700px; top:34px; width:520px; height:630px; z-index:5;">
+      <img src="../assets/stills_clean/catalog_clean.png" style="width:100%; height:100%;" />
+    </div>
+    <div id="s05-connect" class="ui-plane" style="left:620px; top:96px; width:680px; height:499px; z-index:6; opacity:0;">
+      <img src="../assets/stills_clean/connect_clean.png" style="width:100%; height:100%;" />
+      <svg width="680" height="499" style="position:absolute; inset:0; pointer-events:none;">
+        <rect id="s05-direct-sweep" x="26" y="287" width="304" height="117" rx="16" fill="none" stroke="url(#violetSweep)" stroke-width="3" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- ═══ SHOT 06: Specialist Identity & Scoped Grants (Optical Rack Focus) ═══ -->
+  <div id="s06_persona" class="shot">
+    <div id="s06-profile" class="ui-plane" style="left:336px; top:100px; width:580px; height:481px; z-index:7;">
+      <img src="../assets/stills_clean/overview_drawer_clean.png" style="width:100%; height:100%;" />
+    </div>
+    <div id="s06-grants" class="ui-plane" style="left:1004px; top:162px; width:580px; height:356px; z-index:6;">
+      <img src="../assets/stills_clean/access_grants_clean.png" style="width:100%; height:100%;" />
+    </div>
+  </div>
+
+  <!-- ═══ SHOT 07: QUIET BREATH BEAT — Durable Memory ═══ -->
+  <div id="s07_memory_breath" class="shot">
+    <div id="s07-remember" class="ui-plane" style="left:190px; top:124px; width:920px; height:418px; z-index:5;">
+      <img src="../assets/stills_clean/remember_chat_clean.png" style="width:100%; height:100%;" />
+    </div>
+    <div id="s07-memory" class="ui-plane" style="left:1176px; top:36px; width:530px; height:621px; z-index:7;">
+      <img src="../assets/stills_clean/memory_drawer_clean.png" style="width:100%; height:100%;" />
+      <svg width="530" height="621" style="position:absolute; inset:0; pointer-events:none;">
+        <rect id="s07-note-sweep" x="15" y="499" width="499" height="95" rx="14" fill="none" stroke="url(#violetSweep)" stroke-width="2.6" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- ═══ SHOT 08: Morning Desk Group Handoff by Name ═══ -->
+  <div id="s08_crew" class="shot">
+    <div id="s08-frame" class="ui-plane" style="left:496px; top:26px; width:928px; height:646px;">
+      <img id="s08-img" src="../assets/stills_clean/crew_clean.png" style="width:100%; height:100%;" />
+      <!-- Pixel-locked optical highlight halo around @Finance mention -->
+      <svg width="928" height="646" style="position:absolute; inset:0; pointer-events:none;">
+        <rect id="s08-handoff-halo" x="404" y="376" width="66" height="26" rx="13" fill="rgba(124,58,237,0.12)" stroke="#7C3AED" stroke-width="2.2" opacity="0" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- ═══ SHOT 09: Unified Credit Balance & Line-by-Line Usage ═══ -->
+  <div id="s09_billing" class="shot">
+    <div id="s09-balance" class="ui-plane" style="left:478px; top:30px; width:964px; height:636px; z-index:6;">
+      <img src="../assets/stills_clean/balance_clean.png" style="width:100%; height:100%;" />
+    </div>
+    <div id="s09-metric" class="ui-plane" style="left:380px; top:102px; width:1160px; height:482px; z-index:7; opacity:0;">
+      <img src="../assets/stills_clean/metric_clean.png" style="width:100%; height:100%;" />
+      <div id="s09-scan" style="position:absolute; left:0; right:0; top:64px; height:94px; background:linear-gradient(90deg, rgba(124,58,237,0.06), rgba(56,189,248,0.06)); border-left:3px solid #7C3AED; pointer-events:none; opacity:0;"></div>
+    </div>
+  </div>
+
+  <!-- ═══ SHOT 10: Autonomous Weekday Morning Brief (Payoff of Shot 07) ═══ -->
+  <div id="s10_automation" class="shot">
+    <div id="s10-sched" class="ui-plane" style="left:165px; top:54px; width:1120px; height:596px; z-index:4;">
+      <img src="../assets/stills_clean/schedule_clean.png" style="width:100%; height:100%;" />
+    </div>
+    <div id="s10-hist" class="ui-plane" style="left:1345px; top:44px; width:370px; height:618px; z-index:6; opacity:0;">
+      <img src="../assets/stills_clean/history_clean.png" style="width:100%; height:100%;" />
+    </div>
+    <div id="s10-brief" class="ui-plane" style="left:440px; top:38px; width:1040px; height:624px; z-index:8; opacity:0;">
+      <img src="../assets/stills_clean/brief_clean.png" style="width:100%; height:100%;" />
+    </div>
+  </div>
+
+  <!-- ═══ SHOT 11: Give Your Agent a Machine (Lead directly with Add a machine) ═══ -->
+  <div id="s11_machines" class="shot">
+    <div id="s11-setup" class="ui-plane" style="left:636px; top:30px; width:648px; height:637px; z-index:6;">
+      <img id="s11-setup-img" src="../assets/stills_clean/machine_setup_clean.png" style="width:100%; height:100%;" />
+      <!-- Pixel-locked gliding highlight over This computer | Remote VM | Docker -->
+      <div id="s11-tab-glow" style="position:absolute; left:34px; top:88px; width:192px; height:34px; border-radius:10px; border:2px solid #7C3AED; background:rgba(124,58,237,0.08); box-shadow:0 0 22px rgba(124,58,237,0.20); pointer-events:none;"></div>
+    </div>
+  </div>
+
+  <!-- ═══ SHOT 12: POLARITY HARD CUT TO OBSIDIAN VAULT (HTTP 200) ═══ -->
+  <div id="s12_vault_200" class="shot">
+    <div id="s12-term" class="dark-plane" style="left:130px; top:140px; width:1080px; height:406px; z-index:6;">
+      <div class="term-bar">
+        <div class="term-dots"><span></span><span></span><span></span></div>
+        <div class="term-title">agent-runtime · scoped proxy request</div>
+        <div id="s12-status-tag" style="font-family:JetBrainsMono,monospace; font-size:12px; font-weight:700; color:#34D399; padding:3px 10px; border-radius:999px; background:rgba(16,185,129,0.14); border:1px solid rgba(52,211,153,0.35); opacity:0;">HTTP 200</div>
+      </div>
+      <img src="../assets/stills/before.png" style="width:1080px; height:310px; object-fit:cover; object-position:left top; margin-top:16px;" />
+    </div>
+    <!-- Minimal Geometric Optical Vault Diagram (Right) -->
+    <div id="s12-vault" style="position:absolute; left:1290px; top:132px; width:500px; height:420px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px;">
+      <svg width="260" height="260" viewBox="0 0 260 260">
+        <defs>
+          <radialGradient id="vaultCore" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.32"/>
+            <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="130" cy="130" r="112" fill="url(#vaultCore)"/>
+        <circle cx="130" cy="130" r="92" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
+        <circle id="s12-ring" cx="130" cy="130" r="68" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-dasharray="140 290" stroke-linecap="round"/>
+        <rect x="106" y="122" width="48" height="36" rx="8" fill="rgba(124,58,237,0.22)" stroke="#A78BFA" stroke-width="2"/>
+        <path d="M116 122V112C116 104 122 98 130 98C138 98 144 104 144 112V122" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="130" cy="140" r="4" fill="#34D399"/>
+      </svg>
+      <div style="text-align:center; display:flex; flex-direction:column; gap:8px;">
+        <div style="font-family:JetBrainsMono,monospace; font-size:13px; letter-spacing:0.12em; color:#A78BFA; text-transform:uppercase;">Zero-Secret Vault</div>
+        <div style="font-size:16px; color:rgba(226,232,240,0.78);">Real credentials never leave NyxID</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SHOT 13: Instant Revocation (Revoke Dialog → HTTP 401) ═══ -->
+  <div id="s13_revoke_401" class="shot">
+    <div id="s13-term" class="dark-plane" style="left:360px; top:142px; width:1200px; height:420px; z-index:5;">
+      <div class="term-bar">
+        <div class="term-dots"><span></span><span></span><span></span></div>
+        <div class="term-title">agent-runtime · repeated proxy request</div>
+        <div id="s13-status-tag" style="font-family:JetBrainsMono,monospace; font-size:12px; font-weight:700; color:#34D399; padding:3px 10px; border-radius:999px; background:rgba(16,185,129,0.14); border:1px solid rgba(52,211,153,0.35);">HTTP 200</div>
+      </div>
+      <img id="s13-img-before" src="../assets/stills/before.png" style="position:absolute; left:0; top:54px; width:1200px; height:344px; object-fit:cover; object-position:left top;" />
+      <img id="s13-img-after" src="../assets/stills/after.png" style="position:absolute; left:0; top:54px; width:1200px; height:344px; object-fit:cover; object-position:left top; opacity:0;" />
+    </div>
+    <!-- Revoke API Key Dialog springing over darkened terminal -->
+    <div id="s13-modal" class="ui-plane" style="left:640px; top:222px; width:640px; height:229px; z-index:9; box-shadow:0 36px 90px rgba(0,0,0,0.65);">
+      <img src="../assets/stills_clean/revoke_clean.png" style="width:100%; height:100%;" />
+    </div>
+    <!-- Authoritative Crimson 401 Quiet Badge -->
+    <div id="s13-pill" class="quiet-pill quiet-dark" style="left:805px; top:584px; z-index:10; border-color:rgba(248,113,113,0.42); opacity:0;">
+      <span class="quiet-dot" style="background:#F87171;"></span>
+      <span style="font-family:JetBrainsMono,monospace; color:#FCA5A5;">HTTP 401 · ACCESS ENDED EVERYWHERE</span>
+    </div>
+  </div>
+
+  <!-- ═══ SHOT 14: Finale — Luminous Continuous Thread Resolution ═══ -->
+  <div id="s14_finale" class="shot">
+    <svg width="1920" height="818" style="position:absolute; inset:0; pointer-events:none;">
+      <defs>
+        <linearGradient id="finThread" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#7C3AED" stop-opacity="0"/>
+          <stop offset="25%" stop-color="#7C3AED" stop-opacity="0.78"/>
+          <stop offset="50%" stop-color="#4F46E5" stop-opacity="0.95"/>
+          <stop offset="75%" stop-color="#0EA5E9" stop-opacity="0.78"/>
+          <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path id="s14-thread" d="M 140 356 C 520 258, 1400 454, 1780 356" fill="none" stroke="url(#finThread)" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div id="s14-nodes" style="position:absolute; inset:0;">
+      <div id="s14-n0" class="quiet-pill quiet-light" style="left:470px; top:296px;"><span class="quiet-dot" style="background:#7C3AED;"></span><span>NyxBot</span></div>
+      <div id="s14-n1" class="quiet-pill quiet-light" style="left:1310px; top:388px;"><span class="quiet-dot" style="background:#2563EB;"></span><span>Research</span></div>
+      <div id="s14-n2" class="quiet-pill quiet-light" style="left:1185px; top:264px;"><span class="quiet-dot" style="background:#059669;"></span><span>Finance</span></div>
+    </div>
+    <div id="s14-lockup" style="position:absolute; left:50%; top:340px; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:24px; padding:34px 64px; border-radius:32px; background:radial-gradient(ellipse at center, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.88) 46%, rgba(255,255,255,0) 78%); z-index:5;">
+      <img class="nyx-lockup-light" src="../assets/brand/nyxid-coloured-logo-dark.svg" alt="NyxID" />
+      <div style="font-size:20px; color:#334155; letter-spacing:0.015em; font-weight:400;">Every agent connected. Every teammate remembers.</div>
+    </div>
+  </div>
+
+  <!-- Kinetic Pointer Overlay -->
+  <div id="ptr-layer">
+    <div id="ptr-ripple"></div>
+    <svg id="ptr-arrow" viewBox="0 0 28 28" fill="none">
+      <path d="M4 3L11.5 24L14.8 15.8L23 12.8L4 3Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <!-- Silky Adaptive Bilingual Subtitles -->
+  <div id="sub-scrim"></div>
+  <div id="sub-wrap">
+    <div id="sub-zh"></div>
+    <div id="sub-en"></div>
+  </div>
+</div>
+
+<script src="./timeline_data.js"></script>
+<script type="module">
+import {
+  clamp, lerp, invLerp, ease, spring, SPRING_PRESETS,
+  createAuraField, renderBackdropTexture, capsuleLightSweep
+} from "../assets/motion-kit.js";
+
+const TL = window.__TIMELINE__;
+const FPS = 30;
+
+// Build cached backdrop textures once (zero per-frame canvas allocations)
+renderBackdropTexture(document.getElementById("tex-dark"), {
+  width: 1920, height: 818, mode: "grid3x2", color: "rgba(255, 255, 255, 0.045)"
+});
+renderBackdropTexture(document.getElementById("tex-light"), {
+  width: 1920, height: 818, mode: "grid3x2", color: "rgba(15, 23, 42, 0.032)"
+});
+
+const auraDark = createAuraField(document.getElementById("aura-dark"), [
+  { color: "rgba(124, 58, 237, 0.24)", x: 420, y: 240, rx: 560, ry: 340, opacity: 0.72, driftX: 38, driftY: 22, period: 9.4, phase: 0.2 },
+  { color: "rgba(16, 185, 129, 0.16)", x: 1480, y: 520, rx: 520, ry: 320, opacity: 0.65, driftX: 32, driftY: 24, period: 11.2, phase: 1.9 },
+  { color: "rgba(56, 189, 248, 0.14)", x: 1180, y: 160, rx: 460, ry: 280, opacity: 0.55, driftX: 28, driftY: 18, period: 8.6, phase: 3.4 },
+]);
+
+const auraLight = createAuraField(document.getElementById("aura-light"), [
+  { color: "rgba(124, 58, 237, 0.15)", x: 340, y: 170, rx: 640, ry: 390, opacity: 0.90, driftX: 46, driftY: 26, period: 10.5, phase: 0.4 },
+  { color: "rgba(56, 189, 248, 0.13)", x: 1580, y: 200, rx: 580, ry: 360, opacity: 0.85, driftX: 40, driftY: 22, period: 12.1, phase: 2.3 },
+  { color: "rgba(167, 139, 250, 0.10)", x: 960, y: 660, rx: 680, ry: 320, opacity: 0.75, driftX: 35, driftY: 18, period: 9.8, phase: 4.1 },
+]);
+
+const bgLight = document.getElementById("bg-light");
+const bgDark = document.getElementById("bg-dark");
+const ptrArrow = document.getElementById("ptr-arrow");
+const ptrRipple = document.getElementById("ptr-ripple");
+const subScrim = document.getElementById("sub-scrim");
+const subWrap = document.getElementById("sub-wrap");
+const subZh = document.getElementById("sub-zh");
+const subEn = document.getElementById("sub-en");
+
+const shotEls = {};
+for (const seg of TL.segments) {
+  shotEls[seg.id] = document.getElementById(seg.id);
+}
+
+// Element cache (zero per-frame querySelector churn)
+const $ = (id) => document.getElementById(id);
+const E = {
+  s01t0: $("s01-tab-0"), s01t1: $("s01-tab-1"), s01t2: $("s01-tab-2"),
+  s02c0: $("s02-chip-0"), s02c1: $("s02-chip-1"), s02c2: $("s02-chip-2"),
+  s02zero: $("s02-zero"), beam: $("ignition-beam"), mark: $("ignition-mark"),
+  s03frame: $("s03-frame"), s03img: $("s03-img"), s03sweep: $("s03-sweep-rect"),
+  s04desk: $("s04-desktop"), s04phone: $("s04-phone"), s04chan: $("s04-channels"),
+  s04arc: $("s04-thread-path"),
+  s05cat: $("s05-catalog"), s05conn: $("s05-connect"), s05sweep: $("s05-direct-sweep"),
+  s06prof: $("s06-profile"), s06grants: $("s06-grants"),
+  s07rem: $("s07-remember"), s07mem: $("s07-memory"), s07sweep: $("s07-note-sweep"),
+  s08frame: $("s08-frame"), s08img: $("s08-img"), s08halo: $("s08-handoff-halo"),
+  s09bal: $("s09-balance"), s09met: $("s09-metric"), s09scan: $("s09-scan"),
+  s10sched: $("s10-sched"), s10hist: $("s10-hist"), s10brief: $("s10-brief"),
+  s11setup: $("s11-setup"), s11glow: $("s11-tab-glow"),
+  s12term: $("s12-term"), s12status: $("s12-status-tag"), s12vault: $("s12-vault"), s12ring: $("s12-ring"),
+  s13term: $("s13-term"), s13status: $("s13-status-tag"), s13before: $("s13-img-before"), s13after: $("s13-img-after"),
+  s13modal: $("s13-modal"), s13pill: $("s13-pill"),
+  s14thread: $("s14-thread"), s14n0: $("s14-n0"), s14n1: $("s14-n1"), s14n2: $("s14-n2"), s14lockup: $("s14-lockup"),
+};
+
+function setPointer(visible, x = 0, y = 0, scale = 1, rippleT = -1, rippleColor = "#7C3AED") {
+  if (!visible) {
+    ptrArrow.style.opacity = "0";
+    ptrRipple.style.opacity = "0";
+    return;
+  }
+  ptrArrow.style.opacity = "1";
+  ptrArrow.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+  if (rippleT >= 0 && rippleT <= 1) {
+    const rScale = lerp(0.25, 1.55, ease.outCubic(rippleT));
+    const rOp = (1 - rippleT) * 0.85;
+    ptrRipple.style.borderColor = rippleColor;
+    ptrRipple.style.opacity = rOp.toFixed(3);
+    ptrRipple.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${rScale.toFixed(3)})`;
+  } else {
+    ptrRipple.style.opacity = "0";
+  }
+}
+
+function updateSubtitles(t) {
+  let active = null;
+  for (const c of TL.cues) {
+    if (t >= c.start_s - 0.10 && t <= c.end_s + 0.14) {
+      active = c;
+      break;
+    }
+  }
+  if (!active) {
+    subScrim.style.opacity = "0";
+    subWrap.style.opacity = "0";
+    return;
+  }
+  const fadeIn = invLerp(active.start_s - 0.10, active.start_s + 0.10, t);
+  const fadeOut = 1 - invLerp(active.end_s - 0.04, active.end_s + 0.14, t);
+  const op = clamp(Math.min(fadeIn, fadeOut));
+  subScrim.style.opacity = op.toFixed(3);
+  subWrap.style.opacity = op.toFixed(3);
+  subWrap.style.transform = `translate3d(0, ${((1 - ease.outCubic(fadeIn)) * 5).toFixed(2)}px, 0)`;
+
+  if (subZh.textContent !== active.zh) subZh.textContent = active.zh;
+  if (subEn.textContent !== active.en) {
+    subEn.textContent = active.en;
+    const len = active.en.length;
+    subEn.style.fontSize = len > 158 ? "18.5px" : len > 132 ? "20px" : "21.5px";
+  }
+}
+
+window.renderFrame = function(t, frameIndex = Math.round(t * FPS)) {
+  const f = frameIndex;
+  // Locate active segment
+  let seg = TL.segments[TL.segments.length - 1];
+  for (const s of TL.segments) {
+    if (f >= s.start_frame && f < s.end_frame) {
+      seg = s;
+      break;
+    }
+  }
+  const lt = (f - seg.start_frame) / FPS;
+  const dur = (seg.end_frame - seg.start_frame) / FPS;
+  const p = clamp(lt / Math.max(0.001, dur));
+
+  // Update backdrops & polarities (1-frame hard cuts for dramatic polarity shifts, smooth bloom on finale)
+  let lightOp = seg.polarity === "light" ? 1 : 0;
+  if (seg.id === "s14_finale") {
+    lightOp = ease.outCubic(invLerp(0, 0.55, lt));
+  }
+  bgLight.style.opacity = lightOp.toFixed(3);
+  bgDark.style.opacity = (1 - lightOp * 0.98).toFixed(3);
+  auraDark.update(t, 1 - lightOp * 0.85, 1 + 0.03 * ease.breath(t, 6));
+  auraLight.update(t, lightOp, 1 + 0.025 * ease.breath(t, 7.5));
+
+  // Hide inactive shots cleanly
+  for (const s of TL.segments) {
+    const el = shotEls[s.id];
+    const on = s.id === seg.id;
+    el.style.visibility = on ? "visible" : "hidden";
+    el.style.opacity = on ? "1" : "0";
+  }
+  setPointer(false);
+
+  // ── Per-Shot Choreography ──────────────────────────────────────────
+  if (seg.id === "s01_tabs") {
+    const tabs = [E.s01t0, E.s01t1, E.s01t2];
+    const closeTimes = [2.4, 5.0, 7.2];
+    tabs.forEach((el, i) => {
+      // Frame 0 already reveals the hero tabs mid-glide so thumbnail/opening frame is immediately magnetic
+      const enter = spring(lt + 0.42 - i * 0.16, SPRING_PRESETS.soft);
+      const closeP = invLerp(closeTimes[i], closeTimes[i] + 0.55, lt);
+      const driftX = (i - 1) * 28 * p + Math.sin(t * 0.9 + i) * 10;
+      const driftY = Math.cos(t * 0.75 + i * 1.4) * 10 - closeP * 42;
+      const sc = lerp(0.92, 1.03, p) * lerp(0.95, 1.0, enter) * lerp(1.0, 0.84, ease.inOutCubic(closeP));
+      const op = clamp(enter) * (1 - ease.outCubic(closeP) * 0.82);
+      el.style.opacity = op.toFixed(3);
+      el.style.transform = `perspective(1600px) rotateY(${((i - 1) * -4.5 + p * 4).toFixed(2)}deg) translate3d(${driftX.toFixed(1)}px, ${driftY.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+    });
+  } else if (seg.id === "s02_stranger") {
+    const chips = [E.s02c0, E.s02c1, E.s02c2];
+    const collapse = invLerp(7.1, 7.85, lt); // collapses just as silence vacuum hits (15.65s -> lt=7.85)
+    chips.forEach((el, i) => {
+      const ent = spring(lt + 0.15 - i * 0.25, SPRING_PRESETS.crisp);
+      // Continuous outward fracture + subtle breathing drift eliminates static freeze
+      const spread = (i - 1) * (24 + p * 115) * (1 - ease.inOutQuart(collapse));
+      const yOff = (1 - ent) * 26 + Math.sin(t * 1.6 + i * 2.1) * 14 + (i === 1 ? -p * 26 : p * 18);
+      const sc = lerp(0.92, 1.06, p) * (1 - ease.inOutCubic(collapse) * 0.72);
+      el.style.opacity = (clamp(ent) * (1 - collapse)).toFixed(3);
+      el.style.transform = `translate3d(${spread.toFixed(1)}px, ${yOff.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+    });
+    const zeroOp = invLerp(0.2, 1.6, lt) * (1 - collapse);
+    E.s02zero.style.opacity = (zeroOp * 0.95).toFixed(3);
+    E.s02zero.style.transform = `translate(-50%, -50%) scale(${lerp(0.84, 1.24, p).toFixed(4)})`;
+
+    // Optical violet thread ignition during vacuum + pre-cut surge (lt 7.60 -> 8.50)
+    const beamP = invLerp(7.55, 8.18, lt);
+    const beamOp = beamP > 0 ? Math.sin(clamp(beamP) * Math.PI * 0.85) : 0;
+    E.beam.style.opacity = beamOp.toFixed(3);
+    E.beam.style.transform = `scaleX(${ease.outExpo(beamP).toFixed(4)}) scaleY(${lerp(1, 2.8, invLerp(8.15, 8.5, lt)).toFixed(3)})`;
+
+    const markP = spring(lt - 7.95, SPRING_PRESETS.snappy);
+    E.mark.style.opacity = clamp(invLerp(7.92, 8.15, lt)).toFixed(3);
+    E.mark.style.transform = `translate(-50%, -50%) scale(${lerp(0.84, 1.04, markP).toFixed(4)})`;
+  } else if (seg.id === "s03_team") {
+    const ent = spring(lt, SPRING_PRESETS.soft);
+    const rotY = lerp(-3.6, 1.6, ease.inOutCubic(p));
+    const rotX = lerp(1.8, -0.6, ease.inOutCubic(p));
+    const sc = lerp(0.95, 1.045, ease.outCubic(p));
+    const tx = lerp(34, -22, ease.inOutCubic(p));
+    E.s03frame.style.opacity = clamp(ent * 1.4).toFixed(3);
+    E.s03frame.style.transform = `perspective(2000px) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) translate3d(${tx.toFixed(1)}px, ${((1 - ent) * 26).toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+
+    const sw = capsuleLightSweep(248, 39, (lt * 0.48) % 1, 0.34);
+    E.s03sweep.setAttribute("stroke-dasharray", sw.dashArray);
+    E.s03sweep.setAttribute("stroke-dashoffset", sw.dashOffset);
+  } else if (seg.id === "s04_thread") {
+    const phoneIn = spring(lt - 0.4, SPRING_PRESETS.soft);
+    const chanIn = spring(lt - 5.2, SPRING_PRESETS.soft);
+
+    const deskBlur = lerp(0, 3.6, ease.outCubic(invLerp(0.4, 1.8, lt))) + lerp(0, 2.0, ease.outCubic(invLerp(5.0, 6.4, lt)));
+    const deskX = lerp(45, -24, ease.inOutCubic(p));
+    E.s04desk.style.filter = `blur(${deskBlur.toFixed(2)}px)`;
+    E.s04desk.style.opacity = lerp(0.95, 0.56, ease.outCubic(invLerp(0.5, 6.2, lt))).toFixed(3);
+    E.s04desk.style.transform = `perspective(1900px) rotateY(${lerp(2, 6, p).toFixed(2)}deg) translate3d(${deskX.toFixed(1)}px, 0, 0) scale(${lerp(0.97, 0.91, p).toFixed(4)})`;
+
+    const phX = lerp(70, -68, ease.inOutCubic(invLerp(4.8, 7.2, lt)));
+    const phY = (1 - phoneIn) * 60 + Math.sin(t * 1.1) * 3;
+    E.s04phone.style.opacity = clamp(phoneIn * 1.3).toFixed(3);
+    E.s04phone.style.transform = `perspective(1800px) rotateY(${lerp(-5, 3, p).toFixed(2)}deg) translate3d(${phX.toFixed(1)}px, ${phY.toFixed(1)}px, 0) scale(${lerp(0.94, 1.0, phoneIn).toFixed(4)})`;
+
+    const chX = (1 - chanIn) * 80 - 30 * ease.outCubic(invLerp(5.2, 10.5, lt));
+    E.s04chan.style.opacity = clamp(chanIn * 1.2).toFixed(3);
+    E.s04chan.style.transform = `perspective(1900px) rotateY(-4deg) translate3d(${chX.toFixed(1)}px, ${(Math.cos(t * 0.9) * 3).toFixed(1)}px, 0) scale(${lerp(0.94, 1.0, chanIn).toFixed(4)})`;
+
+    // Animated dashed luminous thread linking Desktop -> Phone
+    const pathLen = 520;
+    const drawP = ease.outCubic(invLerp(0.9, 2.4, lt));
+    E.s04arc.setAttribute("stroke-dasharray", `${(pathLen * drawP).toFixed(1)} ${pathLen}`);
+    E.s04arc.style.opacity = (0.85 * (1 - ease.outCubic(invLerp(5.2, 6.5, lt)) * 0.5)).toFixed(3);
+  } else if (seg.id === "s05_connect") {
+    const ent = spring(lt, SPRING_PRESETS.soft);
+    const swap = ease.inOutQuart(invLerp(4.1, 4.9, lt));
+
+    // Centered catalog holds dead-center until click, then scales out smoothly as Notion routing springs in
+    E.s05cat.style.opacity = (clamp(ent * 1.3) * (1 - swap)).toFixed(3);
+    E.s05cat.style.filter = `blur(${(swap * 5).toFixed(2)}px)`;
+    E.s05cat.style.transform = `perspective(1800px) translate3d(${(-swap * 70).toFixed(1)}px, ${((1 - ent) * 20).toFixed(1)}px, 0) scale(${(lerp(0.97, 1.01, ease.outCubic(invLerp(0, 4.0, lt))) * (1 - swap * 0.06)).toFixed(4)})`;
+
+    const connSpring = spring(lt - 4.2, SPRING_PRESETS.soft);
+    const connDrift = lerp(0, 1, invLerp(4.2, dur, lt));
+    E.s05conn.style.opacity = clamp(swap * 1.15).toFixed(3);
+    E.s05conn.style.transform = `perspective(1800px) rotateY(${lerp(3.5, -1.8, connDrift).toFixed(2)}deg) translate3d(${((1 - connSpring) * 70).toFixed(1)}px, 0, 0) scale(${lerp(0.94, 1.03, connDrift).toFixed(4)})`;
+
+    const sw = capsuleLightSweep(304, 117, (lt * 0.55) % 1, 0.28);
+    E.s05sweep.setAttribute("stroke-dasharray", sw.dashArray);
+    E.s05sweep.setAttribute("stroke-dashoffset", sw.dashOffset);
+
+    // Kinetic pointer gliding directly onto Notion card (x=793, y=570) and clicking at lt=4.0s
+    if (lt >= 1.6 && lt <= 4.55) {
+      const cp = ease.inOutCubic(invLerp(1.6, 3.85, lt));
+      const cx = lerp(1120, 793, cp);
+      const cy = lerp(240, 570, cp) - Math.sin(cp * Math.PI) * 52;
+      const press = lt >= 3.92 && lt <= 4.12 ? 0.86 : 1.0;
+      const rip = invLerp(3.98, 4.48, lt);
+      setPointer(true, cx, cy, press, lt >= 3.98 ? rip : -1, "#7C3AED");
+    }
+  } else if (seg.id === "s06_persona") {
+    const ent = spring(lt, SPRING_PRESETS.soft);
+    const rack = ease.inOutCubic(invLerp(4.2, 5.4, lt));
+    const dollyX = lerp(26, -26, p);
+    const dollyScale = lerp(0.97, 1.03, p);
+
+    const pBlur = rack * 3.0;
+    const pScale = lerp(1.02, 0.95, rack) * dollyScale;
+    E.s06prof.style.opacity = (clamp(ent * 1.3) * lerp(1.0, 0.72, rack)).toFixed(3);
+    E.s06prof.style.filter = `blur(${pBlur.toFixed(2)}px)`;
+    E.s06prof.style.transform = `perspective(1900px) rotateY(${lerp(-3.5, 4.0, p).toFixed(2)}deg) translate3d(${(dollyX + lerp(12, -18, rack)).toFixed(1)}px, ${((1 - ent) * 24 - p * 6).toFixed(1)}px, 0) scale(${pScale.toFixed(4)})`;
+
+    const gBlur = (1 - rack) * 3.2;
+    const gScale = lerp(0.94, 1.03, rack) * dollyScale;
+    E.s06grants.style.opacity = (clamp(ent * 1.2) * lerp(0.68, 1.0, rack)).toFixed(3);
+    E.s06grants.style.filter = `blur(${gBlur.toFixed(2)}px)`;
+    E.s06grants.style.transform = `perspective(1900px) rotateY(${lerp(4.0, -2.5, p).toFixed(2)}deg) translate3d(${(dollyX + lerp(24, -26, rack)).toFixed(1)}px, ${(lerp(10, -8, rack) + p * 6).toFixed(1)}px, 0) scale(${gScale.toFixed(4)})`;
+  } else if (seg.id === "s07_memory_breath") {
+    // QUIET BREATH BEAT: Gentle, spacious, intimate
+    const ent = spring(lt, SPRING_PRESETS.soft);
+    const memIn = spring(lt - 3.6, SPRING_PRESETS.soft);
+    const rack = ease.inOutCubic(invLerp(3.6, 4.8, lt));
+
+    E.s07rem.style.opacity = (clamp(ent * 1.3) * lerp(1.0, 0.68, rack)).toFixed(3);
+    E.s07rem.style.filter = `blur(${(rack * 2.8).toFixed(2)}px)`;
+    E.s07rem.style.transform = `translate3d(${lerp(220, -20, rack).toFixed(1)}px, ${((1 - ent) * 20).toFixed(1)}px, 0) scale(${lerp(1.02, 0.94, rack).toFixed(4)})`;
+
+    E.s07mem.style.opacity = clamp(memIn * 1.2).toFixed(3);
+    E.s07mem.style.transform = `translate3d(${((1 - memIn) * 90 - 16 * p).toFixed(1)}px, ${(Math.sin(t * 0.8) * 3).toFixed(1)}px, 0) scale(${lerp(0.96, 1.02, ease.outCubic(invLerp(3.6, dur, lt))).toFixed(4)})`;
+
+    const sw = capsuleLightSweep(499, 95, (lt * 0.42) % 1, 0.30);
+    E.s07sweep.setAttribute("stroke-dasharray", sw.dashArray);
+    E.s07sweep.setAttribute("stroke-dashoffset", sw.dashOffset);
+  } else if (seg.id === "s08_crew") {
+    const ent = spring(lt, SPRING_PRESETS.soft);
+    const sc = lerp(0.975, 1.035, ease.inOutCubic(p));
+    E.s08frame.style.opacity = clamp(ent * 1.3).toFixed(3);
+    E.s08frame.style.transform = `perspective(2000px) rotateY(${lerp(-2.2, 1.8, p).toFixed(2)}deg) translate3d(0, ${((1 - ent) * 22).toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+
+    // Pixel-locked glowing @Finance handoff halo synchronized with foley ping
+    const haloP = invLerp(3.2, 4.1, lt) * (1 - invLerp(6.4, 7.4, lt));
+    E.s08halo.setAttribute("opacity", (clamp(haloP) * 0.92).toFixed(3));
+  } else if (seg.id === "s09_billing") {
+    const ent = spring(lt, SPRING_PRESETS.soft);
+    const swap = ease.inOutQuart(invLerp(4.6, 5.4, lt));
+
+    E.s09bal.style.opacity = (clamp(ent * 1.3) * (1 - swap * 0.82)).toFixed(3);
+    E.s09bal.style.filter = `blur(${(swap * 4.5).toFixed(2)}px)`;
+    E.s09bal.style.transform = `perspective(1900px) translate3d(${(-swap * 80).toFixed(1)}px, ${((1 - ent) * 20).toFixed(1)}px, 0) scale(${lerp(0.97, 1.02, ease.outCubic(invLerp(0, 4.6, lt))) * (1 - swap * 0.07)})`;
+
+    const metSpring = spring(lt - 4.75, SPRING_PRESETS.soft);
+    const metP = invLerp(4.75, dur, lt);
+    E.s09met.style.opacity = clamp(swap * 1.2).toFixed(3);
+    E.s09met.style.transform = `perspective(1900px) rotateY(${lerp(3.5, -1.5, metP).toFixed(2)}deg) translate3d(${((1 - metSpring) * 80).toFixed(1)}px, 0, 0) scale(${lerp(0.96, 1.03, metP).toFixed(4)})`;
+
+    // Soft row-scanner highlighting line-by-line usage
+    const scanY = lerp(52, 340, ease.inOutCubic(invLerp(5.4, dur - 0.6, lt)));
+    E.s09scan.style.opacity = (invLerp(5.2, 5.7, lt) * 0.95).toFixed(3);
+    E.s09scan.style.transform = `translate3d(0, ${scanY.toFixed(1)}px, 0)`;
+  } else if (seg.id === "s10_automation") {
+    const ent = spring(lt, SPRING_PRESETS.soft);
+    const histIn = spring(lt - 3.9, SPRING_PRESETS.soft);
+    const briefCut = ease.inOutQuart(invLerp(6.55, 7.15, lt));
+
+    E.s10sched.style.opacity = (clamp(ent * 1.3) * (1 - briefCut)).toFixed(3);
+    E.s10sched.style.filter = `blur(${(ease.outCubic(invLerp(3.9, 4.9, lt)) * 2.5 + briefCut * 5).toFixed(2)}px)`;
+    E.s10sched.style.transform = `perspective(1900px) translate3d(${lerp(60, -20, ease.outCubic(invLerp(0, 5.5, lt))).toFixed(1)}px, ${((1 - ent) * 20).toFixed(1)}px, 0) scale(${lerp(0.97, 1.01, p).toFixed(4)})`;
+
+    E.s10hist.style.opacity = (clamp(histIn * 1.2) * (1 - briefCut)).toFixed(3);
+    E.s10hist.style.transform = `translate3d(${((1 - histIn) * 90 - 28 * ease.outCubic(invLerp(4.2, 6.5, lt))).toFixed(1)}px, 0, 0) scale(${lerp(0.95, 1.01, histIn).toFixed(4)})`;
+
+    // Pointer clicks "Open thread" at lt=6.4s (x=1402, y=418)
+    if (lt >= 4.9 && lt <= 6.85) {
+      const cp = ease.inOutCubic(invLerp(4.9, 6.25, lt));
+      const cx = lerp(1640, 1402, cp);
+      const cy = lerp(240, 418, cp);
+      const press = lt >= 6.32 && lt <= 6.52 ? 0.85 : 1.0;
+      const rip = invLerp(6.38, 6.82, lt);
+      setPointer(true, cx, cy, press, lt >= 6.38 ? rip : -1, "#10B981");
+    }
+
+    // Crisp payoff onto complete 3 numbers-first bullets
+    const bSpring = spring(lt - 6.65, SPRING_PRESETS.soft);
+    const bP = invLerp(6.65, dur, lt);
+    E.s10brief.style.opacity = clamp(briefCut * 1.15).toFixed(3);
+    E.s10brief.style.transform = `perspective(1900px) rotateY(${lerp(-2, 1.5, bP).toFixed(2)}deg) translate3d(0, ${((1 - bSpring) * 28).toFixed(1)}px, 0) scale(${lerp(0.96, 1.03, bP).toFixed(4)})`;
+  } else if (seg.id === "s11_machines") {
+    const ent = spring(lt, SPRING_PRESETS.soft);
+    E.s11setup.style.opacity = clamp(ent * 1.3).toFixed(3);
+    E.s11setup.style.transform = `perspective(1900px) rotateY(${lerp(2.8, -1.8, p).toFixed(2)}deg) translate3d(0, ${((1 - ent) * 24).toFixed(1)}px, 0) scale(${lerp(0.97, 1.035, p).toFixed(4)})`;
+
+    // Pixel-locked gliding runtime tab highlight: This computer (0) -> Remote VM (+192) -> Docker (+384)
+    const step1 = ease.inOutCubic(invLerp(2.4, 3.3, lt));
+    const step2 = ease.inOutCubic(invLerp(4.8, 5.7, lt));
+    const tabX = step1 * 192.2 + step2 * 192.2;
+    E.s11glow.style.transform = `translate3d(${tabX.toFixed(1)}px, 0, 0)`;
+    E.s11glow.style.opacity = clamp(invLerp(0.6, 1.2, lt)).toFixed(3);
+  } else if (seg.id === "s12_vault_200") {
+    // OBSIDIAN DARK VAULT
+    const ent = spring(lt, SPRING_PRESETS.crisp);
+    E.s12term.style.opacity = clamp(ent * 1.3).toFixed(3);
+    E.s12term.style.transform = `perspective(1900px) rotateY(${lerp(3.5, 0.8, p).toFixed(2)}deg) translate3d(${((1 - ent) * -50).toFixed(1)}px, 0, 0) scale(${lerp(0.96, 1.03, p).toFixed(4)})`;
+    E.s12status.style.opacity = clamp(invLerp(2.9, 3.3, lt)).toFixed(3);
+
+    const vEnt = spring(lt - 0.35, SPRING_PRESETS.soft);
+    E.s12vault.style.opacity = clamp(vEnt).toFixed(3);
+    E.s12vault.style.transform = `translate3d(0, ${((1 - vEnt) * 26).toFixed(1)}px, 0)`;
+    // Native SVG rotate around exact center (130, 130) — zero origin drift!
+    E.s12ring.setAttribute("transform", `rotate(${(lt * 46).toFixed(2)} 130 130)`);
+  } else if (seg.id === "s13_revoke_401") {
+    const modalIn = spring(lt - 0.35, SPRING_PRESETS.crisp);
+    const clicked = lt >= 4.12;
+    const modalOut = ease.outCubic(invLerp(4.02, 4.32, lt));
+    const modalOp = clamp(modalIn * 1.2) * (1 - modalOut);
+
+    // Terminal softens behind Revoke modal, then snaps razor-sharp onto HTTP 401!
+    const termBlur = modalOp * 3.8;
+    const termScale = clicked
+      ? lerp(1.00, 1.075, ease.outCubic(invLerp(4.12, dur, lt)))
+      : lerp(0.98, 0.96, modalOp);
+    E.s13term.style.filter = `blur(${termBlur.toFixed(2)}px)`;
+    E.s13term.style.opacity = lerp(1.0, 0.62, modalOp).toFixed(3);
+    E.s13term.style.transform = `perspective(1900px) scale(${termScale.toFixed(4)})`;
+
+    E.s13before.style.opacity = clicked ? "0" : "1";
+    E.s13after.style.opacity = clicked ? "1" : "0";
+    if (clicked) {
+      E.s13status.textContent = "HTTP 401";
+      E.s13status.style.color = "#FCA5A5";
+      E.s13status.style.background = "rgba(239, 68, 68, 0.18)";
+      E.s13status.style.borderColor = "rgba(248, 113, 113, 0.45)";
+    } else {
+      E.s13status.textContent = "HTTP 200";
+      E.s13status.style.color = "#34D399";
+      E.s13status.style.background = "rgba(16, 185, 129, 0.14)";
+      E.s13status.style.borderColor = "rgba(52, 211, 153, 0.35)";
+    }
+
+    E.s13modal.style.opacity = modalOp.toFixed(3);
+    E.s13modal.style.transform = `translate3d(0, ${((1 - modalIn) * 32 - modalOut * 22).toFixed(1)}px, 0) scale(${(lerp(0.92, 1.0, modalIn) * (1 - modalOut * 0.06)).toFixed(4)})`;
+
+    // Pointer glides onto red "Revoke Key" button (x=1186, y=380) and clicks at lt=3.8s
+    if (lt >= 1.5 && lt <= 4.30) {
+      const cp = ease.inOutCubic(invLerp(1.5, 3.65, lt));
+      const cx = lerp(820, 1186, cp);
+      const cy = lerp(290, 380, cp) - Math.sin(cp * Math.PI) * 30;
+      const press = lt >= 3.74 && lt <= 3.94 ? 0.84 : 1.0;
+      const rip = invLerp(3.78, 4.25, lt);
+      setPointer(true, cx, cy, press, lt >= 3.78 ? rip : -1, "#EF4444");
+    }
+
+    const pEnt = spring(lt - 4.35, SPRING_PRESETS.snappy);
+    E.s13pill.style.opacity = clamp(pEnt).toFixed(3);
+    E.s13pill.style.transform = `translate3d(0, ${((1 - pEnt) * 16).toFixed(1)}px, 0)`;
+  } else if (seg.id === "s14_finale") {
+    const ent = spring(lt - 0.25, SPRING_PRESETS.soft);
+    const draw = ease.outCubic(invLerp(0.1, 2.2, lt));
+    const len = 1720;
+    E.s14thread.setAttribute("stroke-dasharray", `${(len * draw).toFixed(1)} ${len}`);
+
+    [E.s14n0, E.s14n1, E.s14n2].forEach((n, i) => {
+      const nIn = spring(lt - (0.6 + i * 0.22), SPRING_PRESETS.soft);
+      const dy = Math.sin(t * 0.9 + i * 2.1) * 5;
+      n.style.opacity = (clamp(nIn) * 0.92).toFixed(3);
+      n.style.transform = `translate3d(0, ${((1 - nIn) * 18 + dy).toFixed(1)}px, 0)`;
+    });
+
+    E.s14lockup.style.opacity = clamp(ent * 1.2).toFixed(3);
+    E.s14lockup.style.transform = `translate(-50%, -50%) scale(${lerp(0.92, 1.02, ease.outCubic(p)).toFixed(4)})`;
+  }
+
+  updateSubtitles(t);
+};
+
+// Preload and decode every image + fonts (including CJK subtitle font) before returning ready to CDP renderer
+window.__SCENE_READY__ = Promise.all([
+  document.fonts.load('400 31px "NotoSansSC"'),
+  document.fonts.load('700 31px "NotoSansSC"'),
+  document.fonts.load('400 13px "JetBrainsMono"'),
+  document.fonts.load('700 13px "JetBrainsMono"'),
+  document.fonts.ready,
+  ...Array.from(document.images).map((img) =>
+    img.complete ? img.decode().catch(() => {}) : new Promise((res) => { img.onload = () => img.decode().then(res, res); img.onerror = res; })
+  ),
+]);
+</script>
+</body>
+</html>

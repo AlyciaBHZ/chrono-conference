@@ -6,18 +6,6 @@
     "Welcome to ChronoAI in Singapore — zero camera crew. Step inside the future we are building together.": "Welcome to Chrono Ay Eye in Singapore — zero camera crew. Step inside the future we are building together.",
     "We took one 5.9-megabyte phone scan of this lobby — and handed it to our AI teammates.": "We took one five point nine megabyte phone scan of this lobby — and handed it to our Ay Eye teammates.",
     "Out over Marina Bay rises Tide Arena — four floating stands ready for 1,108 guests.": "Out over Marina Bay rises Tide Arena — four floating stands ready for one thousand one hundred eight guests.",
-    "Now ask why most people still treat AI like a disposable chat window instead of a real teammate.": "Now ask why most people still treat Ay Eye like a disposable chat window instead of a real teammate.",
-    "NyxID changes that at the root. First: agents everywhere gain seamless access to every real service you use.": "Niks I D changes that at the root. First: agents everywhere gain seamless access to every real service you use.",
-    "Coding CLI, phone, smartwatch, messaging and team chats, private machines, voice hardware and 24/7 cloud sandboxes share one identity.": "Your coding C L I, your phone, smartwatch, messaging and team chat apps, private machines, voice hardware, and twenty-four seven cloud sandboxes — all plug into one unified identity.",
-    "Fifty-five built-in services and forty-one OpenAPI specs automatically become live agent tools — zero custom glue code.": "Fifty-five built-in services and forty-one Open A P I specs automatically become live agent tools — zero custom glue code.",
-    "Second — and even deeper — NyxID gives every agent its own persistent memory, its own distinct personality, and genuine knowledge of you.": "Second — and even deeper — Niks I D gives every agent its own persistent memory, its own distinct personality, and genuine knowledge of you.",
-    "A preference your agent learns in a chat or on a morning walk is remembered instantly in your IDE, browser, and watch — with zero session reset.": "A preference your agent learns in a chat or on a morning walk is remembered instantly in your I D E, browser, and watch — with zero session reset.",
-    "They know your timezone, language, taste and team boundaries, keeping private memory strictly separate from shared team memory.": "They know your timezone, your language, your taste, and your team boundaries — keeping private memory strictly separated from shared team memory.",
-    "A real morning workflow: ask Finance for yesterday’s failed payment charges. It knows your format, pulls live records and briefs the team.": "Watch a real morning workflow: ask your finance specialist for yesterday's failed payment processor charges. It already knows your format, pulls live records, and briefs your team.",
-    "Over time, your agents even distill recurring habits into reusable Ornn skills — growing sharper with every week you work together.": "Over time, your agents even distill recurring habits into reusable Orn skills — growing sharper with every week you work together.",
-    "Zero-secret trust underpins this freedom: credentials stay sealed in the vault. Each service cryptographically verifies who sent the agent.": "And underneath all of that freedom sits zero-secret trust: real credentials stay sealed in the vault while every service cryptographically knows who sent the agent.",
-    "Need to end a mission? One command cuts access instantly — HTTP 401 across every surface, zero lingering keys.": "Need to end a mission? One command cuts access instantly — H T T P four oh one across every surface, zero lingering keys.",
-    "Every agent connected. Every teammate remembering who you are. That is how AI stops being a tool and starts belonging to your life.": "Every agent connected. Every teammate remembering who you are. That is how Ay Eye stops being a tool and starts belonging to your life.",
     "Today, coding CLI agents live trapped inside isolated terminal tabs on one laptop — blind to each other and dead the moment you walk away.": "Today, coding C L I agents live trapped inside isolated terminal tabs on one laptop — blind to each other and dead the moment you walk away.",
     "Meet heca, our production engineering studio. Up to 32 real dev machines and 64 client devices share one live command deck.": "Meet heh kah — our production engineering studio that connects up to thirty-two real development machines and sixty-four client devices into one live command deck.",
     "Workstations, Linux GPUs via SSH, isolated containers, remote browsers: NyxID finds all. End-to-end encrypted Noise relays, no open ports.": "Desktop workstations, Linux G P U boxes over S S H, isolated containers, and remote browsers — all discovered through Niks I D and linked over end-to-end encrypted Noise relays with zero open ports.",
@@ -63,7 +51,11 @@
     "1 source-only Git repo auto-builds interactive web, dark screen & white print PDFs, academic preprint, Books app EPUB + live verification ledger.": "Write once in one source-only Git repo, and compile five reading editions automatically: interactive web, dark screen P D F, white print P D F, academic preprint, and E pub for the Books app — with a live verification ledger.",
     "Omega Unification dares to open: 4 model witnesses, 0 shortcut derivations. A clear no is closer to nature’s law than a vague “close enough.”": "And look at the courage on page one of Omega Unification: four model witnesses, zero shortcut derivations. A sharp no is closer to nature's law than a blurry close enough.",
     "Best of all, The Omega Institute open-sourced the entire publishing engine that compiled all four bilingual volumes of today’s launch.": "Best of all, The Omega Institute open-sourced this entire publishing engine — the very same engine that compiled all four bilingual volumes of today's launch.",
-    "Street Corner opens Dec 17 at ten a.m. Singapore time. Explore live.True Re-Turing.org today.": "Street Corner opens December seventeenth at ten ay em Singapore time. Explore live dot true re Turing dot org today."
+    "Street Corner opens Dec 17 at ten a.m. Singapore time. Explore live.True Re-Turing.org today.": "Street Corner opens December seventeenth at ten ay em Singapore time. Explore live dot true re Turing dot org today.",
+    "NyxID changes that. Meet NyxBot, your chief of staff, and the specialists you build around it.": "Niks I D changes that. Meet Niks Bot, your chief of staff, and the specialists you build around it.",
+    "Put them in one group chat and they hand work to each other by name, while NyxBot keeps the whole picture.": "Put them in one group chat and they hand work to each other by name, while Niks Bot keeps the whole picture.",
+    "When the work is done, revoke the key and access ends everywhere at once — the very next call gets HTTP 401.": "When the work is done, revoke the key and access ends everywhere at once — the very next call gets H T T P four oh one.",
+    "Choose from dozens of services. Connect each one once. Keys stay sealed in NyxID; agents use them without ever seeing them.": "Choose from dozens of services. Connect each one once. Keys stay sealed in Niks I D; agents use them without ever seeing them."
   },
   "music": {
     "bpm": 120,
@@ -270,118 +262,118 @@
       ],
       "master_cue_samples": [
         [
-          48000,
-          337022
+          43200,
+          282394
         ],
         [
-          382622,
-          731566
+          403200,
+          681134
         ],
         [
-          777166,
-          1124334
+          806400,
+          1085256
         ],
         [
-          1169934,
-          1752710
+          1216800,
+          1606939
         ],
         [
-          1803110,
-          2212288
+          1768800,
+          2156602
         ],
         [
-          2257888,
-          2689234
+          2296800,
+          2607010
         ],
         [
-          2734834,
-          3120296
+          2755200,
+          3020741
         ],
         [
-          3165896,
-          3615338
+          3170400,
+          3438283
         ],
         [
-          3665738,
-          4072374
+          3602400,
+          3947832
         ],
         [
-          4117974,
-          4644560
+          4092000,
+          4537670
         ],
         [
-          4694960,
-          5071616
+          4677600,
+          5024333
         ],
         [
-          5117216,
-          5594050
+          5157600,
+          5558544
         ],
         [
-          5644450,
-          6058106
+          5685600,
+          6053266
         ],
         [
-          6103706,
-          6489566
+          6168000,
+          6483629
         ]
       ],
       "lines": [
         [
-          "Now ask why most people still treat AI like a disposable chat window instead of a real teammate.",
-          "问一个最核心的问题：为什么多数人仍把 AI 当作一次性聊天窗口，而非真正队友？"
+          "Most people still treat AI like a chat window you close and forget — not a teammate.",
+          "多数人仍把 AI 当作用完即关的聊天窗口，而不是真正的队友。"
         ],
         [
-          "Every new tab starts with an amnesiac stranger — disconnected from your tools, blind to your world, resetting to zero.",
-          "每次打开新窗口都要面对失忆的陌生人——接不上你的工具，也不懂你的世界，一切归零。"
+          "Every new tab meets a stranger that cannot reach your tools, does not know you, and starts from zero.",
+          "每开一个新窗口，面对的都是陌生人：接不上你的工具，也不了解你，一切从零开始。"
         ],
         [
-          "NyxID changes that at the root. First: agents everywhere gain seamless access to every real service you use.",
-          "NyxID 从根基改变这一切。第一：身处各处的智能体，都能无缝访问你的全部真实服务。"
+          "NyxID changes that. Meet NyxBot, your chief of staff, and the specialists you build around it.",
+          "NyxID 改变了这一切。认识 NyxBot——你的幕僚长，以及你围绕它打造的专才团队。"
         ],
         [
-          "Coding CLI, phone, smartwatch, messaging and team chats, private machines, voice hardware and 24/7 cloud sandboxes share one identity.",
-          "编程终端、手机、智能手表、通讯与团队聊天应用、本机节点、语音硬件和云沙箱，共用同一身份。"
+          "Talk to them in the browser, on your phone and watch, or in the team chats you already use — every private chat continues the same thread.",
+          "在浏览器、手机和手表上与它们对话，或在你常用的团队聊天里——每个私聊都延续同一段对话。"
         ],
         [
-          "Fifty-five built-in services and forty-one OpenAPI specs automatically become live agent tools — zero custom glue code.",
-          "五十五项内置服务与四十一份 OpenAPI 规范自动变为智能体工具，零自定义胶水代码。"
+          "Choose from dozens of services. Connect each one once. Keys stay sealed in NyxID; agents use them without ever seeing them.",
+          "数十项服务可选，每项只需连接一次。密钥封存在 NyxID 中，智能体直接调用，却从不经手。"
         ],
         [
-          "Second — and even deeper — NyxID gives every agent its own persistent memory, its own distinct personality, and genuine knowledge of you.",
-          "第二，也是更深的灵魂：NyxID 让每个智能体拥有持久记忆、独立性格，并且真正认识你。"
+          "Each specialist has its own name, its own personality, its own memory, and only the services you grant it.",
+          "每位专才都有自己的名字、性格和记忆，只能使用你授权给它的服务。"
         ],
         [
-          "Give each specialist a name, a tone, and a spoken voice. They are no longer interchangeable prompts — they are enduring teammates.",
-          "给每位专才赋予名字、性格与语态，他们不再是冰冷提示词，而是长久相伴的队友。"
+          "Tell one of them how you like your reports, and it remembers — today, next week, wherever you ask.",
+          "告诉它你喜欢怎样的报告，它就会记住——今天、下周，无论你在哪里问起。"
         ],
         [
-          "A preference your agent learns in a chat or on a morning walk is remembered instantly in your IDE, browser, and watch — with zero session reset.",
-          "智能体在聊天或晨跑语音中记住的偏好，下一秒就在 IDE、浏览器与手表里无缝生效、绝不重置。"
+          "Put them in one group chat and they hand work to each other by name, while NyxBot keeps the whole picture.",
+          "把它们拉进同一个群聊，它们会点名交接工作，由 NyxBot 统揽全局。"
         ],
         [
-          "They know your timezone, language, taste and team boundaries, keeping private memory strictly separate from shared team memory.",
-          "他们记得你的时区、语言、品味与团队边界，让私人记忆与共享团队记忆严格隔离。"
+          "Every specialist and every turn draws from one credit balance, with metered usage shown transparently, line by line.",
+          "每位专才与每一轮对话共用一个额度余额，计量消耗逐条清晰可查。"
         ],
         [
-          "A real morning workflow: ask Finance for yesterday’s failed payment charges. It knows your format, pulls live records and briefs the team.",
-          "晨间协作：让财务专才汇总支付平台昨日失败的扣款。它懂你的格式，直连数据并向团队汇报。"
+          "Automations keep working while you are away: every weekday at eight, your research specialist gathers the news you follow and has a brief waiting, written your way.",
+          "自动化在你离开时照常运转：每个工作日早上八点，研究专才汇总你关注的新闻，按你的格式备好简报。"
         ],
         [
-          "Over time, your agents even distill recurring habits into reusable Ornn skills — growing sharper with every week you work together.",
-          "随着默契累积，智能体还会把高频习惯沉淀为可复用的 Ornn 技能，与你越配合越锋利。"
+          "Give an agent a machine — your own computer, a remote VM, or a container — with isolated execution built in.",
+          "给智能体一台机器——你自己的电脑、远程虚拟机或容器——内置隔离运行环境。"
         ],
         [
-          "Zero-secret trust underpins this freedom: credentials stay sealed in the vault. Each service cryptographically verifies who sent the agent.",
-          "在这份自由之下，是零密钥信任底座：真实凭证永不出库，每项服务都能密码学验证背后的真实主人。"
+          "Underneath sits zero-secret trust: real credentials never leave the vault, and services that ask can verify who sent each agent.",
+          "底层是零密钥信任：真实凭证永不出库，需要验证的服务能确认每个智能体由谁派出。"
         ],
         [
-          "Need to end a mission? One command cuts access instantly — HTTP 401 across every surface, zero lingering keys.",
-          "任务结束时，一条指令瞬断权限——全端立返 HTTP 401，不留任何残留钥匙。"
+          "When the work is done, revoke the key and access ends everywhere at once — the very next call gets HTTP 401.",
+          "工作结束时，撤销密钥，所有地方的访问同时终止——下一次调用直接返回 HTTP 401。"
         ],
         [
-          "Every agent connected. Every teammate remembering who you are. That is how AI stops being a tool and starts belonging to your life.",
-          "让每个智能体无处不在地连接服务、真正记住你是谁——AI 从此不再是工具，而真正融入你的生活。"
+          "Every agent connected. Every teammate remembering who you are. That is how AI starts belonging to your life.",
+          "每个智能体都连接到位，每位队友都记得你是谁。AI 由此不再只是工具，而真正融入你的生活。"
         ]
       ]
     },
