@@ -68,7 +68,7 @@ Method: launch views and quote totals for Axiom, Tavus, Humalike, and Zaro were 
 | PR Newswire release | PR Newswire | English factual release under 400 words: open source, Lean-checked, credit to contributors, numbers anyone can count on the site; the manifesto as one quoted line. Distribution: US national (including the AP News release page), Canada English and French, the Cision US tech reporter list, Western Europe, the Gulf states, plus one international photo. PR Newswire translates; we recommend delivering English copy on December 14 so all languages go out together on December 17 | 21:00 | Ada |
 | TechCrunch | Existing contact; Aditya Mehta wrote Axiom's newsroom story | Sponsored package (sponsored article with native and social promotion, December 17 to January 16, 2027), labeled as sponsored; going ahead. The newsroom pitch goes ahead separately: news tip plus demo, embargo around 21:00, offer founder interviews on December 15–16 | 21:00 | Ada |
 | Other English media | First the five outlets from Axiom's October launch cycle: TechCrunch, TLDR AI (free, optional), Unite.AI, Hacker News, IEEE Spectrum; tips to reporters who covered Axiom before (list in Appendix D) | Launch angle: anyone can use their own AI to formalize a theorem in Lean, cross-review, and climb the leaderboard, open source. A second round on December 19 with real post-launch data | Tips from 12-12; embargo 21:00 | Ada |
-| Chinese AI accounts | Xinzhiyuan December 17 solo lead slot (we supply the draft, they write it); QbitAI December 17 solo second slot; same day as the X main post; Synced has no slot before December 20 and is on the waitlist, they will contact us if a slot opens | Copy labeled "advertisement", same manifesto line, same demo. Three conditions before paying: the contract requires the "advertisement" label; `lean4human.org` opens in mainland China and a problem runs end to end on a domestic model; a lawyer confirms in writing that it can run. If a condition fails, decide on December 15 where that goes instead. Xinzhiyuan warns that ByteDance's Force conference on December 16–17 may bury Chinese coverage (dates not verified) | 12-17 | Lexa, Ada |
+| Chinese AI accounts | QbitAI December 17 solo second slot, same day as the X main post; Xinzhiyuan no longer has a December 17 slot, and whether to reschedule or cancel is **pending** (see "Open Decisions"); Synced has no slot before December 20 and is on the waitlist, they will contact us if a slot opens | Copy labeled "advertisement", same manifesto line, same demo. Three conditions before paying: the contract requires the "advertisement" label; `lean4human.org` opens in mainland China and a problem runs end to end on a domestic model; a lawyer confirms in writing that it can run. If a condition fails, decide on December 15 where that goes instead. Xinzhiyuan warns that ByteDance's Force conference on December 16–17 may bury Chinese coverage (dates not verified) | 12-17 | Lexa, Ada |
 | Entertainment short video | 27 suitable Collabstr creators, 14 contacted first (Appendix D); topped up from Launchpoint pay-per-view to reach 40 | Demo plus manifesto, each with #ad and a spoken disclosure, `lean4human.org` in the profile link for at least 7 days | After 22:00, by 12-18 at the latest | Lexa writes the brief |
 | AI builder video | Passionfroot picks: AI LABS, Mark Kashef, Eric Tech, Paul Couvert (X post) | Run a problem on camera: copy the prompt, paste into their own AI, Lean compiles, onto the leaderboard; #ad and spoken disclosure | From 22:00 through 12-21 | Lexa writes the brief |
 | Paid boost (optional) | X ads, TikTok Spark Ads | The main post and the best quotes and short videos; the data post on December 19 | 12-17 to 12-19 | Ada |
@@ -90,23 +90,23 @@ The table follows the countdown on the team's promotion page: December 11–13 a
 | | Invite collaborating scholars to try `lean4Human`; prepare internally so they receive free tokens to use the platform (internal support: Lim Kai Wei, Wang Shining) |
 | | Send tips to the Wired and MIT Technology Review reporters who covered Axiom before; a long shot |
 | | Wait for Passionfroot Amplify's phased proposal (X first, YouTube video later): which creators, expected results, time to launch |
-| | Xinzhiyuan and QbitAI purchases confirmed; agreements go through the usual process; publishing December 17 |
+| | QbitAI solo second slot purchase confirmed; agreement goes through the usual process; publishing December 17. Xinzhiyuan has no December 17 slot; rescheduling or cancelling is pending |
 | 12-11–13 Content | Briefs for X quote accounts, Collabstr, and Passionfroot creators (manifesto, things not to say, paid disclosure) |
 | | Launch-day content for the official X account in Axiom's format: manifesto line plus a 3-minute landscape demo, native upload, no link in the body; 4 self-replies in the same minute. The 60-second vertical cut goes to paid accounts and short video |
 | | Every day December 11–16: the Omega and `Lean4Human` X accounts post 1–2 short posts and engage, on how AI output gets verified, Lean and formalization, and open checkability, to warm up the accounts; name no company |
 | | Book creators on Collabstr and Passionfroot; production can start before December 17 |
 | 12-14 (Mon) | Final English release to PR Newswire (option A: they review and translate; all languages go out together on December 17) |
-| | Lexa delivers the Xinzhiyuan draft; they write from it and send it back for review by December 16; QbitAI copy goes the same day as they require |
+| | QbitAI copy goes as they require; the Xinzhiyuan draft waits until the reschedule-or-cancel decision is made |
 | | X quote deadline; Lexa compiles quotes and fixes the final account list |
 | | Brief to paid X accounts (exact post time, four angles); check Collabstr and Passionfroot status (drafts, posts already live, their numbers) |
 | 12-15 (Tue) | All-hands test results compiled |
 | | Official launch-day assets delivered |
 | 12-16 (Wed) | Confirm every partner's content status and the posting schedule |
-| | Approve final Xinzhiyuan and QbitAI copy; decide whether to use Xinzhiyuan's written version |
+| | Approve final QbitAI copy |
 | | Embargoed note to The Neuron (free, optional) |
 | | Confirm the X ads account works |
 | **12-17 (Thu)** | 10:00 ChronoAI launch premiere |
-| | 21:00 PR Newswire release; TechCrunch and English media publish; Xinzhiyuan lead and QbitAI second slot go out (at the times they schedule) |
+| | 21:00 PR Newswire release; TechCrunch and English media publish; QbitAI second slot goes out (at the time they schedule) |
 | | 22:00 `Lean4Human` main X post |
 | | 22:00–23:00 paid accounts quote; the Lean field and collaborating scholars post voluntarily |
 | | Team watches the replies until 02:00 |
@@ -130,7 +130,7 @@ If the December 15 test fails, the main post, paid accounts, and short videos mo
 | --- | --- | --- |
 | 10:00 | ChronoAI | Company launch premiere (same day; the team is on the launch by day and switches to `Lean4Human` at night) |
 | 21:00 | PR Newswire; TechCrunch and English media | Release goes out (8 a.m. US Eastern); agreed stories lift embargo |
-| As they schedule | Xinzhiyuan, QbitAI | Publish |
+| As they schedule | QbitAI | Publish |
 | 21:30 | Team of 4 | Online; final check of the site, prompt, and cross-review |
 | **22:00** | Official `lean4Human` X account | **Main post** (no link in the body), 4 self-replies in the same minute, the first with the site, GitHub repository, and write-up links |
 | 22:02 | Omega X account, founder's personal account | Quote the main post with their own view |
@@ -211,6 +211,7 @@ The readout uses only total site visits and total submissions, with no per-chann
 ## Open Decisions
 
 - **Math creators on the paid short-video list**: we recommend leaving them out of the first batch. Collabstr lists a university math professor, a school math teacher, and a physics PhD; mathematicians push back hard on "AI doing math", and paid promotion invites exposure. Keep them in tier B and revisit after December 19.
+- **Reschedule or cancel Xinzhiyuan**: Xinzhiyuan no longer has a December 17 slot, so QbitAI's solo second slot is the only Chinese media on the day. Xinzhiyuan earlier mentioned only a lead slot on the 19th; whether it is still open has to be asked again. Ada decides whether to reschedule or cancel; no draft goes to them until then.
 - **Framing for reporters**: we recommend the fact version only. Open source, Lean-checked, credit to contributors, countable site numbers, the manifesto as one quoted line.
 - **Whether to use an agency, and which**: Doomers AI, Passionfroot Amplify, and AISC are all pending; see "How the Four Agencies Work".
 
