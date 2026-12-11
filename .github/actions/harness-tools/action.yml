@@ -28,7 +28,7 @@ runs:
     - id: judge-mixed
       uses: chrono-harness/chrono-harness-judge-mixed@9ef8b1f4c6be6a5b5b44ccebbc34d2869786002a
     - id: judge-projects
-      uses: chrono-harness/chrono-harness-judge-projects@67e5a4dcdcc0ee7b4183e80a10c90d4b7f38359d
+      uses: chrono-harness/chrono-harness-judge-projects@414291a1df23b2fd8cf1d9468eb6e127d8367325
     - id: judge-registration
       uses: chrono-harness/chrono-harness-judge-registration@6a3dc233173f77af5e5bb5a0001547aaddd163e2
     - id: judge-routes
@@ -36,7 +36,7 @@ runs:
     - id: judge-workflow
       uses: chrono-harness/chrono-harness-judge-workflow@511d3ad1c0fc986b8dcda5b1208166a86ef60838
     - id: runner
-      uses: chrono-harness/chrono-harness-runner@14bb35a89640309cc9d2a36606cbbd7c6155b0c8
+      uses: chrono-harness/chrono-harness-runner@9d28eb0c4226dcffb1519eb22464589bd72af912
     - id: test-git
       uses: chrono-harness/chrono-harness-test-git@6495eda35f54716677312bb216d23d3337afd615
     - id: worktree
