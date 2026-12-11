@@ -8,21 +8,19 @@
 
 *AI is no longer just proving math theorems. It is already settling conjectures from quantum physics journals, and today 24/7 autonomous research opens to everyone.*
 
-**Alternate headlines:** *AI Is No Longer Just Proving Math Theorems. It Is Already Checking Conjectures From Quantum Physics Journals* · *Expand Human Knowledge, Together: Lean4Human Opens on GitHub*
-
 ![Lean4Human's launch visual: the figure-eight Klein surface, rendered from the 3D scene on the Lean4Human homepage. Image: The Omega Institute](../assets/media-kit/hero/hero-1080x1080.png)
 
 In three months, a fleet of AI agents has settled more than **2,700 questions** that published research papers left open. One is a number-theory conjecture that Paul Erdős and Jean-Louis Nicolas posed in 1989, which stood for **37 years**. Another comes from physics: last year *Physical Review A* published a conjecture that the entanglement a four-qubit gate can generate tops out at exactly 2, and exact rational matrices now put it at **`2.00034… > 2`**. No mathematician or physicist did this. Agents running day and night did, and every step had to pass a formal kernel, an unforgiving verifier that accepts a proof only when every single step holds.
 
 Meanwhile, most people still use the strongest reasoning engines in history as a glorified typewriter: summarizing meetings, polishing emails, saving twenty minutes. Today, the hard problems you assumed belonged to endowed chairs and elite labs no longer wait on anyone's permission.
 
-### Large Language Models Are Just the Engine. What Matters Is the Whole Vehicle
+### Large Language Models Are Just the Engine: What We Actually Build Is the Complete Vehicle and Full Autonomous Driving
 
 Anyone who has let an AI run overnight on something hard has woken up to the same disappointment: pages of polished formatting that quietly drifted off course at step three. In 2026 the same thing happened in public. Teams released AI-written results in bulk, readers checked them, and the results were revised, then revised again.
 
 Why does everyone renting the same frontier models still wake up to fool's gold? **Because the industry is racing engine horsepower, and an engine alone goes nowhere. Large language models are a rentable engine; what The Omega Institute built is the rest of the vehicle.** *(Stance)* *(Analogy)* The deterministic harness is the chassis and the guardrails: it splits each hard problem into isolated stages and runs fleets in parallel around the clock. The formal kernel is the brake, and the nitric acid on the table. Asking one model to review another is a gold-rush miner judging ore by eye, and when an unfamiliar ore turns up, everyone is fooled together. Nitric acid never flatters: real gold stands, and fool's gold dissolves. Clear a stretch of new road, and it locks like a ratchet into the roadbed of the next *(Analogy)*.
 
-### Three Months in the Journals
+### Striking Flagship Journals With the Hammer: When Full Autonomous Driving Enters "Game Time" After Five P.M.
 
 **The Omega Institute**, an independent research lab powered by **ChronoAI**'s agent infrastructure, drove this vehicle straight at the open problems left at the end of published papers. As of early December 2026, the public repository [`the-omega-institute/trureturing`](https://github.com/the-omega-institute/trureturing) shows tracks anyone can audit *(Analogy)*:
 
@@ -33,7 +31,7 @@ Why does everyone renting the same frontier models still wake up to fool's gold?
 
 The first result is dated September 8, 2026, and since then the average has run close to thirty a day. None of this took a model giant's private compute: just the frontier models anyone can rent, and a harness that gets better with every run *(Analogy)*. The difference is not the fuel *(Stance)*. Everyone holds the same generation of models, yet while some people sleep their fleet is putting names on author lines, and most people's monthly quota sits in the tank waiting to expire *(Analogy)*.
 
-### Day One: The Keys Go to Everyone
+### Day One: Handing Everyone the Keys to the Self-Driving Research Vehicle
 
 By the old world's logic, whoever built such a vehicle would weld the doors shut and collect tolls *(Analogy)*. The Omega Institute is handing out the keys instead, because two things stay scarce however much compute there is *(Stance)*.
 
