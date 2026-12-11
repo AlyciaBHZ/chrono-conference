@@ -10,3 +10,4 @@
 - [Chapter 6 Minimalist Builder Quickstart and First-Blood Reference Cases](ch06-developer-and-first-blood-dispatches.md)
 - [Appendix A Dedicated Social Playbook, Agency Filter Questions, and Video Scripts](appendix-a-social-kol-and-video-scripts.md)
 - [Appendix B December 9 Strategy Ledger, Pitfall Triage, and Compliance Redlines](appendix-b-meeting-decisions-and-redlines.md)
+- [Appendix C External Media Adaptations, Press Releases, and Visual Asset Specs](appendix-c-media-adaptations-and-asset-specs.md)

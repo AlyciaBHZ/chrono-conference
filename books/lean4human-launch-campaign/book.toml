@@ -47,3 +47,4 @@ embed_fonts = false
 [numbering.unnumbered]
 "appendix-a-social-kol-and-video-scripts.md" = "A"
 "appendix-b-meeting-decisions-and-redlines.md" = "B"
+"appendix-c-media-adaptations-and-asset-specs.md" = "C"

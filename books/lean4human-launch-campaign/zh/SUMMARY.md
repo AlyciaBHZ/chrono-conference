@@ -10,3 +10,4 @@
 - [第六章 极客上手契约与 First-Blood 破题参考库](ch06-developer-and-first-blood-dispatches.md)
 - [附录 A 独立社媒冷启动、Agency 三道筛子题与实机视频脚本](appendix-a-social-kol-and-video-scripts.md)
 - [附录 B 12-09 策划决议台账、排坑清单与合规红线](appendix-b-meeting-decisions-and-redlines.md)
+- [附录 C 对外媒体精简稿、PR 通稿与视觉素材规格](appendix-c-media-adaptations-and-asset-specs.md)
