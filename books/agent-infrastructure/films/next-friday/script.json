@@ -1,0 +1,109 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {
+    "Ornn": "Orn",
+    "NyxID": "Nix I D",
+    "heca": "Hecka",
+    "CMA": "C M A"
+  },
+  "music": {
+    "style": "minimalist",
+    "progression": "daylight-warm",
+    "bpm": 88
+  },
+  "scenes": [
+    {
+      "id": "friday",
+      "name": "Friday, 4:56",
+      "lead": 0.6,
+      "tail": 0.3,
+      "lines": [
+        [
+          "Friday, four fifty-six. The team wants an update. Your best notes are scattered across the week.",
+          "周五，四点五十六。团队在等周报，这一周的记录却散落各处。"
+        ],
+        [
+          "Last Friday you showed your agent exactly how you like this written.",
+          "上周五，你刚教过智能体这份周报该怎么写。"
+        ]
+      ]
+    },
+    {
+      "id": "find",
+      "name": "Find a skill",
+      "lead": 0.24,
+      "tail": 0.35,
+      "lines": [
+        [
+          "Ask your agent to find a weekly briefing skill in Ornn.",
+          "让你的智能体去 Ornn 找个写周报的技能。"
+        ],
+        [
+          "Try it on three lines of notes. You can see the draft before you install it.",
+          "先放进去三行笔记试一试。安装之前，就能看到周报的样子。"
+        ]
+      ]
+    },
+    {
+      "id": "brief",
+      "name": "Make it yours",
+      "lead": 0.22,
+      "tail": 0.38,
+      "lines": [
+        [
+          "The pilot shipped. Two customers want a demo. Maya owns the follow-up.",
+          "试点上线了，两位客户想看演示，Maya 负责跟进。"
+        ],
+        [
+          "Want the next step first? Save that preference in a skill of your own.",
+          "想把下一步放在最前面？把这个习惯做成自己的技能。"
+        ],
+        [
+          "Now it knows the first question your team will ask: who does what next?",
+          "这样，开头就回答了大家最关心的问题：接下来谁做什么？"
+        ]
+      ]
+    },
+    {
+      "id": "access",
+      "name": "Choose what to share",
+      "lead": 0.22,
+      "tail": 0.35,
+      "lines": [
+        [
+          "When the agent needs your project notes, NyxID lets you choose what it can read. Your password stays with you.",
+          "智能体需要查项目笔记时，你通过 NyxID 决定它能读什么。密码留在你手里。"
+        ]
+      ]
+    },
+    {
+      "id": "places",
+      "name": "At your desk or away",
+      "lead": 0.23,
+      "tail": 0.36,
+      "lines": [
+        [
+          "At your desk, work alongside your agent in heca.",
+          "坐在电脑前，你可以在 heca 里和智能体一起做。"
+        ],
+        [
+          "Heading home? A cloud agent in CMA can use the Ornn skill while your laptop is closed.",
+          "要回家了？合上电脑，CMA 里的云端智能体也能用这个 Ornn 技能。"
+        ]
+      ]
+    },
+    {
+      "id": "again",
+      "name": "Next Friday",
+      "lead": 0.28,
+      "tail": 1.4,
+      "lines": [
+        [
+          "Share the skill with your team. Next Friday, a teammate can ask for the same brief in one sentence.",
+          "把技能分享给团队。下周五，同事只用说一句，就能按同样的方式写周报。"
+        ]
+      ]
+    }
+  ]
+}

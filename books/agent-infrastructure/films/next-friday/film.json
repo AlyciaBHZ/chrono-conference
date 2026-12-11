@@ -1,0 +1,25 @@
+{
+  "title": "Next Friday, with Ornn",
+  "title_zh": "下周五，再用一次",
+  "publication_basis": "pinned",
+  "released": "2026-12-11",
+  "duration": "0:58",
+  "resolution": "1280x720@30",
+  "style": "Ornn forge artwork, animated field notes and editorial paper",
+  "narration": {
+    "language": "en",
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "voice": "af_heart"
+  },
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "lean": [],
+  "outputs": {
+    "narrated_720p": "agent-infrastructure_next-friday_720p_narrated.mp4",
+    "cover": "agent-infrastructure_next-friday_cover.jpg"
+  },
+  "summary": "Three notes become a Friday brief. Try an Ornn skill, shape it to the team, and use it with an agent at your desk or in the cloud.",
+  "summary_zh": "三行笔记变成一份周报。在 Ornn 里试用技能，按团队习惯调整，让桌边或云端的智能体都能用上。"
+}

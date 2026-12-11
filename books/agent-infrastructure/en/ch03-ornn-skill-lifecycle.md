@@ -6,6 +6,10 @@ Across many companies experimenting with AI agents today, you still find a stone
 
 **(Position)** Tap the idol of glossy "prompt marketplaces" with a hammer and they ring hollow: pretty thumbnails and star ratings prove zero operational safety. Machine-grade infrastructure is measured in security scans, immutable versions, explicit scope manifests, and automated test suites. That conviction is the sole reason **`Ornn`** (`v0.18.0` Alpha, live at `https://ornn.chrono-ai.fun`) and the public catalog **`nyx-skills`** exist.
 
+::: {.film src="next-friday"}
+Follow three notes into a Friday brief. Try a skill in Ornn, choose what your agent can read, and work at your desk or in the cloud.
+:::
+
 ## Five-Stage Skill Lifecycle: From OpenAPI Synthesis to AgentSeal Assays
 
 `Ornn` was built from day one as an **agent-facing skill-lifecycle API**. Every operational skill passes through five non-optional industrial gates before an agent can pull it:
