@@ -277,7 +277,7 @@ TechCrunch runs **2–3 variants of each asset (headline + image)** for A/B test
 | Variant | Candidate Native Headline (EN, ≤90 chars) | Length | Positioning Focus |
 | --- | --- | --- | --- |
 | **Native-H1** | `AI Is Already Checking Conjectures From Quantum Physics Journals — Now Open on GitHub` | 85 chars | Flagship quantum-physics hook + GitHub open platform |
-| **Native-H2** | `Still Using AI as a Typewriter? Put Your Agent on 990+ Open Math Problems Overnight` | 83 chars | V4 punchy hook + overnight idle-compute CTA |
+| **Native-H2** | `Still Using AI as a Typewriter? Put Your Agent on 990+ Open Problems Overnight` | 78 chars | V4 punchy hook + overnight idle-compute CTA |
 | **Native-H3** | `2,700+ Kernel-Checked Resolutions. One Command Puts Your Agent on Lean4Human.` | 77 chars | Hard empirical receipt + one-command onboarding |
 
 - **Native Image Specs**: Text is **not recommended**; a small logo is OK; **avoid text on the edges**. Upload 2–3 visual variants for **both** placements into `books/lean4human-launch-campaign/assets/media-kit/promotional-native/`:

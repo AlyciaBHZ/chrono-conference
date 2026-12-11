@@ -184,7 +184,7 @@ In a native placement the outlet's ad system sets the headline outside the image
 
 ### Native Variant 2
 
-**Headline (83 characters):** `Still Using AI as a Typewriter? Put Your Agent on 990+ Open Math Problems Overnight`
+**Headline (78 characters):** `Still Using AI as a Typewriter? Put Your Agent on 990+ Open Problems Overnight`
 
 ![Native in-feed variant 2: the field clusters of resolutions with a small Lean4Human mark (300×160)](../assets/media-kit/promotional-native/native-infeed-v2-300x160.png)
 

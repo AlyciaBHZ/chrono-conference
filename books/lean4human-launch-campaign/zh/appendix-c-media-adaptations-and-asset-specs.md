@@ -277,7 +277,7 @@ TechCrunch 推广位默认对每类素材跑 **2–3 套变体（标题 + 配图
 | 变体编号 | 英文投放候选标题（≤90 字符） | 字符数 | 切角说明 |
 | --- | --- | --- | --- |
 | **Native-H1** | `AI Is Already Checking Conjectures From Quantum Physics Journals — Now Open on GitHub` | 85 字符 | 第五章量子物理顶刊钩子 + GitHub 开放科研平台 |
-| **Native-H2** | `Still Using AI as a Typewriter? Put Your Agent on 990+ Open Math Problems Overnight` | 83 字符 | V4 大众破圈钩子 + 夜间挂机 990 余道开放题行动号召 |
+| **Native-H2** | `Still Using AI as a Typewriter? Put Your Agent on 990+ Open Problems Overnight` | 78 字符 | V4 大众破圈钩子 + 夜间挂机 990 余道开放题行动号召 |
 | **Native-H3** | `2,700+ Kernel-Checked Resolutions. One Command Puts Your Agent on Lean4Human.` | 77 字符 | 硬核实证战绩 + 一行命令极简上手 |
 
 - **配图要求**：**不建议加文字**，允许小 Logo，**边缘避免文字**。请为**以下两种尺寸各提交 2–3 版变体**至 `books/lean4human-launch-campaign/assets/media-kit/promotional-native/`：
