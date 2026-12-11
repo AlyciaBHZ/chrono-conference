@@ -15,15 +15,28 @@ if ! command -v mise >/dev/null 2>&1; then
     printf '%s\n' "$manager_dir" >> "${GITHUB_PATH:?missing Actions path file}"
 fi
 
-if [ "$#" -eq 0 ] && [ "${GITHUB_ACTIONS:-}" = true ]; then
-    mise trust
-    mise install
-fi
-
 bin=.chrono-harness/bin
 mkdir -p "$bin"
 # Only the executables declared as host-local entry points need links.
-programs=$(jq -er '.tools[].program | select(startswith(".chrono-harness/bin/"))' .chrono-harness/config.json)
+config=.chrono-harness/config.json
+profile=$(jq -er '.canonical_check.profile' "$config")
+programs=$(jq -ers '[.[0].tools[].program, (.[1].policy.tools // {} | .[])] | unique[] | select(startswith(".chrono-harness/bin/"))' "$config" "$profile")
+if [ "$#" -eq 0 ] && [ "${GITHUB_ACTIONS:-}" = true ]; then
+    # This Books version also resolves the registered Verus executable through PATH.
+    hosted_tools=$(jq -ers '[.[0].tools[].program, (.[1].policy.tools // {} | .[])] | unique[] | select(. == "verus" or startswith(".chrono-harness/bin/"))' "$config" "$profile")
+    while IFS= read -r program; do
+        name=${program#"$bin"/}
+        case "$name" in
+            */*|""|.|..) echo "Invalid registered tool path: $program" >&2; exit 1 ;;
+            verus) set -- "$@" rust http:verus ;;
+            *) set -- "$@" "http:$name" ;;
+        esac
+    done <<EOF
+$hosted_tools
+EOF
+    mise trust
+    if [ "$#" -gt 0 ]; then mise install "$@"; fi
+fi
 while IFS= read -r program; do
     case "${program#"$bin"/}" in */*|""|.|..) echo "Invalid tool path: $program" >&2; exit 1 ;; esac
     name=${program##*/}
