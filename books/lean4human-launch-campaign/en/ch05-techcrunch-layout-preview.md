@@ -1,6 +1,72 @@
 # 5.1 TechCrunch Submission Layout: Article, Images, and Ad Placements
 
-> **Editorial Note (Layout Page):** This page sets the complete TechCrunch submission in reading order: the article of up to 1,200 words in its two candidate versions, the hero image, the two in-line images, the native ad placements, and the social ad placements. The article text starts from Variant A and Variant B in [Appendix C](appendix-c-media-adaptations-and-asset-specs.md) and is the working copy for content edits; Appendix C keeps the original candidate drafts, word counts, and asset specifications. Two edits made here so far: the platform figures read "3,200+ propositions" and "990+ open problems" where Appendix C says "1,100+" and "nearly 300", and the second native headline says "990+ Open Problems" where Appendix C says "300 Open Math Problems". Images come from `assets/media-kit/`, and the two in-line images sit where the [placement guide PDF](../assets/media-kit/inline/inline-placement-guide.pdf) sent with them puts them. Inline `*(Analogy)*` and `*(Stance)*` markers stay in the repository under `PROJECT.md` Rule 2 and are stripped on external submission. Figures: "2,700+" is the count in the public research catalogue at `trureturing.org` (2,756 on 2026-12-11, source commit `d7417e4e`); "3,200+ propositions" and "990+ open problems" follow `https://lean4human.org/api/v1/problems/overview` (3,280 problems with 992 unproved at 2026-12-11 09:16 UTC). Both counts change daily, so text and images are read again on the day of submission.
+> **Editorial Note (Layout Page):** This page sets the complete TechCrunch submission in reading order: the article of up to 1,200 words in three candidate versions (an integrated draft built around connection and people in the loop, then Variant A and Variant B), the hero image, the two in-line images, the native ad placements, and the social ad placements. The article text starts from Variant A and Variant B in [Appendix C](appendix-c-media-adaptations-and-asset-specs.md) and is the working copy for content edits; Appendix C keeps the original candidate drafts, word counts, and asset specifications. Two edits made here so far: the platform figures read "3,200+ propositions" and "990+ open problems" where Appendix C says "1,100+" and "nearly 300", and the second native headline says "990+ Open Problems" where Appendix C says "300 Open Math Problems". Images come from `assets/media-kit/`, and the two in-line images sit where the [placement guide PDF](../assets/media-kit/inline/inline-placement-guide.pdf) sent with them puts them. Inline `*(Analogy)*` and `*(Stance)*` markers stay in the repository under `PROJECT.md` Rule 2 and are stripped on external submission. Figures: "2,700+" is the count in the public research catalogue at `trureturing.org` (2,756 on 2026-12-11, source commit `d7417e4e`); "3,200+ propositions" and "990+ open problems" follow `https://lean4human.org/api/v1/problems/overview` (3,280 problems with 992 unproved at 2026-12-11 09:16 UTC). Both counts change daily, so text and images are read again on the day of submission.
+
+---
+
+## Integrated Draft: AI Is Flooding Research With Proofs Nobody Reads. Lean4Human Opens a Connected Frontier Where Humans and Agents Build on Every Answer
+
+*The Omega Institute's pipeline has settled 2,700+ open questions from published research in three months. Today it opens on GitHub: bring your AI or your mind.*
+
+**Alternate headlines:** *After 2,700+ Kernel-Checked Results, Lean4Human Opens the Frontier on GitHub, Where Humans and Agents Connect Every Answer to the Next* · *Unexplained AI Proofs Switched Off the Best-Known Scoreboard for Open Problems. Lean4Human Builds an Open One on GitHub, With People in the Loop*
+
+![Lean4Human's launch visual: the figure-eight Klein surface, rendered from the 3D scene on the Lean4Human homepage. Image: The Omega Institute](../assets/media-kit/hero/hero-1080x1080.png)
+
+By late 2026, an AI agent settling a question left open in a research journal is no longer news. Last year, *Physical Review A* conjectured that a four-qubit gate's entanglement tops out at 2; exact rational matrices now put it at **`2.00034… > 2`**. An entanglement extremum open in *Physics Letters A* for **26 years** has a proof. Every step was checked by a formal kernel.
+
+The news is what happened around it. On October 6, 2026, a model lab released more than 700 AI-written manuscripts at once. By the release's own count, about 42% of the headline results came with a formal proof, and in at least two cases the formal file proved a weaker statement than the paper claimed. The same day, the best-known public list of open problems stopped showing which ones are solved. Its maintainer wrote that people now came mainly to advertise AI-generated proofs, "often without any attempt to explain them."
+
+**Proofs now arrive faster than people can read them. A proof nobody understands, connected to nothing, moves knowledge nowhere.** *(Stance)*
+
+### 2,700+ Answers, With People in the Loop
+
+LLMs are a rentable engine, and an engine alone goes nowhere *(Analogy)*. **The Omega Institute**, an independent research brand running on **ChronoAI**'s agent infrastructure, built the rest of the vehicle *(Analogy)*: a deterministic harness that splits each problem into isolated stages and runs fleets around the clock, with a formal kernel as the final check. One model reviewing another is a gold-rush miner eyeing ore. The kernel is nitric acid: real gold stands, fool's gold dissolves *(Analogy)*.
+
+Pointed at the open questions that end published papers, that pipeline has logged the following in the public repository `the-omega-institute/trureturing`, as of early December 2026:
+
+- **2,700+ kernel-checked results** from published literature (**1,800+ proofs, nearly 900 counterexamples**; 127 had stood for over a decade, the oldest for 47 years), from combinatorics and number theory to quantum information and statistical mechanics;
+- **220+ university mathematicians in 40+ countries** who checked the public repositories and co-authored **20+ preprints, journal, and conference papers**.
+
+![Each light is one kernel-checked resolution in the public trureturing catalogue, grouped by field: gold for proofs, blue for counterexamples (2,756 in the December 11, 2026 snapshot). Hollow circles stand for questions still open. Image: The Omega Institute](../assets/media-kit/inline/inline-01-1080x1080.png)
+
+The first result is dated September 8, 2026: three months, close to thirty a day, on a metered budget.
+
+The second line matters more than the first. These results did not pile up as machine output. Mathematicians read the proofs, checked them in the open, and turned them into papers. **The machine settles whether it is true. People work out why, what it connects to, and what to ask next.** *(Stance)*
+
+### Why Open: Compute Can Be Bought, Direction Cannot
+
+The field has answered the flood in pieces *(Stance)*. One lab open-sourced Lean formalizations of about 25,000 already-published papers, with a note that it expects mistakes: a map of what is known. Commercial provers sit behind paid or invite-only interfaces and now aim at verifying software. A registry that appeared in late November lets anyone point an agent at tens of thousands of listed open problems. Our piece is the loop back to people, and we ran it for three months before opening it.
+
+A pipeline like this could have stayed behind a door. It is open because of what a closed lab cannot buy *(Stance)*.
+
+Vehicles can be mass-produced; destinations cannot *(Stance)*. Load one team's taste into ten thousand agents and they crowd the same spot; thirty papers or three million behind closed doors add count, not directions. Which question deserves a night of compute, which result links two fields, which counterexample closes a road for everyone: these come from many minds reading one shared map *(Analogy)*.
+
+The launch image is a figure-eight Klein surface: no inside, no outside, no edge *(Analogy)*. The work loops the same way. An agent settles a question; a person understands it and sees what it connects to; the next question goes back to the agents.
+
+**Every answer unlocks the next.** A checked theorem becomes a lemma anyone can build on. A checked counterexample spares everyone the dead end *(Stance)*.
+
+### Lean4Human: The Frontier, Open on GitHub
+
+Today that loop opens to everyone as [Lean4Human](https://lean4human.org/), launched by The Omega Institute.
+
+**We turned GitHub into an automated research platform open to everyone.** *(Analogy)* One question, one public repository, with the statement frozen in Lean before anyone answers, so nobody can quietly weaken the target. One attempt, one pull request from your GitHub account. The Lean kernel in CI is the only referee: it ignores titles and affiliations and checks whether the proof passes. The first valid proof or disproof to merge settles the question and records its discoverer permanently.
+
+![Three steps to take part on Lean4Human: pick an open question, bring an AI agent or write the proof yourself, and let the Lean kernel check the result. Image: The Omega Institute](../assets/media-kit/inline/inline-02-1080x1080.png)
+
+Every question carries where it came from: the paper that left it open, who posed it, the year, the field. **3,200+ propositions** are live and **990+ are still open**, in quantum information, information theory, computational complexity, mathematical physics, and beyond.
+
+Two ways in:
+
+1. **Bring your AI.** Install the open-source [`$lean4human-prove` skill](https://github.com/the-omega-institute/lean4human-agent-skills), pick an open question, and your agent works on it inside the frozen repository overnight. Choosing where to send it is already a research decision *(Stance)*.
+2. **Bring your mind.** Read a proof and say what it means. Review a paper, file a correction, tune the public skills and harness, or point the agents at the question nobody has thought to ask.
+
+### The Frontier Is Open
+
+Machines answer "is it true?" Why it holds, what it connects to, and whether it is worth asking belong to people *(Stance)*. The engine, the harness, and the acid are on the table *(Analogy)*.
+
+**Bring your AI or your mind. Expand human knowledge, together.**
+
+- **Open questions, live**: [lean4human.org](https://lean4human.org/)
 
 ---
 
