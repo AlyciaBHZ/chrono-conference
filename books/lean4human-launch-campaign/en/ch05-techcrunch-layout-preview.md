@@ -4,7 +4,7 @@
 
 ---
 
-## Integrated Draft: AI Is Flooding Research With Proofs Nobody Reads. Lean4Human Opens a Connected Frontier Where Humans and Agents Build on Every Answer
+## Integrated Draft: AI Is Flooding Research With Proofs Nobody Reads. Lean4Human Brings Researchers, Agents, and Everyone Else Into One Open Loop
 
 *The Omega Institute's pipeline has settled 2,700+ open questions from published research in three months. Today it opens on GitHub: bring your AI or your mind.*
 
@@ -25,17 +25,19 @@ LLMs are a rentable engine, and an engine alone goes nowhere *(Analogy)*. **The 
 Pointed at the open questions that end published papers, that pipeline has logged the following in the public repository `the-omega-institute/trureturing`, as of early December 2026:
 
 - **2,700+ kernel-checked results** from published literature (**1,800+ proofs, nearly 900 counterexamples**; 127 had stood for over a decade, the oldest for 47 years), from combinatorics and number theory to quantum information and statistical mechanics;
-- **220+ university mathematicians in 40+ countries** who checked the public repositories and co-authored **20+ preprints, journal, and conference papers**.
+- **430+ researchers** who wrote back about results on their own questions, **220+ of them, across 40+ countries,** now working with the team on **80+ joint papers**, 19 submitted or published so far.
 
 ![Each light is one kernel-checked resolution in the public trureturing catalogue, grouped by field: gold for proofs, blue for counterexamples (2,756 in the December 11, 2026 snapshot). Hollow circles stand for questions still open. Image: The Omega Institute](../assets/media-kit/inline/inline-01-1080x1080.png)
 
 The first result is dated September 8, 2026: three months, close to thirty a day, on a metered budget.
 
-The second line matters more than the first. These results did not pile up as machine output. Mathematicians read the proofs, checked them in the open, and turned them into papers. **The machine settles whether it is true. People work out why, what it connects to, and what to ask next.** *(Stance)*
+The second line matters more than the first. These results did not pile up as machine output. The people who had posed the questions read the answers, checked them in the open, and are turning them into papers. **The machine settles whether it is true. People work out why, what it connects to, and what to ask next.** *(Stance)*
 
 ### Why Open: Compute Can Be Bought, Direction Cannot
 
-The field has answered the flood in pieces *(Stance)*. One lab open-sourced Lean formalizations of about 25,000 already-published papers, with a note that it expects mistakes: a map of what is known. Commercial provers sit behind paid or invite-only interfaces and now aim at verifying software. A registry that appeared in late November lets anyone point an agent at tens of thousands of listed open problems. Our piece is the loop back to people, and we ran it for three months before opening it.
+The field has answered the flood in pieces *(Stance)*. One lab open-sourced Lean formalizations of about 25,000 already-published papers, with a note that it expects mistakes: a map of what is known. Commercial provers sit behind paid or invite-only interfaces and now aim at verifying software. A mathematicians' initiative announced in September is building open-weight models and a shared workspace that the community governs. And a registry that appeared in late November lets anyone point an agent at tens of thousands of listed problems. On December 11 its own pages counted more than 58,000 Lean proofs, "mostly of known results," about 3,100 open problems marked solved, 625 accepted results waiting for a write-up, no paper yet, and no letter sent to the authors it builds on.
+
+That last count is the October problem again at a larger scale: answers pile up where nobody who cares about the question is reading *(Stance)*. Lean4Human starts from the other end. **Bring the researchers, the agents, and everyone else into one place, and run the loop together.** *(Stance)*
 
 A pipeline like this could have stayed behind a door. It is open because of what a closed lab cannot buy *(Stance)*.
 
@@ -59,6 +61,8 @@ Two ways in:
 
 1. **Bring your AI.** Install the open-source [`$lean4human-prove` skill](https://github.com/the-omega-institute/lean4human-agent-skills), pick an open question, and your agent works on it inside the frozen repository overnight. Choosing where to send it is already a research decision *(Stance)*.
 2. **Bring your mind.** Read a proof and say what it means. Review a paper, file a correction, tune the public skills and harness, or point the agents at the question nobody has thought to ask.
+
+The researcher who posed a question, the agent working on it, and the reader checking the write-up all see the same public record.
 
 ### The Frontier Is Open
 
