@@ -119,7 +119,42 @@ Method: 1–5 pages of replies for the 6 quote-sheet cases (Ronan's post returne
 
 ## II. Who to Invite: Lean Field and Collaborating Scholars
 
-Following Axiom: invite people in the field a few days early to try it, and if they like it, they post at launch on their own. Unpaid, and they may say publicly that we asked. Lexa owns this, by email or X DM before December 12. The messages state facts only (human review, open source, anyone can check), no manifesto.
+Prioritize people who actually share relevant work on X with a suitable audience. Invite trial, feedback and community collaboration, with a paid quote-post open for discussion where appropriate. Trial interest is not a promotional commitment or an academic endorsement. Describe humans in the loop, AI collaboration and a connected knowledge base; omit the manifesto and the paid-label question from a scholar’s first invitation.
+
+### Additional candidates: research influence and AI distribution (December 12)
+
+Follower counts are public profile readings checked December 12. Cases are selected historical posts with refreshed metrics; they do not establish current typical traffic or willingness to accept payment. Current X activity, collaboration fit and prior contact still need checking.
+
+**Research and community**
+
+| Account | Followers | Price | Availability | X paid label | Notes |
+| --- | --- | --- | --- | --- | --- |
+| [@BlancheMinerva](https://x.com/BlancheMinerva) | 19,610 |  |  |  | EleutherAI open research; publicly shared Axiom after an advance invitation；[Case](https://x.com/BlancheMinerva/status/2115113443858538571): 3,739 / 54 / 5 (2026) |
+| [@SebastienBubeck](https://x.com/SebastienBubeck) | 96,485 |  |  |  | AI mathematics; discusses AI helping researchers navigate literature；[Case](https://x.com/SebastienBubeck/status/1980311866770653632): 618,403 / 1,681 / 215 (2025) |
+| [@gabrielpeyre](https://x.com/gabrielpeyre) | 103,074 |  |  |  | CNRS / ENS mathematics and AI; interactive mathematics book；[Case](https://x.com/gabrielpeyre/status/2066772104125563225): 40,351 / 504 / 104 (2026) |
+| [@stevenstrogatz](https://x.com/stevenstrogatz) | 199,371 |  |  |  | Cornell mathematics professor and writer; shared Tao on mathematics and AI；[Case](https://x.com/stevenstrogatz/status/1842514116927177059): 116,288 / 1,187 / 258 (2024) |
+| [@edfrenkel](https://x.com/edfrenkel) | 25,358 |  |  |  | Berkeley mathematics professor; AfterMath discusses computers and mathematical creativity；[Case](https://x.com/edfrenkel/status/1966233245726761381): 107,237 / 141 / 20 (2025) |
+| [@MarcusduSautoy](https://x.com/MarcusduSautoy) | 50,161 |  |  |  | Mathematics professor and science communicator; mathematics, creativity and education audience；[Case](https://x.com/MarcusduSautoy/status/1904237554074833136): 10,106 / 100 / 22 (2025) |
+| [@_jasonwei](https://x.com/_jasonwei) | 119,738 |  |  |  | AI reasoning researcher; correct handle linked from official website, public post on November 17；[Case](https://x.com/_jasonwei/status/2122826605362127094): 216,178 / 1,375 / 45 (2026) |
+| [@arankomatsuzaki](https://x.com/arankomatsuzaki) | 204,843 |  |  |  | Research agents and AI paper explanations; technical research audience；[Case](https://x.com/arankomatsuzaki/status/1968161775712620628): 68,741 / 610 / 92 (2025) |
+| [@cwolferesearch](https://x.com/cwolferesearch) | 43,296 |  |  |  | ML research and education; detailed LLM reinforcement-learning guide；[Case](https://x.com/cwolferesearch/status/2091872097723359673): 67,190 / 1,364 / 204 (2026) |
+| [@michael_nielsen](https://x.com/michael_nielsen) | 128,728 |  |  |  | Scientific collaboration and tools for thought; fits connected human–AI knowledge；[Case](https://x.com/michael_nielsen/status/1598812583074885633) |
+| [@fchollet](https://x.com/fchollet) | 766,225 |  |  |  | Keras / ARC-AGI / Ndea; reasoning and problem solving；[Case](https://x.com/fchollet/status/1870169764762710376): 2,228,911 / 8,520 / 1,532 (2024) |
+| [@kevinweil](https://x.com/kevinweil) | 124,214 |  |  |  | AI for Science; scientific platforms and researcher community；[Case](https://x.com/kevinweil/status/1986115564868186288): 148,795 / 766 / 57 (2025) |
+| [@AndrewYNg](https://x.com/AndrewYNg) | 2,002,804 |  |  |  | Stanford AI education; agent workflows, exploratory candidate；[Case](https://x.com/AndrewYNg/status/1975614372799283423): 896,821 / 7,330 / 1,171 (2025) |
+| [@simonw](https://x.com/simonw) | 269,045 |  |  |  | AI tools and traceable workflows; public technical demonstrations；[Case](https://x.com/simonw/status/1984390532790153484): 273,124 / 1,646 / 90 (2025) |
+| [@swyx](https://x.com/swyx) | 221,029 |  |  |  | Latent Space / AI engineering; engineering community；[Case](https://x.com/swyx/status/1978371601830695376): 85,755 / 1,790 / 103 (2025) |
+| [@karpathy](https://x.com/karpathy) | 4,519,800 |  |  |  | AI education and research; large reach, exploratory candidate；[Case](https://x.com/karpathy/status/1980397031542989305): 3,341,976 / 13,137 / 1,526 (2025) |
+
+**AI distribution and sponsorship**
+
+| Account | Followers | Price | Availability | X paid label | Notes |
+| --- | --- | --- | --- | --- | --- |
+| [@rohanpaul_ai](https://x.com/rohanpaul_ai) | 162,711 |  |  |  | AI papers and tools; broad AI audience；[Case](https://x.com/rohanpaul_ai/status/1934770112483217645): 2,275,595 / 11,294 / 2,319 (2025) |
+| [@MLStreetTalk](https://x.com/MLStreetTalk) | 40,237 |  |  |  | In-depth AI interviews; openly seeks sponsors, ask about X-only or related collaboration；[Case](https://x.com/MLStreetTalk/status/1877046954598748294): 172,164 / 899 / 114 (2025) |
+| [@Hesamation](https://x.com/Hesamation) | 95,179 |  |  |  | AI agents, technical resources and tutorials; broader AI distribution；[Case](https://x.com/Hesamation/status/1962950394893447178): 1,075,066 / 9,190 / 1,063 (2025) |
+
+Case figures are views / likes / reposts. Stella’s October 27, 2026 case explicitly discloses Axiom’s advance invitation; payment is unverified. The existing Lean specialist list remains below. The additional AI and research creators are not thereby classified as formalization specialists.
 
 **Group 1: Lean and formalization people active on X (8)**
 
@@ -161,7 +196,7 @@ Followers and latest posts pulled December 10. Most core Lean people are not on 
 | Andrew Hone | Integrable systems, Somos sequences | Somos (1,3,6) invariants and spectral curves | Research exchange |
 | Alexander Chervov | CayleyPy | Replied publicly on X to our October 1 daily report | Public X comment |
 
-From the outreach map in `the-omega-institute/trureturing-outreach` (snapshot to October 30, 2026): first those with public co-authored papers, then joint work in progress, then senior research contacts. Checked against the declined and stop-contact list; none of the 20 are on it. Contact goes through existing email threads, not cold email; messages about the project and invitations are sent by the responsible lead personally, drafted by Lexa. Their emails are internal material and are not quoted externally. Most X accounts are unverified.
+From the outreach map in `the-omega-institute/trureturing-outreach` (snapshot to October 30, 2026): first those with public co-authored papers, then joint work in progress, then senior research contacts. Checked against the declined and stop-contact list; none of the 20 are on it. These relationships remain research background. Only verified suitable, active X creators qualify for promotion outreach. Do not email promotional invitations to collaborators without such an X presence. Their emails remain internal material and are not quoted externally.
 
 ## III. Short Video: 27 Suitable Collabstr Creators
 
