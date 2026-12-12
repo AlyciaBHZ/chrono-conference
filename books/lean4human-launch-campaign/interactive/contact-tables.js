@@ -3975,10 +3975,15 @@ export const DATA = /* CONTACT_DATA */ {
       "case_reposts": null,
       "case_date": "",
       "notes": {
-        "zh": "AI 工具与演示视频；简介公开接推广；可提供 AI/tech 创作者网络，套餐待回",
-        "en": "AI / technology creator; Offers AI/tech creator network; package rates requested"
+        "zh": "AI 工具与演示视频；另提供 19 账号创作者网络及分档报价",
+        "en": "AI tools and demo videos; also offers a 19-account creator network with banded rates"
       },
-      "links": []
+      "links": [
+        {
+          "label": "渠道 / Network",
+          "url": "ch07-channel-alice.html"
+        }
+      ]
     },
     {
       "handle": "razaaitech",

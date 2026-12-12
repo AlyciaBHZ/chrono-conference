@@ -25,6 +25,7 @@
     - [Paul Mit 多帖套餐与案例](ch07-channel-paulmit.md)
     - [Avi 与 Akshay 双账号套餐](ch07-channel-daily-dose.md)
     - [Noor 创作者账号](ch07-channel-noor.md)
+    - [Alice 创作者网络](ch07-channel-alice.md)
 - [附录 A 独立社媒冷启动、Agency 三道筛子题与实机视频脚本](appendix-a-social-kol-and-video-scripts.md)
 - [附录 B 12-09 策划决议台账、排坑清单与合规红线](appendix-b-meeting-decisions-and-redlines.md)
 - [附录 C 对外媒体精简稿、PR 通稿与视觉素材规格](appendix-c-media-adaptations-and-asset-specs.md)
