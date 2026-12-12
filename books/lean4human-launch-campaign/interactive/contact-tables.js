@@ -8042,10 +8042,10 @@ const STYLE = `
  .xc th{position:sticky;top:0;z-index:2;background:var(--bg,#fff);text-align:left;white-space:nowrap}.xc th button{border:0;background:none;padding:0;font-weight:600;text-align:left;white-space:nowrap}
  .xc th button::after{content:' ↕';opacity:.5}.xc th[aria-sort=ascending] button::after{content:' ↑';opacity:1}.xc th[aria-sort=descending] button::after{content:' ↓';opacity:1}
  .xc th:first-child,.xc td:first-child{position:sticky;left:0;background:var(--bg,#fff);z-index:1;min-width:155px;max-width:190px;overflow-wrap:anywhere}.xc th:first-child{z-index:3}
- .xc td[data-numeric]{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}.xc-name{display:block;font-size:11px;opacity:.72;font-weight:400}
+ .xc td[data-numeric]{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}.xc td[data-key=price_usd]{white-space:normal;min-width:85px;max-width:140px}.xc-name{display:block;font-size:11px;opacity:.72;font-weight:400}
  .xc td[data-key=notes]{min-width:240px;max-width:380px;overflow-wrap:anywhere}.xc td[data-key=availability]{min-width:110px}.xc td[data-key=source]{min-width:100px}.xc-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:5px;font-size:12px}
  .xc [hidden]{display:none!important}.xc button:focus-visible,.xc input:focus-visible,.xc select:focus-visible,.xc summary:focus-visible{outline:2px solid #8064bf;outline-offset:3px}
- @media(max-width:600px){.xc-toolbar>*{max-width:100%}.xc .xc-columns{margin-left:0}.xc-columns fieldset{grid-template-columns:1fr}.xc th,.xc td{padding:8px!important}.xc-scroll{max-height:500px}}
+ @media(max-width:600px){.xc-toolbar>*{max-width:100%}.xc .xc-columns{margin-left:0}.xc-columns fieldset{grid-template-columns:1fr}.xc th,.xc td{padding:8px!important}.xc th:first-child,.xc td:first-child{min-width:110px;max-width:130px}.xc td[data-key=price_usd]{min-width:75px;max-width:110px}.xc-scroll{max-height:500px}}
  @media print{.xc-toolbar,.xc-count{display:none}.xc-scroll{overflow:visible;max-height:none}.xc th,.xc td:first-child{position:static}}
 `;
 function element(tag, attrs = {}, text = '') {
