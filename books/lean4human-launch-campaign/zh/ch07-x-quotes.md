@@ -4,8 +4,8 @@
 
 [渠道服务与套餐](ch07-channel-bundles.md) · [账号调研背景](appendix-d-launch-account-and-media-lists.md) · [在线互动表格](https://chronoaiproject.github.io/chrono-conference/lean4human-launch-campaign/zh/ch07-x-quotes.html)
 
-<div data-contact-tables data-lang="zh"></div>
+<div data-contact-tables data-lang="zh"><p>在线版提供可筛选排序的合作表与学者表。</p></div>
 
-<script type="module" src="x-contact-tables.js"></script>
-
-<noscript>请开启 JavaScript 以查看、筛选和排序两张表格。</noscript>
+<script type="module">
+if (document.contentType === 'text/html') import('./x-contact-tables.js');
+</script>

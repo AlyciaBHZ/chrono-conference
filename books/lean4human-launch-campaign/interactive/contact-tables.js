@@ -8056,6 +8056,7 @@ function element(tag, attrs = {}, text = '') {
 }
 export function mount(root) {
   const lang = root.dataset.lang === 'en' ? 'en' : 'zh', t = COPY[lang];
+  root.replaceChildren();
   const style = element('style'); style.textContent = STYLE; root.append(style); root.classList.add('xc');
   root.append(element('p', {class:'xc-updated'}, `${t.updated}: ${DATA.updated}`));
   const definitions=element('details',{class:'xc-method'});definitions.append(element('summary',{},t.definitions),element('p',{},t.method));root.append(definitions);
