@@ -1,27 +1,28 @@
 # Keynote cinema pipeline
 
-The checkout contains the publication programs, bilingual edit clocks, five archival clips, and two scores. Use a dedicated work directory per shoot. The default is `.cache/cinema`.
+Use a dedicated work directory per shoot. The default is `.cache/cinema`.
 
 ## Catalog
 
-Run `python tools/project/cinema/pipeline.py catalog` or add `--json` for paths and commands. The catalog follows the publication settings in `site.toml`.
+Run `python tools/project/cinema/pipeline.py catalog` or add `--json` for paths, commands, and input requirements. The catalog inventories 37 published film, cinema output, and checked-in video entries, plus one unpublished example film. It lists the two checked-in music inputs separately.
 
-| Published book film | Book and film ID |
+| Category | Reproduction |
 | --- | --- |
-| Never Hand a Plaintext Key | `agent-infrastructure / never-hand-a-key` |
-| Nine AI Employees Run a Launch | `ai-employee-operations / six-ai-employees` |
-| Build for What Comes Next | `launch-keynote / build-for-what-comes-next` |
-| From a Flower Basket to a Seat | `launch-keynote / from-flower-to-seat` |
-| The Age of Shared Glory | `launch-keynote / virtual-launch-2026` |
-| The Ratchet of Logic | `research-truth-engine / ratchet-of-logic` |
-
-Render a book film with `./tbook build films --book BOOK --film FILM`. The cinema build creates 14 widescreen deliverables. It writes Feature 1080p and 720p, Teaser 1080p and 720p, and the individual M01 through M10 masters.
+| 8 published book films | `./tbook build films --book BOOK --film FILM` using the book and film IDs in the catalog. |
+| 14 widescreen masters | `python tools/project/cinema/pipeline.py build` produces Feature 1080p and 720p, Teaser 1080p and 720p, and M01–M10. The `camera` stage requires read access to the venue scene. |
+| 1 M03 NyxID redesign | `python tools/project/cinema/pipeline.py redesign` uses the bundled CDP renderer. The 19 sanitized staging PNGs must be supplied separately. [Redesign instructions](redesign/README.md) |
+| 5 archival clips | `c02`, `c04`, `c05`, `p1`, and `ui05` are checked-in footage used as source inputs. |
+| 9 prebuilt Finance clips | `fin00`–`fin08` are checked-in MP4s. Their generators are missing, so the MP4s are the available source. [Shot sheet](assets/FINANCE_SHOT_SHEET.md) · [Batch 2 shot sheet](assets/FINANCE_SHOT_SHEET_BATCH2.md) |
+| 2 scores | `books/launch-keynote/films/virtual-launch-2026/music/score.mp3` and `tools/project/cinema/assets/trailer_score.mp3` are checked-in audio inputs. |
+| 1 unpublished example film | The site hides `example-monograph / golden-deficit`. The current publishing configuration excludes it from `tbook build`. |
 
 ## Setup
 
 Use macOS or Linux with Python 3.12 or 3.13, Node 22.18 or later, npm, Git, and FFmpeg with `libx264`, AAC, and `ffprobe`. Install Chrome or the pinned Chromium browser. Linux needs the browser system libraries and, for system font fallback, Fontconfig and a CJK font.
 
 ```sh
+git clone --branch dev https://github.com/ChronoAIProject/chrono-conference.git
+cd chrono-conference
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r tools/project/cinema/requirements.txt pytest
@@ -43,7 +44,7 @@ Prepare and serve the conference site in a separate process.
 
 ## Build with an online venue
 
-An online viewer accepts a read-enabled URL such as `https://HOST/s/street-corner#share=<SHARE_TOKEN>`. Put the actual URL in `CINEMA_VIEWER_URL` through a private environment or a prompt with input echo disabled. `--viewer-url` accepts the same URL. Use the environment variable for credentials so shell arguments and history contain only the command. The online camera installs `three@0.184.0` into the work directory on first use. `--three-dir` selects an existing compatible build.
+Supply a publicly readable venue URL or an authorized read-only share URL in `CINEMA_VIEWER_URL` through a private environment or a prompt with input echo disabled. The online camera installs `three@0.184.0` into the work directory on first use. `--three-dir` selects an existing compatible build.
 
 ```sh
 python "$cinema" build --output-dir .cache/cinema/frozen-release --jobs 2 --mount-local
@@ -62,8 +63,6 @@ For a local SDK shoot, leave `CINEMA_VIEWER_URL` unset and select the compatible
 - `edit` renders the masters, covers, thumbnails, and chapter timings. It publishes the media in a new `frozen-*` directory with manifests and `SHA256SUMS`. Use `--output-dir` to specify its name. The default input is the voice output from the same work directory.
 
 Metrics resolve per field from the live capture, then `--metrics` or `CINEMA_METRICS`, then [the dated repository defaults](specs/metrics.json). The five December 6–7 narration revisions are stored on the original sample clocks in `specs/`. The chapter named M09 in the modular source clock supplies finished chapter M10. The Books clock independently supplies finished chapter M09.
-
-The five source clips in `assets/` cover the multi-device fleet, daily-life supervision, NyxID access, the Ornn/heca interface, and the venue scan. `catalog` lists each filename and the score paths.
 
 ## Verify and mount
 
@@ -92,5 +91,6 @@ mise run harness-check --base origin/dev --list
 mise run harness-check --base origin/dev
 .venv/bin/python -m unittest discover -s tools/project/cinema -p 'test_*.py' -v
 pytest tools/project/
-node --test tools/project/cinema/camera/world.test.mjs
+node --test tools/project/cinema/camera/world.test.mjs tools/project/cinema/redesign/render_cdp.test.mjs
+./tbook check
 ```

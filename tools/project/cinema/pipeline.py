@@ -5,7 +5,6 @@ from contextlib import nullcontext
 from datetime import datetime, timezone
 from fnmatch import fnmatchcase
 import hashlib
-import importlib.metadata
 import importlib.util
 import json
 import os
@@ -20,7 +19,9 @@ import tomllib
 from urllib.request import Request, urlopen
 import zipfile
 
-from common import ASSETS, BOOKS, HERE, LIVE, METAVERSE, REPO, TILES, WORK, archive_media, chrome_path, font_path, media, read_json
+from common import (ASSETS, BOOKS, HERE, LIVE, METAVERSE, REPO, TILES, WORK,
+                    archive_media, chrome_path, font_path, media, read_json, voice_python)
+from redesign.prepare_m03_assets import STAGING_PNGS
 
 SITE_BASE = 'http://127.0.0.1:8000/chrono-conference'
 NETWORK = (LIVE, BOOKS, TILES)
@@ -36,6 +37,7 @@ FEATURE_MASTERS = {
 }
 TEASER_MASTERS = {size: f'launch-keynote_viral-teaser-2026_{size}.mp4' for size in FEATURE_MASTERS}
 MODULE_MASTERS = {f'M{i:02d}': f'launch-keynote_{RELEASE_TAG}_M{i:02d}.mp4' for i in range(1, 11)}
+ARCHIVAL_CLIP_IDS = ('c02', 'c04', 'c05', 'p1', 'ui05')
 
 
 def doctor(args, env):
@@ -358,13 +360,15 @@ def archive_path(value):
 
 def catalog(as_json):
     hidden = tomllib.loads((REPO/'site.toml').read_text(encoding='utf-8')).get('books', {}).get('hide', [])
-    films = []
+    films, hidden_films = [], []
     for spec in sorted(REPO.glob('books/*/films/*/film.json')):
         book, film = spec.parts[-4], spec.parent.name
-        if not any(fnmatchcase(book, pattern) for pattern in hidden):
-            films.append(dict(book=book, id=film, title=read_json(spec)['title'],
-                              source=spec.relative_to(REPO).as_posix(),
-                              command=f'./tbook build films --book {book} --film {film}'))
+        row = dict(book=book, id=film, title=read_json(spec)['title'], source=spec.relative_to(REPO).as_posix())
+        if any(fnmatchcase(book, pattern) for pattern in hidden):
+            hidden_films.append(dict(row, status='hidden_by_site_configuration'))
+        else:
+            films.append(dict(row, command=f'./tbook build films --book {book} --film {film}',
+                              status='reproducible_in_repo'))
     masters = {
         **{f'Feature {size}': path for size, path in FEATURE_MASTERS.items()},
         **{f'Teaser {size}': path for size, path in TEASER_MASTERS.items()},
@@ -372,37 +376,49 @@ def catalog(as_json):
     }
     scores = [REPO/'books/launch-keynote/films/virtual-launch-2026/music/score.mp3',
               ASSETS/'trailer_score.mp3']
-    report = dict(video_count=len(films)+len(masters), book_films=films,
-                  cinema_masters=[dict(title=title, file=file, command=f'python {PIPELINE} build')
-                                  for title, file in masters.items()],
-                  archival_clips=[path.relative_to(REPO).as_posix() for path in sorted(ASSETS.glob('*.mp4'))],
-                  scores=[require(path).relative_to(REPO).as_posix() for path in scores])
+    archive = {media(ASSETS, key+'_') for key in ARCHIVAL_CLIP_IDS}
+    prebuilt = sorted(path for path in ASSETS.glob('*.mp4') if path.is_file() and path not in archive)
+    redesign_chapters = [
+        dict(id='M03', title='M03 NyxID redesign', source='tools/project/cinema/redesign/m03_scene.html',
+             command=f'python {PIPELINE} redesign', renderer='tools/project/cinema/redesign/render_cdp.mjs',
+             status='program_in_repo_missing_external_stills', external_stills=list(STAGING_PNGS)),
+    ]
+    report = dict(
+        video_count=len(films)+len(masters)+len(redesign_chapters)+len(archive)+len(prebuilt),
+        book_films=films,
+        cinema_masters=[dict(title=title, file=file, command=f'python {PIPELINE} build',
+                             status='reproducible_in_repo') for title, file in masters.items()],
+        redesign_chapters=redesign_chapters,
+        archival_clips=[path.relative_to(REPO).as_posix() for path in sorted(archive)],
+        scores=[require(path).relative_to(REPO).as_posix() for path in scores],
+        prebuilt_asset_videos=[dict(file=path.relative_to(REPO).as_posix(),
+                                   status='prebuilt_binary_missing_generator') for path in prebuilt],
+        hidden_book_films=hidden_films,
+        camera_input='Public viewer read access or an authorized read-only share for the venue scene',
+    )
     if as_json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return
-    print(f"{report['video_count']} reproducible videos")
-    for title, rows in (('Book films', films), ('Cinema masters', report['cinema_masters'])):
+    print(f"{report['video_count']} published or cinema video entries")
+    sections = (
+        ('Published book films', 'book_films'), ('Cinema masters', 'cinema_masters'),
+        ('Redesign chapters', 'redesign_chapters'), ('Archival clips', 'archival_clips'),
+        ('Scores', 'scores'), ('Prebuilt asset videos', 'prebuilt_asset_videos'),
+        ('Hidden book films', 'hidden_book_films'),
+    )
+    for title, key in sections:
+        rows = report[key]
         print(f'{title} ({len(rows)})')
         for row in rows:
-            print(f"  {row['title']}  |  {row.get('file', row.get('source'))}  |  {row['command']}")
-    for title, key in (('Archival clips', 'archival_clips'), ('Scores', 'scores')):
-        print(f'{title} ({len(report[key])})')
-        for path in report[key]:
-            print(f'  {path}')
-
-
-def voice_python():
-    cached = REPO/'.cache/film/venv/bin/python'
-    if not cached.is_file():
-        return sys.executable
-    requirements = REPO/'theme/film/requirements.txt'
-    packages = [line.split('==', 1)[0] for line in requirements.read_text().splitlines() if '==' in line]
-    try:
-        for package in packages:
-            importlib.metadata.version(package)
-    except importlib.metadata.PackageNotFoundError:
-        return str(cached)
-    return sys.executable
+            if isinstance(row, str):
+                print(f'  {row}')
+                continue
+            fields = ('title', 'file', 'source', 'status', 'command')
+            print('  ' + '  |  '.join(row[field] for field in fields if field in row))
+            if 'external_stills' in row:
+                print(f"    Bundled renderer: {row['renderer']}")
+                print(f"    External staging PNGs ({len(row['external_stills'])}): " + ', '.join(row['external_stills']))
+    print(f"Camera input: {report['camera_input']}")
 
 
 def voice(args, work, env):
@@ -413,6 +429,18 @@ def voice(args, work, env):
             options.extend(['--'+name.replace('_', '-'), path.expanduser().resolve()])
     run_script('audio_voice.py', env, *options, python=voice_python())
     return output
+
+
+def redesign(args, work, env):
+    options = ['--chapters', *args.chapters, '--out-root', (args.out_root or work/'redesign').expanduser().resolve(),
+               '--model-dir', args.model_dir.expanduser().resolve()]
+    if args.skip_audio:
+        options.append('--skip-audio')
+    if args.preview_frames is not None:
+        options.extend(['--preview-frames', args.preview_frames])
+    if args.no_gpu:
+        options.append('--no-gpu')
+    run_script('redesign/render.py', env, *options)
 
 
 def verify(args, work, env):
@@ -541,6 +569,13 @@ def parser():
     voice_options.add_argument('--trailer-score',type=Path)
     narration = sub.add_parser('voice',parents=[parser_common,voice_options])
     narration.add_argument('--output',type=Path)
+    redesigned = sub.add_parser('redesign', parents=[parser_common])
+    redesigned.add_argument('--chapters', nargs='+', default=['M03'], choices=['M03'])
+    redesigned.add_argument('--out-root', type=Path)
+    redesigned.add_argument('--model-dir', type=Path, default=REPO/'.cache/film/models')
+    redesigned.add_argument('--skip-audio', action='store_true')
+    redesigned.add_argument('--preview-frames')
+    redesigned.add_argument('--no-gpu', action='store_true')
     verify_options = argparse.ArgumentParser(add_help=False)
     verify_options.add_argument('--out-dir',type=Path)
     verify_options.add_argument('--ocr-bin',type=Path)
@@ -595,6 +630,8 @@ def main(argv=None):
             edit(args,work,env)
         elif args.command=='voice':
             voice(args,work,env)
+        elif args.command=='redesign':
+            redesign(args,work,env)
         elif args.command=='verify':
             verify(args,work,env)
         elif args.command=='verify-site':

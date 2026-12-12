@@ -1,30 +1,38 @@
-# Conference Keynote Redesign Pipeline (M03 NyxID)
+# M03 NyxID redesign
 
-Deterministic code-first + hybrid cinema production pipeline for chapter `M03` (`136.700 s`, `4,101 frames`) at `1920 × 818`, constant `30/1` fps, H.264 `yuv420p` (`bt709`), `48 kHz` stereo AAC (`256k`, `+faststart`).
+The M03 scene produces 4,101 frames at 1920 × 818 and constant 30 fps. The chapter master combines BT.709 H.264 video and 48 kHz stereo AAC in a faststart MP4.
 
-## Files
+Run the [cinema setup](../README.md#setup) first. The renderer uses the Chromium and FFmpeg installations from that setup. It selects the film Python environment when the active interpreter lacks the narration dependencies.
 
-- `cues_spec.json`: Single source of truth for bilingual captions, `1.000×` narration copy, shot frame bounds, polarity sequence, quiet-breath dips, silence vacuums, and Kinetic Foley SFX events.
-- `build_audio.py`: Synthesizes `1.000×` speech via the shared film TTS helper, sculpts the checked-in `score.mp3` chapter intervals, synthesizes stereo Kinetic Foley SFX in NumPy/SciPy, masters to `-14.2 LUFS` / `< -1.5 dBTP`, and emits `timeline.json`, `subtitles_en.srt`, `subtitles_zh.srt`, and `mix.wav`.
-- `m03_scene.html`: Deterministic `window.renderFrame(t, frameIndex, fps)` studio composition for NyxID combining real sanitized staging captures with floating 3D optical planes, depth-of-field rack focus, matte-titanium mobile framing, and obsidian vault zero-secret proof (`HTTP 200 → HTTP 401`).
-- `prepare_m03_assets.py`: Copies the official NyxID SVG lockups and writes the cleanly cropped M03 stills the scene uses.
-- `render.py`: End-to-end audio + browser CDP frame render + sample-locked mux runner.
+## Prepare assets
 
-## Reproducible Commands
+Use the same output root for preparation and rendering. The default render root is `.cache/cinema/redesign`.
 
 ```sh
-# 1. Audio + timelines + bilingual SRTs
-python tools/project/cinema/redesign/build_audio.py \
-  --spec tools/project/cinema/redesign/cues_spec.json \
-  --model-dir "$MODEL_DIR" \
-  --score books/launch-keynote/films/virtual-launch-2026/music/score.mp3 \
-  --out-root "$OUT_ROOT" \
-  --chapters M03
-
-# 2. Full chapter renders (or pass --preview-frames 0,340,600,... for a quick style sample)
-python tools/project/cinema/redesign/render.py \
-  --out-root "$OUT_ROOT" \
-  --cdp-script "$UVS_RENDER_CDP" \
-  --skip-audio \
-  --chapters M03
+out_root=.cache/cinema/redesign
+python tools/project/cinema/redesign/prepare_m03_assets.py \
+  --assets-root "$out_root/assets" --brand-only
 ```
+
+The command downloads six official NyxID SVGs verbatim from the public frontend directory and prints their SHA-256 checksums. Use `--brand-src DIRECTORY` to select a local copy of the six official SVGs. [Public SVG source](https://github.com/ChronoAIProject/NyxID/tree/main/frontend/public)
+
+Full rendering requires these 19 sanitized staging PNGs from the original shoot. Supply their directories with `--stills-dirs`. The preparation script writes 18 crops and copies `before.png` and `after.png` into the scene's assets.
+
+- `after.png`, `balance.png`, `before.png`, `brief.png`, `catalog.png`, `connect.png`, `crew.png`
+- `grants.png`, `history.png`, `machine-setup.png`, `memory.png`, `metric.png`, `overview.png`
+- `phone.png`, `remember.png`, `revoke.png`, `schedule.png`, `settings-channels.png`, `team.png`
+
+```sh
+python tools/project/cinema/redesign/prepare_m03_assets.py \
+  --assets-root "$out_root/assets" --stills-dirs "$STILLS_DIR"
+```
+
+## Render
+
+```sh
+python tools/project/cinema/redesign/render.py --chapters M03 --out-root "$out_root"
+```
+
+The public cinema entry point is `python tools/project/cinema/pipeline.py redesign --chapters M03`. Add `--preview-frames 0,340,600` to write `m03/preview_sample.png` with the selected frame labels. Use `--skip-audio` to reuse the existing timeline and mix, and `--no-gpu` to force software rendering. The full run writes `m03/final.mp4`.
+
+The chapter timing and narration are in [cues_spec.json](cues_spec.json). The audio builder writes the timeline, two subtitle tracks, and mix. The [HTML scene](m03_scene.html) uses the bundled motion helper and relative assets. The [CDP renderer](render_cdp.mjs) serves those files over loopback HTTP, calls the scene once per frame, and streams the captures to the shared encoder.

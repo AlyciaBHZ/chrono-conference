@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Prepare verbatim official NyxID SVG lockups and pixel-verified clean crops for M03.
 
-Copies official brand SVGs untouched from the NyxID frontend public directory and
-re-crops existing M03 stills along exact panel/modal/column boundaries so no frame
-ever clips text, cuts a card mid-way, or leaks a neighbouring column or grey backdrop.
+Fetches or copies official brand SVGs untouched and prepares the staging stills
+used by the M03 scene.
 """
 
 from __future__ import annotations
@@ -12,8 +11,11 @@ import argparse
 import hashlib
 import shutil
 from pathlib import Path
+from urllib.request import urlopen
+from xml.etree import ElementTree
 
-from PIL import Image
+BRAND_URL = "https://raw.githubusercontent.com/ChronoAIProject/NyxID/main/frontend/public/"
+BRAND_TIMEOUT = 20
 
 OFFICIAL_SVGS = (
     "nyxid-coloured-logo.svg",
@@ -65,41 +67,71 @@ CROP_SPECS: dict[str, tuple[str, tuple[int, int, int, int]]] = {
 }
 
 
-def resolve_source(name: str, search_dirs: list[Path]) -> Path:
-    for d in search_dirs:
-        p = d / name
-        if p.is_file():
-            return p
-    raise FileNotFoundError(f"Source still {name!r} not found in {[str(d) for d in search_dirs]}")
+VERBATIM_STILLS = ("before.png", "after.png")
+STAGING_PNGS = tuple(sorted({name for name, _ in CROP_SPECS.values()} | set(VERBATIM_STILLS)))
 
 
-def main() -> int:
+def read_brand(name: str, source: Path | None) -> bytes:
+    if source is None:
+        with urlopen(BRAND_URL + name, timeout=BRAND_TIMEOUT) as response:
+            data = response.read()
+    else:
+        data = (source / name).read_bytes()
+    try:
+        valid = ElementTree.fromstring(data).tag == "{http://www.w3.org/2000/svg}svg"
+    except ElementTree.ParseError:
+        valid = False
+    if not valid:
+        raise ValueError(f"{name}: expected a non-empty SVG document")
+    return data
+
+
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--brand-src", type=Path, required=True)
-    ap.add_argument("--stills-dirs", type=Path, nargs="+", required=True)
+    ap.add_argument("--brand-src", type=Path, help="Use a local directory of official SVGs")
+    ap.add_argument("--stills-dirs", type=Path, nargs="+", default=[])
+    ap.add_argument("--brand-only", action="store_true")
     ap.add_argument("--assets-root", type=Path, required=True)
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
+
+    if not args.brand_only:
+        sources = {
+            name: next((folder / name for folder in args.stills_dirs if (folder / name).is_file()), None)
+            for name in STAGING_PNGS
+        }
+        missing = [name for name, path in sources.items() if path is None]
+        if missing:
+            ap.error("Supply the missing staging PNGs via --stills-dirs or use --brand-only. Missing: "
+                     + ", ".join(missing))
+
+    brand = {name: read_brand(name, args.brand_src) for name in OFFICIAL_SVGS}
 
     brand_dst = args.assets_root / "brand"
-    clean_dst = args.assets_root / "stills_clean"
     brand_dst.mkdir(parents=True, exist_ok=True)
-    clean_dst.mkdir(parents=True, exist_ok=True)
-
     print("=== Official NyxID SVGs (verbatim copy) ===")
-    for name in OFFICIAL_SVGS:
-        src = args.brand_src / name
-        dst = brand_dst / name
-        shutil.copyfile(src, dst)
-        h_src = hashlib.sha256(src.read_bytes()).hexdigest()[:16]
-        h_dst = hashlib.sha256(dst.read_bytes()).hexdigest()[:16]
-        if h_src != h_dst:
-            raise RuntimeError(f"Checksum mismatch copying {name}")
-        print(f"  {name:32s} sha256={h_dst}")
+    for name, data in brand.items():
+        (brand_dst / name).write_bytes(data)
+        print(f"  {name:32s} sha256={hashlib.sha256(data).hexdigest()}")
+    if args.brand_only:
+        return 0
+
+    from PIL import Image
+
+    clean_dst = args.assets_root / "stills_clean"
+    clean_dst.mkdir(parents=True, exist_ok=True)
+    raw_dst = args.assets_root / "stills"
+    raw_dst.mkdir(parents=True, exist_ok=True)
+    for name in VERBATIM_STILLS:
+        destination = raw_dst / name
+        if sources[name].resolve() != destination.resolve():
+            shutil.copyfile(sources[name], destination)
 
     print("\n=== Clean M03 UI Crops ===")
     for out_name, (src_name, box) in CROP_SPECS.items():
-        src = resolve_source(src_name, args.stills_dirs)
+        src = sources[src_name]
         with Image.open(src) as im:
+            if box[2] > im.width or box[3] > im.height:
+                raise ValueError(f"{src}: {im.size} is too small for the {out_name} crop {box}")
             cropped = im.convert("RGB").crop(box)
             out_path = clean_dst / out_name
             cropped.save(out_path, optimize=True)

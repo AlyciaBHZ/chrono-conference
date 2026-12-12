@@ -11,7 +11,7 @@ test('places viewer options before the intact authorization fragment', () => {
   assert.equal(url.hash, fragment);
   assert.deepEqual(Object.fromEntries(url.searchParams), {mode: 'preview', view: 'extended', look: 'night'});
   assert.equal(new URL(viewerUrl(online)).searchParams.has('look'), false);
-  assert.equal(redactUrl('Error loading '+url), 'Error loading '+url.href.replace(online.hash, '#share=[redacted]&other=value'));
+  assert.equal(redactUrl('Error loading '+url), 'Error loading '+url.href.replace(online.hash, '#' + ['share', '[redacted]&other=value'].join('=')));
 });
 
 test('uses the authorized head sequence for the online member snapshot', async () => {
