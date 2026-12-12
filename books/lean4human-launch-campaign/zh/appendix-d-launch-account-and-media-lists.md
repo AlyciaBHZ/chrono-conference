@@ -6,7 +6,7 @@
 
 ### 怎么挑
 
-- 从报价表的 56 个账号里按近期播放挑，判据是每千次中位播放的花费：够便宜的买，稍贵的备选，太贵的不买。具体阈值在内部推广页。
+- 以[最新单号报价表](ch07-x-quotes.md)为价格依据，下面 12/9–11 的历史选型表保留作参考；按近期播放挑，判据是每千次中位播放的花费：够便宜的买，稍贵的备选，太贵的不买。具体阈值在内部推广页。
 - 「近期中位播放」：12-09 用 `api.fxtwitter.com` 取每个号最近约 19 条帖子，去掉转发和回复，只算原创，取播放中位数，括号里是原创条数。「约」和 † 是渠道给的约数。
 - 标 ★ 的是 Axiom 10 月发布周期明确用过的号，「Axiom」一栏是它引用 Axiom 首帖（10-27 CFSG、11-04 Stacks）的时间，单位是首帖后分钟，12-08 用各号时间线反查。询价和排入场时间时优先。
 
@@ -119,7 +119,38 @@ AISC 报价单列了 6 个案例，加上官网案例页另外 12 条，共 18 �
 
 ## 二、请谁自愿转：Lean 领域的人和合作过的学者
 
-照 Axiom 的做法：提前几天请领域内的人先试用，觉得好就在发布时自己发，不付钱，对方可以公开说是我们请的。由 Lexa 负责，12-12 前发邮件或 X 私信。信里只讲事实（人审、开源、谁都能查），不用宣言。
+先看 X 上实际分享过相关内容、有合适受众的人。邀请试用、反馈和社区合作，愿意时可讨论付费引用帖；不把试用兴趣当作推广承诺，也不购买学术背书。只讲 human-in-the-loop、AI 协作和连接的知识库，不使用宣言语气；不在学者首条邀请中问付费标签。
+
+### 新增候选：科研影响力与 AI 传播（12/12）
+
+粉丝为 12/12 查询的公开资料。案例是选定历史帖，指标本轮重读；不能作为近期日常中位或接受付费的证据。近期 X 活跃度、合作方式和已有接洽需核对。
+
+**科研信任与社群**
+
+| 账号 | 粉丝数量 | 价格 | 档期 | X 付费标签 | 备注 |
+| --- | --- | --- | --- | --- | --- |
+| [@BlancheMinerva](https://x.com/BlancheMinerva) | 19,610 |  |  |  | EleutherAI 开放研究；Axiom 曾提前邀请并公开分享；[案例](https://x.com/BlancheMinerva/status/2115113443858538571): 3,739 / 54 / 5 (2026) |
+| [@SebastienBubeck](https://x.com/SebastienBubeck) | 96,485 |  |  |  | AI 数学；强调 AI 帮助研究者查文献与判断；[案例](https://x.com/SebastienBubeck/status/1980311866770653632): 618,403 / 1,681 / 215 (2025) |
+| [@gabrielpeyre](https://x.com/gabrielpeyre) | 103,074 |  |  |  | CNRS / ENS 数学与 AI；互动数学教材；[案例](https://x.com/gabrielpeyre/status/2066772104125563225): 40,351 / 504 / 104 (2026) |
+| [@arankomatsuzaki](https://x.com/arankomatsuzaki) | 204,843 |  |  |  | 科研 agent、AI 论文解读；技术研究受众；[案例](https://x.com/arankomatsuzaki/status/1968161775712620628): 68,741 / 610 / 92 (2025) |
+| [@cwolferesearch](https://x.com/cwolferesearch) | 43,296 |  |  |  | 机器学习研究与教育；LLM 强化学习长文；[案例](https://x.com/cwolferesearch/status/2091872097723359673): 67,190 / 1,364 / 204 (2026) |
+| [@michael_nielsen](https://x.com/michael_nielsen) | 128,728 |  |  |  | 科学协作、认知工具；与人机知识库方向契合；[案例](https://x.com/michael_nielsen/status/1598812583074885633) |
+| [@fchollet](https://x.com/fchollet) | 766,225 |  |  |  | Keras / ARC-AGI / Ndea；推理与问题求解；[案例](https://x.com/fchollet/status/1870169764762710376): 2,228,911 / 8,520 / 1,532 (2024) |
+| [@kevinweil](https://x.com/kevinweil) | 124,214 |  |  |  | AI for Science；科研平台与研究者社群；[案例](https://x.com/kevinweil/status/1986115564868186288): 148,795 / 766 / 57 (2025) |
+| [@AndrewYNg](https://x.com/AndrewYNg) | 2,002,804 |  |  |  | Stanford AI 教育；agent 工作流，探索性候选；[案例](https://x.com/AndrewYNg/status/1975614372799283423): 896,821 / 7,330 / 1,171 (2025) |
+| [@simonw](https://x.com/simonw) | 269,045 |  |  |  | AI 工具与可追溯工作流；公开技术演示；[案例](https://x.com/simonw/status/1984390532790153484): 273,124 / 1,646 / 90 (2025) |
+| [@swyx](https://x.com/swyx) | 221,029 |  |  |  | Latent Space / AI 工程；工程师社群；[案例](https://x.com/swyx/status/1978371601830695376): 85,755 / 1,790 / 103 (2025) |
+| [@karpathy](https://x.com/karpathy) | 4,519,800 |  |  |  | AI 教育与研究；体量大，作为探索性候选；[案例](https://x.com/karpathy/status/1980397031542989305): 3,341,976 / 13,137 / 1,526 (2025) |
+
+**AI 传播与赞助**
+
+| 账号 | 粉丝数量 | 价格 | 档期 | X 付费标签 | 备注 |
+| --- | --- | --- | --- | --- | --- |
+| [@rohanpaul_ai](https://x.com/rohanpaul_ai) | 162,711 |  |  |  | AI 论文与工具传播；泛 AI 受众；[案例](https://x.com/rohanpaul_ai/status/1934770112483217645): 2,275,595 / 11,294 / 2,319 (2025) |
+| [@MLStreetTalk](https://x.com/MLStreetTalk) | 40,237 |  |  |  | AI 深度访谈；简介公开招赞助，询 X 单条或相关合作；[案例](https://x.com/MLStreetTalk/status/1877046954598748294): 172,164 / 899 / 114 (2025) |
+| [@Hesamation](https://x.com/Hesamation) | 95,179 |  |  |  | AI agents、技术资源与教程；泛 AI 传播；[案例](https://x.com/Hesamation/status/1962950394893447178): 1,075,066 / 9,190 / 1,063 (2025) |
+
+案例数字依次为播放 / 点赞 / 转发。Stella 的案例发表于 2026-10-27，明确披露 Axiom 提前邀请；她是否收过费没有证据。现有 Lean 专业名单继续保留在下面；新增的泛 AI 与科研账号不因此被标成形式化专家。
 
 **第一组：Lean 和形式化圈（X 上活跃的 8 位）**
 
@@ -161,7 +192,7 @@ X 粉丝和最近一条帖子 12-10 拉取。Lean 圈核心的人大多不在 X 
 | Andrew Hone | 可积系统、Somos 序列 | 交流 Somos (1,3,6) 不变量和谱曲线 | 研究交流 |
 | Alexander Chervov | CayleyPy | 在 X 上公开回复过我们 10-01 的日报 | X 公开评论 |
 
-来自 `the-omega-institute/trureturing-outreach` 的联络地图（历史快照到 2026-10-30），先排有公开合著论文的，再排正在联合写作的，最后是研究交流里资历深的；已对照拒绝与停止外联表，这 20 位都不在里面。联系走原来的邮件线程，不另起冷邮件；涉及项目和邀约的信由负责人本人发，Lexa 起草后交过去。对方的邮件原话是内部素材，不对外引用。X 账号大多没核到。
+来自 `the-omega-institute/trureturing-outreach` 的联络地图（历史快照到 2026-10-30），先排有公开合著论文的，再排正在联合写作的，最后是研究交流里资历深的；已对照拒绝与停止外联表，这 20 位都不在里面。这组保留为研究关系背景；只有核到合适且活跃的 X 创作者身份后，才进入推广候选。未核到 X 账号者不发推广邮件。对方的邮件原话是内部素材，不对外引用。
 
 ## 三、短视频：Collabstr 上合适的 27 位
 
