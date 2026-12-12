@@ -8,6 +8,7 @@
 - [第四章 爆款叙事拆解：四大高转化写作母版](ch04-four-viral-writing-archetypes.md)
 - [第五章 12-17 全球首发主文章：看似优势，实则等死](ch05-tier1-launch-articles.md)
   - [5.1 TechCrunch 投稿合排：文章、配图与推广位](ch05-techcrunch-layout-preview.md)
+  - [5.2 PR Newswire 投稿合排：通稿、国际配图与分发规格](ch05-pr-newswire-layout-preview.md)
 - [第六章 极客上手契约与 First-Blood 破题参考库](ch06-developer-and-first-blood-dispatches.md)
 - [第七章 12-17 X 首发执行路线图](ch07-x-launch-roadmap.md)
   - [7.1 X 创作者报价](ch07-x-quotes.md)

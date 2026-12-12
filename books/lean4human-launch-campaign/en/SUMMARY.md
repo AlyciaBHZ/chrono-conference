@@ -8,6 +8,7 @@
 - [Chapter 4 Anatomy of Viral Proof Journalism: Four High-Conversion Archetypes](ch04-four-viral-writing-archetypes.md)
 - [Chapter 5 The December 17 Flagship Article: Apparent Advantage, Quiet Obsolescence](ch05-tier1-launch-articles.md)
   - [5.1 TechCrunch Submission Layout: Article, Images, and Ad Placements](ch05-techcrunch-layout-preview.md)
+  - [5.2 PR Newswire Submission Layout: Press Release, International Photo, and Wire Specs](ch05-pr-newswire-layout-preview.md)
 - [Chapter 6 Minimalist Builder Quickstart and First-Blood Reference Cases](ch06-developer-and-first-blood-dispatches.md)
 - [Chapter 7 The December 17 X Launch Roadmap](ch07-x-launch-roadmap.md)
   - [7.1 X Creator Rates](ch07-x-quotes.md)
