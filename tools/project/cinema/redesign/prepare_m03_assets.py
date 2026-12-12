@@ -14,6 +14,7 @@ from pathlib import Path
 from urllib.request import urlopen
 from xml.etree import ElementTree
 
+HERE = Path(__file__).resolve().parent
 BRAND_URL = "https://raw.githubusercontent.com/ChronoAIProject/NyxID/main/frontend/public/"
 BRAND_TIMEOUT = 20
 
@@ -72,11 +73,12 @@ STAGING_PNGS = tuple(sorted({name for name, _ in CROP_SPECS.values()} | set(VERB
 
 
 def read_brand(name: str, source: Path | None) -> bytes:
-    if source is None:
+    path = (source if source is not None else HERE / "brand") / name
+    if source is not None or path.is_file():
+        data = path.read_bytes()
+    else:
         with urlopen(BRAND_URL + name, timeout=BRAND_TIMEOUT) as response:
             data = response.read()
-    else:
-        data = (source / name).read_bytes()
     try:
         valid = ElementTree.fromstring(data).tag == "{http://www.w3.org/2000/svg}svg"
     except ElementTree.ParseError:

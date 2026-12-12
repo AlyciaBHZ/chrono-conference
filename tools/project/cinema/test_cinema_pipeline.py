@@ -258,13 +258,47 @@ class PipelineTests(unittest.TestCase):
         out = io.StringIO()
         with redirect_stdout(out), patch.object(pipeline.subprocess,'run') as cli, \
                 patch.object(pipeline,'urlopen') as network, patch.object(pipeline,'chrome_path') as chrome, \
-                patch.object(pipeline,'font_path') as fonts:
+                patch.object(pipeline,'font_path') as fonts, patch.object(pipeline,'voice_runtime') as voice:
             status = pipeline.main(['doctor','--dry-run'])
         self.assertEqual(status,0)
         self.assertIn('would check ffmpeg',out.getvalue())
         self.assertIn('WebGL 2',out.getvalue())
-        for mock in (cli,network,chrome,fonts):
+        self.assertIn('would check voice runtime',out.getvalue())
+        for mock in (cli,network,chrome,fonts,voice):
             mock.assert_not_called()
+
+    def test_voice_runtime_requires_both_files_and_runs_one_import_probe(self):
+        with TemporaryDirectory() as temp, patch.object(pipeline, 'REPO', Path(temp)), \
+                patch.object(pipeline, 'voice_python', return_value='voice-python'), \
+                patch.object(pipeline.subprocess, 'run') as cli:
+            models = Path(temp)/'.cache/film/models'
+            models.mkdir(parents=True)
+            (models/'sample.onnx').write_bytes(b'model')
+            (models/'sample.bin').touch()
+            with self.assertRaisesRegex(FileNotFoundError, r'\*\.bin'):
+                pipeline.voice_runtime({})
+            cli.assert_not_called()
+            (models/'sample.bin').write_bytes(b'voices')
+            self.assertEqual(pipeline.voice_runtime({}), 'packages import and model files present')
+        cli.assert_called_once()
+        command = cli.call_args.args[0]
+        self.assertEqual(command[:2], ['voice-python', '-c'])
+        self.assertEqual(command[-1], str(Path(temp)/'theme/film/requirements.txt'))
+        self.assertTrue(cli.call_args.kwargs['check'])
+
+    def test_voice_imports_resolve_distribution_names_and_namespaces(self):
+        files = {
+            'sample-package': ['sample_package/__init__.py', 'docs/__init__.py'],
+            'sample-lib': ['shared/nested/__init__.py', 'shared/nested/more/__init__.py'],
+            'standalone': ['standalone.py'],
+        }
+        distributions = {name: SimpleNamespace(files=list(map(Path, paths))) for name, paths in files.items()}
+        with TemporaryDirectory() as temp, patch.object(pipeline.metadata, 'distribution',
+                side_effect=distributions.__getitem__), patch.object(pipeline, 'import_module') as load:
+            requirements = Path(temp)/'requirements.txt'
+            requirements.write_text('# pinned inputs\n\nsample-package==1\nsample-lib==2\nstandalone==3 # pin\n')
+            pipeline.check_voice_imports(requirements)
+        self.assertEqual(load.call_args_list, [call('sample_package'), call('shared.nested'), call('standalone')])
 
     def test_capture_invokes_exact_selected_grading(self):
         with patch.object(pipeline.subprocess,'run') as cli, patch.object(pipeline,'chrome_path',return_value=None):
@@ -483,14 +517,25 @@ class RedesignTests(unittest.TestCase):
             self.assertEqual((chapter/'motion-kit.mjs').read_bytes(), (HERE/'redesign/motion-kit.mjs').read_bytes())
             self.assertEqual((chapter/'timeline_data.js').read_text(), 'window.__TIMELINE__ = {"total_frames": 6};\n')
 
-    def test_prepare_downloads_six_verbatim_svgs_with_timeout(self):
+    def test_prepare_copies_six_bundled_svgs_offline(self):
+        with TemporaryDirectory() as temp, patch.object(prepare_m03_assets, 'urlopen') as fetch, \
+                redirect_stdout(io.StringIO()):
+            self.assertEqual(prepare_m03_assets.main(['--assets-root', temp, '--brand-only']), 0)
+            names = prepare_m03_assets.OFFICIAL_SVGS
+            self.assertEqual(len(names), 6)
+            self.assertEqual({p.name: p.read_bytes() for p in (Path(temp)/'brand').iterdir()},
+                             {name: (HERE/'redesign/brand'/name).read_bytes() for name in names})
+        fetch.assert_not_called()
+
+    def test_prepare_downloads_missing_verbatim_svgs_with_timeout(self):
         svg = b'<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/></svg>\n'
         response = MagicMock()
         response.__enter__.return_value.read.return_value = svg
         with TemporaryDirectory() as temp, patch.object(prepare_m03_assets, 'urlopen', return_value=response) as fetch, \
                 redirect_stdout(io.StringIO()):
             out = Path(temp)
-            self.assertEqual(prepare_m03_assets.main(['--assets-root', temp, '--brand-only']), 0)
+            with patch.object(prepare_m03_assets, 'HERE', out/'no-bundled-brand'):
+                self.assertEqual(prepare_m03_assets.main(['--assets-root', temp, '--brand-only']), 0)
             names = prepare_m03_assets.OFFICIAL_SVGS
             self.assertEqual(len(names), 6)
             self.assertEqual(fetch.call_args_list, [
@@ -503,7 +548,8 @@ class RedesignTests(unittest.TestCase):
 
     def test_prepare_rejects_invalid_download_and_lists_missing_stills(self):
         response = MagicMock()
-        with TemporaryDirectory() as temp, patch.object(prepare_m03_assets, 'urlopen', return_value=response) as fetch:
+        with TemporaryDirectory() as temp, patch.object(prepare_m03_assets, 'urlopen', return_value=response) as fetch, \
+                patch.object(prepare_m03_assets, 'HERE', Path(temp)/'no-bundled-brand'):
             output = io.StringIO()
             with redirect_stderr(output), self.assertRaises(SystemExit) as error:
                 prepare_m03_assets.main(['--assets-root', temp])

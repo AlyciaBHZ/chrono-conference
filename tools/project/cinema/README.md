@@ -18,22 +18,29 @@ Run `python tools/project/cinema/pipeline.py catalog` or add `--json` for paths,
 
 ## Setup
 
-Use macOS or Linux with Python 3.12 or 3.13, Node 22.18 or later, npm, Git, and FFmpeg with `libx264`, AAC, and `ffprobe`. Install Chrome or the pinned Chromium browser. Linux needs the browser system libraries and, for system font fallback, Fontconfig and a CJK font.
+Use macOS or Linux with Python 3.12 or 3.13, Node 22.18 or later, npm, Git, and FFmpeg with `libx264`, AAC, and `ffprobe`. On Linux, install the GPU driver and give the rendering user access to the GPU device. If system browser libraries are missing, run `npx playwright-chromium install-deps chromium` after `npm ci`. System font fallback on Linux uses Fontconfig and a CJK font.
 
 ```sh
 git clone --branch dev https://github.com/ChronoAIProject/chrono-conference.git
 cd chrono-conference
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r tools/project/cinema/requirements.txt pytest
+python -m pip install -r requirements.txt -r tools/project/cinema/requirements.txt pytest
 npm ci
+npx playwright-chromium install chromium
 tools/fetch-fonts.sh
 theme/film/setup.sh
 cinema=tools/project/cinema/pipeline.py
 python "$cinema" doctor
 ```
 
-`doctor --dry-run` lists the probes. `CHROME_BIN` selects a specific browser. Use `--gpu swiftshader` for software WebGL. The default GPU backend is Metal on macOS. On Linux the browser launcher probes the default backend and retries with SwiftShader when WebGL initialization fails.
+`doctor` checks the browser, Python dependencies, voice runtime, fonts, and network inputs. `doctor --dry-run` lists the probes without running them. `CHROME_BIN` selects a specific browser.
+
+macOS defaults to Metal. On headless Linux, the launcher tries the default GPU backend, Vulkan, and EGL in order and uses software rendering if none initializes WebGL 2 on hardware. Set `CINEMA_GPU=vulkan`, `CINEMA_GPU=gl-egl`, or `CINEMA_GPU=swiftshader` to select a backend. The probe reports the active WebGL 2 renderer.
+
+```sh
+node tools/project/cinema/browser.mjs --probe
+```
 
 Prepare and serve the conference site in a separate process.
 
@@ -91,6 +98,6 @@ mise run harness-check --base origin/dev --list
 mise run harness-check --base origin/dev
 .venv/bin/python -m unittest discover -s tools/project/cinema -p 'test_*.py' -v
 pytest tools/project/
-node --test tools/project/cinema/camera/world.test.mjs tools/project/cinema/redesign/render_cdp.test.mjs
+node --test tools/project/cinema/browser.test.mjs tools/project/cinema/camera/world.test.mjs tools/project/cinema/redesign/render_cdp.test.mjs
 ./tbook check
 ```
