@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Reproducible renderer for the redesigned M03 (NyxID) chapter.
 
-Runs audio synthesis/mastering, browser CDP frame rendering, exact sample-locked
-H.264/AAC muxing, 36-frame decoded contact sheet generation, and technical checks.
+Runs audio synthesis/mastering, browser CDP frame rendering, and sample-locked
+H.264/AAC muxing. Preview mode generates a contact sheet of selected frames.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -16,8 +17,34 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CINEMA = HERE.parent
-REPO = CINEMA.parents[2]
+if str(CINEMA) not in sys.path:
+    sys.path.insert(0, str(CINEMA))
+from common import REPO, WORK, chrome_path, voice_python
+from redesign.prepare_m03_assets import CROP_SPECS, OFFICIAL_SVGS, VERBATIM_STILLS
+
 FRAME_SAMPLES = 1600
+FONTS = ("NotoSansSC-Regular.otf", "NotoSansSC-Bold.otf", "JetBrainsMono-Regular.ttf", "JetBrainsMono-Bold.ttf")
+
+
+def prepare_render_inputs(out_root: Path) -> None:
+    assets = out_root / "assets"
+    names = {
+        "brand": OFFICIAL_SVGS[:2],
+        "stills_clean": CROP_SPECS,
+        "stills": VERBATIM_STILLS,
+    }
+    missing = [f"{folder}/{name}" for folder, files in names.items() for name in files
+               if not (assets / folder / name).is_file()]
+    if missing:
+        raise ValueError("Run prepare_m03_assets.py with --assets-root "
+                         f"{assets} and --stills-dirs. Missing: " + ", ".join(missing))
+    fonts = assets / "fonts"
+    sources = {name: REPO / ".cache/fonts" / name for name in FONTS if not (fonts / name).is_file()}
+    if any(not path.is_file() for path in sources.values()):
+        raise ValueError("Run tools/fetch-fonts.sh to prepare the M03 scene fonts")
+    fonts.mkdir(parents=True, exist_ok=True)
+    for name, path in sources.items():
+        shutil.copyfile(path, fonts / name)
 
 
 def sync_timeline_js(out_dir: Path) -> dict:
@@ -30,7 +57,7 @@ def sync_timeline_js(out_dir: Path) -> dict:
 def render_chapter(
     chapter: str,
     out_root: Path,
-    cdp_script: Path,
+    cdp_script: Path = HERE / "render_cdp.mjs",
     gpu: bool = True,
     preview_frames: str | None = None,
 ) -> Path:
@@ -40,7 +67,11 @@ def render_chapter(
     scene_src = HERE / f"{ch}_scene.html"
     scene_dst = out_dir / "scene.html"
     shutil.copyfile(scene_src, scene_dst)
+    shutil.copyfile(HERE / "motion-kit.mjs", out_dir / "motion-kit.mjs")
     tl = sync_timeline_js(out_dir)
+    env = os.environ.copy()
+    if browser := chrome_path():
+        env["CHROME_BIN"] = str(browser)
 
     cmd = [
         "node", str(cdp_script),
@@ -54,7 +85,7 @@ def render_chapter(
     if preview_frames:
         sheet = out_dir / "preview_sample.png"
         cmd.extend(["--frames", preview_frames, "--contact-sheet", str(sheet), "--contact-cols", "3"])
-        subprocess.run(cmd, check=True)
+        subprocess.run(cmd, env=env, check=True)
         return sheet
 
     picture = out_dir / "picture.mp4"
@@ -65,7 +96,7 @@ def render_chapter(
         "--format", "jpeg", "--jpeg-quality", "96",
         "--codec", "libx264", "--crf", "17", "--preset", "medium",
     ])
-    subprocess.run(cmd, check=True)
+    subprocess.run(cmd, env=env, check=True)
     subprocess.run([
         "ffmpeg", "-y", "-nostdin", "-v", "error",
         "-i", str(picture),
@@ -83,21 +114,25 @@ def render_chapter(
     return final_mp4
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--out-root", type=Path, required=True)
+    ap.add_argument("--out-root", type=Path, default=WORK / "redesign")
     ap.add_argument("--model-dir", type=Path, default=REPO / ".cache/film/models")
     ap.add_argument("--score", type=Path, default=REPO / "books/launch-keynote/films/virtual-launch-2026/music/score.mp3")
-    ap.add_argument("--cdp-script", type=Path, required=True)
+    ap.add_argument("--cdp-script", type=Path, default=HERE / "render_cdp.mjs")
     ap.add_argument("--chapters", nargs="+", default=["M03"], choices=["M03"])
     ap.add_argument("--skip-audio", action="store_true")
     ap.add_argument("--preview-frames", help="Comma-separated frame indices for quick style sample")
     ap.add_argument("--no-gpu", action="store_true")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
+    try:
+        prepare_render_inputs(args.out_root)
+    except ValueError as error:
+        ap.error(str(error))
 
     if not args.skip_audio:
         subprocess.run([
-            sys.executable, str(HERE / "build_audio.py"),
+            voice_python(), str(HERE / "build_audio.py"),
             "--spec", str(HERE / "cues_spec.json"),
             "--model-dir", str(args.model_dir),
             "--score", str(args.score),

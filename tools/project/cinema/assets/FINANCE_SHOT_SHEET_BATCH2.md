@@ -1,6 +1,6 @@
 # Finance Cinema Asset Library — Batch 2 (v2.0 Voiced + Bilingual Subtitles)
 
-> **Purpose**: Three additional widescreen Finance clips (`1920×818 @ 30fps`) with `chrono-conference`-matched English voiceover (`Kokoro-82M af_heart`, `1.00x` native speed), official Keynote `score.mp3` sidechain-ducked bed (`-14.2 LUFS` target, `48 kHz` stereo AAC `192k`), and high-contrast bottom bilingual subtitles (`zh` + `en`), covering December 2026 Finance milestones (`26 / 28` coverage).
+> **Purpose**: Three additional widescreen Finance clips (`1920×818 @ 30fps`) with `chrono-conference`-matched English voiceover (`shared ONNX narration pipeline (af_heart)`, `1.00x` native speed), official Keynote `score.mp3` sidechain-ducked bed (`-14.2 LUFS` target, `48 kHz` stereo AAC `192k`), and high-contrast bottom bilingual subtitles (`zh` + `en`), covering December 2026 Finance milestones (`26 / 28` coverage).
 > **Privacy & Honesty Guarantee**: 100% synthetic demo entities (`Harbor Bakery`, `Harbor Mill & Grain`, `Example Cloud`). Zero real company invoices, names, emails, sheet IDs, tokens, or third-party model names.
 
 ---
@@ -13,7 +13,7 @@
 | Frame Rate / Timescale | `30/1 fps`, timescale `48000` |
 | Codec / Pixel Format | `H.264 (High)`, `yuv420p`, `+faststart` |
 | Color Space | `BT.709` (`bt709/bt709/bt709/tv`, container + H.264 bitstream VUI) |
-| Audio | `AAC 192 kbps`, `48 kHz` stereo (`Kokoro-82M af_heart` + `score.mp3` sidechain ducking, `-14.38` to `-14.47 LUFS`, true peak `<= -1.84 dBTP`) |
+| Audio | `AAC 192 kbps`, `48 kHz` stereo (`shared ONNX narration pipeline (af_heart)` + `score.mp3` sidechain ducking, `-14.38` to `-14.47 LUFS`, true peak `<= -1.84 dBTP`) |
 | Subtitles | Burned-in bottom high-contrast cinema band (`y = 696–818`, `zh` `38px` at `y = 730` + `en` `27px` at `y = 784`) |
 
 ---

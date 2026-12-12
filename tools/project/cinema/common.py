@@ -1,4 +1,5 @@
 """Paths and input contracts shared by the cinema stages."""
+import importlib.metadata
 import json
 import os
 import re
@@ -102,6 +103,20 @@ def media(folder, prefix):
 
 def read_json(path):
     return json.loads(Path(path).read_text(encoding='utf-8'))
+
+
+def voice_python():
+    cached = REPO/'.cache/film/venv/bin/python'
+    if not cached.is_file():
+        return sys.executable
+    requirements = REPO/'theme/film/requirements.txt'
+    packages = [line.split('==', 1)[0] for line in requirements.read_text().splitlines() if '==' in line]
+    try:
+        for package in packages:
+            importlib.metadata.version(package)
+    except importlib.metadata.PackageNotFoundError:
+        return str(cached)
+    return sys.executable
 
 
 def timing(scope, seed=SEED):

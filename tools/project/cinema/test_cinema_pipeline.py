@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unicodedata
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, call, patch
 
 import numpy as np
 
@@ -20,6 +20,7 @@ import common
 import pipeline
 from camera import verify as camera_checks
 from camera.verify import motion_spikes, scene_delta
+from redesign import prepare_m03_assets, render as redesign_render
 from sound import books_gain, insert, voice_envelope
 
 HERE = Path(__file__).resolve().parent
@@ -285,16 +286,49 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(pipeline.main(['catalog', '--json']), 0)
         cli.assert_not_called()
         report = json.loads(output.getvalue())
-        self.assertEqual(report['video_count'], 20)
-        self.assertEqual(len(report['book_films']), 6)
-        self.assertNotIn('example-monograph', [film['book'] for film in report['book_films']])
-        self.assertTrue(all('./tbook build films --book ' in film['command'] for film in report['book_films']))
+        self.assertEqual(report['video_count'], 37)
+        self.assertEqual({film['id'] for film in report['book_films']}, {
+            'never-hand-a-key', 'next-friday', 'the-second-reply', 'six-ai-employees', 'build-for-what-comes-next',
+            'from-flower-to-seat', 'virtual-launch-2026', 'ratchet-of-logic',
+        })
+        self.assertEqual([film['id'] for film in report['hidden_book_films']], ['golden-deficit'])
+        for film in report['book_films']:
+            self.assertEqual(film['command'], f"./tbook build films --book {film['book']} --film {film['id']}")
+            self.assertEqual(film['status'], 'reproducible_in_repo')
         self.assertEqual({row['title'] for row in report['cinema_masters']}, {
             'Feature 1080p', 'Feature 720p', 'Teaser 1080p', 'Teaser 720p',
             *(f'M{i:02d}' for i in range(1,11)),
         })
-        self.assertEqual(len(report['archival_clips']), 5)
+        self.assertTrue(all(row['status'] == 'reproducible_in_repo' and row['command'].endswith('pipeline.py build')
+                            for row in report['cinema_masters']))
+        self.assertEqual({Path(file).name.split('_')[0] for file in report['archival_clips']},
+                         {'c02', 'c04', 'c05', 'p1', 'ui05'})
         self.assertEqual(len(report['scores']), 2)
+        chapter, = report['redesign_chapters']
+        self.assertEqual(chapter['id'], 'M03')
+        self.assertEqual(chapter['status'], 'program_in_repo_missing_external_stills')
+        self.assertTrue((common.REPO/chapter['renderer']).is_file())
+        self.assertEqual(len(set(chapter['external_stills'])), 19)
+        self.assertTrue({'before.png', 'after.png'}.issubset(chapter['external_stills']))
+        finance = report['prebuilt_asset_videos']
+        self.assertEqual([Path(row['file']).name.split('_')[0] for row in finance],
+                         [f'fin{i:02d}' for i in range(9)])
+        self.assertEqual({row['status'] for row in finance}, {'prebuilt_binary_missing_generator'})
+        self.assertEqual(len(report['archival_clips']) + len(finance), len(list((HERE/'assets').glob('*.mp4'))))
+
+    def test_redesign_forwards_options_and_defaults(self):
+        with TemporaryDirectory() as temp, patch.object(pipeline.subprocess, 'run') as cli:
+            work = Path(temp).resolve()
+            self.assertEqual(pipeline.main(['redesign', '--work-dir', str(work)]), 0)
+            self.assertEqual(pipeline.main(['redesign', '--chapters', 'M03', '--out-root', str(work/'out'),
+                                            '--model-dir', str(work/'models'), '--skip-audio',
+                                            '--preview-frames', '0,17', '--no-gpu']), 0)
+        default, explicit = [item.args[0] for item in cli.call_args_list]
+        command = [sys.executable, HERE/'redesign/render.py', '--chapters', 'M03']
+        self.assertEqual(default, [*command, '--out-root', str(work/'redesign'),
+                                   '--model-dir', str(common.REPO/'.cache/film/models')])
+        self.assertEqual(explicit, [*command, '--out-root', str(work/'out'), '--model-dir', str(work/'models'),
+                                    '--skip-audio', '--preview-frames', '0,17', '--no-gpu'])
 
     def test_online_camera_installs_three_once_and_keeps_address_in_environment(self):
         address = 'https://example.org/s/street-corner#' + 'share=<SHARE_TOKEN>'
@@ -338,10 +372,10 @@ class PipelineTests(unittest.TestCase):
     def test_voice_selects_film_runtime_only_when_dependencies_are_missing(self):
         cached = pipeline.REPO/'.cache/film/venv/bin/python'
         with patch.object(Path, 'is_file', return_value=True):
-            with patch.object(pipeline.importlib.metadata, 'version', return_value='1'):
+            with patch.object(common.importlib.metadata, 'version', return_value='1'):
                 self.assertEqual(pipeline.voice_python(), sys.executable)
-            with patch.object(pipeline.importlib.metadata, 'version',
-                              side_effect=pipeline.importlib.metadata.PackageNotFoundError):
+            with patch.object(common.importlib.metadata, 'version',
+                              side_effect=common.importlib.metadata.PackageNotFoundError):
                 self.assertEqual(pipeline.voice_python(), str(cached))
 
     def test_verify_runs_master_and_manifest_caption_checks(self):
@@ -410,6 +444,79 @@ class PipelineTests(unittest.TestCase):
                 git.assert_called_with(['git', 'ls-files', '-z'], cwd=repo)
             self.assertFalse((work/'camera').exists() or (site/'link.mp4').is_symlink())
             self.assertTrue((archive/'source.mp4').is_file() and out.is_dir() and (site/'regular.mp4').is_file())
+
+
+class RedesignTests(unittest.TestCase):
+    def test_render_selects_shared_voice_python_and_bundled_cdp(self):
+        with TemporaryDirectory() as temp, patch.object(redesign_render, 'WORK', Path(temp)), \
+                patch.object(redesign_render, 'prepare_render_inputs') as prepare, \
+                patch.object(redesign_render, 'voice_python', return_value='/env/python'), \
+                patch.object(redesign_render, 'render_chapter', return_value=Path('preview.png')) as chapter, \
+                patch.object(redesign_render.subprocess, 'run') as cli, redirect_stdout(io.StringIO()):
+            out = Path(temp)/'redesign'
+            self.assertEqual(redesign_render.main(['--preview-frames', '0,2', '--no-gpu']), 0)
+            prepare.assert_called_once_with(out)
+            chapter.assert_called_once_with('M03', out, HERE/'redesign/render_cdp.mjs',
+                                            gpu=False, preview_frames='0,2')
+            self.assertEqual(cli.call_args.args[0], [
+                '/env/python', str(HERE/'redesign/build_audio.py'), '--spec', str(HERE/'redesign/cues_spec.json'),
+                '--model-dir', str(common.REPO/'.cache/film/models'), '--score',
+                str(common.REPO/'books/launch-keynote/films/virtual-launch-2026/music/score.mp3'),
+                '--out-root', str(out), '--chapters', 'M03',
+            ])
+
+    def test_render_preview_uses_exact_frames_and_deploys_scene_module(self):
+        with TemporaryDirectory() as temp, patch.object(redesign_render, 'chrome_path', return_value=None), \
+                patch.object(redesign_render.subprocess, 'run') as cli:
+            out = Path(temp)
+            chapter = out/'m03'
+            chapter.mkdir()
+            (chapter/'timeline.json').write_text('{"total_frames": 6}')
+            sheet = redesign_render.render_chapter('M03', out, gpu=False, preview_frames='0,2,4')
+            self.assertEqual(sheet, chapter/'preview_sample.png')
+            self.assertEqual(cli.call_args.args[0], [
+                'node', str(HERE/'redesign/render_cdp.mjs'), '--html', str(chapter/'scene.html'),
+                '--timeline', str(chapter/'timeline.json'), '--settle-rafs', '1',
+                '--frames', '0,2,4', '--contact-sheet', str(sheet), '--contact-cols', '3',
+            ])
+            self.assertTrue(cli.call_args.kwargs['check'])
+            self.assertEqual((chapter/'motion-kit.mjs').read_bytes(), (HERE/'redesign/motion-kit.mjs').read_bytes())
+            self.assertEqual((chapter/'timeline_data.js').read_text(), 'window.__TIMELINE__ = {"total_frames": 6};\n')
+
+    def test_prepare_downloads_six_verbatim_svgs_with_timeout(self):
+        svg = b'<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/></svg>\n'
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = svg
+        with TemporaryDirectory() as temp, patch.object(prepare_m03_assets, 'urlopen', return_value=response) as fetch, \
+                redirect_stdout(io.StringIO()):
+            out = Path(temp)
+            self.assertEqual(prepare_m03_assets.main(['--assets-root', temp, '--brand-only']), 0)
+            names = prepare_m03_assets.OFFICIAL_SVGS
+            self.assertEqual(len(names), 6)
+            self.assertEqual(fetch.call_args_list, [
+                call(f'https://raw.githubusercontent.com/ChronoAIProject/NyxID/main/frontend/public/{name}',
+                     timeout=20) for name in names
+            ])
+            self.assertEqual({p.name: p.read_bytes() for p in (out/'brand').iterdir()},
+                             {name: svg for name in names})
+            self.assertFalse((out/'stills_clean').exists())
+
+    def test_prepare_rejects_invalid_download_and_lists_missing_stills(self):
+        response = MagicMock()
+        with TemporaryDirectory() as temp, patch.object(prepare_m03_assets, 'urlopen', return_value=response) as fetch:
+            output = io.StringIO()
+            with redirect_stderr(output), self.assertRaises(SystemExit) as error:
+                prepare_m03_assets.main(['--assets-root', temp])
+            self.assertEqual(error.exception.code, 2)
+            self.assertIn('--stills-dirs', output.getvalue())
+            for name in prepare_m03_assets.STAGING_PNGS:
+                self.assertIn(name, output.getvalue())
+            fetch.assert_not_called()
+            for data in (b'', b'<html/>'):
+                response.__enter__.return_value.read.return_value = data
+                with self.assertRaisesRegex(ValueError, 'expected a non-empty SVG'):
+                    prepare_m03_assets.main(['--assets-root', temp, '--brand-only'])
+                self.assertFalse((Path(temp)/'brand').exists())
 
 
 class MasterTests(unittest.TestCase):
@@ -531,6 +638,7 @@ class CleanlinessTests(unittest.TestCase):
                     continue
                 source = unicodedata.normalize('NFKC',path.read_text(encoding='utf-8')).lower()
                 self.assertNotIn('\0',source)
+                self.assertNotIn('#' + 'share' + '=', source)
                 for prefix in home_prefixes:
                     self.assertIsNone(re.search(r'(?<![\w/])'+re.escape(prefix.lower()),source), str(path))
                 for line_number,line in enumerate(source.splitlines(),1):
