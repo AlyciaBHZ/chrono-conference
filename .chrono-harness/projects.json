@@ -278,6 +278,28 @@
           ]
         }
       }
+    },
+    {
+      "id": "campaign-contact-tables",
+      "language": "javascript",
+      "path": "books/lean4human-launch-campaign/interactive/contact-tables.js",
+      "test_script": "campaign-contact-tables-test"
+    },
+    {
+      "id": "campaign-contact-tables-test",
+      "language": "javascript",
+      "path": "books/lean4human-launch-campaign/interactive/contact-tables.test.mjs",
+      "tests_for": "campaign-contact-tables",
+      "actions": {
+        "execute": {
+          "operation": "test.campaign-contact-tables",
+          "tool": "node",
+          "argv": [
+            "--test",
+            "books/lean4human-launch-campaign/interactive/contact-tables.test.mjs"
+          ]
+        }
+      }
     }
   ]
 }
