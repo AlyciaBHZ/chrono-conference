@@ -12,3 +12,5 @@
 | [God of Prompt Two-Account Bundle](ch07-channel-godofprompt.md) | 2 accounts | \$250; one quote-post each | ok | ok |
 | [Ben Creator Network](ch07-channel-ben.md) | 100+ creators (self-reported) |  |  |  |
 | [Paul Mit Multi-Post Bundles and Examples](ch07-channel-paulmit.md) | Multiple posts on own account | \$450 / 3 posts | ok |  |
+| [Avi and Akshay two-account package](ch07-channel-daily-dose.md) | One quote-post per account | \$2,500 | ok |  |
+| [Noor creator accounts](ch07-channel-noor.md) | Separate rates for two accounts | \$50 per account; no package price | Noor: Dec 17 first hour ok | Noor: ok |
