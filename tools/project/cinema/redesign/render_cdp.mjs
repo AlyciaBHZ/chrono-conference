@@ -169,7 +169,7 @@ async function main(argv) {
 
   const { launch } = await import('../browser.mjs');
   const { encode } = await import('../encoder.mjs');
-  process.env.CINEMA_GPU = options.gpu ? 'auto' : 'swiftshader';
+  process.env.CINEMA_GPU = options.gpu ? (process.env.CINEMA_GPU || 'auto') : 'swiftshader';
   const { server, url } = await serveScene(options.html);
   let browser;
   try {

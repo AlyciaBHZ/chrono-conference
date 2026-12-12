@@ -5,6 +5,7 @@ from contextlib import nullcontext
 from datetime import datetime, timezone
 from fnmatch import fnmatchcase
 import hashlib
+from importlib import import_module, metadata
 import importlib.util
 import json
 import os
@@ -25,7 +26,7 @@ from redesign.prepare_m03_assets import STAGING_PNGS
 
 SITE_BASE = 'http://127.0.0.1:8000/chrono-conference'
 NETWORK = (LIVE, BOOKS, TILES)
-DEPS = ('numpy','PIL','cv2','skia','soundfile')
+DEPS = ('numpy','scipy','PIL','cv2','skia','soundfile')
 STEMS_URL = 'https://github.com/ChronoAIProject/chrono-conference/releases/download/'
 RELEASE_TAG = 'v0.5.0-rc.1'
 LIVE_SHOTS = ('site','arena','portal','ops','v1','v2','v3','v4','obs','observatory','books')
@@ -40,9 +41,50 @@ MODULE_MASTERS = {f'M{i:02d}': f'launch-keynote_{RELEASE_TAG}_M{i:02d}.mp4' for 
 ARCHIVAL_CLIP_IDS = ('c02', 'c04', 'c05', 'p1', 'ui05')
 
 
+def check_voice_imports(requirements):
+    for line in requirements.read_text(encoding='utf-8').splitlines():
+        name, pin, _ = line.partition('#')[0].partition('==')
+        if not pin:
+            continue
+        name = name.strip()
+        dist = metadata.distribution(name)
+        modules = set()
+        for path in dist.files or ():
+            if path.name == '__init__.py':
+                parts = path.parts[:-1]
+            elif len(path.parts) == 1 and path.suffix == '.py':
+                parts = (path.stem,)
+            else:
+                continue
+            if parts and all(part.isidentifier() for part in parts):
+                modules.add('.'.join(parts))
+
+        # Prefer the named module. A distribution can also live inside a namespace.
+        expected = name.replace('-', '_').lower()
+        module = min(modules, key=lambda m: (m.lower() != expected, m.count('.'), m), default=None)
+        if module is None:
+            raise ImportError(f'No importable module found for {name}')
+        import_module(module)
+
+
+def voice_runtime(env):
+    models = REPO / '.cache/film/models'
+    for pattern in ('*.onnx', '*.bin'):
+        if not any(path.is_file() and path.stat().st_size for path in models.glob(pattern)):
+            raise FileNotFoundError(f'Missing {pattern} in .cache/film/models. Run theme/film/setup.sh.')
+    subprocess.run(
+        [voice_python(), '-c',
+         'from pathlib import Path; from pipeline import check_voice_imports; '
+         'import sys; check_voice_imports(Path(sys.argv[1]))',
+         str(REPO / 'theme/film/requirements.txt')],
+        cwd=HERE, env=env, check=True, timeout=30,
+    )
+    return 'packages import and model files present'
+
+
 def doctor(args, env):
     def browser():
-        subprocess.run(['node',HERE/'browser.mjs','--probe'],cwd=REPO,env=env,check=True,timeout=90)
+        subprocess.run(['node',HERE/'browser.mjs','--probe'],cwd=REPO,env=env,check=True,timeout=150)
 
     def tool(name):
         flag = '-version' if name in ('ffmpeg','ffprobe') else '--version'
@@ -62,6 +104,7 @@ def doctor(args, env):
     checks = [(name,lambda n=name: tool(n)) for name in ('git','ffmpeg','ffprobe','node','npm')]
     checks.append(('Chrome or Playwright with WebGL 2',browser))
     checks.extend((name,lambda n=name: dependency(n)) for name in DEPS)
+    checks.append(('voice runtime',lambda: voice_runtime(env)))
     checks.extend((f'font {role}',lambda r=role: font_path(r)) for role in ('zh','mono','head','sans','thin'))
     checks.extend((url,lambda u=url: reach(u)) for url in (*NETWORK,METAVERSE.removesuffix('.git')))
     failed = []
@@ -525,7 +568,8 @@ def parser():
     metrics.add_argument('--live-stats',type=Path)
     metrics.add_argument('--metrics',type=Path,help='Dated metrics JSON overrides')
     gpu = argparse.ArgumentParser(add_help=False)
-    gpu.add_argument('--gpu',choices=('auto','metal','gpu','swiftshader'),default='auto')
+    gpu.add_argument('--gpu',choices=('auto','metal','gpu','vulkan','gl-egl','egl','swiftshader'),
+                     default=os.environ.get('CINEMA_GPU') or 'auto')
     doc = sub.add_parser('doctor',parents=[parser_common])
     doc.add_argument('--dry-run',action='store_true')
     sub.add_parser('deep-assets',parents=[parser_common])

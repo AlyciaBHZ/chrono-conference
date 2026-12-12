@@ -14,9 +14,9 @@ python tools/project/cinema/redesign/prepare_m03_assets.py \
   --assets-root "$out_root/assets" --brand-only
 ```
 
-The command downloads six official NyxID SVGs verbatim from the public frontend directory and prints their SHA-256 checksums. Use `--brand-src DIRECTORY` to select a local copy of the six official SVGs. [Public SVG source](https://github.com/ChronoAIProject/NyxID/tree/main/frontend/public)
+The six official NyxID SVGs are bundled verbatim in [redesign/brand/](brand/). The command copies them offline and prints their SHA-256 checksums. It fetches any missing bundled SVG from the public frontend directory. Use `--brand-src DIRECTORY` to select a different local copy. [Public SVG source](https://github.com/ChronoAIProject/NyxID/tree/main/frontend/public)
 
-Full rendering requires these 19 sanitized staging PNGs from the original shoot. Supply their directories with `--stills-dirs`. The preparation script writes 18 crops and copies `before.png` and `after.png` into the scene's assets.
+The 19 sanitized raw staging UI PNGs remain external until they are committed. Full rendering requires these originals. Supply their directories with `--stills-dirs`. The preparation script writes 18 crops and copies `before.png` and `after.png` into the scene's assets.
 
 - `after.png`, `balance.png`, `before.png`, `brief.png`, `catalog.png`, `connect.png`, `crew.png`
 - `grants.png`, `history.png`, `machine-setup.png`, `memory.png`, `metric.png`, `overview.png`
