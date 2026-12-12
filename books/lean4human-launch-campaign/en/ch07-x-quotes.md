@@ -1,41 +1,63 @@
 # 7.1 X Creator Rates
 
-| Updated | Posting date | Price basis | Blank fields | Availability: ok |
-| --- | --- | --- | --- | --- |
-| 2026-12-11 | December 17, 2026 | USD per quote-post; bundles and ranges noted | No information received | Priced reply with no stated restriction; not booked |
+Updated: December 12, 2026. Launch: December 17 at 22:00 SGT (14:00 UTC). Prices are USD per quote-post unless currency or package scope is stated otherwise. Blank cells mean no information received. Availability “ok” means a rate with no stated restriction; no slot is booked.
 
-| Account | Followers | Price | Availability | X Paid Partnership label | Notes |
+Ordered by assessed value: repeat launch performance relative to price first, then low-cost AI creators with ordinary-post evidence and research-audience fit. Single-case evidence, higher prices, missing information and date restrictions reduce priority. This is a purchasing comparison, not a traffic guarantee.
+
+| Account | Followers | Price | Availability | X paid label | Notes |
 | --- | --- | --- | --- | --- | --- |
-| [@historyinmemes](https://x.com/historyinmemes) | 6,024,612 | \$3,500 | ok | ok | Original post/thread \$4,000; Stripe invoice before or at launch; [example 1](https://x.com/historyinmemes/status/2109346682844655842) · [2](https://x.com/historyinmemes/status/2108592438205984881) · [3](https://x.com/historyinmemes/status/2108559430833013079) · [4](https://x.com/historyinmemes/status/2108255862951158187) |
-| [@TiffanyFong](https://x.com/TiffanyFong) | 988,858 | \$2,000 | ok | ok | Technology and finance; [Example](https://x.com/TiffanyFong/status/2118029942156046649) |
-| [@alitekintr](https://x.com/alitekintr) | 554,740 | \$1,500 | ok | ok | Two quote-posts \$2,500; AI tools and research; Turkish; [Example](https://x.com/alitekintr/status/2115091609779876057) |
-| [@svpino](https://x.com/svpino) | 457,647 | \$1,200 |  |  | [Published rate card](https://www.svpino.com/collaborations/) |
-| [@hasantoxr](https://x.com/hasantoxr) | 435,818 | \$250 | ok | ok |  |
-| [@tylerrwayne](https://x.com/tylerrwayne) | 405,396 | \$200 | Dec 17 ok | ok | AI tools, no-code and tutorials; subject to final timing; [Example](https://x.com/tylerrwayne/status/2118005763050491981) |
-| [@alex_prompter](https://x.com/alex_prompter) | 286,005 | \$600 | ok | ok | AI education and tools; [ATOMIQ](ch07-channel-atomiq.md) |
-| [@Mayhem4Markets](https://x.com/Mayhem4Markets) | 273,862 | \$800 | ok | ok | Includes like + reply; bundle discounts available |
-| [@AnatoliKopadze](https://x.com/AnatoliKopadze) | 174,969 | \$900 | By arrangement | ok |  |
-| [@ecommartinez](https://x.com/ecommartinez) | 173,358 | \$240 | ok | ok | \$240 with label; \$200 without; Spanish; [Example](https://x.com/ecommartinez/status/2117999571188191449); [Alejo](ch07-channel-alejo.md) |
-| [@dr_cintas](https://x.com/dr_cintas) | 159,871 | \$1,250 | ok | Pending |  |
-| [@garlotic](https://x.com/garlotic) | 158,239 | \$450 | ok | ok | Original post \$600; AI tools and workflows; [Example](https://x.com/garlotic/status/2115104248484581840); [AISC](ch07-channel-aisc.md) |
-| [@Olivia_Codes](https://x.com/Olivia_Codes) | 131,106 | \$400 | ok | Pending |  |
-| [@alifcoder](https://x.com/alifcoder) | 107,175 | \$100 | ok | ok |  |
-| [@maxwell_lenoir](https://x.com/maxwell_lenoir) | 100,698 | \$500 | ok | ok | [Example](https://x.com/maxwell_lenoir/status/2118035793663127669); [AISC](ch07-channel-aisc.md) |
-| [@Ronycoder](https://x.com/Ronycoder) | 97,061 | \$300 | Dec 17 ok | ok |  |
-| [@aialecs](https://x.com/aialecs) | 93,754 | \$400 | ok |  | AI and technology; [Example](https://x.com/aialecs/status/2118033090815611229) |
-| [@supressedvoic](https://x.com/supressedvoic) | 83,805 | 100–160 (currency not stated) | ok | ok | Katherine; usual rate range, currency not stated; [Example](https://x.com/supressedvoic/status/2105693089373536464) |
-| [@The_Kremlinn](https://x.com/The_Kremlinn) | 74,707 | \$70 | ok | ok | Aaliyah; AI tools and technical education; [Example](https://x.com/The_Kremlinn/status/2117999477445238785); [Aaliyah](ch07-channel-aaliyah.md) |
-| [@RAVIKUMARSAHU78](https://x.com/RAVIKUMARSAHU78) | 72,670 | \$100 | ok | ok | AI tools and explainers; [Example](https://x.com/RAVIKUMARSAHU78/status/2117996068558565698) |
-| [@socialwithaayan](https://x.com/socialwithaayan) | 69,606 | \$300 | ok | ok |  |
-| [@IntuitMachine](https://x.com/IntuitMachine) | 64,793 | \$250 | ok | ok | AI research commentary; collaborative mathematical knowledge and verification; [Example](https://x.com/IntuitMachine/status/2118032366442590694) |
-| [@Naila_Sync](https://x.com/Naila_Sync) | 50,368 | \$150 | Dec 17 ok | ok | Can coordinate a creator crew; [Example](https://x.com/Naila_Sync/status/2118001083947864202); [Naila](ch07-channel-naila.md) |
-| [@shiri_shh](https://x.com/shiri_shh) | 47,820 | \$500 | ok |  | Original post \$600 |
-| [@chesny](https://x.com/chesny) | 42,233 | \$400 | ok | ok | Original post \$500; [Example1](https://x.com/sunra_ai/status/2112212015045296395) · [Example2](https://x.com/higgsfield/status/2112923547563917801) · [Example3](https://x.com/higgsfield/status/2084702370764820572); [Chesny](ch07-channel-chesny.md) |
-| [@ThePeterMick](https://x.com/ThePeterMick) | 40,217 | \$179 | Before Dec 17 only | ok | Unavailable on December 17 |
-| [@Mortezabihzadeh](https://x.com/Mortezabihzadeh) | 40,101 | \$250 | ok | ok |  |
-| [@AI_with_Rhea](https://x.com/AI_with_Rhea) | 38,176 | \$50 | ok | ok | AI video and tools; [Example](https://x.com/AI_with_Rhea/status/2117991079870177331) |
-| [@Miaarteh](https://x.com/Miaarteh) | 33,656 | \$200 | ok | ok | AI agents, tools and workflows; [Example](https://x.com/Miaarteh/status/2115124271307444272) |
-| [@cgtwts](https://x.com/cgtwts) | 29,980 | \$600 | ok | Pending | Original post also \$600 |
-| [@pmitu](https://x.com/pmitu) | 29,804 | \$190 | ok | Pending | Three posts \$450 (\$150 each); [Bundles and examples](ch07-channel-paulmit.md) |
+| [@Ronycoder](https://x.com/Ronycoder) | 97,061 | \$300 | Dec 17 ok | ok | Launch quotes n=7: 64,101 views, 73 likes, 6 reposts；Ordinary-post median 19,399 (n=4) |
+| [@alifcoder](https://x.com/alifcoder) | 107,175 | \$100 | ok | ok | Launch quotes n=3: 18,313 views, 22 likes, 7 reposts；Ordinary-post median 23,359 |
+| [@socialwithaayan](https://x.com/socialwithaayan) | 69,606 | \$300 | ok | ok | Launch quotes n=7: 22,620 views, 107 likes, 16 reposts；Ordinary-post median 17,714 |
+| [@Mortezabihzadeh](https://x.com/Mortezabihzadeh) | 40,101 | \$250 | ok | ok | Launch quotes n=7: 15,154 views, 96 likes, 5 reposts；Ordinary-post median 13,314 |
+| [@svpino](https://x.com/svpino) | 457,647 | \$1,200 |  |  | **Axiom** · [Participation record](https://github.com/ChronoAIProject/Marketing/blob/main/Strategy/2026-12-08-lean4human-x-accounts.md)；[Published rate card](https://www.svpino.com/collaborations/)；Launch quotes n=8: 63,596 views, 174.5 likes, 17 reposts |
+| [@noorlewisx](https://x.com/noorlewisx) | 15,316 | \$50 | 12/17 22:00–23:00 SGT | ok | AI creator；Ordinary-post median 10,838 (n=11) |
+| [@Chaemate_](https://x.com/Chaemate_) | 25,593 | \$120 | 12/17 22:00–23:00 SGT | ok | AI creator；Ordinary-post median 14,503 (n=18) |
+| [@AlexWithAi_](https://x.com/AlexWithAi_) | 51,868 | \$100 | 12/17 22:00–23:00 SGT | ok | AI tools and agents；Ordinary-post median 9,089 (n=8) |
+| [@biscuitweb](https://x.com/biscuitweb) | 23,267 | \$150 | ok | ok | AI tools；Ordinary-post median 7,211 (n=15) |
+| [@hasantoxr](https://x.com/hasantoxr) | 435,818 | \$250 | ok | ok | Launch quotes n=2: 15,436 views, 76 likes, 1.5 reposts；Ordinary-post median 4,452 |
+| [@Olivia_Codes](https://x.com/Olivia_Codes) | 131,106 | \$400 | ok | Pending | Launch quotes n=2: 18,397 views, 159 likes, 6.5 reposts；Ordinary-post median 17,576 |
+| [@AnatoliKopadze](https://x.com/AnatoliKopadze) | 174,969 | \$900 | By arrangement | ok | **Axiom** · [Participation record](https://github.com/ChronoAIProject/Marketing/blob/main/Strategy/2026-12-08-lean4human-x-accounts.md)；；Launch quotes n=8: 21,721 views, 64.5 likes, 4.5 reposts；Ordinary-post median 22,197 |
+| [@IntuitMachine](https://x.com/IntuitMachine) | 64,793 | \$250 | ok | ok | **Axiom** · [Quote case](https://x.com/IntuitMachine/status/2118032366442590694)；AI research commentary; collaborative mathematical knowledge and verification; [Example](https://x.com/IntuitMachine/status/2118032366442590694)；Launch quotes n=1: 5,197 views, 30 likes, 8 reposts (single case) |
+| [@garlotic](https://x.com/garlotic) | 158,239 | \$450 | ok | ok | **Axiom** · [Quote case](https://x.com/garlotic/status/2115104248484581840)；Original post \$600; AI tools and workflows; [Example](https://x.com/garlotic/status/2115104248484581840); [AISC](ch07-channel-aisc.md)；Launch quotes n=1: 11,040 views, 40 likes, 7 reposts (single case) |
+| [@aibytekat](https://x.com/aibytekat) | 35,185 | \$250 | ok | ok | AI systems; Hyperknow whiteboard；[Case](https://x.com/aibytekat/status/2105706079648911651)；Launch quotes n=1: 102,265 views, 109 likes, 43 reposts (single case) |
+| [@The_Kremlinn](https://x.com/The_Kremlinn) | 74,707 | \$70 | ok | ok | Aaliyah; AI tools and technical education; [Example](https://x.com/The_Kremlinn/status/2117999477445238785); [Aaliyah](ch07-channel-aaliyah.md)；Launch quotes n=1: 50,902 views, 5 likes, 1 reposts (single case) |
+| [@RAVIKUMARSAHU78](https://x.com/RAVIKUMARSAHU78) | 72,670 | \$100 | ok | ok | AI tools and explainers; [Example](https://x.com/RAVIKUMARSAHU78/status/2117996068558565698)；Launch quotes n=1: 46,389 views, 153 likes, 38 reposts (single case) |
+| [@AI_with_Rhea](https://x.com/AI_with_Rhea) | 38,176 | \$50 | ok | ok | AI video and tools; [Example](https://x.com/AI_with_Rhea/status/2117991079870177331)；Launch quotes n=1: 8,636 views, 78 likes, 6 reposts (single case) |
 | [@godofprompt](https://x.com/godofprompt) | 26,285 | \$100 | ok | ok | payment reserves date; [God of Prompt](ch07-channel-godofprompt.md) |
-| [@Amank1412](https://x.com/Amank1412) | 15,381 | \$200 | ok | ok | Developers and AI products; [Example](https://x.com/Amank1412/status/2118061025794859314) |
+| [@tylerrwayne](https://x.com/tylerrwayne) | 405,396 | \$200 | Dec 17 ok | ok | AI tools, no-code and tutorials; subject to final timing; [Example](https://x.com/tylerrwayne/status/2118005763050491981)；Launch quotes n=1: 23,412 views, 20 likes, 18 reposts (single case) |
+| [@Naila_Sync](https://x.com/Naila_Sync) | 50,368 | \$150 | Dec 17 ok | ok | Can coordinate a creator crew; [Example](https://x.com/Naila_Sync/status/2118001083947864202); [Naila](ch07-channel-naila.md)；Launch quotes n=1: 33,862 views, 59 likes, 57 reposts (single case) |
+| [@n__deborah](https://x.com/n__deborah) | 302,078 | \$200 | Dec 14–17, subject to scheduling | ok | AI and technology education；[Case](https://x.com/n__deborah/status/2118006256124481633)；Launch quotes n=1: 28,837 views, 23 likes, 23 reposts (single case) |
+| [@sean_wallace_](https://x.com/sean_wallace_) | 49,827 | \$200 | Dec 14–17 | ok | AI, no-code and growth；[Case](https://x.com/sean_wallace_/status/2118006585641640175)；Launch quotes n=1: 26,052 views, 38 likes, 39 reposts (single case) |
+| [@dylannknox](https://x.com/dylannknox) | 176,127 | \$200 | ok |  | AI / SaaS launches；[Case](https://x.com/dylannknox/status/2118005948484837762)；Launch quotes n=1: 28,837 views, 22 likes, 23 reposts (single case) |
+| [@Miaarteh](https://x.com/Miaarteh) | 33,656 | \$200 | ok | ok | **Axiom** · [Quote case](https://x.com/Miaarteh/status/2115124271307444272)；AI agents, tools and workflows; [Example](https://x.com/Miaarteh/status/2115124271307444272)；Launch quotes n=1: 8,012 views, 79 likes, 0 reposts (single case) |
+| [@Aria_Nawi](https://x.com/Aria_Nawi) | 146,695 | \$500 | Dec 15, 16 or 17 | ok | AI tools and growth; negotiable；[Case](https://x.com/Aria_Nawi/status/2105690924382581142)；Launch quotes n=1: 54,712 views, 58 likes, 45 reposts (single case) |
+| [@ecommartinez](https://x.com/ecommartinez) | 173,358 | \$240 | ok | ok | \$240 with label; \$200 without; Spanish; [Example](https://x.com/ecommartinez/status/2117999571188191449); [Alejo](ch07-channel-alejo.md)；Launch quotes n=1: 18,862 views, 83 likes, 17 reposts (single case) |
+| [@Amank1412](https://x.com/Amank1412) | 15,381 | \$200 | ok | ok | Developers and AI products; [Example](https://x.com/Amank1412/status/2118061025794859314)；Launch quotes n=1: 8,937 views, 28 likes, 1 reposts (single case) |
+| [@hey_mujeebahmed](https://x.com/hey_mujeebahmed) | 37,065 | \$300 | ok | ok | AI tutorials and workflows；[Case](https://x.com/hey_mujeebahmed/status/2118011618781274263)；Launch quotes n=1: 21,024 views, 71 likes, 18 reposts (single case) |
+| [@chesny](https://x.com/chesny) | 42,233 | \$400 | ok | ok | **Axiom** · [Participation record](https://github.com/ChronoAIProject/Marketing/blob/main/Strategy/2026-12-08-lean4human-x-accounts.md)；Original post \$500; [Example1](https://x.com/sunra_ai/status/2112212015045296395) · [Example2](https://x.com/higgsfield/status/2112923547563917801) · [Example3](https://x.com/higgsfield/status/2084702370764820572); [Chesny](ch07-channel-chesny.md)；Launch quotes n=2: 7,164 views, 109.5 likes, 3.5 reposts；Ordinary-post median 7,324 (n=2) |
+| [@cgtwts](https://x.com/cgtwts) | 29,980 | \$600 | ok | Pending | **Axiom** · [Participation record](https://github.com/ChronoAIProject/Marketing/blob/main/Strategy/2026-12-08-lean4human-x-accounts.md)；Original post also \$600；Launch quotes n=5: 22,995 views, 80 likes, 7 reposts；Ordinary-post median 20,528 (n=19) |
+| [@aialecs](https://x.com/aialecs) | 93,754 | \$400 | ok |  | **Axiom** · [Quote case](https://x.com/aialecs/status/2118033090815611229)；AI and technology; [Example](https://x.com/aialecs/status/2118033090815611229)；Launch quotes n=1: 6,565 views, 147 likes, 7 reposts (single case) |
+| [@alitekintr](https://x.com/alitekintr) | 554,740 | \$1,500 | ok | ok | **Axiom** · [Quote case](https://x.com/alitekintr/status/2115091609779876057)；Two quote-posts \$2,500; AI tools and research; Turkish; [Example](https://x.com/alitekintr/status/2115091609779876057)；Launch quotes n=1: 312,869 views, 1190 likes, 23 reposts (single case) |
+| [@historyinmemes](https://x.com/historyinmemes) | 6,024,612 | \$3,500 | ok | ok | **Axiom** · [Quote case](https://x.com/historyinmemes/status/2115092456647577775)；Original post/thread \$4,000; Stripe invoice before or at launch; [example 1](https://x.com/historyinmemes/status/2109346682844655842) · [2](https://x.com/historyinmemes/status/2108592438205984881) · [3](https://x.com/historyinmemes/status/2108559430833013079) · [4](https://x.com/historyinmemes/status/2108255862951158187)；Launch quotes n=1: 160,957 views, 389 likes, 12 reposts (single case) |
+| [@TiffanyFong](https://x.com/TiffanyFong) | 988,858 | \$2,000 | ok | ok | **Axiom** · [Quote case](https://x.com/TiffanyFong/status/2118029942156046649)；Technology and finance; [Example](https://x.com/TiffanyFong/status/2118029942156046649)；Launch quotes n=1: 22,919 views, 160 likes, 5 reposts (single case) |
+| [@aridot_](https://x.com/aridot_) | 97,173 | \$370 | ok | ok | AI tools；Ordinary-post median 5,636 (n=7); broad AI; higher cost relative to ordinary traffic |
+| [@alex_prompter](https://x.com/alex_prompter) | 286,005 | \$600 | ok | ok | AI education and tools; [ATOMIQ](ch07-channel-atomiq.md)；Launch quotes n=1: 8,208 views, 28 likes, 10 reposts (single case)；Ordinary-post median 5,809 (n=4) |
+| [@Mayhem4Markets](https://x.com/Mayhem4Markets) | 273,862 | \$800 | ok | ok | Includes like + reply; bundle discounts available；Launch quotes n=3: 6,789 views, 12 likes, 0 reposts |
+| [@maxwell_lenoir](https://x.com/maxwell_lenoir) | 100,698 | \$500 | ok | ok | **Axiom** · [Quote case](https://x.com/maxwell_lenoir/status/2118035793663127669)；[Example](https://x.com/maxwell_lenoir/status/2118035793663127669); [AISC](ch07-channel-aisc.md)；Launch quotes n=1: 42,971 views, 88 likes, 12 reposts (single case)；Ordinary-post median 1,039 (n=4); ordinary traffic is low relative to follower count |
+| [@dr_cintas](https://x.com/dr_cintas) | 159,871 | \$1,250 | ok | Pending | Launch quotes n=3: 9,753 views, 54 likes, 3 reposts |
+| [@pmitu](https://x.com/pmitu) | 29,804 | \$190 | ok |  | Three posts \$450 (\$150 each); [Bundles and examples](ch07-channel-paulmit.md)；Launch quotes n=7: 1,487 views, 31 likes, 1 reposts; 190 excludes the label |
+| [@shiri_shh](https://x.com/shiri_shh) | 47,820 | \$500 | ok |  | Original post \$600；Launch quotes n=4: 1,576 views, 9 likes, 0 reposts |
+| [@dhinchcliffe](https://x.com/dhinchcliffe) | 55,947 | \$400 | Flexible |  | Enterprise AI analyst；[Case](https://x.com/dhinchcliffe/status/2118695984909738418)；Launch quotes n=1: 506 views, 9 likes, 0 reposts (single case) |
+| [@sciencegirl](https://x.com/sciencegirl) | 5,647,997 | 1,000 (currency unstated) | ok | ok | **Axiom** · [Participation record](https://github.com/ChronoAIProject/Marketing/blob/main/Strategy/2026-12-08-lean4human-x-accounts.md)；Promo-post scope; quote-only rate not separated; currency unstated；Launch quotes n=2: 27,332 views, 38.5 likes, 5 reposts；Ordinary-post median 58,342 (n=10) |
+| [@supressedvoic](https://x.com/supressedvoic) | 83,805 | 100–160 (currency not stated) | ok | ok | Katherine; usual rate range, currency not stated; [Example](https://x.com/supressedvoic/status/2105693089373536464)；Launch quotes n=1: 80,457 views, 76 likes, 17 reposts (single case) |
+| [@ThePeterMick](https://x.com/ThePeterMick) | 40,217 | \$179 | Before Dec 17 only | ok | Unavailable on December 17；Launch quotes n=5: 1,624 views, 10 likes, 0 reposts |
+| [@EyeingAI](https://x.com/EyeingAI) | 39,058 | \$75 | Dec 14 or 15 only |  | AI tools and tutorials；[Case](https://x.com/EyeingAI/status/2118060827576250509)；Launch quotes n=1: 10,874 views, 9 likes, 1 reposts (single case) |
+
+## Reading the performance evidence
+
+“Launch quotes” gives separate medians of views, likes and reposts for sampled historical launch quote-posts, refreshed from public metrics on December 12. n=1 is one case. Ordinary-post medians come from [December 9–11 research snapshots](https://github.com/ChronoAIProject/Marketing/blob/185780b2af693be973407ff3ac89242df7bcedb7/Research/2026-12-11-aiscwork-case-x-accounts.md); they are not claimed as a fresh sample and are distinct from launch quotes. Ronycoder’s seven quotes have a 64,101-view median, equivalent to about \$4.7 per thousand historical views at the current rate; alifcoder is \$5.5, socialwithaayan \$13.3 and svpino \$18.9. These are comparison ratios, not forecast campaign CPMs.
+
+**Axiom** marks evidence of quoting an Axiom launch, not verified paid promotion. Replies or comments on other products are not treated as successful promotional cases. An unmarked account may have participated where sufficient evidence is unavailable here.
+
+[Original launch quote samples](https://github.com/ChronoAIProject/Marketing/blob/main/Research/2026-12-08-doomers-x-launch-network/raw-quote-posts.csv) · [Ordinary traffic and account sources](appendix-d-launch-account-and-media-lists.md) · [Channel services and bundles](ch07-channel-bundles.md).

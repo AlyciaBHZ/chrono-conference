@@ -22,6 +22,8 @@
     - [God of Prompt Two-Account Bundle](ch07-channel-godofprompt.md)
     - [Ben Creator Network](ch07-channel-ben.md)
     - [Paul Mit Multi-Post Bundles and Examples](ch07-channel-paulmit.md)
+    - [Avi and Akshay two-account package](ch07-channel-daily-dose.md)
+    - [Noor creator accounts](ch07-channel-noor.md)
 - [Appendix A Dedicated Social Playbook, Agency Filter Questions, and Video Scripts](appendix-a-social-kol-and-video-scripts.md)
 - [Appendix B December 9 Strategy Ledger, Pitfall Triage, and Compliance Redlines](appendix-b-meeting-decisions-and-redlines.md)
 - [Appendix C External Media Adaptations, Press Releases, and Visual Asset Specs](appendix-c-media-adaptations-and-asset-specs.md)
