@@ -5629,7 +5629,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "Ronycoder",
       "group": "cooperation",
       "followers": 97061,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": 300.0,
       "price_text": {
         "zh": "$300",
@@ -5671,7 +5671,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "svpino",
       "group": "cooperation",
       "followers": 457647,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": 1200.0,
       "price_text": {
         "zh": "$1,200",
@@ -5717,7 +5717,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "JaynitMakwana",
       "group": "cooperation",
       "followers": 59448,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": null,
       "price_text": {
         "zh": "",
@@ -5759,7 +5759,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "sciencegirl",
       "group": "cooperation",
       "followers": 5647997,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": null,
       "price_text": {
         "zh": "1,000（币种未注明）",
@@ -5801,7 +5801,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "DocumentingAGI",
       "group": "cooperation",
       "followers": 68323,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": null,
       "price_text": {
         "zh": "",
@@ -5843,7 +5843,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "cgtwts",
       "group": "cooperation",
       "followers": 29980,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": 600.0,
       "price_text": {
         "zh": "$600",
@@ -5885,7 +5885,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "socialwithaayan",
       "group": "cooperation",
       "followers": 69606,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": 300.0,
       "price_text": {
         "zh": "$300",
@@ -5927,7 +5927,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "AnatoliKopadze",
       "group": "cooperation",
       "followers": 174969,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": 900.0,
       "price_text": {
         "zh": "$900",
@@ -5969,7 +5969,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "Olivia_Codes",
       "group": "cooperation",
       "followers": 131106,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": 400.0,
       "price_text": {
         "zh": "$400",
@@ -6011,7 +6011,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "alifcoder",
       "group": "cooperation",
       "followers": 107175,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": 100.0,
       "price_text": {
         "zh": "$100",
@@ -6053,7 +6053,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "hasantoxr",
       "group": "cooperation",
       "followers": 435818,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": 250.0,
       "price_text": {
         "zh": "$250",
@@ -6095,7 +6095,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "Morteza",
       "group": "cooperation",
       "followers": 40101,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": 250,
       "price_text": {
         "zh": "$250",
@@ -6137,7 +6137,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "omarsar0",
       "group": "cooperation",
       "followers": 333533,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": null,
       "price_text": {
         "zh": "",
@@ -6179,7 +6179,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "Wise",
       "group": "cooperation",
       "followers": 70066,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": null,
       "price_text": {
         "zh": "",
@@ -6221,7 +6221,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "dr_cintas",
       "group": "cooperation",
       "followers": 159871,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": 1250,
       "price_text": {
         "zh": "$1,250",
@@ -6263,7 +6263,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "chesny",
       "group": "cooperation",
       "followers": 42233,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": 400.0,
       "price_text": {
         "zh": "$400",
@@ -6321,7 +6321,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "Mayhem4Markets",
       "group": "cooperation",
       "followers": 273862,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": 800.0,
       "price_text": {
         "zh": "$800",
@@ -6363,7 +6363,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "painn_x",
       "group": "cooperation",
       "followers": 13416,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": null,
       "price_text": {
         "zh": "",
@@ -6405,7 +6405,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "kloss_xyz",
       "group": "cooperation",
       "followers": 83873,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": null,
       "price_text": {
         "zh": "",
@@ -6447,7 +6447,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "slash1s",
       "group": "cooperation",
       "followers": 15173,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": null,
       "price_text": {
         "zh": "",
@@ -6489,7 +6489,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "pengsonal",
       "group": "cooperation",
       "followers": 36077,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": null,
       "price_text": {
         "zh": "",
@@ -6531,7 +6531,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "yulikay",
       "group": "cooperation",
       "followers": 22065,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": null,
       "price_text": {
         "zh": "",
@@ -6573,7 +6573,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "abhinav (e/acc)",
       "group": "cooperation",
       "followers": 44403,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": null,
       "price_text": {
         "zh": "",
@@ -7508,7 +7508,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "tech bro",
       "group": "cooperation",
       "followers": 134188,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": null,
       "price_text": {
         "zh": "",
@@ -7550,7 +7550,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "HowThingsWork_",
       "group": "cooperation",
       "followers": 2367525,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": null,
       "price_text": {
         "zh": "",
@@ -7592,7 +7592,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "pmitu",
       "group": "cooperation",
       "followers": 29804,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": 190.0,
       "price_text": {
         "zh": "$190",
@@ -7638,7 +7638,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "ThePeterMick",
       "group": "cooperation",
       "followers": 40217,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": 179.0,
       "price_text": {
         "zh": "$179",
@@ -7680,7 +7680,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "arceyul",
       "group": "cooperation",
       "followers": 130493,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": null,
       "price_text": {
         "zh": "",
@@ -7722,7 +7722,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "shiri_shh",
       "group": "cooperation",
       "followers": 47820,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": 500,
       "price_text": {
         "zh": "$500",
@@ -7764,7 +7764,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "Emilia",
       "group": "cooperation",
       "followers": 31075,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": null,
       "price_text": {
         "zh": "",
@@ -7806,7 +7806,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "neural nets.",
       "group": "cooperation",
       "followers": 53398,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": null,
       "price_text": {
         "zh": "",
@@ -7848,7 +7848,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "Julian 하늘 Stafford",
       "group": "cooperation",
       "followers": 45228,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": null,
       "price_text": {
         "zh": "",
@@ -7890,7 +7890,7 @@ export const DATA = /* CONTACT_DATA */ {
       "name": "sourcery",
       "group": "cooperation",
       "followers": 25749,
-      "source": "Original list / 原名单",
+      "source": "Doomers",
       "price_usd": null,
       "price_text": {
         "zh": "",
