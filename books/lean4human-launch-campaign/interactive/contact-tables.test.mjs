@@ -42,11 +42,16 @@ test('browser controls: sorting, combined filters, independent tables, unknowns,
   const {readFile}=await import('node:fs/promises');
   const {chromium}=await import('playwright-chromium');
   const script=await readFile(new URL('./contact-tables.js',import.meta.url),'utf8');
+  const embeds={};
+  for(const lang of ['zh','en']){
+    const chapter=await readFile(new URL(`../${lang}/ch07-x-quotes.md`,import.meta.url),'utf8');
+    embeds[lang]=chapter.match(/<div data-contact-tables[\s\S]*?<\/script>/)[0];
+  }
   const server=createServer((req,res)=>{
     if(req.url==='/x-contact-tables.js'){res.setHeader('Content-Type','text/javascript');res.end(script);return;}
     const lang=req.url.includes('en')?'en':'zh';
     res.setHeader('Content-Type','text/html; charset=utf-8');
-    res.end(`<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{--bg:#111827;background:var(--bg);color:#e5e7eb;margin:24px;font:16px system-ui}main{max-width:1000px;margin:auto}a{color:#c4b5fd}</style><main><div data-contact-tables data-lang="${lang}"></div></main><script type="module" src="x-contact-tables.js"></script></html>`);
+    res.end(`<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{--bg:#111827;background:var(--bg);color:#e5e7eb;margin:24px;font:16px system-ui}main{max-width:1000px;margin:auto}a{color:#c4b5fd}</style><main>${embeds[lang]}</main></html>`);
   });
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
   const browser=await chromium.launch({headless:true});
