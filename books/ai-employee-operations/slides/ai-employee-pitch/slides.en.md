@@ -94,10 +94,10 @@ section: "External Q&A Gate"
 ---
 
 <div class="body">
-  <p class="kicker">Donna · 30-question bank</p>
+  <p class="kicker">30 verified answers</p>
   <h2 class="t">30 Verified Answers: <em>Cite Inside, Hand Off Outside.</em></h2>
   <div class="split mt">
-    <img src="./img/ch04-qa-gating-flow.en.svg" alt="Donna's press gate: a match in the 30-question bank gets a faithful answer with date and repository; anything else passes a disclosure check, then is logged and escalated to contact@chrono-ai.fun" style="height: 560px; width: auto; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;">
+    <img src="./img/ch04-qa-gating-flow.en.svg" alt="Q&amp;A gate: a verified match gets its answer with date and source; anything else passes a disclosure check, then is logged and handed to a person; outside mail goes to contact@chrono-ai.fun" style="height: 560px; width: auto; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;">
     <div style="align-self: center;">
       <div class="card"><h4>01 · In the bank</h4><p>Verified answer, with its date and repository.</p></div>
       <div class="card hot mt-s"><h4>02 · Red lines</h4><p>Funding figures, model identifiers, hype: never answered.</p></div>

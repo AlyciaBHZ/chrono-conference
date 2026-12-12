@@ -1,5 +1,7 @@
 {
   "files": [
+    {"path": "books/ai-employee-operations/book.toml", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/ai-employee-operations/figures/ch04-qa-gating-flow.py", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/agent-infrastructure/en/appendix-b-security-and-readiness.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/agent-infrastructure/en/ch02-nyxbot-and-sdk.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/agent-infrastructure/zh/appendix-b-security-and-readiness.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},

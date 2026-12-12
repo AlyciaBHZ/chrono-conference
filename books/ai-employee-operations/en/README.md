@@ -4,7 +4,7 @@
 
 > "You do not judge a machine by the poetry it recites under stage lights; you judge it at 9:00 AM Monday—when a guest asks for one more seat than allowed or an unsigned wire request hits its desk—by whether it knows how to stop cold and pull the brake."
 
-Welcome to Volume IV of the ChronoAI 2026 Virtual Launch edition: ***Handing the Launch to AI Employees: Operations Playbook, Press Q&A, and Merchant Onboarding*** (code `CHRONO//OPS`).
+Welcome to Volume IV of the ChronoAI 2026 Virtual Launch edition: ***Handing the Launch to AI Employees: Operations Playbook, External Q&A Reference, and Merchant Onboarding*** (code `CHRONO//OPS`).
 
 Volumes I and II laid down the strategic diagnosis and the five-layer chassis; Volume III walked into the independent formal-research observatory of The Omega Institute. This volume pushes open the kitchen door: for the December 17, 2026 launch, ChronoAI handed booking open, guest questions, seat booking and check-in, flower baskets, reminders, social posting, sentiment monitoring, and retrospectives to a team of AI employees, and ran it through in its real order in the December rehearsals. We write down the flows they ran and the decisions that stayed with people, exactly as they happened—then hand the same approach to your store.
 

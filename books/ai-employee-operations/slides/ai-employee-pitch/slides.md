@@ -97,7 +97,7 @@ section: "对外问答闸门"
   <p class="kicker">30 题核验口径</p>
   <h2 class="t">30 题对外口径：<em>库内带出处答，库外交给人</em></h2>
   <div class="split mt">
-    <img src="./img/ch04-qa-gating-flow.zh.svg" alt="Donna 问答闸门：命中 30 题库则忠实作答并附日期与仓库来源；未命中则经披露红线检查后记录并升级至 contact@chrono-ai.fun" style="height: 560px; width: auto; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;">
+    <img src="./img/ch04-qa-gating-flow.zh.svg" alt="问答闸门：命中核验口径则照答并附日期与来源；未命中则经披露红线检查后记下原话交给人，对外来信走 contact@chrono-ai.fun" style="height: 560px; width: auto; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;">
     <div style="align-self: center;">
       <div class="card"><h4>01 · 库内</h4><p>命中 30 题核验库：给出带日期、带仓库出处的原话。</p></div>
       <div class="card hot mt-s"><h4>02 · 红线</h4><p>融资数字、模型标识、夸大表述：一律不答。</p></div>
