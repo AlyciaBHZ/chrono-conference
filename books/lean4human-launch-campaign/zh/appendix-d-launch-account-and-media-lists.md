@@ -132,6 +132,10 @@ AISC 报价单列了 6 个案例，加上官网案例页另外 12 条，共 18 �
 | [@BlancheMinerva](https://x.com/BlancheMinerva) | 19,610 |  |  |  | EleutherAI 开放研究；Axiom 曾提前邀请并公开分享；[案例](https://x.com/BlancheMinerva/status/2115113443858538571): 3,739 / 54 / 5 (2026) |
 | [@SebastienBubeck](https://x.com/SebastienBubeck) | 96,485 |  |  |  | AI 数学；强调 AI 帮助研究者查文献与判断；[案例](https://x.com/SebastienBubeck/status/1980311866770653632): 618,403 / 1,681 / 215 (2025) |
 | [@gabrielpeyre](https://x.com/gabrielpeyre) | 103,074 |  |  |  | CNRS / ENS 数学与 AI；互动数学教材；[案例](https://x.com/gabrielpeyre/status/2066772104125563225): 40,351 / 504 / 104 (2026) |
+| [@stevenstrogatz](https://x.com/stevenstrogatz) | 199,371 |  |  |  | Cornell 数学教授、作者；分享 Tao 关于数学与 AI 的讨论；[案例](https://x.com/stevenstrogatz/status/1842514116927177059): 116,288 / 1,187 / 258 (2024) |
+| [@edfrenkel](https://x.com/edfrenkel) | 25,358 |  |  |  | Berkeley 数学教授；AfterMath 讨论计算机与数学创造力；[案例](https://x.com/edfrenkel/status/1966233245726761381): 107,237 / 141 / 20 (2025) |
+| [@MarcusduSautoy](https://x.com/MarcusduSautoy) | 50,161 |  |  |  | 数学教授与科学传播者；数学、创造力与教育受众；[案例](https://x.com/MarcusduSautoy/status/1904237554074833136): 10,106 / 100 / 22 (2025) |
+| [@_jasonwei](https://x.com/_jasonwei) | 119,738 |  |  |  | AI 推理研究；官网链接确认真实账号，11/17 有公开帖；[案例](https://x.com/_jasonwei/status/2122826605362127094): 216,178 / 1,375 / 45 (2026) |
 | [@arankomatsuzaki](https://x.com/arankomatsuzaki) | 204,843 |  |  |  | 科研 agent、AI 论文解读；技术研究受众；[案例](https://x.com/arankomatsuzaki/status/1968161775712620628): 68,741 / 610 / 92 (2025) |
 | [@cwolferesearch](https://x.com/cwolferesearch) | 43,296 |  |  |  | 机器学习研究与教育；LLM 强化学习长文；[案例](https://x.com/cwolferesearch/status/2091872097723359673): 67,190 / 1,364 / 204 (2026) |
 | [@michael_nielsen](https://x.com/michael_nielsen) | 128,728 |  |  |  | 科学协作、认知工具；与人机知识库方向契合；[案例](https://x.com/michael_nielsen/status/1598812583074885633) |
