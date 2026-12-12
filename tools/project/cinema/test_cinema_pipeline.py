@@ -13,11 +13,13 @@ from types import SimpleNamespace
 import unicodedata
 import unittest
 from unittest.mock import MagicMock, call, patch
+from urllib.parse import parse_qs, urlsplit
 
 import numpy as np
 
 import common
 import pipeline
+import venue
 from camera import verify as camera_checks
 from camera.verify import motion_spikes, scene_delta
 from redesign import prepare_m03_assets, render as redesign_render
@@ -255,8 +257,8 @@ class PipelineTests(unittest.TestCase):
                 self.assertEqual(modules[0]['end_s'], 31/30)
 
     def test_doctor_dry_run_executes_no_probes(self):
-        out = io.StringIO()
-        with redirect_stdout(out), patch.object(pipeline.subprocess,'run') as cli, \
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err), patch.object(pipeline.subprocess,'run') as cli, \
                 patch.object(pipeline,'urlopen') as network, patch.object(pipeline,'chrome_path') as chrome, \
                 patch.object(pipeline,'font_path') as fonts, patch.object(pipeline,'voice_runtime') as voice:
             status = pipeline.main(['doctor','--dry-run'])
@@ -264,6 +266,9 @@ class PipelineTests(unittest.TestCase):
         self.assertIn('would check ffmpeg',out.getvalue())
         self.assertIn('WebGL 2',out.getvalue())
         self.assertIn('would check voice runtime',out.getvalue())
+        self.assertIn('would check https://chrono-metaverse-chronoai.apps.nyxid.ai/s/street-corner',
+                      out.getvalue().splitlines())
+        self.assertNotIn('#' + 'share' + '=', out.getvalue() + err.getvalue())
         for mock in (cli,network,chrome,fonts,voice):
             mock.assert_not_called()
 
@@ -320,6 +325,8 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(pipeline.main(['catalog', '--json']), 0)
         cli.assert_not_called()
         report = json.loads(output.getvalue())
+        self.assertEqual(report['camera_input'],
+                         'Checked-in read-only online venue share (tools/project/cinema/specs/venue.json)')
         self.assertEqual(report['video_count'], 37)
         self.assertEqual({film['id'] for film in report['book_films']}, {
             'never-hand-a-key', 'next-friday', 'the-second-reply', 'six-ai-employees', 'build-for-what-comes-next',
@@ -364,9 +371,9 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(explicit, [*command, '--out-root', str(work/'out'), '--model-dir', str(work/'models'),
                                     '--skip-audio', '--preview-frames', '0,17', '--no-gpu'])
 
-    def test_online_camera_installs_three_once_and_keeps_address_in_environment(self):
-        address = 'https://example.org/s/street-corner#' + 'share=<SHARE_TOKEN>'
-        with TemporaryDirectory() as temp, patch.dict(os.environ, CINEMA_VIEWER_URL=address):
+    def test_default_camera_installs_three_once_and_keeps_address_in_environment(self):
+        address = common.read_json(HERE/'specs/venue.json')['viewer_url']
+        with TemporaryDirectory() as temp, patch.dict(os.environ, clear=True):
             work = Path(temp).resolve()
             three = work/'three-runtime/node_modules/three/build/three.module.js'
             def execute(cmd, **kwargs):
@@ -386,11 +393,57 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(install.args[0], ['npm', 'install', '--prefix', work/'three-runtime',
                                           '--no-save', '--no-audit', '--no-fund', 'three@0.184.0'])
         self.assertNotIn('CINEMA_VIEWER_URL', install.kwargs['env'])
-        for call in (capture, scout):
-            self.assertNotIn(address, call.args[0])
-            self.assertEqual(call.kwargs['env']['CINEMA_VIEWER'], address)
-            self.assertEqual(call.kwargs['env']['CINEMA_THREE'], str(three.parent))
+        for recording in (capture, scout):
+            self.assertEqual(recording.args[0][:2], ['node', HERE/'camera/session.mjs'])
+            self.assertTrue(all(address not in str(arg) for arg in recording.args[0]))
+            self.assertTrue(recording.kwargs['env']['CINEMA_VIEWER'] == address)
+            self.assertEqual(recording.kwargs['env']['CINEMA_THREE'], str(three.parent))
         self.assertEqual(validation.args[0], [sys.executable, HERE/'camera/verify.py', '0', '--deep-lobby'])
+
+    def test_camera_viewer_url_environment_and_cli_override_default(self):
+        env_url = 'https://example.org/s/environment'
+        cli_url = 'https://example.org/s/explicit'
+        with patch.dict(os.environ, {'CINEMA_VIEWER_URL': env_url}, clear=True), \
+                patch.object(pipeline.subprocess, 'run') as cli, \
+                patch.object(pipeline, 'chrome_path', return_value=None), \
+                patch.object(pipeline, 'media'), patch.object(pipeline, 'require'), \
+                patch('venue.build_metaverse') as local:
+            args = ['camera', '--ids', '3', '--scout', '--three-dir', 'three']
+            self.assertEqual(pipeline.main(args), 0)
+            self.assertEqual(pipeline.main([*args, '--viewer-url', cli_url, '--scene-seq', '4']), 0)
+        local.assert_not_called()
+        for recording, address in zip(cli.call_args_list, (env_url, cli_url), strict=True):
+            self.assertEqual(recording.args[0], ['node', HERE/'camera/session.mjs', 'ids=3&scout'])
+            self.assertEqual(recording.kwargs['env']['CINEMA_VIEWER'], address)
+
+    def test_camera_local_venue_and_legacy_selectors_use_sdk(self):
+        default_share = common.read_json(HERE/'specs/venue.json')['viewer_url']
+        explicit_share = 'https://example.org/s/explicit'
+        address = 'http://127.0.0.1:1234/s/scene'
+        for options, share, seq in (
+            (['--local-venue', '--viewer-url', address], default_share, None),
+            (['--share-url', explicit_share], explicit_share, None),
+            (['--scene-seq', '4'], default_share, 4),
+        ):
+            with self.subTest(options=options), TemporaryDirectory() as temp, \
+                    patch.dict(os.environ, clear=True), \
+                    patch.object(pipeline.subprocess, 'run') as cli, \
+                    patch.object(pipeline, 'chrome_path', return_value=None), \
+                    patch.object(pipeline, 'media'), patch.object(pipeline, 'require'), \
+                    patch('venue.build_metaverse') as local, patch('venue.viewer') as viewer:
+                work = Path(temp).resolve()
+                sdk, web, scene = work/'cli.js', work/'web', work/'scene'
+                local.return_value = sdk, web, scene
+                viewer.return_value.__enter__.return_value = address
+                self.assertEqual(pipeline.main(['camera', '--work-dir', temp, '--ids', '3', '--scout', *options]), 0)
+                env = local.call_args.args[2]
+                local.assert_called_once_with(work/'metaverse', 'dev', env)
+                viewer.assert_called_once()
+                self.assertEqual(viewer.call_args.args, (sdk, web, scene, env))
+                self.assertTrue(viewer.call_args.kwargs['share_url'] == share)
+                self.assertEqual(viewer.call_args.kwargs['scene_seq'], seq)
+                cli.assert_called_once_with(['node', HERE/'camera/session.mjs', 'ids=3&scout'],
+                                            cwd=common.REPO, env={**env, 'CINEMA_VIEWER': address}, check=True)
 
     def test_voice_runs_with_its_interpreter_and_score_overrides(self):
         with TemporaryDirectory() as temp, patch.object(pipeline, 'voice_python', return_value='/env/python'), \
@@ -478,6 +531,34 @@ class PipelineTests(unittest.TestCase):
                 git.assert_called_with(['git', 'ls-files', '-z'], cwd=repo)
             self.assertFalse((work/'camera').exists() or (site/'link.mp4').is_symlink())
             self.assertTrue((archive/'source.mp4').is_file() and out.is_dir() and (site/'regular.mp4').is_file())
+
+
+class VenueTests(unittest.TestCase):
+    def test_sdk_previews_a_share_in_a_matching_temporary_workspace(self):
+        share = 'https://example.org/s/shared-scene#' + 'share=example'
+        address = 'http://127.0.0.1:1234/s/shared-scene'
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            sdk, web, scene = root/'cli.js', root/'web', root/'original-scene'
+            scene.mkdir()
+            config = scene/'metaverse.json'
+            config.write_text('{"spaceId": "original-scene"}', encoding='utf-8')
+            with patch.object(venue.subprocess, 'run') as cli, patch.object(venue, 'serve') as serve:
+                serve.return_value.__enter__.return_value = address
+                with venue.viewer(sdk, web, scene, {}, share_url=share, scene_seq=4) as viewer_url:
+                    self.assertEqual(viewer_url, address)
+                    workspace = serve.call_args.args[2]
+                    self.assertEqual(workspace.parent, root)
+                    self.assertNotEqual(workspace, scene)
+                    self.assertTrue((workspace/'build/main.ts').is_file())
+                self.assertFalse(workspace.exists())
+                self.assertEqual(common.read_json(config), {'spaceId': 'original-scene'})
+            self.assertEqual(cli.call_args_list, [
+                call(['node', sdk, 'init', 'shared-scene', workspace], cwd=workspace, env={}, check=True),
+                call(['node', sdk, 'pull', '--assets', '--share', share, '--seq', '4'],
+                     cwd=workspace, env={}, check=True),
+                call(['node', sdk, 'build'], cwd=workspace, env={}, check=True),
+            ])
 
 
 class RedesignTests(unittest.TestCase):
@@ -669,6 +750,17 @@ class SoundTests(unittest.TestCase):
 
 
 class CleanlinessTests(unittest.TestCase):
+    def test_default_venue_spec_contains_one_read_only_share_url(self):
+        spec = common.read_json(HERE/'specs/venue.json')
+        self.assertIsInstance(spec, dict)
+        self.assertEqual(set(spec), {'viewer_url'})
+        address = spec['viewer_url']
+        self.assertIsInstance(address, str)
+        prefix = 'https://chrono-metaverse-chronoai.apps.nyxid.ai/s/street-corner#' + 'share='
+        self.assertTrue(address.startswith(prefix))
+        tokens = parse_qs(urlsplit(address).fragment).get('share', [])
+        self.assertTrue(len(tokens) == 1 and tokens[0].strip())
+
     def test_source_tree_has_only_registered_media_and_no_blocked_identifiers(self):
         blocked = set(json.loads((HERE/'blocked-sha256.json').read_text())['source'])
         registry = json.loads((common.REPO/'.chrono-harness/filemap.project.json').read_text())['files']
@@ -684,7 +776,8 @@ class CleanlinessTests(unittest.TestCase):
                     continue
                 source = unicodedata.normalize('NFKC',path.read_text(encoding='utf-8')).lower()
                 self.assertNotIn('\0',source)
-                self.assertNotIn('#' + 'share' + '=', source)
+                if path != HERE/'specs/venue.json':
+                    self.assertNotIn('#' + 'share' + '=', source)
                 for prefix in home_prefixes:
                     self.assertIsNone(re.search(r'(?<![\w/])'+re.escape(prefix.lower()),source), str(path))
                 for line_number,line in enumerate(source.splitlines(),1):

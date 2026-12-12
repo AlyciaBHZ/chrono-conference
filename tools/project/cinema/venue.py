@@ -1,11 +1,14 @@
 """Build and serve the selected metaverse revision through its scene SDK."""
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
+from pathlib import Path
 import queue
 import re
 import subprocess
+from tempfile import TemporaryDirectory
 import threading
+from urllib.parse import unquote, urlsplit
 
-from common import METAVERSE, safe_ref
+from common import METAVERSE, read_json, safe_ref
 
 
 def build_metaverse(folder, ref, env):
@@ -33,14 +36,32 @@ def build_metaverse(folder, ref, env):
 
 @contextmanager
 def viewer(sdk, web, scene, env, share_url=None, scene_seq=None):
-    if share_url or scene_seq is not None or not (scene/'space.json').is_file():
-        pull = ['node',sdk,'pull','--assets']
+    with ExitStack() as stack:
         if share_url:
-            pull += ['--share',share_url]
-        if scene_seq is not None:
-            pull += ['--seq',str(scene_seq)]
-        subprocess.run(pull,cwd=scene,env=env,check=True)
-    subprocess.run(['node',sdk,'build'],cwd=scene,env=env,check=True)
+            space_id = unquote(urlsplit(share_url).path.rstrip('/').rsplit('/',1)[-1])
+            if space_id != read_json(scene/'metaverse.json')['spaceId']:
+                # The SDK requires a matching space ID. Keep foreign snapshots out of the checkout.
+                scene = Path(stack.enter_context(TemporaryDirectory(prefix='cinema-venue-',dir=scene.parent)))
+                script = scene/'build/main.ts'
+                script.parent.mkdir()
+                script.write_text('export default () => ({ ops: [] });\n',encoding='utf-8')
+                subprocess.run(['node',sdk,'init',space_id,scene],cwd=scene,env=env,check=True)
+        if share_url or scene_seq is not None or not (scene/'space.json').is_file():
+            pull = ['node',sdk,'pull','--assets']
+            if share_url:
+                pull += ['--share',share_url]
+            if scene_seq is not None:
+                pull += ['--seq',str(scene_seq)]
+            try:
+                subprocess.run(pull,cwd=scene,env=env,check=True)
+            except subprocess.CalledProcessError as error:
+                raise RuntimeError(f'Metaverse scene pull exited {error.returncode}') from None
+        subprocess.run(['node',sdk,'build'],cwd=scene,env=env,check=True)
+        yield stack.enter_context(serve(sdk,web,scene,env))
+
+
+@contextmanager
+def serve(sdk, web, scene, env):
     cmd = ['node',sdk,'dev','--no-watch','--host','127.0.0.1','--port','0',
            '--web-dist',web/'dist']
     with subprocess.Popen(cmd,cwd=scene,env=env,stdout=subprocess.PIPE,text=True) as child:
