@@ -9,7 +9,7 @@ Run `python tools/project/cinema/pipeline.py catalog` or add `--json` for paths,
 | Category | Reproduction |
 | --- | --- |
 | 8 published book films | `./tbook build films --book BOOK --film FILM` using the book and film IDs in the catalog. |
-| 14 widescreen masters | `python tools/project/cinema/pipeline.py build` produces Feature 1080p and 720p, Teaser 1080p and 720p, and M01–M10. The `camera` stage requires read access to the venue scene. |
+| 14 widescreen masters | `python tools/project/cinema/pipeline.py build` produces Feature 1080p and 720p, Teaser 1080p and 720p, and M01–M10. The camera uses the read-only online venue share in [specs/venue.json](specs/venue.json). |
 | 1 M03 NyxID redesign | `python tools/project/cinema/pipeline.py redesign` uses the bundled CDP renderer. The 19 sanitized staging PNGs must be supplied separately. [Redesign instructions](redesign/README.md) |
 | 5 archival clips | `c02`, `c04`, `c05`, `p1`, and `ui05` are checked-in footage used as source inputs. |
 | 9 prebuilt Finance clips | `fin00`–`fin08` are checked-in MP4s. Their generators are missing, so the MP4s are the available source. [Shot sheet](assets/FINANCE_SHOT_SHEET.md) · [Batch 2 shot sheet](assets/FINANCE_SHOT_SHEET_BATCH2.md) |
@@ -51,15 +51,15 @@ Prepare and serve the conference site in a separate process.
 
 ## Build with an online venue
 
-Supply a publicly readable venue URL or an authorized read-only share URL in `CINEMA_VIEWER_URL` through a private environment or a prompt with input echo disabled. The online camera installs `three@0.184.0` into the work directory on first use. `--three-dir` selects an existing compatible build.
+After setup on a fresh GPU machine, `build` and `camera` use the read-only online venue share shipped in [`tools/project/cinema/specs/venue.json`](specs/venue.json) without any extra environment variables. `--viewer-url` or `CINEMA_VIEWER_URL` overrides the default. For a private share, set `CINEMA_VIEWER_URL` through a prompt with input echo disabled. The online camera installs `three@0.184.0` into the work directory on first use. `--three-dir` selects an existing compatible build.
 
 ```sh
-python "$cinema" build --output-dir .cache/cinema/frozen-release --jobs 2 --mount-local
+python "$cinema" build
 ```
 
 `build` runs `capture-live`, `deep-assets`, `decks`, `camera --deep-lobby`, `voice`, `edit`, and `verify` in order. It accepts `--site-base`, `--work-dir`, and `--model-dir`. It stops on a failed stage. `--mount-local` updates the local screening room after verification. The captured site, current venue scene, map imagery, fonts, and encoder versions affect the rendered bytes.
 
-For a local SDK shoot, leave `CINEMA_VIEWER_URL` unset and select the compatible source with `--metaverse-ref`. The local preview builds the SDK and viewer and serves the Marina Bay scene. An authenticated SDK session or `CINEMA_METAVERSE_SHARE_URL` supplies read access for the scene pull. `--scene-seq` selects a specific snapshot.
+Use `--local-venue` to build the SDK from the local checkout and serve a local preview. `--metaverse-ref` selects the SDK revision. The preview pulls the checked-in share by default. `--share-url` or `CINEMA_METAVERSE_SHARE_URL` selects a different share, and `--scene-seq` selects a specific snapshot. These scene selectors also select the local preview when no viewer URL override is set.
 
 ## Individual stages
 

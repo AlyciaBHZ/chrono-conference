@@ -17,10 +17,11 @@ import sys
 import tarfile
 import tempfile
 import tomllib
+from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 import zipfile
 
-from common import (ASSETS, BOOKS, HERE, LIVE, METAVERSE, REPO, TILES, WORK,
+from common import (ASSETS, BOOKS, HERE, LIVE, METAVERSE, REPO, SPECS, TILES, WORK,
                     archive_media, chrome_path, font_path, media, read_json, voice_python)
 from redesign.prepare_m03_assets import STAGING_PNGS
 
@@ -82,6 +83,10 @@ def voice_runtime(env):
     return 'packages import and model files present'
 
 
+def default_viewer_url():
+    return read_json(SPECS/'venue.json')['viewer_url']
+
+
 def doctor(args, env):
     def browser():
         subprocess.run(['node',HERE/'browser.mjs','--probe'],cwd=REPO,env=env,check=True,timeout=150)
@@ -106,7 +111,8 @@ def doctor(args, env):
     checks.extend((name,lambda n=name: dependency(n)) for name in DEPS)
     checks.append(('voice runtime',lambda: voice_runtime(env)))
     checks.extend((f'font {role}',lambda r=role: font_path(r)) for role in ('zh','mono','head','sans','thin'))
-    checks.extend((url,lambda u=url: reach(u)) for url in (*NETWORK,METAVERSE.removesuffix('.git')))
+    venue_url = urlsplit(default_viewer_url())._replace(fragment='').geturl()
+    checks.extend((url,lambda u=url: reach(u)) for url in (*NETWORK,METAVERSE.removesuffix('.git'),venue_url))
     failed = []
     for label,probe in checks:
         if args.dry_run:
@@ -209,8 +215,9 @@ def capture_live(args, env):
 
 def camera(args, work, env):
     from camera.earth import NAMES, prepare
-    if args.viewer_url:
-        context = nullcontext(args.viewer_url)
+    use_local = args.local_venue or (args.viewer_url is None and (args.share_url is not None or args.scene_seq is not None))
+    if not use_local:
+        context = nullcontext(args.viewer_url or default_viewer_url())
         runtime = work/'three-runtime'
         default_three = runtime/'node_modules/three/build'
         if args.three_dir is None and not (default_three/'three.module.js').is_file():
@@ -220,7 +227,7 @@ def camera(args, work, env):
     else:
         from venue import build_metaverse, viewer
         sdk, web, scene = build_metaverse(work/'metaverse',args.metaverse_ref,env)
-        context = viewer(sdk,web,scene,env,args.share_url,args.scene_seq)
+        context = viewer(sdk,web,scene,env,share_url=args.share_url or default_viewer_url(),scene_seq=args.scene_seq)
         default_three = web/'node_modules/three/build'
     earth = (args.earth_dir or work/'earth').expanduser().resolve()
     if args.earth_dir:
@@ -437,7 +444,7 @@ def catalog(as_json):
         prebuilt_asset_videos=[dict(file=path.relative_to(REPO).as_posix(),
                                    status='prebuilt_binary_missing_generator') for path in prebuilt],
         hidden_book_films=hidden_films,
-        camera_input='Public viewer read access or an authorized read-only share for the venue scene',
+        camera_input='Checked-in read-only online venue share (tools/project/cinema/specs/venue.json)',
     )
     if as_json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
@@ -580,6 +587,8 @@ def parser():
     camera_options.add_argument('--share-url',default=os.environ.get('CINEMA_METAVERSE_SHARE_URL'))
     camera_options.add_argument('--scene-seq',type=int)
     camera_options.add_argument('--viewer-url',default=os.environ.get('CINEMA_VIEWER_URL'))
+    camera_options.add_argument('--local-venue',action='store_true',
+                                help='Build and serve the local metaverse SDK instead of using the checked-in online venue')
     camera_options.add_argument('--three-dir',type=Path)
     camera_options.add_argument('--earth-dir',type=Path)
     cam = sub.add_parser('camera',parents=[parser_common,gpu,camera_options])
