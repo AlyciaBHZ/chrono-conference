@@ -1328,16 +1328,16 @@ export const DATA = /* CONTACT_DATA */ {
       "source": "GrowthMatrix",
       "price_usd": null,
       "price_text": {
-        "zh": "",
-        "en": ""
+        "zh": "$100",
+        "en": "$100"
       },
-      "has_price": false,
+      "has_price": true,
       "availability": {
-        "zh": "",
-        "en": ""
+        "zh": "待协调具体时段",
+        "en": "Slot to coordinate"
       },
-      "label": "",
-      "contact": "sent",
+      "label": "ok",
+      "contact": "quoted",
       "axiom": null,
       "formal": false,
       "ordinary_views": null,
@@ -3571,7 +3571,7 @@ export const DATA = /* CONTACT_DATA */ {
         "en": ""
       },
       "label": "",
-      "contact": "failed",
+      "contact": "sent",
       "axiom": null,
       "formal": false,
       "ordinary_views": null,
@@ -3949,18 +3949,18 @@ export const DATA = /* CONTACT_DATA */ {
       "group": "cooperation",
       "followers": 30103,
       "source": "Independent / 独立拓展",
-      "price_usd": null,
+      "price_usd": 80,
       "price_text": {
-        "zh": "",
-        "en": ""
+        "zh": "$80",
+        "en": "$80"
       },
-      "has_price": false,
+      "has_price": true,
       "availability": {
-        "zh": "",
-        "en": ""
+        "zh": "ok",
+        "en": "ok"
       },
-      "label": "",
-      "contact": "sent",
+      "label": "ok",
+      "contact": "quoted",
       "axiom": null,
       "formal": false,
       "ordinary_views": 33645,
@@ -3975,8 +3975,8 @@ export const DATA = /* CONTACT_DATA */ {
       "case_reposts": null,
       "case_date": "",
       "notes": {
-        "zh": "AI 工具与演示视频；简介公开接推广",
-        "en": "AI / technology creator"
+        "zh": "AI 工具与演示视频；简介公开接推广；可提供 AI/tech 创作者网络，套餐待回",
+        "en": "AI / technology creator; Offers AI/tech creator network; package rates requested"
       },
       "links": []
     },
@@ -4256,7 +4256,7 @@ export const DATA = /* CONTACT_DATA */ {
         "en": ""
       },
       "label": "",
-      "contact": "unknown",
+      "contact": "sent",
       "axiom": true,
       "formal": false,
       "ordinary_views": null,
@@ -4298,7 +4298,7 @@ export const DATA = /* CONTACT_DATA */ {
         "en": ""
       },
       "label": "",
-      "contact": "unknown",
+      "contact": "sent",
       "axiom": null,
       "formal": false,
       "ordinary_views": 14560,
@@ -4335,7 +4335,7 @@ export const DATA = /* CONTACT_DATA */ {
         "en": ""
       },
       "label": "",
-      "contact": "unknown",
+      "contact": "failed",
       "axiom": null,
       "formal": false,
       "ordinary_views": 9446,
@@ -4807,16 +4807,16 @@ export const DATA = /* CONTACT_DATA */ {
       "source": "Independent / 独立拓展",
       "price_usd": null,
       "price_text": {
-        "zh": "",
-        "en": ""
+        "zh": "$100",
+        "en": "$100"
       },
-      "has_price": false,
+      "has_price": true,
       "availability": {
-        "zh": "",
-        "en": ""
+        "zh": "ok",
+        "en": "ok"
       },
-      "label": "",
-      "contact": "sent",
+      "label": "ok",
+      "contact": "quoted",
       "axiom": null,
       "formal": false,
       "ordinary_views": 41768,
@@ -4927,7 +4927,7 @@ export const DATA = /* CONTACT_DATA */ {
         "en": ""
       },
       "label": "",
-      "contact": "unknown",
+      "contact": "sent",
       "axiom": null,
       "formal": false,
       "ordinary_views": null,
@@ -4984,8 +4984,8 @@ export const DATA = /* CONTACT_DATA */ {
       "case_reposts": 104,
       "case_date": "2026-06-16",
       "notes": {
-        "zh": "CNRS / ENS 数学与 AI；互动数学教材",
-        "en": "CNRS / ENS mathematics and AI; interactive mathematics book"
+        "zh": "CNRS / ENS 数学与 AI；互动数学教材；近期 X 发帖引导转往 Bluesky",
+        "en": "CNRS / ENS mathematics and AI; interactive mathematics book; Latest X post directs readers to Bluesky"
       },
       "links": [
         {
@@ -5011,7 +5011,7 @@ export const DATA = /* CONTACT_DATA */ {
         "en": ""
       },
       "label": "",
-      "contact": "unknown",
+      "contact": "sent",
       "axiom": null,
       "formal": false,
       "ordinary_views": null,
@@ -5053,7 +5053,7 @@ export const DATA = /* CONTACT_DATA */ {
         "en": ""
       },
       "label": "",
-      "contact": "unknown",
+      "contact": "sent",
       "axiom": null,
       "formal": false,
       "ordinary_views": null,
@@ -5095,7 +5095,7 @@ export const DATA = /* CONTACT_DATA */ {
         "en": ""
       },
       "label": "",
-      "contact": "unknown",
+      "contact": "failed",
       "axiom": null,
       "formal": false,
       "ordinary_views": null,
@@ -5137,7 +5137,7 @@ export const DATA = /* CONTACT_DATA */ {
         "en": ""
       },
       "label": "",
-      "contact": "unknown",
+      "contact": "failed",
       "axiom": null,
       "formal": false,
       "ordinary_views": null,
@@ -5179,7 +5179,7 @@ export const DATA = /* CONTACT_DATA */ {
         "en": ""
       },
       "label": "",
-      "contact": "unknown",
+      "contact": "sent",
       "axiom": null,
       "formal": false,
       "ordinary_views": null,
@@ -5221,7 +5221,7 @@ export const DATA = /* CONTACT_DATA */ {
         "en": ""
       },
       "label": "",
-      "contact": "unknown",
+      "contact": "failed",
       "axiom": null,
       "formal": false,
       "ordinary_views": null,
@@ -5263,7 +5263,7 @@ export const DATA = /* CONTACT_DATA */ {
         "en": ""
       },
       "label": "",
-      "contact": "unknown",
+      "contact": "sent",
       "axiom": null,
       "formal": false,
       "ordinary_views": null,
@@ -5305,7 +5305,7 @@ export const DATA = /* CONTACT_DATA */ {
         "en": ""
       },
       "label": "",
-      "contact": "unknown",
+      "contact": "sent",
       "axiom": null,
       "formal": false,
       "ordinary_views": null,
@@ -5347,7 +5347,7 @@ export const DATA = /* CONTACT_DATA */ {
         "en": ""
       },
       "label": "",
-      "contact": "unknown",
+      "contact": "sent",
       "axiom": null,
       "formal": false,
       "ordinary_views": null,
@@ -5389,7 +5389,7 @@ export const DATA = /* CONTACT_DATA */ {
         "en": ""
       },
       "label": "",
-      "contact": "unknown",
+      "contact": "failed",
       "axiom": null,
       "formal": false,
       "ordinary_views": null,
@@ -5431,7 +5431,7 @@ export const DATA = /* CONTACT_DATA */ {
         "en": ""
       },
       "label": "",
-      "contact": "unknown",
+      "contact": "failed",
       "axiom": null,
       "formal": false,
       "ordinary_views": null,
@@ -5473,7 +5473,7 @@ export const DATA = /* CONTACT_DATA */ {
         "en": ""
       },
       "label": "",
-      "contact": "unknown",
+      "contact": "sent",
       "axiom": null,
       "formal": false,
       "ordinary_views": null,
@@ -5515,7 +5515,7 @@ export const DATA = /* CONTACT_DATA */ {
         "en": ""
       },
       "label": "",
-      "contact": "unknown",
+      "contact": "failed",
       "axiom": null,
       "formal": false,
       "ordinary_views": null,
@@ -5572,8 +5572,8 @@ export const DATA = /* CONTACT_DATA */ {
       "case_reposts": 22,
       "case_date": "2025-03-24",
       "notes": {
-        "zh": "数学教授与科学传播者；数学、创造力与教育受众",
-        "en": "Mathematics professor and science communicator; mathematics, creativity and education audience"
+        "zh": "数学教授与科学传播者；数学、创造力与教育受众；当前 X 最近非置顶帖为 2/24",
+        "en": "Mathematics professor and science communicator; mathematics, creativity and education audience; Latest visible non-pinned X post: February 24"
       },
       "links": [
         {
@@ -5599,7 +5599,7 @@ export const DATA = /* CONTACT_DATA */ {
         "en": ""
       },
       "label": "",
-      "contact": "unknown",
+      "contact": "sent",
       "axiom": null,
       "formal": false,
       "ordinary_views": null,
