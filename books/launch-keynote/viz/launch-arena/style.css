@@ -23,4 +23,3 @@ dl.ro .key dd { container-type: inline-size; }
 }
 
 #cv:focus-visible { outline: 2px solid var(--amber); outline-offset: -4px; }
-.rehearsal { border-inline-start: 2px solid var(--cyan); padding-inline-start: .7em; color: var(--ink); font-size: .85rem; }

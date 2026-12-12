@@ -1,35 +1,28 @@
-# Chapter 6: The 75-Minute Virtual Keynote Script (December 17)
+# Chapter 6: The 60-Minute Premiere Script (December 17)
 
-> **Schedule update (2026-12-03):** December 17, 09:58 SGT premiere countdown, 10:00–11:00 SGT 60-minute prerecorded English YouTube Premiere. Earlier plans below are historical, not current broadcast or booking instructions; see the [operations record](https://github.com/ChronoAIProject/nyxid-nyxbot-trials/issues/164).
+> **2026-12-11 update:** This chapter has been rewritten to the premiere plan set on December 3 ([operations record #164](https://github.com/ChronoAIProject/nyxid-nyxbot-trials/issues/164)): the film runs in four blocks, narration over on-screen visuals throughout, with no host and no press Q&A. The block-by-block rundown is kept in an internal source; the script in each block below is the master script, and the narration in the premiered film is final.
 
-This is the uncut, unvarnished live broadcast script. On **December 17, 2026, from 16:00 to 17:15 SGT**, YouTube (`@ChronoAIOfficial`) and LinkedIn Live stream this English keynote globally while our virtual lobby `street-corner` hosts live guests in real time.
+On **December 17, 2026, 10:00–11:00 SGT**, the 60-minute prerecorded English film **The Lab Is Open.** premieres on YouTube (`@ChronoAIOfficial`), with the countdown starting at 09:58. You can check the film against this master script block by block.
 
-The seventy-five minutes break into six sharp movements—zero throat-clearing warm-ups, zero narcotic "and now feature number seven" checklists; every movement puts one auditable claim under the hammer:
+The sixty minutes break into four blocks—zero throat-clearing warm-ups, zero narcotic "and now feature number seven" checklists; every block puts one claim on the table that you can hammer on the spot:
 
 ::: {.figure src="ch06-broadcast-timeline"}
-**December 17, 2026 Broadcast Timeline (75 minutes, 16:00–17:15 SGT).** Six crisp segments: 00–05 Opening Film & Donna Welcome, 05–20 Act I Manifesto, 20–35 Act II North Star Five-Step Audit, 35–50 Act III Complete Vehicle Live Demo, 50–62 Act IV Nine AI Employee Roles & Street Corner Tour, and 62–75 Live Press Q&A & Open Invitation (75 minutes total).
+**The December 17, 2026 Premiere: 60 Minutes in Four Blocks (10:00–11:00 SGT).** In order: minutes 00–35 the research line `trureturing`; 35–38 the venue reveal; 38–52 products (`NyxID` and `NyxBot`, `Ornn`, with `heca` marked Coming soon); and 52–60 participation paths and close—60 minutes in total.
 :::
 
-Five minutes before T-0, all four tiered stands (`1,108` seats) and all `18` flower mats along the world-map wall transition into broadcast lock. The `checkin` card below is an interactive schematic preview of the planned T-0 floor layout (schematic model, not a live recording).
+When the premiere countdown hits zero, all four tiered stands of the Street Corner lobby (`1,108` seats) and all `18` flower mats along the world-map wall are in place. The `checkin` card below is an interactive schematic preview of the moment the premiere starts (a schematic model, not a recording of something that has happened).
 
 ::: {.viz src="launch-arena" preset="checkin" height="500"}
-**Doors & Keynote Live Preview (`checkin`).** Schematic T-0 layout preview of `street-corner` at 16:00 SGT: all 1,108 seats across four tiered stands occupied, all 18 flower mats lit, amber spotlight focused on the keynote screen.
+**Opening Seating Preview (`checkin`).** Expected layout of `street-corner` at T-0, 10:00 SGT: all 1,108 seats across the four stands in place, all 18 flower mats lit, and an amber spotlight on the opening screen.
 :::
 
 ---
 
-## 00:00–05:00 · Opening: A Launch Without a Single Camera
+## 00:00–35:00 · Block 1: The Research Line
 
-**[VISUAL: 00:00–01:10 full-screen opening film *Build for What Comes Next* (1:10, zero-black-frame cut); 01:10 cut to `keynote-main` P01–P02 and `street-corner`'s four-stage extended broadcast sweep (Office cabinet screen → Virtual Stadium 1,108 seats → Marina Bay Sands 252.8 m sky-screen → Earth orbital 5,307 km screen), framing AI Concierge Donna at the reception desk.]**
+This block covers the research line `trureturing`: the count of results up to launch day, with every result traceable back to its source.
 
-**DONNA (Welcome, 01:10–05:00):**
-Four o'clock in Singapore—wherever you are watching across the planet, welcome to `street-corner`. Notice one quiet detail before we start: there is not a single tripod camera in this room, no external production agency backstage, and no human host reading a teleprompter. The **1,108 addressable seats** across four tiered stands beneath you (North 248, South 248, East 306, West 306), the **18 flower mats** lit along the world-map wall via `@flowerassis_bot` and Blossom, the film you just watched, and all four open bilingual books published today were built and verified by agents running on ChronoAI's own chassis under human boundaries. I am **Donna**, your front-desk concierge (`@chronoai_frontdesk_bot`). Tap every number you hear today with a hammer: anything inside my thirty-question verified press bank gets an immediate cited answer; anything outside it is never invented, and routes straight to `contact@chrono-ai.fun`. House lights down—let us begin.
-
----
-
-## 05:00–20:00 · Act I: Execution Devalued, Judgment Crowned
-
-**[VISUAL: Keynote Deck Slides P03–P04 displaying the verified 60-day `141,624`-commit telemetry (Sep 20–Nov 19) and 6-org `539`-repository atlas.]**
+### Execution Devalued, Judgment Crowned
 
 **KEYNOTE VOICEOVER:**
 Start with the fact everyone feels in their gut and almost nobody says out loud.
@@ -44,13 +37,9 @@ Skip slogans and open the git log. As of November 27, 2026, the wider ecosystem 
 
 Do not clap for commit volume. A ten-line loop can spam ten thousand empty commits before breakfast. Ask the only serious question: **why didn't 141,624 commits in sixty days blow the repositories into uncompilable shrapnel by week one?**
 
-Speaking by physical analogy, because of the two machines we are opening right now in Acts II and III: **a one-way watchmaker's ratchet of formal logic, and a five-layer complete vehicle armed with keycards, vaults, and brakes.**
+Speaking by physical analogy, because of the two machines this film opens up for you: **a one-way watchmaker's ratchet of formal logic, and a five-layer complete vehicle armed with keycards, vaults, and brakes.**
 
----
-
-## 20:00–35:00 · Act II: Five Steps to the Lean 4 Kernel
-
-**[VISUAL: Keynote Deck Slides P05–P10, cutting live to `https://live.trureturing.org/`, orbiting the eight spiral galaxies, opening the Verification (`形式验证`) department, introducing Voice Guide Alexandra, and running the five-step audit.]**
+### North Star: Five Steps to the Lean 4 Kernel
 
 **KEYNOTE VOICEOVER:**
 Test an agent stack only on tame office forms and you will never know whether it lies on a real cliff edge. That is why the independent research brand **The Omega Institute**—strictly separate from commercial `ChronoAI Pte. Ltd.`—pointed this autonomous engineering discipline at the coldest referee civilization owns: **the Lean 4 theorem-proving kernel.**
@@ -81,9 +70,18 @@ And state **Riemann Hypothesis provenance** with surgical honesty: on November 2
 
 ---
 
-## 35:00–50:00 · Act III: Buy an Engine, Build the Vehicle
+## 35:00–38:00 · Block 2: The Venue Reveal—A Launch Without a Single Camera
 
-**[VISUAL: Keynote Deck Slides P11–P15 and live `VEHICLE//STACK` walkthrough triggering `swap`, `vault`, `approval`, and `revoke` in sequence.]**
+**KEYNOTE VOICEOVER:**
+Here is the reveal: since the opening frame, you have been sitting in `street-corner`, the virtual venue built on `chrono-metaverse`. There is not a single tripod camera in this room, no external events agency, and no human host reading a teleprompter backstage. The **1,108 named seats** across four stands of eight tiered rows (North 248, South 248, East 306, West 306), the **18 flower mats** already lit along the world-map wall (placed live by `@flowerassis_bot` and Blossom), and the four bilingual books open-sourced alongside were all built by agents running on ChronoAI's own chassis, inside hard boundaries drawn by human architects, and checked by machine judges. Guarding the reception desk is Concierge **Donna** (bookings via `@chronoai_frontdesk_bot`): she answers event details only from the event page, and anything beyond her authority is noted down, never promised, and handed to a person.
+
+---
+
+## 38:00–52:00 · Block 3: Products
+
+This block covers the products: `NyxID` and `NyxBot`, `Ornn`, and `heca`, marked Coming soon. The nine AI employee roles run on this chassis.
+
+### Buy an Engine, Build the Vehicle
 
 **KEYNOTE VOICEOVER:**
 Step off the mathematical proving ground and pop the hood on the commercial chassis. Speaking by engineering analogy, anyone on Earth can rent a five-hundred-horsepower reasoning engine by the token today. Drop that bare block onto wet concrete and stomp the gas, and you do not win a race—you wreck the shop.
@@ -96,13 +94,9 @@ We never set out to skin someone else's engine for a gold rush. We built **the f
 4. **Layer 4 — `chrono-harness` & `sshx`**: Now living at **[`github.com/chrono-harness`](https://github.com/chrono-harness/)** (**25 public repos**, est. **276k** LOC Rust, **21 prebuilt binaries per platform**, Copier **`v0.1.52`**, **29 atomic rules**) paired with `MIT`-licensed `sshx` (`v1.0.0-beta.58`), enforcing declarative `FILEMAP` and `DELTA` judges mechanically.
 5. **Layer 5 — Live Surfaces**: `chrono-metaverse` drives this stadium and its four-stage orbital broadcast pipeline, `chrono-cd` runs private GitOps hosting, and `Living with AI` (`nyx-homeassistant-node v1.1.1-alpha.52` + `Apache-2.0` `nyxid-esp-panel v1.0.0`) carries zero-secret guardrails into physical rooms—one team message dispatches our robot dog on patrol via `NyxID`, while a shelf camera spots empty snacks and drafts the restock order.
 
-And lay every unfinished bolt straight on the table: **`heca` source remains private/internal; `CMA` still runs a single primary coding runtime today; live `chrono-harness` crates still hardcode `completeness_proven: false` with root `LICENSE` files pending across the new org; and `chrono-cd` stays private.** Never sell a roadmap as shipped stock.
+And, in front of everyone watching, lay every unfinished bolt straight on the table: **`heca` source remains private/internal; `CMA` still runs a single primary coding runtime today; live `chrono-harness` crates still hardcode `completeness_proven: false` with root `LICENSE` files pending across the new org; and `chrono-cd` stays private.** Never sell a roadmap as shipped stock.
 
----
-
-## 50:00–62:00 · Act IV: Handing the Launch to Nine AI Employee Roles—Including the Rehearsal Bruises
-
-**[VISUAL: Keynote Deck Slides P16–P18, play the 69-second film (1:09) `from-flower-to-seat`, then cut to `street-corner` and Volume IV's `OPS//LEDGER`, highlighting HR's honest downgrade `15/20 → 14/20` and the Nov 27 `11/12` full-flow rehearsal log.]**
+### Handing the Launch to Nine AI Employee Roles
 
 **KEYNOTE VOICEOVER:**
 Drive that five-layer vehicle into Monday at 9:00 AM. Most real businesses do not need four-qubit entropy bounds; they need **reliable teammates guarding reception, checking ledgers, running social cadence, watching community, and prepping HR packets—without ever spending a dollar or inventing a promise behind your back.**
@@ -112,23 +106,20 @@ As of **November 27, 2026** (`df5ef47`), this launch is staffed by an audited fl
 - **6 core small-business roles at `82 / 99` (`82.8%`, `+27 pp` week-over-week)**:
   - Concierge **Donna (`14/15`)** holding all `1,108` seats and `18` flower mats;
   - **Finance NyxBot (`24/28`)** reconciling demo ledgers and verified end-to-end in a real **`34-minute` clean-account install** (`10` confirmations, `8` human approvals—real bench timing, never "15-minute magic");
-  - **Social Auto-X + LinkedIn (`12/14`)**, shipping ChronoAI's **first live Lark-approved LinkedIn company post** on November 25 and taking an urgent video brief start-to-finish in **`55 minutes` with zero human steps** on November 26;
+  - **Social Auto-X (`12/14`)** first posted `3` to `6` times a day on the test account for `15` straight days, then moved to the company account on December 9; unplanned image-text posts go out as urgent runs, the fastest in **`44 minutes`**;
   - **Community Ops (`10/12`)** and **Admin (`8/10`)** tightening daily ops;
 - **Plus our proudest downgrade**: under strict evidence audit catching PDF-reading limits, we **audited HR honestly DOWN from `15/20` to `14/20` (`70.0%`)**! A ledger willing to shrink when reality bites beats ten permanently green dashboards.
 - **Plus 3 newly broken-out standalone watchdog roles—bringing all 9 standalone roles to `102 / 120` (`85.0%`)**: **#7 Sentiment Monitor (`6/7`)** watching Discord and X hourly; **#8 KB Maintainer (`3/3`)** curating verified FAQs twice daily; and **#9 Retrospective Analyst (`11/11`)**—our Monday back-row critic in the samba drumline **(Analogy)**, auditing the rest of the AI team every Monday with `40`-item sampling, `7`-peer X benchmarks, and per-agent unit cost.
 
-On November 27 we ran all 12 launch stages live end-to-end: **`11 / 12` passed on first try** with only **`4` human actions**, Donna logging 13 booking/check-in ops with **`0` dropped** at **`29 s` median**—and when stage 12 hit a real **`65–70 minute` Lark queue stall (`NyxID#2534`)**, we bypassed it cleanly in `3.0 minutes` via a scheduled one-shot task. And our commercial stage stays equally blunt: **`0` external paying merchants live yet as of today—our first pilot cohort opens right now.**
+In December, using the formal event material, we rehearsed open bookings, guest Q&A, seat booking and check-in, flower-basket delivery, and the pre- and post-event notices in their real order. Each AI employee took over in turn, and every issue the rehearsals turned up went into the start-up checklist for the next event. And our commercial stage stays equally blunt: **as of today, external paying merchants still stand at `0`—and today we open the door to the first pilot merchants and deployment partners willing to run it for real.**
 
 ---
 
-## 62:00–75:00 · Finale: Live Press Q&A & Open Invitation
+## 52:00–60:00 · Block 4: Participation Paths and Close
 
-**[VISUAL: 62:00–73:00 split screen—live guest and press stream on the left, Donna's decision gate and escalation ticket counter on the right.]**
+This block gives each of four groups one path to take part, spells out our public commitments, and then closes.
 
-**DONNA (Moderating Q&A, 62:00–73:00):**
-Eleven minutes of open floor. Challenge anything inside our thirty-question verified bank—why no funding figures appear, why `heca` source is still internal, why HR dropped from `15/20` to `14/20`, what any builder can run tonight—and you get a cited answer immediately. Anything outside verified bounds opens a ticket on screen and routes straight to `contact@chrono-ai.fun` for human engineering follow-up within twenty-four hours.
-
-**[73:00 Closing Remarks · VISUAL: `keynote-main` P19–P20 & all 4 open bilingual books · Keynote Voiceover]**
+**KEYNOTE VOICEOVER:**
 Execution is cheap now. Stagecraft has always been cheap. The one thing growing rarer—and pricier—every single week is honest building: code, latencies, frozen proofs, honest downgrades, and stuck queues laid flat under noon sunlight.
 
 Open `https://chrono-ai.fun/`, walk into `street-corner`, click any green badge on `live.trureturing.org`, or send a note under two hundred words to `contact@chrono-ai.fun` naming the Monday grind you want to hand to your first AI employee—and the hard red line you will never delegate.

@@ -2,11 +2,11 @@
 
 SIZE = (560, 425)
 ALT = {
-    "zh": "Discord、X、GitHub 的信号进入八个运营岗位。11 月 27 日审计的覆盖率为社群 10/12、Auto-X 12/14、财务 24/28、HR 14/20、行政 8/10、舆情监测 6/7、知识库 3/3、复盘 11/11。底部记录 11/12 的全流程排练结果，再进入人类审批与审计日志。",
-    "en": "Discord, X and GitHub signals feed eight operating roles. The November 27 audit records Community 10/12, Auto-X 12/14, Finance 24/28, HR 14/20, Admin 8/10, Sentiment 6/7, KB 3/3 and Retro 11/11. The bottom rehearsal gate records 11/12 full-flow stages passed before human approval and audit logging.",
+    "zh": "Discord、X、GitHub 的信号进入八个运营岗位。11 月 27 日审计的覆盖率为社群 10/12、Auto-X 12/14、财务 24/28、HR 14/20、行政 8/10、舆情监测 6/7、知识库 3/3、复盘 11/11。底部标出 12 月用正式资料跑通的彩排，再进入人类审批与审计日志。",
+    "en": "Discord, X and GitHub signals feed eight operating roles. The November 27 audit records Community 10/12, Auto-X 12/14, Finance 24/28, HR 14/20, Admin 8/10, Sentiment 6/7, KB 3/3 and Retro 11/11. The bottom gate marks the December rehearsals run with the formal material, before human approval and audit logging.",
 }
 
-# Role coverage and full-flow rehearsal from the 2026-11-27 audit.
+# Role coverage from the 2026-11-27 audit.
 ROLE_DATA = (
     ("社群运营", "Community", 10, 12),
     ("Auto-X", "Auto-X", 12, 14),
@@ -17,14 +17,12 @@ ROLE_DATA = (
     ("知识库", "KB", 3, 3),
     ("复盘", "Retro", 11, 11),
 )
-REHEARSAL_PASSED, REHEARSAL_STAGES = 11, 12
 
 
 def draw(fig):
     t = fig.t
     assert len(ROLE_DATA) == 8
     assert sum(row[2] for row in ROLE_DATA) == 88 and sum(row[3] for row in ROLE_DATA) == 105
-    assert (REHEARSAL_PASSED, REHEARSAL_STAGES) == (11, 12)
 
     card_height, pitch, first_row = 99, 120, 69
     rehearsal_top = first_row + 2 * pitch + 3
@@ -50,8 +48,7 @@ def draw(fig):
         fig.rect(x - 50, y + 75, 100 * covered / total, 6, color=None, fill=role, rx=2)
 
     fig.rect(13, rehearsal_top, 534, 41, color="now", fill="now", fill_opacity=0.10, rx=5, width=1.6)
-    result = f"{REHEARSAL_PASSED}/{REHEARSAL_STAGES}"
-    fig.text(280, rehearsal_top + 20, t(f"2026-11-27 全流程排练 · {result} 通过", f"Nov 27 full-flow rehearsal · {result} passed"),
+    fig.text(280, rehearsal_top + 20, t("12 月彩排 · 用正式资料跑通", "December rehearsals · formal material"),
              size=19, color="now", weight=600, anchor="middle", middle=True)
     fig.arrow(280, rehearsal_top + 41, 280, approval_top, "cyan", 1.6, head=7)
     fig.rect(13, approval_top, 534, 41, color="cyan", fill="panel", rx=5)

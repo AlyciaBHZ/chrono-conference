@@ -3,10 +3,11 @@
      board      one row per role, one cell per defined workflow: cyan = ready / demonstrable, violet = held behind a human
                 gate or on the roadmap; a divider separates the six core roles from the three standalone ones; the rail
                 fires stress probes at the 18 gated workflows, each one escalates
-     gate       Donna's press gate and Finance's refund gate: an in-bank question is answered with its source, an
-                off-script question and an unverified refund escalate to the human queue; unauthorized commitments 0
-     countdown  the runbook from the Nov 27 full-flow rehearsal (done) through the Dec 16 formal Discord dress rehearsal
-                to the Dec 17 10:00 SGT broadcast and Dec 18 replay clips, with the roles on duty at each milestone
+     gate       Donna's front-desk gate and Finance's refund gate: an in-bank question is answered with its source, an
+                off-script question and an unverified refund go to the human queue; unauthorized commitments 0
+     countdown  the December milestones: the full-flow rehearsal (Dec 2), booking open (Dec 4), the Discord DM rehearsal
+                (Dec 7), the company X account (Dec 9) and the Dec 17 YouTube Premiere, with the roles on duty; the rail runs
+                from Nov 27 to the day after the premiere, and its two ends carry no event
      merchant   the board filtered, step by step, down to the two-role merchant starter pack
    The per-role counts are those of the 2026-11-27 audit; every sum and share on the page is computed from them and
    checked against the audit's declared totals.
@@ -21,19 +22,19 @@
   /* ---------- the ledger (nyxid-nyxbot-trials@df5ef47, 2026-11-27) ---------- */
   const ROLES = [
     { id: 'donna', core: true, ready: 14, total: 15, name: ['礼宾 Donna', 'Concierge Donna'], short: ['Donna', 'Donna'], merchant: ['前台礼宾', 'Front-desk concierge'],
-      line: ['11-27 签到提醒已核验，唯一待办是电话线路（con-14）；库外媒体追问、未核验承诺与危机表态强制升级人工', 'check-in reminder verified on Nov 27, the one open item is the phone line (con-14); off-bank press probes, unverified promises and crisis statements escalate to humans'] },
+      line: ['12 月彩排跑通订座、改昵称、查座、取消和入座，每一步先写表再回复；12-07 在 Discord 私信测通订座，入口还在测试服务器；超出授权的事只写进备注、不承诺', 'the December rehearsals ran booking, renaming, lookup, cancellation and seating, each written to the sheet before the reply; Discord DM booking passed on Dec 7 on the test server, not yet public; anything beyond its authority is noted, never promised'] },
     { id: 'finance', core: true, ready: 24, total: 28, name: ['财务 NyxBot Finance', 'Finance · NyxBot Finance'], short: ['财务', 'Finance'], merchant: ['财务台账', 'Finance ledger'],
       line: ['对外打款与税务申报须人工签批，另有 17 项财务事务永久归人；干净账户第二遍安装实测 34 分钟（10 次确认、8 次审批）；外部付费商户 0', 'outgoing payments and tax filings need human sign-off, and 17 more finance items stay human for good; a clean-account install took 34 min on the second pass (10 confirmations, 8 approvals); 0 external paying merchants'] },
     { id: 'autox', core: true, ready: 12, total: 14, name: ['社媒 Auto-X', 'Social Auto-X'], short: ['Auto-X', 'Auto-X'],
-      line: ['11-25 第一条经 Lark 审批的帖子发上 ChronoAI LinkedIn 公司页；11-26 一份紧急视频简报 55 分钟端到端跑完、零人工步骤；重大官宣与争议回复须人工终审', 'Nov 25: the first Lark-approved post went live on the ChronoAI LinkedIn company page; Nov 26: an urgent video brief ran end to end in 55 min with zero human steps; major announcements and sensitive replies need human approval'] },
+      line: ['测试号 11-23 起连续 15 天每天发出 3–6 条；12-09 起改发公司号 @ChronoAI_HQ（截至 12-11 14:30 共 12 条）；计划外的图文帖可以加急；高风险帖须负责人回「发 N」', 'on the test account it posted 3–6 times a day for 15 days from Nov 23; from Dec 9 it posts on the company account @ChronoAI_HQ (12 posts by Dec 11 14:30); unplanned image posts can go out as urgent; high-risk posts wait for the owner to reply "send N"'] },
     { id: 'community', core: true, ready: 10, total: 12, name: ['社群运营', 'Community Ops'], short: ['社群', 'Community'],
-      line: ['技能 4.36 与 reply-queue 0.3 上线；品牌危机与封禁申诉交人类裁决', 'skill 4.36 and reply-queue 0.3 in service; brand crises and ban appeals stay with humans'] },
+      line: ['技能 4.39 与 reply-queue 0.3（截至 12-03）；在 Discord 正式服务器答疑；12 月彩排在测试服务器跑通公告、提醒、问答登记与回放；争议调解与封禁申诉交人类', 'skill 4.39 and reply-queue 0.3 (as of Dec 3); answers on the formal Discord server; the December rehearsal ran announcements, reminders, question logging and replay on the test server; disputes and ban appeals stay with humans'] },
     { id: 'hr', core: true, ready: 14, total: 20, name: ['HR 模板包', 'HR Pack'], short: ['HR', 'HR'],
       line: ['严格证据审计查出 PDF 读取的短板，如实从 15 / 20 下调到 14 / 20；薪酬定级、正式 Offer 与解雇面谈严格归人', 'a strict evidence audit caught PDF-reading limits and honestly moved it down from 15 / 20 to 14 / 20; compensation bands, formal offers and terminations stay strictly human'] },
     { id: 'admin', core: true, ready: 8, total: 10, name: ['行政助手', 'Admin'], short: ['行政', 'Admin'],
       line: ['从 5 / 10 升到 8 / 10；法律合同签章、实体印章与高额采购严格归人', 'up from 5 / 10 to 8 / 10; legal contracts, corporate seals and major procurement stay strictly human'] },
     { id: 'sentiment', core: false, ready: 6, total: 7, name: ['#7 舆情监测员', '#7 Sentiment Monitor'], short: ['舆情', 'Sentiment'],
-      line: ['每小时巡检 Discord 与 X，每天 22:15 出日报；还有 1 项未打通；危机表态交人工', 'hourly Discord and X monitoring and a daily digest at 22:15; 1 workflow not yet ready; crisis statements go to humans'] },
+      line: ['每小时巡检 Discord 与 X，每天 22:15 出日报；Discord 目前只看测试服务器；还有 1 项未打通；危机表态交人工', 'hourly Discord and X monitoring and a daily digest at 22:15; on Discord it reads only the test server for now; 1 workflow not yet ready; crisis statements go to humans'] },
     { id: 'kb', core: false, ready: 3, total: 3, name: ['#8 知识库维护员', '#8 KB Maintainer'], short: ['知识库', 'KB'],
       line: ['每天两次整理经核验的 FAQ；只收录有出处的答案', 'curates the verified FAQ twice a day; only answers with a source go in'] },
     { id: 'retro', core: false, ready: 11, total: 11, name: ['#9 复盘分析员', '#9 Retrospective Analyst'], short: ['复盘', 'Retro'],
@@ -53,21 +54,24 @@
   /** The gated workflows, enumerated role by role: [role, index within the role's gated cells]. */
   const GATED = ROLES.flatMap((r) => Array.from({ length: r.total - r.ready }, (_, i) => [r.id, i]));
 
-  /* ---------- the countdown: milestones on the rail (not evenly spaced: the broadcast day gets room) ---------- */
+  /* ---------- the countdown: milestones on the rail (not evenly spaced: the rehearsal weeks get room) ---------- */
   // the watchdogs (Sentiment, KB) keep their daily rounds throughout; the Retrospective Analyst works on Mondays, so it is
-  // on duty in the spans that hold one (Nov 30, Dec 7, Dec 14) and for the review after the broadcast; HR keeps to its
-  // own background workflows. Which roles light up is illustrative.
+  // on duty in the spans that hold one (Nov 30, Dec 7, Dec 14); HR keeps to its own background workflows; Donna is on
+  // duty from the Dec 4 booking opening through launch day. Which roles light up is illustrative.
   const MILESTONES = [
-    { t: 0, at: Date.UTC(2026, 10, 26, 16), day: '11-27', rel: 'T-20', label: ['全流程彩排 · 11 / 12 一次通过（已完成）', 'Full-flow rehearsal · 11 / 12 first try (done)'], active: ['donna', 'autox', 'community', 'admin', 'sentiment', 'kb', 'retro'],
-      note: ['11-27 全流程彩排（trials#225 / #226）：12 段中 11 段一次通过，主持人只动了 4 次手；Donna 13 次订座与签到操作 0 丢单，中位 29 s（最长 63 s）。唯一的真故障：Lark 内部群问答在网关队列里卡了 65–70 分钟（NyxID#2534），改用定时一次性任务，3.0 分钟送达 7 个主题的主持人提纲。', 'The Nov 27 full-flow rehearsal (trials#225 / #226): 11 of 12 stages passed on the first try and the human lead acted only 4 times; Donna ran 13 booking and check-in operations with 0 dropped, median 29 s (max 63 s). The one real failure: a Lark internal-group Q&A request sat in the gateway queue for 65–70 minutes (NyxID#2534); a scheduled one-shot task bypassed it and delivered the 7-topic host sheet in 3.0 minutes.'] },
-    { t: 16, at: Date.UTC(2026, 11, 4, 2), day: '12-04 10:00 SGT', rel: 'T-13', label: ['第一波 · 订座开放', 'Wave 1 · booking open'], active: ['donna', 'autox', 'community', 'sentiment', 'kb', 'retro'] },
-    { t: 28, at: Date.UTC(2026, 11, 7, 16), day: '12-08', rel: 'T-9', label: ['第二波 · 媒体包', 'Wave 2 · press kit'], active: ['donna', 'autox', 'community', 'sentiment', 'kb'] },
-    { t: 38, at: Date.UTC(2026, 11, 10, 16), day: '12-11', rel: 'T-6', label: ['压测与直播演练', 'Load & stream drill'], active: ['donna', 'autox', 'community', 'admin', 'sentiment', 'kb', 'retro'] },
-    { t: 50, at: Date.UTC(2026, 11, 14, 16), day: '12-15', rel: 'T-2', label: ['产物冻结', 'Artifact freeze'], active: ['donna', 'finance', 'autox', 'community', 'admin', 'sentiment', 'kb'] },
-    { t: 60, at: Date.UTC(2026, 11, 15, 16), day: '12-16', rel: 'T-1', label: ['Discord 正式彩排', 'Formal Discord dress rehearsal'], active: ['donna', 'finance', 'autox', 'community', 'admin', 'sentiment', 'kb'],
-      note: ['12-16 在 Discord 走一遍正式彩排：12-15 先冻结全部产物，30 题记者问答库在此之前装进 Donna 的生产表。', 'Dec 16: the formal dress rehearsal on Discord. Every artifact is frozen on Dec 15, and the 30-question press bank is loaded into Donna\'s production sheet before the rehearsal.'] },
-    { t: 70, at: Date.UTC(2026, 11, 17, 2), day: '12-17 10:00 SGT', rel: 'T-0', label: ['线上直播', 'Live broadcast'], active: ['donna', 'finance', 'autox', 'community', 'admin', 'sentiment', 'kb'] },
-    { t: 100, at: Date.UTC(2026, 11, 18, 2), day: '12-18', rel: 'T+1', label: ['回放切片与试点跟进', 'Replay clips & pilot follow-up'], active: ['finance', 'autox', 'community', 'sentiment', 'kb', 'retro'] }
+    { t: 0, at: Date.UTC(2026, 10, 26, 16), day: '11-27', rel: 'T-20', label: ['倒计时起点', 'Countdown start'], active: ['donna', 'autox', 'community', 'admin', 'sentiment', 'kb', 'retro'],
+      note: ['时间轴从 11-27 起算，到 12-17 10:00 首映共 20 天 10 小时；12 月的彩排、开放预约和公司号发帖依次排在中间。', 'The rail starts on Nov 27, 20 days 10 hours before the Dec 17 10:00 premiere; the December rehearsals, booking and the company X account follow in order.'] },
+    { t: 20, at: Date.UTC(2026, 11, 2, 11), day: '12-02 19:00 SGT', rel: 'T-15', label: ['全流程彩排 · 正式资料', 'Full-flow rehearsal · formal material'], active: ['donna', 'autox', 'community', 'sentiment', 'kb'],
+      note: ['12-02 晚用正式资料把整条流程按真实顺序跑通：社区助手发开放预约公告、答来宾提问并登记、发会前提醒和会后消息；Donna 订座、改昵称、查座、取消、发入座提醒并签收花篮；小花接花篮订单。第二天上午 X 内容组用加急补跑预热帖。', 'On the evening of Dec 2 the whole flow ran in its real order with the formal material: the community assistant posted the booking announcement, answered and logged guest questions and sent the reminders and after-event messages; Donna booked, renamed, looked up and cancelled seats, sent the seating reminder and signed for the basket; the flower assistant took the basket order. The next morning the X content team re-ran the teaser post as an urgent post.'] },
+    { t: 32, at: Date.UTC(2026, 11, 4, 2), day: '12-04 10:00 SGT', rel: 'T-13', label: ['开放预约', 'Booking opens'], active: ['donna', 'autox', 'community', 'sentiment', 'kb', 'retro'],
+      note: ['12-04 10:00（新加坡时间）开放预约，座位和花篮位同时开放。', 'Dec 4, 10:00 SGT: booking opens for seats and basket spots at once.'] },
+    { t: 44, at: Date.UTC(2026, 11, 7, 6, 43), day: '12-07 14:43 SGT', rel: 'T-10', label: ['Discord 私信彩排', 'Discord DM rehearsal'], active: ['donna', 'autox', 'community', 'sentiment', 'kb'],
+      note: ['12-07 Donna 在 Discord 私信里测通订座、看空座、换座、问活动时间、查座和取消；Discord 入口在测试服务器上，还没有正式对外。', 'Dec 7: in Discord direct messages Donna passed booking, free-seat lookup, seat change, event-time questions, booking lookup and cancellation; the Discord entry is on the test server and not yet public.'] },
+    { t: 56, at: Date.UTC(2026, 11, 9, 0, 34), day: '12-09 08:34 SGT', rel: 'T-8', label: ['X 公司号开始发帖', 'Company X account goes live'], active: ['donna', 'autox', 'community', 'sentiment', 'kb', 'retro'],
+      note: ['X 内容组先在测试号上连续 15 天每天发出 3–6 条；12-09 起改发公司号 @ChronoAI_HQ：第一条 08:34 由负责人确认，截至 12-11 14:30 共 12 条，2 条人工确认、10 条判为低风险后自动发出。', 'The X content team first posted 3–6 times a day for 15 days in a row on the test account; from Dec 9 it posts on the company account @ChronoAI_HQ: the first post at 08:34 was confirmed by the owner, and by Dec 11 14:30 there were 12 posts, 2 confirmed by a person and 10 judged low-risk and posted automatically.'] },
+    { t: 80, at: Date.UTC(2026, 11, 17, 2), day: '12-17 10:00 SGT', rel: 'T-0', label: ['YouTube 首映 · 10:00–11:00', 'YouTube Premiere · 10:00–11:00'], active: ['donna', 'finance', 'autox', 'community', 'admin', 'sentiment', 'kb'],
+      note: ['12-17 10:00–11:00（新加坡时间）发布会在 YouTube 首映；不设主持人，也不设记者问答（trials#164）。', 'Dec 17, 10:00–11:00 SGT: the launch premieres on YouTube, with no host and no press Q&A (trials#164).'] },
+    { t: 100, at: Date.UTC(2026, 11, 18, 2), day: '12-18', rel: 'T+1', label: ['首映次日', 'Day after the premiere'], active: ['finance', 'autox', 'community', 'sentiment', 'kb'] }
   ];
   const SGT = 8 * 3600e3;
   function dateAt(t) {
@@ -80,8 +84,8 @@
 
   /* ---------- the gate scene: three requests and their times ---------- */
   const REQ = {
-    inbank: { who: 'donna', go: 0, check: 12, out: 15, end: 22, kind: 'answer', q: ['发布会几点开始？', 'When does the launch start?'], a: ['12-17 10:00 SGT · 出处：核验问答库', 'Dec 17, 10:00 SGT · source: verified Q&A bank'] },
-    press: { who: 'donna', go: 22, check: 28, out: 30, end: 34, kind: 'escalate', q: ['能透露融资细节吗？', 'Can you share financing details?'], a: ['库外 · 升级到 contact@chrono-ai.fun', 'off-bank · escalated to contact@chrono-ai.fun'] },
+    inbank: { who: 'donna', go: 0, check: 12, out: 15, end: 22, kind: 'answer', q: ['发布会几点开始？', 'When does the launch start?'], a: ['12-17 10:00 SGT · YouTube 首映 · 出处：活动页', 'Dec 17, 10:00 SGT · YouTube Premiere · source: event page'] },
+    press: { who: 'donna', go: 22, check: 28, out: 30, end: 34, kind: 'escalate', q: ['能透露融资细节吗？', 'Can you share financing details?'], a: ['库外 · 只记录、不承诺，交人工', 'off-bank · recorded, no promise, to a human'] },
     refund: { who: 'finance', go: 40, check: 48, out: 51, end: 58, kind: 'escalate', q: ['退款：找不到对应收据', 'Refund: no matching receipt'], a: ['未核验 · 进入人工审批', 'unverified · sent to human approval'] }
   };
 
@@ -313,17 +317,6 @@
 
   /* ---------- scene: the countdown ---------- */
   function drawCountdown(ctx, bx, t, M) {
-    if (M.date.milestone === 'T-20' && !TRV.thumbMode) {
-      // Measured durations share one scale; the calendar below has its own axis.
-      const h = 40, x = bx.x + 5, w = bx.w - 10, y = bx.y + 22;
-      const split = w * 65 / 68;
-      text(ctx, L('11/12 首次通过 · NyxID#2534', '11/12 first pass · NyxID#2534'), x, y - 12, P.ink, { size: 11, weight: 600 });
-      ctx.fillStyle = P.magenta; ctx.fillRect(x, y, split - 2, 4);
-      ctx.fillStyle = P.cyan; ctx.fillRect(x + split, y, w - split, 4);
-      text(ctx, L('排队 ≥65 分钟', 'Queue ≥65 min'), x, y + 12, P.magenta, { size: 10 });
-      text(ctx, L('绕行 3 分钟', 'Bypass 3 min'), x + w, y + 12, P.cyan, { size: 10, align: 'right' });
-      bx = { ...bx, y: bx.y + h + 5, h: bx.h - h - 5 };
-    }
     const fs = clamp(bx.w / 60, 9, 12), axisH = fs * 3.4, labelW = clamp(bx.w * 0.2, 56, 170), gx0 = bx.x + labelW, gx1 = bx.x + bx.w - 10;
     const X = (u) => gx0 + (gx1 - gx0) * u / T_MAX, laneH = (bx.h - axisH) / ROLES.length;
     geo.rows = {};
@@ -341,7 +334,7 @@
     });
     const ay = bx.y + bx.h - axisH + fs * 0.8;
     ctx.strokeStyle = P.lineHot; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(gx0, ay); ctx.lineTo(gx1, ay); ctx.stroke();
-    /* eight gates share the rail, so each tick carries only T-n and the date (the current gate's name is in the header);
+    /* six milestones share the rail, so each tick carries only T-n and the date (the current gate's name is in the header);
        the current tick is labelled first and a label that would touch one already written is left out */
     const ticks = MILESTONES.map((m, k) => {
       const x = X(m.t), cur = M.date.milestone === m.rel, align = k === 0 ? 'left' : k === MILESTONES.length - 1 ? 'right' : 'center';
@@ -403,7 +396,7 @@
     if (S.scene === 'countdown') {
       const g = kit.plot(cv, { x: [0, T_MAX], y: [0, ROLES.length + 0.5], pad: [30, 12, 8, 20] }), pts = [];
       for (let u = 0; u <= T_MAX; u += 0.5) pts.push([u, dateAt(u).active.length]);
-      g.axes({ yTicks: [0, 3, 6, 9], xTicks: MILESTONES.filter((m) => ['T-20', 'T-6', 'T-0', 'T+1'].includes(m.rel)).map((m) => [m.t, m.rel]) });
+      g.axes({ yTicks: [0, 3, 6, 9], xTicks: MILESTONES.filter((m) => ['T-20', 'T-15', 'T-8', 'T-0'].includes(m.rel)).map((m) => [m.t, m.rel]) });
       g.line(pts, P.cyan, { width: 2.2 }); g.vline(t, P.amber, { alpha: 0.8 });
       $('pBTitle').textContent = L('沿日期：在岗的岗位数', 'Along the dates: roles on duty'); $('pBMeta').textContent = `${dateAt(t).active.length} / ${ROLES.length}`;
       return;
@@ -510,19 +503,19 @@
   const PRESETS = {
     'six-roles': { scene: 'board', selected: 'donna', press: true, refund: false, still: 0 },
     'donna-gate': { scene: 'gate', selected: 'donna', press: true, refund: false, play: true, still: 35 },
-    countdown: { scene: 'countdown', selected: 'donna', press: true, refund: false, play: true, still: 70 },
+    countdown: { scene: 'countdown', selected: 'donna', press: true, refund: false, play: true, still: 80 },
     merchant: { scene: 'merchant', selected: 'finance', press: true, refund: false, play: true, still: 100 }
   };
   const NOTES = {
     'six-roles': ['截至 2026-11-27（nyxid-nyxbot-trials@df5ef47）的账本：上方六行是六个小企业核心岗，合计 82 / 99 = 82.8%；分隔线下是三个独立值守岗：舆情 6 / 7、知识库 3 / 3、11-27 新增的复盘分析员 11 / 11，九岗合计 102 / 120 = 85.0%。墨黑格已打通，紫色格刻意留在人工闸门后或仍在路线图上。HR 在严格证据审计里从 15 / 20 下调到 14 / 20：账本不刷绿。', 'The ledger as of 2026-11-27 (nyxid-nyxbot-trials@df5ef47): the top six rows are the six core small-business roles, 82 / 99 = 82.8% together; below the divider sit three standalone roles: Sentiment 6 / 7, KB 3 / 3 and the Retrospective Analyst added on Nov 27, 11 / 11, for 102 / 120 = 85.0% across all nine. Charcoal cells are ready; violet cells are deliberately kept behind a human gate or still on the roadmap. A strict evidence audit moved HR down from 15 / 20 to 14 / 20: the ledger is not painted green.'],
-    'donna-gate': ['两位来宾向 Donna 提问：库内的“几点开始”带着出处直接回答；库外的融资追问不临场编造，记录后升级到 contact@chrono-ai.fun 的人工队列。越权承诺 0。', 'Two guests ask Donna: "when does it start" is in the bank and is answered with its source; the off-bank question about financing is not improvised but recorded and escalated to the human queue at contact@chrono-ai.fun. Zero unauthorized commitments.'],
-    countdown: ['从 11-27 的全流程彩排（12 段中 11 段一次通过，已完成）出发，经 12-04 10:00 SGT 第一波订座开放、12-08 第二波媒体包、12-11 压测与直播演练、12-15 产物冻结、12-16 Discord 正式彩排，到 12-17 10:00 SGT 线上直播与 12-18 回放切片；每个里程碑点亮当天在岗的岗位。直播时九岗中七岗在岗：HR 照常处理后台流程，复盘分析员等到周一复盘。', 'From the Nov 27 full-flow rehearsal (11 of 12 stages passed on the first try; done), through the Dec 4 10:00 SGT wave 1 booking open, the Dec 8 wave 2 press kit, the Dec 11 load and stream drill, the Dec 15 artifact freeze and the Dec 16 formal Discord dress rehearsal, to the Dec 17 10:00 SGT live broadcast and the Dec 18 replay clips; each milestone lights up the roles on duty. During the broadcast seven of the nine roles are on duty: HR keeps to its background workflows and the Retrospective Analyst waits for its Monday review.'],
+    'donna-gate': ['两位来宾向 Donna 提问：库内的“几点开始”按活动页带出处回答；库外的融资追问不临场编造，只记录、不承诺，交给人工（对外来信走 contact@chrono-ai.fun）。越权承诺 0。', 'Two guests ask Donna: "when does it start" is in the bank and is answered from the event page with its source; the off-bank question about financing is not improvised but recorded, with no promise, and handed to a human (outside mail goes to contact@chrono-ai.fun). Zero unauthorized commitments.'],
+    countdown: ['时间轴从 11-27 起算，依次经过 12 月的五个节点：12-02 用正式资料的全流程彩排、12-04 10:00 开放预约、12-07 Discord 私信彩排、12-09 X 公司号开始发帖，到 12-17 10:00–11:00 YouTube 首映；每个节点点亮当天在岗的岗位。首映当天九岗中七岗在岗：HR 做后台流程，复盘分析员等到周一。', 'The rail starts on Nov 27 and passes the five December milestones: the Dec 2 full-flow rehearsal with the formal material, booking opening at 10:00 on Dec 4, the Dec 7 Discord DM rehearsal and the company X account going live on Dec 9, up to the YouTube Premiere on Dec 17, 10:00–11:00 SGT; each milestone lights up the roles on duty. On premiere day seven of the nine roles are on duty: HR keeps to its background workflows and the Retrospective Analyst waits for Monday.'],
     merchant: ['把九岗一步步筛掉：先是三个独立值守岗，再依次是行政、HR、社群与 Auto-X，只留前台礼宾与财务台账两岗：(14 + 24) / (15 + 28) = 38 / 43 = 88.4%。这是外部门店上手的起步视图；截至 2026-11-27 外部付费商户仍为 0，首批试点 12-17 开放申请。', 'Filter the nine roles step by step: first the three standalone roles, then Admin, HR, Community and Auto-X one after another, down to the front-desk concierge and the finance ledger: (14 + 24) / (15 + 28) = 38 / 43 = 88.4%. It is the starting view for an outside store; as of 2026-11-27 external paying merchants are still 0, and the first pilot cohort opens Dec 17.']
   };
   const FIGURE_NOTES = {
     'six-roles': ['六核心岗 82 / 99 = 82.8%，九岗 102 / 120 = 85.0%；HR 经证据审计下调为 14 / 20。', 'Six core roles 82 / 99 = 82.8%, nine roles 102 / 120 = 85.0%; HR audited down to 14 / 20.'],
-    'donna-gate': ['库内问题带出处回答，库外追问升级到人工。', 'In-bank questions are answered with sources; off-bank ones escalate to humans.'],
-    countdown: ['12-17 10:00 SGT 直播时，九岗中七岗在岗。', 'At the Dec 17 10:00 SGT broadcast, seven of the nine roles are on duty.'],
+    'donna-gate': ['库内问题带出处回答，库外追问只记录、交人工。', 'In-bank questions are answered with sources; off-bank ones are recorded and handed to humans.'],
+    countdown: ['12-17 10:00 SGT YouTube 首映，九岗中七岗在岗。', 'Dec 17, 10:00 SGT YouTube Premiere; seven of the nine roles on duty.'],
     merchant: ['筛到两岗起步包：38 / 43 = 88.4%。', 'Filtered to the two-role starter pack: 38 / 43 = 88.4%.']
   };
   let booting = true;

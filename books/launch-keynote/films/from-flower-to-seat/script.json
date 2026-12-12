@@ -12,10 +12,10 @@
       ["Face the stage. North and south hold 248 each. East and west hold 306 each. Eight tiers per stand, 1,108 seats in all.", "四面看台围住舞台。南北各 248 席，东西各 306 席，每面八排，共 1,108 席。"],
       ["Read across all four stands. The first three rows hold 144 seats apiece. The eighth holds 132.", "按排汇总四面看台：前三排各 144 席，第八排有 132 席。"]
     ]},
-    {"id": "arrival", "name": "REPLIES AND SEAT CHANGES", "lead": 0.32, "tail": 1.2, "music": [1, 0.6, 0.6, 0.3, 0.3], "lines": [
-      ["Donna replied in all 13 guest interactions at the November 27 rehearsal. Her median response time was 29 seconds.", "11 月 27 日排练的 13 次来宾互动均获 Donna 回复，中位耗时 29 秒。"],
+    {"id": "arrival", "name": "BOOKINGS AND SEAT CHANGES", "lead": 0.32, "tail": 1.2, "music": [1, 0.6, 0.6, 0.3, 0.3], "lines": [
+      ["In the December rehearsals, guests booked with Donna by direct message, and Donna checked them in on arrival.", "12 月彩排里，来宾在私信里找 Donna 订座，到场时由 Donna 安排入座。"],
       ["The November 24 seat test timed three changes. Booking lit a seat in 55 seconds, moving took 72, and cancellation turned it off in 81.", "11 月 24 日测试席位变化：订座亮灯 55 秒，换座 72 秒，取消熄灯 81 秒。"],
-      ["Once all seats are booked, guest 1,109 gets the livestream link.", "满座后，第 1,109 位来宾收到直播链接。"]
+      ["Once all seats are booked, guest 1,109 gets the YouTube premiere link.", "满座后，第 1,109 位来宾收到 YouTube 首映链接。"]
     ]}
   ]
 }

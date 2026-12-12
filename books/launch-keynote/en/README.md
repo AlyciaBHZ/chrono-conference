@@ -2,7 +2,7 @@
 
 > "One must still have chaos in oneself to be able to give birth to a dancing star." Put in the language of a physics lab: before you chalk a single grand claim on the board, loosen the bolts with your own wrench and see what actually keeps the contraption from falling apart.
 
-Welcome to the flagship manifesto of the **ChronoAI 2026 Virtual Launch**. On **December 17, 2026, 10:00–11:00 a.m. SGT**, the 60-minute prerecorded English film **The Lab Is Open.** premieres on YouTube (`@ChronoAIOfficial`), with the countdown beginning at 09:58 SGT. Registration opens December 4 through the official event page. Earlier scripts and rehearsal material below are historical.
+Welcome to the flagship manifesto of the **ChronoAI 2026 Virtual Launch**. On **December 17, 2026, 10:00–11:00 a.m. SGT**, the 60-minute prerecorded English film **The Lab Is Open.** premieres on YouTube (`@ChronoAIOfficial`), with the countdown beginning at 09:58 SGT. Registration opens December 4 through the official event page. Chapter 6's script and Appendix A have been rewritten for this schedule; the older rehearsal material kept in the other chapters is historical.
 
 There is no film crew behind this launch, no rented hotel ballroom, no external production agency, and no sanitized PR deck locked behind an embargo. The launch itself—the 1,108-seat virtual lobby, the 18 flower-basket mats, our AI Concierge **Donna**, Flower Town assistant **Blossom**, the complete virtual launch conference film plus five focused explainer shorts, four bilingual Slidev decks, seven interactive laboratories, twenty-seven computed static figures, and the four bilingual books you are reading—was built and verified by AI systems running on ChronoAI's own infrastructure under human architectural boundaries, and published openly in Git.
 
@@ -26,7 +26,7 @@ The conference edition consists of four interlocking bilingual monographs:
 
 | Volume | Code | Title | What It Answers |
 | --- | --- | --- | --- |
-| Volume I | `CHRONO//KEYNOTE` | **Build for What Comes Next** *(this book)* | Why execution is collapsing in price while judgment takes the crown; why we build the vehicle rather than rent an engine; the full 75-minute Dec 17 script and claims ledger. |
+| Volume I | `CHRONO//KEYNOTE` | **Build for What Comes Next** *(this book)* | Why execution is collapsing in price while judgment takes the crown; why we build the vehicle rather than rent an engine; the 60-minute Dec 17 premiere script and claims ledger. |
 | Volume II | `CHRONO//STACK` | **The Complete Vehicle** | Layer-by-layer teardown of `NyxID`, `NyxBot`, `Ornn`, `CMA`, `heca`, `chrono-harness`, `sshx`, `chrono-metaverse`, `chrono-cd`, and `Living with AI`—trust boundaries and candid maturity matrix. |
 | Volume III | `OMEGA//TRUTH` | **The Ratchet of Logic** | Inside the independent research brand `The Omega Institute`, `trureturing`, the `live.trureturing.org` glass observatory, and 25 frozen Lean 4 theorems you can audit live (including a blue zero-axiom theorem). |
 | Volume IV | `CHRONO//OPS` | **Handing the Launch to AI Employees** | Nine standalone AI employee roles covering 102 of 120 workflows (six core 82/99, including HR's candid audit downgrade to 14/20); Donna's 30-question verified press Q&A bank, event-day runbook, and five-step merchant onboarding kit. |
@@ -50,7 +50,7 @@ If you want a crisp visual tour of the December 17 main stage before diving into
 ## How to Read This Volume
 
 - **For the core philosophy and architecture arc**: read [Chapter 1](ch01-cheap-execution-scarce-judgment.md) through [Chapter 5](ch05-the-open-star.md) and the [Coda](coda.md).
-- **For the verbatim 75-minute December 17 broadcast script and cue sheet**: jump straight to [Chapter 6](ch06-keynote-script.md) and [Appendix A](appendix-a-rundown-and-cues.md).
+- **For the four-block structure and master script of the December 17 premiere**: jump straight to [Chapter 6](ch06-keynote-script.md) and [Appendix A](appendix-a-rundown-and-cues.md).
 - **For hiring your own AI employee or joining as a pilot merchant**: read [Chapter 7](ch07-hire-your-first-ai-employee.md) and [Chapter 8](ch08-open-invitation.md), then continue in Volume IV.
 - **For auditing every figure, date, repo scope, and public disclosure rule**: consult [Appendix B](appendix-b-evidence-and-claims.md), or write to our sole public contact address, `contact@chrono-ai.fun`.
 

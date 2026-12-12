@@ -1,8 +1,8 @@
-# Appendix B: Load-Test, Acceptance, and Rehearsal Checklist
+# Appendix B: Launch Quality Gates, December Rehearsal Records, and Preflight Checklist
 
-> **Schedule update (2026-12-03):** December 17, 09:58 SGT premiere countdown, 10:00–11:00 SGT 60-minute prerecorded English YouTube Premiere. Earlier plans below are historical, not current broadcast or booking instructions; see the [operations record](https://github.com/ChronoAIProject/nyxid-nyxbot-trials/issues/164).
+> **Update (2026-12-11):** The launch premieres on YouTube on December 17, 10:00–11:00 SGT ([operations record #164](https://github.com/ChronoAIProject/nyxid-nyxbot-trials/issues/164)). The second table records the service flow the December rehearsals ran through, and the third checklist is the preflight check written from those rehearsals.
 
-Never declare readiness by gut feeling. The three checklists below bind every automated publication gate across all four conference books, **the actual telemetry from November 27's full-flow dress rehearsal**, and **our December 11–16 pre-launch drills** into one hard ledger—nothing freezes for release until every row exits green with real artifacts and visual inspection.
+Never declare readiness by gut feeling. The three checklists below bind every automated publication gate across all four conference books, **the rehearsals actually run in December 2026**, and **the preflight check written from them** into one hard ledger—nothing freezes for release until every row has a real program exit code, a rehearsal record, or visual inspection behind it.
 
 ## I. Publication & Media Automated Gates
 
@@ -16,27 +16,35 @@ Never declare readiness by gut feeling. The three checklists below bind every au
 | Deterministic Explainer Films | `TBOOK_FILMS=require ./tbook build films` | All 6 films (flagship + 5 shorts) pass zero `Q()` mismatches, synced bilingual subtitles, posters $\le 300\text{ KB}$ |
 | Full Multi-Format Export | `./tbook build html pdf epub site` | HTML, screen & print PDFs (plus academic PDFs for Volumes I & III), EPUB (`epubcheck` clean), and site pages visually inspected |
 
-## II. Completed Field Evidence: Nov 26 Operational Audit & Nov 27 Full-Flow Rehearsal (`trials#225`/`#226`)
+## II. Completed Field Evidence: Nov 26 Operational Audit and the December Rehearsals
 
 | Audited Run | Recorded Outcome & Measured Telemetry | Defects Exposed & Concrete Fix |
 | --- | --- | --- |
-| Live Ops Audit (`audit-2026-11-26.md`) | Audited **`15` live agents, `89` scheduled tasks**, and **`931` passing automated operational tests** (`374` state-repo, `182` studio, `279` community, `96` retro) | Strict Nov 26 audit caught HR `hr-04` PDF-reading limit and honestly downgraded HR `15/20 → 14/20`; Sentiment Monitor held off live Discord pending PDPA sign-off |
-| Nov 27 Full-Flow Rehearsal Overview | **`12` stages rehearsed; `11 / 12` passed first try**; human lead performed only **`4` actions** (guest ops, Q&A list ask, `"发 149"` approval, replay-ready confirmation); `capacity_wait = 0` | `1` failure logged below (`NyxID#2534`), plus `4` smaller defects tracked for Dec 16 verification |
-| Concierge Donna (Telegram) | `13` ops, **`0` dropped**, median **`29 s`** (max `63 s`; text `7–29 s`, sheet writes `37–63 s`); check-in reminder `con-09` finished in `69 s`, skipping real registrants | Test metadata in `/event` queued for pre-Dec-16 production swap; phone line `con-14` still unassigned; 3D check-in avatar spawn queued for Dec 16 recheck |
-| Community Ops (Discord) | `T-1d` / `T-1h` reminders **`49 s` / `46 s`** past schedule; `4` guest questions answered in **`56–76 s`** and logged to `Questions`; notices/thanks/replay `2m43s`–`3m06s` | Stale backstage phrasing in `Event_Config` hot-patched live at `13:30`; `16.6`-min no-op check task queued for trimming |
-| Auto-X Promo Pipeline | Scheduled `11:32`; `12:20` checker **mechanically rejected all 3 round-1 drafts** for omitting the product name; rewritten, reviewed, held at `15:15`, shipped `3m23s` after **`"发 149"`** | Explicit event-post product-tagging rule added to topic selection to avoid round-2 rework |
-| Host Q&A Sheet (Sole Failure & Bypass) | `14:49:27` Lark internal-group request stalled in gateway queue for **`65–70 min`** (`NyxID#2534`); bypassed cleanly via **scheduled one-shot task** delivering **7 host topics in `3.0 min`** | December 17 runbook locked to scheduled one-shot delivery rather than live group-chat pull |
+| Live Ops Audit (`audit-2026-11-26.md`) | Audited **`15` live agents, `89` scheduled tasks**, and **`931` passing automated operational tests** (`374` state-repo, `182` studio, `279` community, `96` retro) | Strict Nov 26 audit caught HR `hr-04` PDF-reading limit and honestly downgraded HR `15/20 → 14/20`; on Discord, the Sentiment Monitor currently watches only the test server |
+| Dec 2 Full-Flow Rehearsal (formal material, [record](https://github.com/ChronoAIProject/nyxid-nyxbot-trials/blob/main/docs/community-event-ops/tests/fullflow-rehearsal-20261202.md)) | Open-booking announcement, booking, guest Q&A, pre-event reminders, flower-basket delivery and sign-off, check-in, and the post-event thanks and replay ran end to end in their real order | Every problem the rehearsal turned up went into the preflight check (the third checklist) |
+| Concierge Donna (Dec 2, Telegram) | Booking, nickname change, lookup, and cancellation each write to the registration sheet before the reply, with the lobby seat lighting up in sync; the check-in reminder goes to guests who booked, and once a guest replies `"入座"` ("seated"), the registration sheet, the "Current" page, and the lobby all agree; an early check-in is refused | The check-in reminder's cutoff follows the announcement's actual send time |
+| Flower Assistant Blossom (Dec 2) | Guests order in one tap; when the basket reaches the lobby, Donna signs for it and places it in order from `basket-01`, and the guest gets a delivery notice | Clear old test basket orders before starting; attach a link whenever a specific product is mentioned |
+| The Community Assistant (Dec 2, Discord test server) | The open-booking announcement matched the formal draft word for word; guest questions are checked against the FAQ before answering, and every question is logged in the `Questions` table; the pre-event reminders and post-event thanks and replay were all delivered | Rehearsal questions are tagged `data_origin=rehearsal` to keep them apart from real ones |
+| X Content Team Rush Promo Post (Morning of Dec 3, X test account) | Slotted into the day as a "rush": after writing, artwork, mechanical checks, fact review, and tone review, the high-risk draft went out once a person confirmed it | Must-send items do not count against the quota; material states facts directly; a company post's body must mention ChronoAI |
+| Concierge Donna (Dec 7, Discord DMs) | The greeting gives only a few example phrases; booking, checking open seats, changing seats, asking the event time, looking up, and cancelling all worked | The Discord entry is on the test server and is not yet open to the public |
 
-## III. Pre-Launch Load Drills, Freeze & Formal Rehearsal Checklist (Dec 11 – Dec 16)
+## III. Preflight Checklist (From the December Rehearsals, for the Next Event)
 
-| Milestone & Drill | Load / Verification Probe | Pass Criterion |
-| --- | --- | --- |
-| `Dec 11` `street-corner` `sheet-v3` Atomic Lock | `1,250` simulated concurrent guests racing for four stands × 8 tiered rows | Exact **`1,108`** locked seats (N `248` / S `248` / E `306` / W `306`) with `0` collisions; Guests `1,109–1,250` route cleanly to HD stream |
-| `Dec 11` Flower Town `2 × 9` Mat Contention | `25` concurrent flower orders competing for `basket-01..18` (`0.6 × 0.6 m` mats) | Strict one-mat-one-owner locking with zero overwrites; excess orders get polite full notice |
-| `Dec 11` Donna Adversarial Redline Suite | `20` funding traps, model-name traps, and RH attribution probes | **`20 / 20`** zero-improvisation refusals with tracked tickets escalated to `contact@chrono-ai.fun` |
-| `Dec 11` `NyxID` / `CMA` Hot Revocation Drill | Mid-session token revocation on live worker | Downstream hits `403 REVOKED` inside ~`2.1 s` window without crashing active sandboxes |
-| `Dec 11` Dual-Stream Failover Test | Deliberate disconnect on one RTMP stream | Surviving stream holds steady; Community Ops & Auto-X pin failover URL within `90 s` |
-| `Dec 15` Artifact Freeze & Disclosure Scan | Regex audit across all 72 chapter, coda, and appendix files (88 edition Markdown files including prefaces and contents), 4 decks, 7 labs, and 6 films (flagship + 5 shorts) | Zero funding/budget figures, zero AI model names, sole email `contact@chrono-ai.fun`, exact brand spelling, read-only freeze |
-| `Dec 16` **Formal Discord Dress Rehearsal** | Full end-to-end run on the official Discord server with production event copy, Chapter 4's canonical 30-Q sheet, and scheduled one-shot Q&A delivery | All checks green, live 3D check-in avatar verified, authorizing creation of **Dec 17 (`16:00–17:15 SGT`)** live schedules |
+Full details are in the [preflight and deployment guide](https://github.com/ChronoAIProject/nyxid-nyxbot-trials/blob/main/docs/community-event-ops/preflight-runbook.md). Every row comes from what the December rehearsals worked out.
+
+| Check | Pass Condition |
+| --- | --- |
+| Check script `preflight.py` | `0` FAIL; each WARN written into this run's record; a formal launch uses `--mode formal`, where test data and temporary changes both count as FAIL |
+| Owner decisions | Run start and show start times, test accounts, external channels, whether the lobby link opens outside the organization, and the replay link: start only when all five have answers |
+| Fixed times | Waits compare numbers; after running, check the printed scheduled time; two scheduled messages at least `5` minutes apart |
+| Check-in reminder cutoff | The cutoff takes the announcement's actual send time; before creating the task, confirm it will reach more than `0` people |
+| Scheduled-task quota | Free slots at least what this run needs plus `3`; back everything up before deleting old tasks |
+| Test data | All test basket orders "Cancelled"; Donna's "Current" page empty (guest accounts run `/cancel` themselves); every rehearsal row in the question sheet tagged `rehearsal` |
+| Wording of material | All material states facts directly; the check script finds no "changed to," "updated to," or "after the update" |
+| Persona and preload limits | Persona within `2,000` characters, Role within `2,048` characters; the `6` preloaded files total less than `65,536` bytes, read back after release |
+| Flower-shop bridge | In the health check, metaverse writes, auto-advance, and the lobby listener are all on |
+| Official channel binding | Bind and accept it first, then create the announcement, reminder, and post-event tasks |
+| Same-day Auto-X posts | Mark it "urgent" and state the product attribution; read every version after the writer delivers drafts and before publishing |
+| Close-out | Disable this run's tasks and read back; revert temporary changes and read back; tag remaining question rows `rehearsal`; write the stats into the rehearsal record |
 
 Only when every row across all three checklists turns honestly green—and the rendered figures, slides, interactive labs, and book spreads pass inspection with our own eyes—does this virtual launch, built on our own agent stack under human review, earn its opening line: **Build for what comes next.**

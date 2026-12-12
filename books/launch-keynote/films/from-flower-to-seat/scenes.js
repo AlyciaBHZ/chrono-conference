@@ -73,9 +73,9 @@ SCENES.seats = S => {
   slate(S, 'SEAT CATALOG  /  v40');
 };
 SCENES.arrival = S => {
-  typeLine('Guest replies and seat changes', 140, 248, 78, paper.ink);
+  typeLine('Bookings and seat changes', 140, 248, 78, paper.ink);
   const measures = [
-    ['NOV 27 REHEARSAL  /  TRIALS #225', '29 s', 'Median reply from Donna', '13 guest interactions, all answered'],
+    ['DECEMBER REHEARSALS', 'Book → Seat', 'Donna in direct messages', 'Dec 2 formal material  ·  Dec 7 Discord test server'],
     ['NOV 24 SEAT TEST  /  TRIALS #181', '55–81 s', 'Time for a seat to change state', '55 s to light  ·  72 s to move  ·  81 s to turn off']
   ];
   measures.forEach(([source, value, label, detail], i) => {
@@ -86,8 +86,8 @@ SCENES.arrival = S => {
     typeLine(label, x + 34, 560, 39, paper.ink);
     typeLine(detail, x + 34, 617, 30, paper.dim);
   });
-  typeLine('Guest 1,109   →   Livestream', 144, 789, 49, paper.ink, { a: at(S, 2, 0.7) });
-  slate(S, 'STREET CORNER  /  NOVEMBER 2026');
+  typeLine('Guest 1,109   →   YouTube', 144, 789, 49, paper.ink, { a: at(S, 2, 0.7) });
+  slate(S, 'STREET CORNER  /  NOV–DEC 2026');
 };
 
 FILM.poster = () => {

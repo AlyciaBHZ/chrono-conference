@@ -58,4 +58,4 @@ To prevent impersonation or garbled relays, all press inquiries, merchant pilot 
 | Conference Four-Volume Books & Source | [`ChronoAIProject/chrono-conference`](https://github.com/ChronoAIProject/chrono-conference) · [`GitHub Pages`](https://chronoaiproject.github.io/chrono-conference/) |
 | The Omega Institute Kernel, Replay & Monographs | [`trureturing`](https://github.com/the-omega-institute/trureturing) · [`riemann-hypothesis`](https://github.com/the-omega-institute/riemann-hypothesis) · [`books.trureturing.org`](https://books.trureturing.org/) |
 
-Before turning to the broadcast cue sheet and full claims ledger in Appendices A and B, pause for one final page in the [Coda](coda.md), where the vehicle, the virtual lobby, and the formal kernel lock into one closing image: **boundary and bulk—it takes a chorus to make a song.**
+Before turning to the premiere timetable and full claims ledger in Appendices A and B, pause for one final page in the [Coda](coda.md), where the vehicle, the virtual lobby, and the formal kernel lock into one closing image: **boundary and bulk—it takes a chorus to make a song.**

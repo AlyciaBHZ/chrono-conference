@@ -7,12 +7,12 @@
               (chrono-metaverse scenes/tide-arena/build.py: RX 8.35, RZ 10.75, scale 2, rows 0.41 apart).
      lobby    inside the bowl, schematic and not to scale: the keynote LED screen, Donna's reception desk, Blossom's
               Flower Town counter and the world-map wall with 2 rows × 9 basket mats (basket-01 … basket-18)
-     stream   the exit to the synchronized YouTube / LinkedIn Live stream for guests beyond the 1,108 seats
+     stream   the exit to the YouTube Premiere for guests beyond the 1,108 seats
    The rail is minutes from T−75 to T+25 (T−0 = 10:00 SGT on 17 December). Model: guest k of N arrives at minute 75·k/N,
    so ⌊N·t/75⌋ have arrived by minute t. The atomic seat lock serves guests one at a time in order of arrival: the
    front-most row with a free seat (over all four stands), then a forward probe from the guest's hash position in that
    row to the first free seat. Guest k's seat therefore depends on k alone. From guest 1,109 on there is no seat lock:
-   odd overflow numbers go to YouTube, even ones to LinkedIn Live. The naive race of the small plot is a counterfactual:
+   every overflow guest goes to the YouTube Premiere. The naive race of the small plot is a counterfactual:
    each minute's arrivals read the free seats as they stood at the start of the minute and take one without a lock.
    Baskets: mat i gets its basket at minute 5·i (i ≤ 12) or 60 + 2·(i − 12) (i > 12), after a 2.5-minute trip from the
    Flower Town counter.
@@ -152,7 +152,7 @@
       if (hold[g]) dup++;
       else { hold[g] = 1; fill[ROW_OF[g]]++; standFill[STAND_OF[g]]++; seg[STAND_OF[g]][ROW_OF[g]]++; locked++; last = k; }
     }
-    return { t, N, A, seated: locked, over, yt: Math.ceil(over / 2), li: Math.floor(over / 2), dup, fill, standFill, seg, hold, last,
+    return { t, N, A, seated: locked, over, yt: over, dup, fill, standFill, seg, hold, last,
       baskets: basketsAt(t), naive: naiveAt(t, N), live: t >= T0 - 1e-9 };
   }
 
@@ -283,7 +283,7 @@
       const w = width(ctx, str, sz, 'display', 600), cx = clamp(x, lim + w / 2, limR - w / 2);
       text(ctx, str, cx, y, color, { align: 'center', size: sz, face: 'display', weight: 600, halo: true, ...(o || {}) });
     };
-    label(D.live ? L('主屏 · 直播中', 'KEYNOTE · LIVE') : L('主屏', 'KEYNOTE SCREEN'), sc.cx, sc.y + sc.h + fs * 0.9, D.live ? P.sigma : P.dim, fs - 1);
+    label(D.live ? L('主屏 · 首映中', 'KEYNOTE · PREMIERE') : L('主屏', 'KEYNOTE SCREEN'), sc.cx, sc.y + sc.h + fs * 0.9, D.live ? P.sigma : P.dim, fs - 1);
     label(L('Donna · 前台', 'DONNA · DESK'), G.desk.cx, G.desk.y - fs * 0.85, P.cyan, fs - 0.5);
     label(L('花店 · 小花', 'FLOWER TOWN'), G.shop.cx, G.shop.y - fs * 0.85, P.magenta, fs - 0.5);
     label(L('世界地图墙 · 2 × 9 花篮垫位', 'WORLD-MAP WALL · 2 × 9 MATS'), wl.cx, wl.cy, P.dim, fs - 1.5, { face: 'data', weight: 0 });
@@ -340,8 +340,8 @@
       text(ctx, String(r + 1), x - dr * 0.9, y, D.fill[r] === ROWS[r] ? P.cyan : P.dim, { align: 'center', size: Math.min(fs - 1.5, dr * 0.85) });
     }
     const lh = Math.min(fs - 0.5, pt.h * 0.36);
-    text(ctx, L('直播分流', 'LIVE STREAM'), pt.x + pt.w / 2, pt.y + pt.h * 0.32, on ? P.violet : P.dim, { align: 'center', size: lh, face: 'display', weight: 600 });
-    text(ctx, `YT ${D.yt} · LI ${D.li}`, pt.x + pt.w / 2, pt.y + pt.h * 0.72, on ? P.ink : P.dim, { align: 'center', size: lh - 0.5 });
+    text(ctx, L('转 YouTube', 'TO YOUTUBE'), pt.x + pt.w / 2, pt.y + pt.h * 0.32, on ? P.violet : P.dim, { align: 'center', size: lh, face: 'display', weight: 600 });
+    text(ctx, `YouTube ${D.yt}`, pt.x + pt.w / 2, pt.y + pt.h * 0.72, on ? P.ink : P.dim, { align: 'center', size: lh - 0.5 });
   }
   function drawGuests(ctx, G, D) {
     const N = S.N, t = D.t, lo = Math.max(1, Math.ceil((N * (t - WALK)) / T0 - 1e-9)), hi = D.A;
@@ -379,7 +379,7 @@
     g.hline(CAP, P.ink, { dash: [4, 3], alpha: 0.7 });
     g.line(arr, P.dim, { width: 1.3 }); g.line(sat, P.cyan, { width: 2 });
     g.vline(clock.t, P.amber, { alpha: 0.8 }); g.dot(clock.t, D.seated, P.cyan, 4, { glow: 8 });
-    g.legend([[P.cyan, L('已入座（不超过 1,108）', 'seated (never above 1,108)')], [P.dim, L('已到场', 'arrived')], [P.violet, L('转入直播', 'routed to the stream')]], { bottom: true });
+    g.legend([[P.cyan, L('已入座（不超过 1,108）', 'seated (never above 1,108)')], [P.dim, L('已到场', 'arrived')], [P.violet, L('转去 YouTube', 'sent to YouTube')]], { bottom: true });
     $('pAMeta').textContent = `N = ${fmt(N)}`;
   }
   function plotDup(cv) {
@@ -405,7 +405,7 @@
       sub = L(`${rel} ${mins} · ${18 - D.baskets} 块待领 · 小花核验每张贺卡`, `${rel} ${mins} · ${18 - D.baskets} open · Blossom checks every card`);
     } else {
       big = L(`看台 · 已入座 ${fmt(D.seated)} / ${fmt(CAP)}`, `Stands · ${fmt(D.seated)} / ${fmt(CAP)} seated`);
-      sub = D.live ? L(`${rel} · 10:00 SGT 已开场 · ${fmt(D.over)} 人转直播 · 重座 ${D.dup}`, `${rel} · 10:00 SGT, keynote live · ${fmt(D.over)} to the stream · ${D.dup} duplicate seats`)
+      sub = D.live ? L(`${rel} · 10:00 SGT 首映开始 · ${fmt(D.over)} 人转去 YouTube · 重座 ${D.dup}`, `${rel} · 10:00 SGT, premiere on · ${fmt(D.over)} sent to YouTube · ${D.dup} duplicate seats`)
         : L(`${rel} ${mins} · 已到场 ${fmt(D.A)} · 重座 ${D.dup}`, `${rel} ${mins} · ${fmt(D.A)} arrived · ${D.dup} duplicate seats`);
     }
     const inspected = hover || S.sel;
@@ -417,13 +417,13 @@
     }
     $('hudBig').textContent = big; $('hudSub').textContent = sub;
     const items = focus ? [['mg', '已摆花篮', 'basket placed'], ['am', '待领垫位', 'open mat'], ['cy', '已锁定席位', 'locked seat']]
-      : [['cy', '已锁定席位', 'locked seat'], ['vi', '转入直播', 'routed to the stream'], ['mg', '已摆花篮', 'basket placed']].concat(S.sel ? [['am', '当前选中', 'current selection']] : []);
+      : [['cy', '已锁定席位', 'locked seat'], ['vi', '转去 YouTube', 'sent to YouTube'], ['mg', '已摆花篮', 'basket placed']].concat(S.sel ? [['am', '当前选中', 'current selection']] : []);
     const leg = items.map(([cl, zh, en]) => `<span><i class="sw ${cl}"></i>${L(zh, en)}</span>`).join('');
     if ($('legend')._h !== leg) { $('legend').innerHTML = leg; $('legend')._h = leg; }
     $('roSeated').innerHTML = `<span class="c-cy">${fmt(D.seated)}</span> / ${fmt(CAP)}`;
     $('roSeatedSub').innerHTML = `${STAND_CAP.join(' + ')} = ${fmt(CAP)} <span class="nummark">${CAP === 1108 ? '✓' : '✗'}</span>`;
     $('roArrived').textContent = `${fmt(D.A)} / ${fmt(S.N)}`;
-    $('roStream').innerHTML = `${fmt(D.over)} <small>YouTube ${D.yt} · LinkedIn ${D.li}</small>`;
+    $('roStream').innerHTML = `${fmt(D.over)} <small>YouTube ${D.yt}</small>`;
     $('roDup').innerHTML = `${D.dup} <span class="nummark">${D.dup === 0 ? L('✓ 没有席位编号重复', '✓ no seat code repeats') : '✗'}</span> <small class="nobr">${L(`无锁竞态：${D.naive}`, `naive race: ${D.naive}`)}</small>`;
     $('roBaskets').textContent = `${D.baskets} / 18`;
     let sel = '—';
@@ -438,7 +438,7 @@
     $('roSel').textContent = sel;
     const latest = D.last > 0 ? L(` 最近一次落锁：第 ${fmt(D.last)} 位来宾 → ${CODE[SEAT[D.last]]}。`, ` Latest lock: guest #${fmt(D.last)} → ${CODE[SEAT[D.last]]}.`) : '';
     $('roNote').textContent = D.over > 0
-      ? L(`席位已满：第 1,109 位起不再发席位锁，奇数号转 YouTube、偶数号转 LinkedIn Live。`, `The house is full: from guest 1,109 on no seat lock is issued; odd overflow numbers go to YouTube, even ones to LinkedIn Live.`)
+      ? L(`席位已满：第 1,109 位起不再发席位锁，来宾转去 YouTube 看首映。`, `The house is full: from guest 1,109 on no seat lock is issued; overflow guests watch the premiere on YouTube.`)
       : L('锁一次只发给一个人：四座看台的第 1 排坐满之后才轮到第 2 排。', 'The lock is granted to one guest at a time: row 2 opens only when row 1 is full in all four stands.') + latest;
     $('pillLoad').querySelector('strong').textContent = fmt(S.N);
     $('pillSeated').querySelector('strong').textContent = `${fmt(D.seated)} / ${fmt(CAP)}`;
@@ -517,16 +517,16 @@
   };
   const NOTES = {
     lobby: ['开门之前（T−75）：四座玻璃看台的 1,108 个席位全部空着——北 248、南 248、东 306、西 306，每座 8 排阶梯。看台围住的前厅里，Donna 守着接待前台，世界地图墙前排着 2 × 9 块花篮垫位（basket-01 … basket-18），花店就在旁边。拖动时间轴或按 ▶，让来宾入场。', 'Before the doors open (T−75): all 1,108 seats of the four glass stands are open — North 248, South 248, East 306, West 306, eight tiered rows each. In the lobby they enclose, Donna keeps the reception desk, the world-map wall carries 2 × 9 basket mats (basket-01 … basket-18), and Flower Town sits beside it. Drag the rail or press ▶ to let the guests in.'],
-    booking: ['第一波 720 位来宾在 75 分钟里匀速到场。到第 45 分钟（T−30）已到 432 人：选座锁逐个发放、先坐满最前排，于是四座看台第 1–3 排的 144 + 144 + 144 = 432 席恰好坐满，第 4 排还空着；没有一个席位编号重复。另记实测：11 月 27 日全流程彩排中，Donna 处理 13 次预约与签到，0 次掉单，中位 29 秒（最长 63 秒）。', 'A first wave of 720 guests arrives evenly over 75 minutes. By minute 45 (T−30), 432 have arrived: the seat lock serves them one at a time and fills the front row first, so the 144 + 144 + 144 = 432 seats of rows 1–3 in the four stands are exactly full and row 4 is still empty; no seat code repeats. Measured separately: in the 27 November full-flow rehearsal Donna handled 13 bookings and check-ins, 0 dropped, median 29 s (max 63 s).'],
-    overflow: ['1,250 位来宾到场，比席位多 142 人。前 1,108 人各锁一席，坐满四座看台（北 248 · 南 248 · 东 306 · 西 306）；从第 1,109 位起不再发席位锁，奇数号转 YouTube、偶数号转 LinkedIn Live，各 71 人。重座仍是 0。', '1,250 guests arrive, 142 more than there are seats. The first 1,108 each lock one seat and fill the four stands (North 248 · South 248 · East 306 · West 306); from guest 1,109 on no seat lock is issued, and odd overflow numbers go to YouTube, even ones to LinkedIn Live, 71 each. Duplicate seats: still 0.'],
+    booking: ['第一波 720 位来宾在 75 分钟里匀速到场。到第 45 分钟（T−30）已到 432 人：选座锁逐个发放、先坐满最前排，于是四座看台第 1–3 排的 144 + 144 + 144 = 432 席恰好坐满，第 4 排还空着；没有一个席位编号重复。', 'A first wave of 720 guests arrives evenly over 75 minutes. By minute 45 (T−30), 432 have arrived: the seat lock serves them one at a time and fills the front row first, so the 144 + 144 + 144 = 432 seats of rows 1–3 in the four stands are exactly full and row 4 is still empty; no seat code repeats.'],
+    overflow: ['1,250 位来宾到场，比席位多 142 人。前 1,108 人各锁一席，坐满四座看台（北 248 · 南 248 · 东 306 · 西 306）；从第 1,109 位起不再发席位锁，转去 YouTube 看首映，共 142 人。重座仍是 0。', '1,250 guests arrive, 142 more than there are seats. The first 1,108 each lock one seat and fill the four stands (North 248 · South 248 · East 306 · West 306); from guest 1,109 on no seat lock is issued, and the 142 overflow guests watch the premiere on YouTube. Duplicate seats: still 0.'],
     basket: ['世界地图墙前的 2 排 × 9 块垫位：到第 60 分钟（T−15）已有 12 块摆上花篮，6 块待领（琥珀色虚线）。basket-13 正从花店柜台出发，经小花核验贺卡后送往自己的垫位。', 'The 2 rows × 9 mats along the world-map wall: by minute 60 (T−15) twelve hold a basket and six are open (dashed amber). basket-13 is leaving the Flower Town counter for its mat, its greeting card checked by Blossom.'],
-    checkin: ['T−0，10:00 SGT：1,108 位来宾恰好坐满 1,108 席，从 N1-01 到 W8-36；18 块垫位全部摆上花篮，主屏亮起。模型之外的实测：11 月 27 日彩排，Donna 13 次预约与签到，0 掉单，中位 29 秒。', 'T−0, 10:00 SGT: 1,108 guests fill the 1,108 seats exactly, from N1-01 to W8-36; all 18 mats hold their baskets and the keynote screen lights up. Measured outside the model: in the 27 November rehearsal Donna handled 13 bookings and check-ins, 0 dropped, median 29 s.']
+    checkin: ['T−0，10:00 SGT：1,108 位来宾恰好坐满 1,108 席，从 N1-01 到 W8-36；18 块垫位全部摆上花篮，主屏亮起。', 'T−0, 10:00 SGT: 1,108 guests fill the 1,108 seats exactly, from N1-01 to W8-36; all 18 mats hold their baskets and the keynote screen lights up.']
   };
   // a cited figure keeps one sentence next to ◀ ▶; the full lab keeps the longer notes above
   const FIGURE_NOTES = {
     lobby: ['开门前：4 座看台 × 8 排，1,108 席全空；18 块垫位待用。', 'Before doors: 4 stands × 8 rows, 1,108 seats and 18 mats, all open.'],
     booking: ['第 45 分钟：432 人坐满第 1–3 排，重座 0。', 'Minute 45: 432 guests fill rows 1–3; zero duplicate seats.'],
-    overflow: ['1,250 人到场：1,108 席坐满，142 人转直播，重座 0。', '1,250 arrive: 1,108 seated, 142 to the stream, zero duplicates.'],
+    overflow: ['1,250 人到场：1,108 席坐满，142 人转去 YouTube，重座 0。', '1,250 arrive: 1,108 seated, 142 sent to YouTube, zero duplicates.'],
     basket: ['12 块垫位已摆花篮，6 块待领。', '12 mats hold baskets; 6 are open.'],
     checkin: ['T−0：1,108 席与 18 块垫位全部就位。', 'T−0: all 1,108 seats and all 18 mats are filled.']
   };
@@ -554,7 +554,7 @@
     get state() {
       const D = derive(clock.t);
       return { t: clock.t, max: clock.max, playing: clock.playing, preset: cards.current, N: S.N, cap: CAP, rows: ROWS.slice(), stands: STAND_CAP.slice(),
-        arrivals: D.A, seated: D.seated, overflow: D.over, youtube: D.yt, linkedin: D.li, duplicates: D.dup, naive: D.naive, fill: D.fill.slice(),
+        arrivals: D.A, seated: D.seated, overflow: D.over, youtube: D.yt, duplicates: D.dup, naive: D.naive, fill: D.fill.slice(),
         standFill: D.standFill.slice(), latest: D.last > 0 ? CODE[SEAT[D.last]] : null, baskets: D.baskets, live: D.live,
         focus: S.focus, sel: S.sel ? { ...S.sel } : null, stop: S.stop };
     },

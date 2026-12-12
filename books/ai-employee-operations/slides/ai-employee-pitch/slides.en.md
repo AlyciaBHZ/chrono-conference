@@ -15,7 +15,7 @@ deck:
   book: "Handing the Launch to AI Employees"
   title: "AI Employee Pitch"
   version: "0.1.0"
-  blurb: "Workflow coverage across nine standalone roles (102/120; six core 82/99), human approvals and roadmap gaps, Donna’s press gate, five-step onboarding and the partner handoff."
+  blurb: "Workflow coverage across nine standalone roles (102/120; six core 82/99), human approvals and roadmap gaps, the external Q&A gate, the service flow run in the December rehearsals, five-step onboarding and the partner handoff."
 layout: cover
 preloadImages: false
 ---
@@ -50,14 +50,14 @@ section: "A Real Day"
   <p class="kicker">Four jobs running today</p>
   <h2 class="t">Four Jobs Running Today, <em>Each Knows Where to Stop</em></h2>
   <div class="g4 mt-l">
-    <div class="tile"><i>street-corner lobby</i><b>Donna</b><span><em>Does</em>: locks a seat code (say N1-17), then says "reserved."</span><span><em class="hl-magenta">Stops</em>: off-bank press questions go to a human.</span></div>
+    <div class="tile"><i>street-corner lobby</i><b>Donna</b><span><em>Does</em>: locks a seat code (say N1-17), then says "reserved."</span><span><em class="hl-magenta">Stops</em>: anything beyond its authority is noted, never promised.</span></div>
     <div class="tile"><i>Demo ledger</i><b>NyxBot Finance</b><span><em>Does</em>: sorts invoices, reconciles, flags anomalies.</span><span><em class="hl-magenta">Stops</em>: any outbound payment.</span></div>
-    <div class="tile"><i>Social Auto-X</i><b>Auto-X</b><span><em>Does</em>: Nov 26, an urgent video brief end to end in 55 min, zero human steps.</span><span><em class="hl-magenta">Stops</em>: milestone posts wait for a human.</span></div>
+    <div class="tile"><i>Social Auto-X</i><b>Auto-X</b><span><em>Does</em>: posts on the company account @ChronoAI_HQ since Dec 9, 12 posts as of Dec 11, 14:30.</span><span><em class="hl-magenta">Stops</em>: high-risk posts wait for the owner's "send N."</span></div>
     <div class="tile"><i>Living room</i><b>Living with AI</b><span><em>Does</em>: reads the home's sensors.</span><span><em class="hl-magenta">Stops</em>: asks the owner before moving an actuator.</span></div>
   </div>
   <p class="lead mt-l">Doing the work is common. <b>Knowing where to stop</b> is what makes an employee hireable.</p>
 </div>
-<Source>Handing the Launch to AI Employees, Chapters 2–3 · nyxid-nyxbot-trials@df5ef47 · nyx-homeassistant-node@v1.1.1-alpha.52 · as of 2026-11-27</Source>
+<Source>Handing the Launch to AI Employees, Chapters 2–3 · nyxid-nyxbot-trials@df5ef47 (2026-11-27) · company X account as of 2026-12-11 14:30 · nyx-homeassistant-node@v1.1.1-alpha.52</Source>
 
 ---
 # 04 The boundary
@@ -84,28 +84,28 @@ section: "Front Desk"
     <img src="./img/street-corner.png" alt="The street-corner 3D lobby: Donna's reception desk, the main plaza walkway and the Flower Town entrance" style="height: 470px; width: auto; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;">
     <img src="./img/ch02-seat-ring-allocation.en.svg" alt="Four stands of 8 rows each: North 248, South 248, East 306, West 306, 1,108 seats in total (rows 1 to 8 hold 144, 144, 144, 140, 136, 136, 132 and 132); 2 rows of 9 flower-basket mats, basket-01 to basket-18, along the world-map wall" style="height: 470px; width: auto; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;">
   </div>
-  <p class="lead mt">Four stands × 8 rows = 1,108 seats. Donna (14 / 15) locks the seat code; Blossom keeps 2 × 9 basket mats by the map wall. Guest 1,109 onward goes to the livestream.</p>
+  <p class="lead mt">Four stands × 8 rows = 1,108 seats. Donna (14 / 15) locks the seat code; Blossom keeps 2 × 9 basket mats by the map wall. When full, Donna says so.</p>
 </div>
-<Source>street-corner · chronoai-lobby v40 seat-catalog.json · Nov 27 rehearsal: Donna median 29 s, 0 dropped · Handing the Launch to AI Employees, Chapter 2</Source>
+<Source>street-corner · chronoai-lobby v40 seat-catalog.json · Dec rehearsals: Donna logs, then replies · Handing the Launch to AI Employees, Chapter 2</Source>
 
 ---
-# 06 Press gate
-section: "Press Gate"
+# 06 External Q&A gate
+section: "External Q&A Gate"
 ---
 
 <div class="body">
   <p class="kicker">Donna · 30-question bank</p>
-  <h2 class="t">30-Question Press Policy: <em>Cite Inside, Escalate Outside.</em></h2>
+  <h2 class="t">30 Verified Answers: <em>Cite Inside, Hand Off Outside.</em></h2>
   <div class="split mt">
     <img src="./img/ch04-qa-gating-flow.en.svg" alt="Donna's press gate: a match in the 30-question bank gets a faithful answer with date and repository; anything else passes a disclosure check, then is logged and escalated to contact@chrono-ai.fun" style="height: 560px; width: auto; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;">
     <div style="align-self: center;">
       <div class="card"><h4>01 · In the bank</h4><p>Verified answer, with its date and repository.</p></div>
       <div class="card hot mt-s"><h4>02 · Red lines</h4><p>Funding figures, model identifiers, hype: never answered.</p></div>
-      <div class="card mt-s"><h4>03 · Off the bank</h4><p>Never guess: log it, escalate to contact@chrono-ai.fun;<br>target a human reply within 24 hours.</p></div>
+      <div class="card mt-s"><h4>03 · Off the bank</h4><p>Never guess: log it, promise nothing, hand it to a human;<br>outside mail goes to contact@chrono-ai.fun.</p></div>
     </div>
   </div>
 </div>
-<Source>Handing the Launch to AI Employees, Chapter 4 · 30-question bank · checked 2026-11-26 to 11-27</Source>
+<Source>Handing the Launch to AI Employees, Chapter 4 · 30 verified answers · checked through 2026-11-28 · no press Q&amp;A since Dec 02</Source>
 
 ---
 # 07 Backstage
@@ -113,11 +113,11 @@ section: "Backstage"
 ---
 
 <div class="body">
-  <p class="kicker">Five Backstage Roles + Three Standalone Roles · as of 2026-11-27</p>
+  <p class="kicker">Five Backstage Roles + Three Standalone Roles · scores as of 2026-11-27</p>
   <h2 class="t">Five Roles Backstage, <em>Every Denominator on the Books</em></h2>
   <div class="g4 mt-l">
-    <Stat value="10/12" label="Community Ops · skill 4.36 and reply-queue 0.3; disputes and ban appeals stay human" />
-    <Stat value="12/14" label="Auto-X · Nov 25, first Lark-approved post live on the LinkedIn company page" />
+    <Stat value="10/12" label="Community Ops · skill 4.39; answers on the formal server, launch flow run in December" />
+    <Stat value="12/14" label="Social · 3–6 posts a day for 15 days on the test account; company X account since Dec 9" />
     <Stat value="24/28" label="NyxBot Finance · clean-account install in 34 min; read and draft only, no payment rights" />
     <div>
       <Stat class="md" value="14/20" label="HR templates · audit caught PDF-reading limits, down from 15/20" />
@@ -130,28 +130,27 @@ section: "Backstage"
 <Source>nyxid-nyxbot-trials@df5ef47 · chrono-hr · 2026-11-27 · six core roles 82/99, nine roles 102/120</Source>
 
 ---
-# 08 Fifteen-day runbook
-section: "15-Day Runbook"
+# 08 December rehearsals
+section: "December Rehearsals"
 ---
 
 <div class="body">
-  <p class="kicker">Nov 27 rehearsal done · Dec 04 to Dec 18, 2026 · Singapore time</p>
-  <h2 class="t">Fifteen Days, <em>Every Gate Scripted Ahead</em></h2>
+  <p class="kicker">The December rehearsals · Singapore time</p>
+  <h2 class="t">December Rehearsals, <em>the Service Flow in Its Real Order</em></h2>
   <div class="split mt">
-    <img src="./img/ch05-event-countdown-milestones.en.svg" alt="Fifteen-day launch calendar: Dec 04 bookings open, Dec 08 media kit, Dec 11 load and drills, Dec 15 artifact freeze, Dec 16 Discord rehearsal, Dec 17 live, Dec 18 clips, tickets and pilot follow-up" style="height: 540px; width: auto; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;">
+    <img src="./img/ch05-event-countdown-milestones.en.svg" alt="Launch milestones: Dec 02 full-flow rehearsal with the formal material, Dec 04 booking opens, Dec 07 Discord DM rehearsal, Dec 09 company X account goes live, Dec 17 YouTube Premiere 10:00–11:00" style="height: 400px; width: auto; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;">
     <div style="align-self: center;">
       <ul class="plain">
-        <li><b class="mono hl-cyan">Nov 27</b>&ensp;Full-flow rehearsal 11 / 12 first try · median 29 s · 0 dropped</li>
-        <li><b class="mono hl-cyan">Dec 04</b>&ensp;Bookings open, lobby opens</li>
-        <li><b class="mono hl-cyan">Dec 11</b>&ensp;1,250-concurrent seat-lock drill · 20 traps</li>
-        <li><b class="mono hl-cyan">Dec 16</b>&ensp;Frozen Dec 15, formal Discord dress rehearsal</li>
-        <li><b class="mono hl-cyan">Dec 17</b>&ensp;10:00–11:00 SGT, YouTube Premiere</li>
+        <li><b class="mono hl-cyan">Dec 02</b>&ensp;Full flow run with the formal material</li>
+        <li><b class="mono hl-cyan">Dec 07</b>&ensp;Discord DM booking passes</li>
+        <li><b class="mono hl-cyan">Dec 09</b>&ensp;Company X account goes live</li>
+        <li><b class="mono hl-cyan">Dec 17</b>&ensp;10:00–11:00 YouTube Premiere</li>
       </ul>
-      <p class="lead mt">11/12 stages passed first try; Lark Q&amp;A stuck 65–70 min in the gateway (NyxID#2534); a scheduled task bypassed it in 3 min.</p>
+      <p class="lead mt">Announcement, booking, questions, baskets, seating, after-event messages: each AI employee takes over in turn; what the rehearsals turned up went into the preflight check.</p>
     </div>
   </div>
 </div>
-<Source>chrono-goals/goals/chronoai-launch-event.yaml · trials#225 / #226 (2026-11-27) · Handing the Launch to AI Employees, Chapter 5</Source>
+<Source>trials Dec 02 rehearsal record and preflight check · front-desk record (Dec 07) · Handing the Launch to AI Employees, Chapter 5</Source>
 
 ---
 # 09 For merchants
@@ -223,7 +222,7 @@ section: "Candid Baseline"
 ---
 
 <div class="body">
-  <p class="kicker">No cosmetics · as of 2026-11-27</p>
+  <p class="kicker">No cosmetics · as of 2026-11-27 / 12-10</p>
   <h2 class="t">Where We Start, <em>Without the Makeup</em></h2>
   <div class="g2 mt">
     <div class="card">
@@ -236,7 +235,7 @@ section: "Candid Baseline"
     </div>
     <div class="card hot">
       <h4>Not yet</h4>
-      <Stat value="0" label="external paying merchants; pilot applications open Dec 17" tone="magenta" />
+      <Stat value="0" label="external paying merchants (as of Dec 10)" tone="magenta" />
       <p class="mt">Platform dispatch and escrow are on the roadmap; partners can contract directly with merchants today.</p>
     </div>
   </div>
@@ -248,7 +247,7 @@ section: "Candid Baseline"
 layout: cover
 ---
 
-<p class="kicker">Pilot cohort · applications open Dec 17</p>
+<p class="kicker">Pilot cohort · write to us now</p>
 <h1 class="display">Join Our First<br><em>Pilot Cohort</em></h1>
 <p class="lead">Or become a founding deployment partner. Send under 200 words: your trade, the two chores that eat your week, the one line you will never delegate.</p>
 <dl class="readout mt">

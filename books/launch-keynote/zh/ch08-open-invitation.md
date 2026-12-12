@@ -58,4 +58,4 @@
 | 本次发布会四卷双语书库与源码 | [`ChronoAIProject/chrono-conference`](https://github.com/ChronoAIProject/chrono-conference) · [`GitHub Pages`](https://chronoaiproject.github.io/chrono-conference/) |
 | The Omega Institute 主库、重放仓与专著库 | [`trureturing`](https://github.com/the-omega-institute/trureturing) · [`riemann-hypothesis`](https://github.com/the-omega-institute/riemann-hypothesis) · [`books.trureturing.org`](https://books.trureturing.org/) |
 
-翻向附录 A（分钟级导播台）与附录 B（核验总账）之前，请在[终章](coda.md)停驻一分钟，看一看把整车工程、虚拟会场与纯粹数学拧成同一条脊柱的收束意象：**边界与体——合唱才让一首歌成立。**
+翻向附录 A（首映时间表）与附录 B（核验总账）之前，请在[终章](coda.md)停驻一分钟，看一看把整车工程、虚拟会场与纯粹数学拧成同一条脊柱的收束意象：**边界与体——合唱才让一首歌成立。**

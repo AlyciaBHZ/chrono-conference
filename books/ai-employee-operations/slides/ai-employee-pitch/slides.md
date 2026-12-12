@@ -15,7 +15,7 @@ deck:
   book: "把发布会交给 AI 员工"
   title: "AI 员工方案"
   version: "0.1.0"
-  blurb: "九个独立岗位 102/120（六大核心岗位 82/99），涵盖人工授权与路线图边界、Donna 的媒体问答、五步上岗和服务商交接。"
+  blurb: "九个独立岗位 102/120（六大核心岗位 82/99），涵盖人工授权与路线图边界、对外问答闸门、12 月彩排跑通的服务流程、五步上岗和服务商交接。"
 layout: cover
 preloadImages: false
 ---
@@ -50,14 +50,14 @@ section: "真实一天"
   <p class="kicker">今天在跑的四件差事</p>
   <h2 class="t">四件今天在跑的差事，<em>每件都知道在哪儿停</em></h2>
   <div class="g4 mt-l">
-    <div class="tile"><i>street-corner 前厅</i><b>礼宾 Donna</b><span><em>做</em>：先锁死座号（如 N1-17），再说「已留好」。</span><span><em class="hl-magenta">停</em>：库外追问，升级给人。</span></div>
+    <div class="tile"><i>street-corner 前厅</i><b>礼宾 Donna</b><span><em>做</em>：先锁死座号（如 N1-17），再说「已留好」。</span><span><em class="hl-magenta">停</em>：超出授权的事，只记下、不承诺。</span></div>
     <div class="tile"><i>演示账本</i><b>财务员 NyxBot</b><span><em>做</em>：票据归类、对账、异常告警。</span><span><em class="hl-magenta">停</em>：任何一笔对外打款。</span></div>
-    <div class="tile"><i>社媒 Auto-X</i><b>Auto-X</b><span><em>做</em>：11-26 一份紧急视频简报，55 分钟零人工跑完。</span><span><em class="hl-magenta">停</em>：里程碑官宣，等人按键。</span></div>
+    <div class="tile"><i>社媒 Auto-X</i><b>Auto-X</b><span><em>做</em>：12-09 起在公司号 @ChronoAI_HQ 发帖，截至 12-11 14:30 共 12 条。</span><span><em class="hl-magenta">停</em>：高风险帖，等负责人回「发 N」。</span></div>
     <div class="tile"><i>客厅</i><b>Living with AI</b><span><em>做</em>：读取家中传感器。</span><span><em class="hl-magenta">停</em>：动执行器之前，先问主人。</span></div>
   </div>
   <p class="lead mt-l">会做事不稀奇；<b>知道在哪儿停</b>，才是能雇的员工。</p>
 </div>
-<Source>《把发布会交给 AI 员工》第二、三章 · nyxid-nyxbot-trials@df5ef47 · nyx-homeassistant-node@v1.1.1-alpha.52 · 截至 2026-11-27</Source>
+<Source>《把发布会交给 AI 员工》第二、三章 · nyxid-nyxbot-trials@df5ef47（2026-11-27）· X 公司号截至 2026-12-11 14:30 · nyx-homeassistant-node@v1.1.1-alpha.52</Source>
 
 ---
 # 04 分工红线
@@ -84,28 +84,28 @@ section: "前厅实景"
     <img src="./img/street-corner.png" alt="street-corner 三维前厅实景：Donna 接待台、广场主通道与 Flower Town 入口" style="height: 470px; width: auto; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;">
     <img src="./img/ch02-seat-ring-allocation.zh.svg" alt="四面看台各 8 排：北 248、南 248、东 306、西 306，合计 1,108 席（第 1 至 8 排依次 144、144、144、140、136、136、132、132 席）；世界地图墙前 2 排 × 9 块花篮垫位 basket-01 至 basket-18" style="height: 470px; width: auto; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;">
   </div>
-  <p class="lead mt">四面看台 × 8 排 = 1,108 席；Donna（14 / 15）锁死座号，小花守地图墙前 2 × 9 块花篮垫位。第 1,109 位起，分流到直播。</p>
+  <p class="lead mt">四面看台 × 8 排 = 1,108 席；Donna（14 / 15）锁死座号，小花守地图墙前 2 × 9 块花篮垫位。订满就直说「座位已满」，不超订。</p>
 </div>
-<Source>street-corner · chronoai-lobby v40 seat-catalog.json · 11-27 彩排 Donna 中位 29 s、0 丢单 · 《把发布会交给 AI 员工》第二章</Source>
+<Source>street-corner · chronoai-lobby v40 seat-catalog.json · 12 月彩排：Donna 先写表再回复 · 《把发布会交给 AI 员工》第二章</Source>
 
 ---
-# 06 记者问答闸门
-section: "记者问答闸门"
+# 06 对外问答闸门
+section: "对外问答闸门"
 ---
 
 <div class="body">
-  <p class="kicker">Donna · 30 题核验库</p>
-  <h2 class="t">30 题媒体政策：<em>库内带出处答，库外升级</em></h2>
+  <p class="kicker">30 题核验口径</p>
+  <h2 class="t">30 题对外口径：<em>库内带出处答，库外交给人</em></h2>
   <div class="split mt">
     <img src="./img/ch04-qa-gating-flow.zh.svg" alt="Donna 问答闸门：命中 30 题库则忠实作答并附日期与仓库来源；未命中则经披露红线检查后记录并升级至 contact@chrono-ai.fun" style="height: 560px; width: auto; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;">
     <div style="align-self: center;">
       <div class="card"><h4>01 · 库内</h4><p>命中 30 题核验库：给出带日期、带仓库出处的原话。</p></div>
       <div class="card hot mt-s"><h4>02 · 红线</h4><p>融资数字、模型标识、夸大表述：一律不答。</p></div>
-      <div class="card mt-s"><h4>03 · 库外</h4><p>不猜，不补充：记录提问，升级至 contact@chrono-ai.fun；<br>目标 24 小时内人工跟进。</p></div>
+      <div class="card mt-s"><h4>03 · 库外</h4><p>不猜，不补充：记录提问、不承诺，交给人；<br>对外来信走 contact@chrono-ai.fun。</p></div>
     </div>
   </div>
 </div>
-<Source>《把发布会交给 AI 员工》第四章 · 30 题核验库 · 核对 2026-11-26 至 11-27</Source>
+<Source>《把发布会交给 AI 员工》第四章 · 30 题核验口径 · 核对截至 2026-11-28 · 12-02 起不设记者问答</Source>
 
 ---
 # 07 幕后五岗
@@ -113,11 +113,11 @@ section: "幕后五岗"
 ---
 
 <div class="body">
-  <p class="kicker">幕后五岗 + 三个独立值守岗 · 截至 2026-11-27</p>
+  <p class="kicker">幕后五岗 + 三个独立值守岗 · 分数截至 2026-11-27</p>
   <h2 class="t">幕后五岗，<em>每一岗的分母都写在账上</em></h2>
   <div class="g4 mt-l">
-    <Stat value="10/12" label="社群运营 · 技能 4.36 与 reply-queue 0.3；争议与封禁申诉归人" />
-    <Stat value="12/14" label="社媒 Auto-X · 11-25 首条 Lark 审批帖登上 LinkedIn 公司页" />
+    <Stat value="10/12" label="社群运营 · 技能 4.39；正式服务器答疑，12 月彩排跑通发布会流程" />
+    <Stat value="12/14" label="社媒 · 测试号连续 15 天每天 3–6 条，12-09 起 X 公司号发帖" />
     <Stat value="24/28" label="财务员 NyxBot · 干净账户实装 34 分钟；只读与起草，不持打款权限" />
     <div>
       <Stat class="md" value="14/20" label="HR 模板包 · 审计查出 PDF 读取短板，从 15/20 下调" />
@@ -130,28 +130,27 @@ section: "幕后五岗"
 <Source>nyxid-nyxbot-trials@df5ef47 · chrono-hr · 2026-11-27 · 六核心岗 82/99，九岗 102/120</Source>
 
 ---
-# 08 十五天剧本
-section: "十五天剧本"
+# 08 12 月彩排
+section: "12 月彩排"
 ---
 
 <div class="body">
-  <p class="kicker">11-27 彩排已跑 · 12-04 至 12-18 · 新加坡时间</p>
-  <h2 class="t">十五天，<em>每道闸门提前刻成剧本</em></h2>
+  <p class="kicker">12 月的彩排 · 新加坡时间</p>
+  <h2 class="t">12 月彩排，<em>按真实顺序跑通服务流程</em></h2>
   <div class="split mt">
-    <img src="./img/ch05-event-countdown-milestones.zh.svg" alt="发布会十五天里程碑：12-04 开放预约、12-08 媒体包、12-11 负载与演练、12-15 产物冻结、12-16 Discord 彩排、12-17 直播、12-18 切片、工单与商户跟进" style="height: 540px; width: auto; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;">
+    <img src="./img/ch05-event-countdown-milestones.zh.svg" alt="发布会节点：12-02 用正式资料的全流程彩排、12-04 开放预约、12-07 Discord 私信彩排、12-09 X 公司号开始发帖、12-17 10:00–11:00 YouTube 首映" style="height: 400px; width: auto; max-width: 100%; object-fit: contain; display: block; margin: 0 auto;">
     <div style="align-self: center;">
       <ul class="plain">
-        <li><b class="mono hl-cyan">11-27</b>　全流程彩排 11 / 12 一次过 · 中位 29 s · 0 丢单</li>
-        <li><b class="mono hl-cyan">12-04</b>　开放预约，前厅开门</li>
-        <li><b class="mono hl-cyan">12-11</b>　1,250 并发冲击选座锁 · 20 条红线诱导</li>
-        <li><b class="mono hl-cyan">12-16</b>　12-15 封板后，Discord 正式彩排</li>
-        <li><b class="mono hl-cyan">12-17</b>　10:00–11:00 SGT YouTube 首映</li>
+        <li><b class="mono hl-cyan">12-02</b>　正式资料跑通全流程</li>
+        <li><b class="mono hl-cyan">12-07</b>　Discord 私信测通订座</li>
+        <li><b class="mono hl-cyan">12-09</b>　X 公司号开始发帖</li>
+        <li><b class="mono hl-cyan">12-17</b>　10:00–11:00 YouTube 首映</li>
       </ul>
-      <p class="lead mt">11/12 个环节首轮通过；Lark 问答在网关卡了 65–70 分钟（NyxID#2534），改走定时任务，3 分钟绕过。</p>
+      <p class="lead mt">公告、订座、答疑、花篮、入座、会后消息，每位 AI 员工按顺序接手；彩排里发现的问题都写进了开工检查。</p>
     </div>
   </div>
 </div>
-<Source>chrono-goals/goals/chronoai-launch-event.yaml · trials#225 / #226（2026-11-27）· 《把发布会交给 AI 员工》第五章</Source>
+<Source>trials 12-02 彩排记录与开工检查 · 前台记录（12-07）· 《把发布会交给 AI 员工》第五章</Source>
 
 ---
 # 09 商户上手
@@ -223,7 +222,7 @@ section: "诚实起点"
 ---
 
 <div class="body">
-  <p class="kicker">不化妆 · 截至 2026-11-27</p>
+  <p class="kicker">不化妆 · 截至 2026-11-27 / 12-10</p>
   <h2 class="t">今天的起点，<em>一个数字都不化妆</em></h2>
   <div class="g2 mt">
     <div class="card">
@@ -236,7 +235,7 @@ section: "诚实起点"
     </div>
     <div class="card hot">
       <h4>还没有的</h4>
-      <Stat value="0" label="家外部付费商户；首批试点 12-17 开放申请" tone="magenta" />
+      <Stat value="0" label="家外部付费商户（截至 12-10）" tone="magenta" />
       <p class="mt">平台派单与担保结算在路线图上；服务商与商户直签，今天就能开始。</p>
     </div>
   </div>
@@ -248,7 +247,7 @@ section: "诚实起点"
 layout: cover
 ---
 
-<p class="kicker">首批试点 · 12-17 开放申请</p>
+<p class="kicker">首批试点 · 现在就可以来信</p>
 <h1 class="display">成为首批试点商户<br>或<em>部署伙伴</em></h1>
 <p class="lead">一封 200 字以内的简信：<br>你的行业、最耗时的两件重复工作、绝不放权的那条红线。</p>
 <dl class="readout mt">

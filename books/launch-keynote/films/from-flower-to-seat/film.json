@@ -1,13 +1,13 @@
 {
   "title": "From a Flower Basket to a Seat",
   "title_zh": "从一束花到一个席位",
-  "summary": "Follow a signed basket to one of 18 map-wall mats, then read a seat code in Street Corner’s four eight-tier stands. On November 27, Donna’s median reply across 13 guest interactions was 29 seconds. In the November 24 test, seat-state changes took 55–81 seconds for booking, moving and cancellation.",
-  "summary_zh": "沿署名贺卡找到地图墙边 18 块花篮垫中的一块，再按座号找到四面八排看台中的席位。11 月 27 日排练中，Donna 与来宾互动 13 次，回复耗时中位数为 29 秒。11 月 24 日另测了订座、换座和取消后的席位变化，耗时 55 至 81 秒。",
+  "summary": "Follow a signed basket to one of 18 map-wall mats, then read a seat code in Street Corner’s four eight-tier stands. In the December rehearsals, guests booked with Donna by direct message and she checked them in on arrival. In the November 24 test, seat-state changes took 55–81 seconds for booking, moving and cancellation.",
+  "summary_zh": "沿署名贺卡找到地图墙边 18 块花篮垫中的一块，再按座号找到四面八排看台中的席位。12 月彩排里，来宾在私信里找 Donna 订座，到场时由 Donna 安排入座。11 月 24 日另测了订座、换座和取消后的席位变化，耗时 55 至 81 秒。",
   "publication_basis": "pinned",
-  "released": "2026-11-28",
-  "duration": "1:09",
+  "released": "2026-12-11",
+  "duration": "1:07",
   "resolution": "1280x720@30",
-  "style": "dual-polarity optical glass · map-wall elevation, arena plan and rehearsal clocks",
+  "style": "dual-polarity optical glass · map-wall elevation, arena plan and the December rehearsal flow",
   "narration": {
     "language": "en",
     "engine": "local-neural-tts",

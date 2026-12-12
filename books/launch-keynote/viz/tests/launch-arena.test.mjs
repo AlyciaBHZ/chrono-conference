@@ -102,7 +102,7 @@ let bad = '';
 for (const N of [1, 144, 240, 432, 720, 1000, 1108, 1109, 1200, 1250]) for (const t of [0, 7, 30, 42, 60, 74, 75, 100]) {
   const x = await at(N, t), A = arrived(t, N), seatedHere = Math.min(A, CAP), over = A - seatedHere;
   const fill = ROWS.map((_, r) => LOCK.slice(0, A).filter((g) => g >= 0 && rowOf(g) === r).length);
-  const ok = x.N === N && x.arrivals === A && x.seated === seatedHere && x.overflow === over && x.youtube === Math.ceil(over / 2) && x.linkedin === Math.floor(over / 2)
+  const ok = x.N === N && x.arrivals === A && x.seated === seatedHere && x.overflow === over && x.youtube === over && !('linkedin' in x)
     && x.duplicates === 0 && eq(x.fill, fill) && x.seated <= CAP;
   if (!ok) { bad = `N ${N}, t ${t}: page ${JSON.stringify([x.arrivals, x.seated, x.overflow, x.duplicates, x.fill])} vs ${JSON.stringify([A, seatedHere, over, 0, fill])}`; break; }
 }
@@ -110,7 +110,7 @@ check('80 (load, minute) states: arrivals, seated, stream split and row fill mat
 bad = '';
 for (let N = 1109; N <= 1250; N += 3) {
   const x = await at(N, 100);
-  if (!(x.arrivals === N && x.seated === CAP && x.overflow === N - CAP && x.duplicates === 0 && x.youtube + x.linkedin === N - CAP)) { bad = `N ${N}: ${JSON.stringify(x)}`; break; }
+  if (!(x.arrivals === N && x.seated === CAP && x.overflow === N - CAP && x.duplicates === 0 && x.youtube === N - CAP)) { bad = `N ${N}: ${JSON.stringify(x)}`; break; }
 }
 check('every load above 1,108: seated stays 1,108, overflow = N − 1,108 goes to the stream, duplicates 0', !bad, bad);
 
@@ -171,7 +171,7 @@ await page.click('[data-speed="1"]');
 const STILLS = {
   lobby: (x) => x.t === 0 && x.N === 1250 && x.arrivals === 0 && x.seated === 0 && x.baskets === 0 && x.duplicates === 0,
   booking: (x) => x.t === 45 && x.N === 720 && x.arrivals === 432 && x.seated === 432 && eq(x.fill, [144, 144, 144, 0, 0, 0, 0, 0]) && x.duplicates === 0 && arrived(45, 720) === 432,
-  overflow: (x) => x.t === 100 && x.arrivals === 1250 && x.seated === CAP && x.overflow === 142 && x.youtube === 71 && x.linkedin === 71 && x.duplicates === 0,
+  overflow: (x) => x.t === 100 && x.arrivals === 1250 && x.seated === CAP && x.overflow === 142 && x.youtube === 142 && x.duplicates === 0,
   basket: (x) => x.t === 60 && x.baskets === 12 && x.focus === 'baskets' && placed(60) === 12,
   checkin: (x) => x.t === 75 && x.N === CAP && x.seated === CAP && x.overflow === 0 && x.baskets === 18 && x.live && eq(x.fill, ROWS) && eq(x.standFill, [248, 248, 306, 306])
 };

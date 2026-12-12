@@ -12,11 +12,13 @@
       ["HR fell from fifteen of twenty to fourteen. The PDF-reading step failed the stricter evidence check.", "人事从 15/20 下调至 14/20。读取 PDF 这一步没有通过更严格的证据复核。"],
       ["Add Sentiment Monitor, six of seven. Knowledge Base Maintainer, three of three. Role nine, Retrospective Analyst, eleven of eleven.", "再加上舆情监测员 6/7、知识库维护员 3/3。第九个岗位复盘分析员覆盖 11/11。"]
     ]},
-    {"id": "boundary", "name": "THE MISSED STAGE", "lead": 0.32, "tail": 1.2, "music": [1, 0.7, 0.6, 0.4, 0.3], "lines": [
-      ["At the November 27 rehearsal, 11 of 12 stages passed on the first try.", "11 月 27 日排练，12 个环节有 11 个一次通过。"],
-      ["People took four actions. Donna’s median reply took 29 seconds.", "人工操作 4 次，Donna 回复耗时中位数为 29 秒。"],
-      ["At 65 minutes the inbound Lark request was still queued. A separate one-shot task delivered the host sheet in three minutes.", "65 分钟时 Lark 请求仍在排队。另一个一次性任务用 3 分钟送达主持人提问单。"],
-      ["External paying merchants at the audit date? Zero. That is where the first pilot starts.", "截至审计日，外部付费商户有几家？零家。首批试点从这里开始。"]
+    {"id": "december", "name": "DECEMBER REHEARSALS", "lead": 0.32, "tail": 1.2, "music": [1, 0.7, 0.6, 0.4, 0.3], "lines": [
+      ["In December, we rehearsed the whole service in its real order, with the formal event material.", "12 月，我们用正式资料把整套服务按真实顺序彩排了一遍。"],
+      ["Community opened bookings, answered guests, and sent the reminders and thank-you notes. Donna took the seats by direct message.", "社区助手发开放预约、答来宾的问题、发会前提醒和会后感谢；Donna 在私信里订座。"],
+      ["Blossom delivered the flower baskets, Donna checked the guests in, and the X team posted the warm-up on its test account.", "小花送花篮，Donna 安排入座，X 内容组在测试号上发预热帖。"],
+      ["People played the guests and checked every record. High-risk posts waited for a person.", "人扮演来宾，核对每一步的记录；高风险的帖子等人确认才发。"],
+      ["On December 7, Donna ran the same bookings in Discord direct messages, on the test server.", "12 月 7 日，Donna 在 Discord 私信里又跑通一遍订座，入口在测试服务器上。"],
+      ["External paying merchants as of December 10? Zero. That is where the first pilot starts.", "截至 12 月 10 日，外部付费商户有几家？零家。首批试点从这里开始。"]
     ]}
   ]
 }

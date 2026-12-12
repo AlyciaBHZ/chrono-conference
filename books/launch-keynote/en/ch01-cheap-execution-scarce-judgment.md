@@ -62,7 +62,7 @@ Chalk the four invariants on the board—not one of them yields to wishful think
 - **Identity and keys**: Will you paste plaintext GitHub, payment, email, and database secrets straight into an agent's prompt window? Making the engine ten times smarter does not stop one poisoned webpage from draining `.env`.
 - **Skill lifecycle and audit**: Are your workflows fragile incantations rotting inside chat logs, or versioned, security-scanned, permission-bound software?
 - **Concurrency and isolation**: When ten agents edit one repository, drive live browsers, and seat a thousand guests simultaneously, what enforces worktree isolation, atomic locks, and write-approval brakes?
-- **Truth and verification**: What acts as the incorruptible judge refusing to flatter its creator—incremental delta judges in code, the Lean 4 kernel in mathematics, and a locked thirty-question press bank with hard escalation brakes in a live lobby?
+- **Truth and verification**: What acts as the incorruptible judge refusing to flatter its creator—incremental delta judges in code, the Lean 4 kernel in mathematics, and, for the launch's public answers, a locked set of thirty verified responses with hard escalation brakes?
 
 Notice the invariant binding all four: **not one becomes obsolete when the underlying reasoning engine improves. Every jump in engine horsepower multiplies the value of the chassis around it.**
 

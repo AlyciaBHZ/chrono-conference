@@ -57,23 +57,26 @@ SCENES.roles = S => {
   typeLine('PDF-reading evidence did not hold up.', 1020, 706, 30, paper.dim, { a: at(S, 1, 0.6) });
   slate(S, 'EVIDENCE AUDIT  /  df5ef47');
 };
-SCENES.boundary = S => {
-  typeLine('The missed stage', 145, 227, 73, space.ink);
-  const metrics = [['11 / 12', 'first-try stages'], ['4', 'human actions'], ['29 s', 'Donna median']];
-  metrics.forEach(([value, name], i) => {
-    const x = 145 + i * 550;
-    typeLine(value, x, 390, 89, space.ink);
-    typeLine(name, x + 4, 447, 31, space.dim);
+const rehearsal = [
+  ['Open bookings', 'Community', 1], ['Book a seat', 'Donna', 1],
+  ['Answer guests', 'Community', 1], ['Reminders', 'Community', 1],
+  ['Flower baskets', 'Blossom', 2], ['Check-in', 'Donna', 2],
+  ['After the event', 'Community', 1], ['Warm-up post', 'X team', 2]
+];
+SCENES.december = S => {
+  typeLine('The December rehearsals', 145, 215, 73, space.ink);
+  typeLine('December 2  ·  formal event material  ·  real order', 148, 282, 30, space.dim, { a: at(S, 0, 0.6) });
+  rehearsal.forEach(([step, who, k], i) => {
+    const x = 145 + (i % 4) * 410, y = 322 + Math.floor(i / 4) * 122, a = at(S, k, 0.6);
+    glassCard(x, y, 380, 104, a);
+    typeLine(step, x + 26, y + 46, 32, space.ink, { a });
+    typeLine(who, x + 26, y + 86, 26, space.accent, { a });
   });
-  const stall = at(S, 2, 0.7);
-  line(145, 520, 1760, 520, space.dim, 0.5, 2);
-  typeLine('65 min', 145, 628, 62, space.accent, { a: stall });
-  typeLine('Incoming Lark request still queued', 148, 690, 33, space.dim, { a: stall });
-  typeLine('3 min', 985, 628, 62, space.accent, { a: stall });
-  typeLine('Separate one-shot task delivered', 988, 690, 33, space.dim, { a: stall });
-  typeLine('the host’s question sheet', 988, 735, 33, space.dim, { a: stall });
-  typeLine('External paying merchants   0', 145, 800, 46, space.ink, { a: at(S, 3, 0.6) });
-  slate(S, 'TRIALS #225 / #226  ·  NYXID #2534  ·  2026-11-27');
+  line(145, 590, 1760, 590, space.dim, 0.5, 2);
+  typeLine('People played the guests  ·  high-risk posts waited for a person', 145, 650, 33, space.dim, { a: at(S, 3, 0.6) });
+  typeLine('December 7  ·  Donna in Discord direct messages  ·  test server', 145, 718, 36, space.accent, { a: at(S, 4, 0.6) });
+  typeLine('External paying merchants   0', 145, 805, 46, space.ink, { a: at(S, 5, 0.6) });
+  slate(S, 'REHEARSALS  /  2026-12-02  ·  2026-12-07');
 };
 
 FILM.poster = () => {

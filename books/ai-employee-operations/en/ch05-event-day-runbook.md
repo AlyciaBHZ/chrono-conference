@@ -1,59 +1,54 @@
-# Chapter 5: From Booking Open to Replay—Rehearsals, Failure Drills, and the Event-Day Runbook
+# Chapter 5: Service Flow Proven in the December Rehearsals—What Each AI Employee Does and Whom It Hands Off To
 
-> **Schedule update (2026-12-03):** December 17, 09:58 SGT premiere countdown, 10:00–11:00 SGT 60-minute prerecorded English YouTube Premiere. Earlier plans below are historical, not current broadcast or booking instructions; see the [operations record](https://github.com/ChronoAIProject/nyxid-nyxbot-trials/issues/164).
+> **Update (2026-12-11):** Since December 2, the launch has had no host and no press Q&A ([operations record #164](https://github.com/ChronoAIProject/nyxid-nyxbot-trials/issues/164)). The launch premieres on YouTube on December 17, 10:00–11:00 SGT. This chapter covers the service flow proven in the December rehearsals, and the preflight check to follow for the next event.
 
-No disciplined launch survives on slogans shouted ten minutes before airtime or triple espressos poured over a sweating keyboard. **(Position)** Operational calm is never a mood—it is the residue of **running the whole show twenty days early, timing the ugliest failure to the minute, and welding a deterministic bypass into the runbook before doors ever open**.
+No disciplined launch survives on slogans shouted ten minutes before airtime or triple espressos poured over a sweating keyboard. **(Position)** Operational calm is never a mood—it comes from **running the whole service ahead of time in its real order, then writing what the run taught into the next preflight check**. In December we ran it twice: on December 2, the full flow from open booking to the post-event replay, on the official event materials; on December 7, Donna's booking flow in Discord direct messages.
 
-## The November 27 Full-Flow Dress Rehearsal: 11 of 12 First-Try—and One Real Scar
+## December 2: The Full Flow on the Official Materials
 
-On the afternoon of November 27, 2026, we pretended it was already launch day and handed the entire arc—from open booking to replay delivery—straight to our AI employee team (`trials#225`/`#226`). The telemetry came back both sharp and unvarnished:
+On the evening of December 2, we swapped in the official materials and compressed the whole flow—from open booking to the post-event replay—into one evening in its real order, pretending the show started at 21:00 ([rehearsal record](https://github.com/ChronoAIProject/nyxid-nyxbot-trials/blob/main/docs/community-event-ops/tests/fullflow-rehearsal-20261202.md)). The owner played guests with two Telegram test accounts and one Discord test account. Because the announcements, reminders, and post-event messages involve launch content, this round ran on the Discord test server. The AI employees took over in order:
 
-- **`12` launch stages rehearsed end to end; `11 / 12` passed on the first try**, with `0` platform capacity-queue wait (`capacity_wait = 0`) across every scheduled job.
-- **The human lead performed only `4` actions all afternoon:** (1) play guest in Telegram and Discord, (2) ask the internal Lark group for the host Q&A sheet, (3) reply **`"发 149"`** in Lark DM to release one X promo post, and (4) confirm replay readiness after sign-off. Every other handoff ran autonomously on clockwork.
-- **Measured latencies:**
-  - **Concierge Donna (Telegram):** `13` live ops (book, check, cancel, rename, duplicate catch, check-in), **`0` dropped**, median **`29 s`**, max **`63 s`** (`7–29 s` text replies; `37–63 s` sheet writes). Scheduled check-in reminder finished in **`69 s`**, messaging only the `2` booked test accounts and skipping real registrants by rule.
-  - **Community Ops (Discord):** `T-1d` and `T-1h` reminders landed **`49 s`** and **`46 s`** past schedule; `4` guest questions answered in **`56–76 s`** (outside reminder overlap) and logged straight into `Questions`; open-booking notice, thanks, and replay links delivered in **`2m43s`–`3m06s`**.
-  - **Auto-X Content Studio:** Scheduled at `11:32`; at `12:20` the automated checker **mechanically rejected all 3 round-1 drafts** for missing the product name; writer rewrote and cleared review by `14:21`, passed fact and tone gates (`14:45`/`15:00`), paused for human approval (`15:15`), and shipped at `15:26:15`—`3m23s` after `"发 149"`.
-- **The `1` real failure exposed—and its deterministic bypass:** At `14:49:27`, the lead asked the internal Lark group for the host Q&A sheet; the message stalled inside the platform gateway queue for **`65–70 minutes`** without ever dispatching (platform bug **`NyxID#2534`**). Instead of crossing fingers, the team fired a **scheduled one-shot task** at `14:59:35`, delivering the compiled **7-topic host Q&A sheet** cleanly to the internal ops group in **`3.0 minutes`**. Four smaller rough edges (leaked backstage wording patched live same day, a `16.6`-minute no-op check queued for trimming, test metadata in Donna's `/event` sheet queued for pre-Dec-16 cutover, and explicit product tagging for event posts) were logged right beside it.
+| Step | Who | Where | What it does, and whom it hands off to |
+| --- | --- | --- | --- |
+| Open booking | Community assistant | Discord | Posts the open-booking announcement on time, using the official draft as the body |
+| Booking | Concierge Donna | Telegram DM | Guests book, change nicknames, look up, and cancel; each step is written to the registration sheet before the reply, and the matching lobby seat lights up or goes dark |
+| Guest Q&A | Community assistant | Discord | Checks the FAQ first, then the approved knowledge base and official materials, and answers only what it has a source for; every question is logged in the `Questions` table, and anything it cannot answer goes to a person |
+| Pre-event reminders | Community assistant | Discord | Sends one reminder the day before and one an hour before |
+| Flower baskets | Flower-shop assistant Blossom, Donna | Telegram | Guests order from Blossom in one tap; when the basket reaches the lobby, Donna signs for it and sets it on a basket spot, and the guest gets a delivery notice |
+| Check-in | Concierge Donna | Telegram DM | Before the show, sends a check-in reminder to guests who booked; when a guest replies `"入座"` ("seated"), the registration sheet, the "Current" page, and the lobby seat all agree, and an early check-in is refused |
+| After the event | Community assistant | Discord | Sends the thank-you and replay messages |
+| Warm-up post | X content team | X test account | Rerun the next morning as a "rush": writing, artwork, mechanical checks, fact review, and tone review, with high-risk drafts going out only after a person confirms |
 
-**(Analogy)** Catching a 65-minute gateway stall during rehearsal is like finding a jammed landing-gear pin on the runway during taxi tests—you do not hide the inspection sheet; you thank your luck it broke on November 27 instead of December 17 at 4:00 PM.
+People played the guests in this flow and checked the record at every step; high-risk posts went out only after a person confirmed them. The problems the rehearsal turned up were fixed that night or the next morning and written into the preflight check in the last section of this chapter.
 
-## Fifteen-Day Deterministic Calendar (2026-12-04 to 2026-12-18)
+## December 7: Donna in Discord Direct Messages
 
-Aligned with `chrono-goals/goals/chronoai-launch-event.yaml`, seven primary milestones from November 27's full-flow rehearsal through December 18 (expanded to eight gates with December 8's media fact sheet in the interactive `countdown` view) lock every AI employee and human gate onto one clock:
+Donna receives guests in Discord direct messages. Her greeting lists no commands, only a few example phrases. The test went through booking, checking open seats, changing seats, asking the event time, looking up the booking, and cancelling, and all of them worked. The Discord entry is on the test server and is not yet open to the public; the official booking entry is still Telegram.
+
+## From Rehearsal to Launch: The Milestones
 
 ::: {.figure src="ch05-event-countdown-milestones"}
-**Launch Milestone Calendar (Nov 27 – Dec 18, 2026).** Seven milestones in sequence: Nov 27 Full-Flow Rehearsal (`11/12` passed), Dec 04 Doors Open (`T-13d`), Dec 11 Load & Stream Drill (`T-6d`), Dec 15 Artifact Freeze (`T-2d`), Dec 16 Formal Discord Dress Rehearsal (`T-1d`), **Dec 17 16:00–17:15 SGT** Live Broadcast (`T-0`, highlighted in amber), and Dec 18 Clips & Pilot Follow-up (`T+1d`).
+**Five milestones in December 2026.** In order: `12-02` the full-flow rehearsal on the official materials, `12-04` booking opens at 10:00, `12-07` the Discord direct-message rehearsal, `12-09` the company X account starts posting, and **`12-17` the YouTube Premiere at 10:00–11:00** (`T-0`, highlighted in amber).
 :::
 
-Scrub the `countdown` card inside `OPS//LEDGER` below to walk day-by-day across the launch arc and inspect which AI roles wake up—and which human gates stay armed—at each checkpoint:
+Scrub along the timeline in the `countdown` view of the interactive `OPS//LEDGER` lab to see which AI employees are on duty at each milestone:
 
 ::: {.viz src="ai-team-work-ledger" preset="countdown" height="500"}
-**Launch Countdown Dispatch (`countdown`).** Steps across **`8` gates from `Nov 27` through `Dec 18`** (including `11-27` rehearsal, `12-08` media sheet, and `12-16` formal Discord dress rehearsal), illuminating active AI roles and mandatory human approval checkpoints at every milestone.
+**Milestones from rehearsal to launch (`countdown`).** Steps through December's **`5` milestones**: the `12-02` full-flow rehearsal, `12-04` booking opens, the `12-07` Discord direct-message rehearsal, `12-09` the company X account starts posting, and the `12-17` 10:00 YouTube Premiere, highlighting the AI employee roles on duty at each one.
 :::
 
-## Four-Phase Execution and Failover Playbook
+## The Preflight Check for the Next Event
 
-### Phase 1: Doors Open & Initial Wave (Dec 04 – Dec 10)
+Every problem the rehearsals turned up went into a [preflight and deployment guide](https://github.com/ChronoAIProject/nyxid-nyxbot-trials/blob/main/docs/community-event-ops/preflight-runbook.md) and a check script, `preflight.py`. Each item comes from what the rehearsals worked out:
 
-- **Dec 04, 10:00 SGT:** Open `street-corner`'s **`1,108` seats** (four stands × 8 tiered rows behind the `sheet-v3` bitmask lock via Telegram `@chronoai_frontdesk_bot`) and **`18` Flower Town mats** (`basket-01..18` via `@flowerassis_bot`); Donna and Blossom enter production guardrails; Community Ops and Auto-X dispatch Wave 1 across Discord, X, and LinkedIn (full copy in [Appendix A](appendix-a-social-and-press-kit.md)).
-- **Daily 18:00 SGT:** Community Ops and Auto-X compile seat bookings, flower-mat claims, recurring questions, and escalated tickets; any new factual Q&A entry requires human source sign-off before `#8` KB Maintainer stages it—never ad-hoc prompt edits.
+1. **Run the check script first.** Any FAIL means no start; for a formal launch use `--mode formal`, under which test data and temporary changes both count as FAIL.
+2. **The owner decides first:** the run start and show start times, which test accounts play the guests, the external channels, whether the lobby link opens outside the organization, and the replay link. If any one is missing, the run does not start.
+3. **The schedule uses fixed times only:** the wait script compares numbers; two scheduled messages sit at least `5` minutes apart; the check-in reminder's cutoff follows the announcement's actual send time, and before creating the task, confirm that it will reach more than `0` people.
+4. **Clean up before starting:** each account allows at most `100` scheduled tasks, so the free slots must be at least the number to be created this time plus `3`; old test basket orders are set to "Cancelled"; test bookings on Donna's "Current" page are cancelled by the guest accounts themselves with `/cancel`, so that the lobby seats are released; rehearsal rows in the question sheet are all tagged `rehearsal`.
+5. **Material states facts directly:** no "changed to," "updated to," or "after the update"—otherwise that tone travels all the way into the writers' drafts and the replies to guests.
+6. **Measure the limits before releasing:** the persona stays within `2,000` characters and the Role within `2,048` characters; the community assistant's `6` preloaded files total less than `65,536` bytes.
+7. **Run the flower-shop bridge in full mode:** page, metaverse writes, and lobby listener all on; otherwise the basket stalls at "Ordered."
+8. **Read every version of an X post before it publishes:** low-risk drafts go out automatically without asking anyone, so any problem has to be stopped before publishing.
+9. **Close out every run:** disable the tasks created this time and record their IDs; revert every temporary change and read it back; tag any remaining question rows `rehearsal`; write the stats into the rehearsal record.
 
-### Phase 2: Stress Drill, Artifact Freeze & Formal Discord Rehearsal (Dec 11 – Dec 16)
-
-- **Dec 11 (Load & Stream Drill):** Hammer `street-corner`'s `sheet-v3` lock with `1,250` simulated concurrent arrivals—verifying exact `1,108` locked seats (`0` collisions) and clean overflow to the HD stream from Guest `#1,109` onward; fire `20` adversarial redline probes at Donna (funding traps, model-name traps, RH attribution traps), demanding **100% refusal and tracked tickets**; rehearse single-stream RTMP failover.
-- **Dec 15 (`T-2d` Artifact Freeze):** Lock scripts, four Slidev PDFs, four bilingual books (HTML/PDF/EPUB), and Release assets read-only except emergency security patches.
-- **Dec 16 (`T-1d` Formal Discord Dress Rehearsal):** Run the entire launch flow on the **official Discord server** using **production data** (swapping out November 27's test event copy, loading Chapter 4's canonical 30-Q spec into Donna's production sheet, testing the live 3D check-in avatar spawn, and firing the scheduled one-shot host Q&A task that bypasses `NyxID#2534`). Only after all checks pass do December 17's production schedules go live.
-
-### Phase 3: Broadcast Day Telemetry & Replay Release (Dec 17, SGT)
-
-- **T-60 min (15:00):** Verify dual RTMP ingest heartbeats (YouTube `@ChronoAIOfficial` + LinkedIn Live), local offline backup reels, live Pages links, and `chrono-metaverse`'s four-stage extended broadcast pipeline (office `rb.cabinet-01` → Virtual Stadium Xingchao (Star Tide), `1,108` seats → Marina Bay Sands `252.8 m × 142.2 m` sky-screen → Earth orbital `5,307 km × 2,985 km` planetary screen), running the concrete **`chrono-metaverse#315`** asset check across all three authored broadcast stops—**`1,132` scene anchors**, **`15` airborne craft over Marina Bay**, and **`2` WGS84 orbital models**—so the four-stage camera pullback runs cleanly on show day.
-- **T-15 min (15:45):** Switch to pre-show lobby camera and countdown; Donna flips to live check-in mode while on-call engineers watch four vitals (dual stream bitrate, booking-lock latency, escalation queue depth, and rate-limit alerts).
-- **T-0 to T+75 min (16:00–17:15):** Execute Volume I (*Build for What Comes Next*), Appendix A minute-by-minute; the scheduled one-shot task delivers the host Q&A sheet on clockwork; during the `62:00–73:00` live Q&A block, human engineers triage off-bank tickets live for 24-hour written follow-up.
-- **~1 Hour Post-Stream (Dec 17, ~18:15 SGT):** Once a human verifies the replay link and flips status to ready, Community Ops dispatches the 75-minute HD replay and four-book download links automatically.
-
-### Phase 4: Clips, Ticket Clearance & 48-Hour Post-Mortem (Dec 18 Onward)
-
-- **T+24h (Dec 18):** Auto-X rolls out the five standalone short films and verified theorem cards; the `contact@chrono-ai.fun` team clears all open press tickets and opens pilot screening with our first merchant cohort; within **48 hours**, `#9` **Retrospective Analyst** delivers the formal launch post-mortem (`#188`), auditing latency, drop rates, and per-agent cost without flattery.
-
-From November 27's scar-revealing rehearsal to December 18's post-mortem, all nine standalone roles (`82/99` across six core roles, `102/120` total, with `0` external paying merchants live yet) take their exam in public view. Chapter 6 hands the workbench straight to you: **five grounded steps to hire your first AI employee for your own store or studio.**
+The November 27 ledger stood at `82/99` across the six core roles and `102/120` team-wide; at the December 10 dashboard sync, the numbers for Donna, community, social, and the three watchdogs were unchanged; external paying merchants remain `0`. The final chapter hands this workbench to you: **if you want to hire the first AI employee for your own store or company, what five grounded steps will let it take on that first batch of work safely?**

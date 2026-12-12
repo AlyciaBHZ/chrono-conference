@@ -1,13 +1,13 @@
 {
   "title": "Nine AI Employees Run a Launch",
   "title_zh": "九位 AI 员工值守一场发布会",
-  "summary": "Nine standalone roles cover 102 of 120 workflows at df5ef47 on November 27. Read the six-role subtotal, the HR downgrade and the rehearsal queue failure alongside the count of external paying merchants.",
-  "summary_zh": "11 月 27 日 df5ef47 快照中，九个独立岗位覆盖 120 项流程中的 102 项。六岗小计、人事下调、排练中的排队故障和外部付费商户数都有据可查。",
+  "summary": "Nine standalone roles cover 102 of 120 workflows at df5ef47 on November 27. Read the six-role subtotal and the HR downgrade, then follow the December rehearsals step by step, alongside the count of external paying merchants.",
+  "summary_zh": "11 月 27 日 df5ef47 快照中，九个独立岗位覆盖 120 项流程中的 102 项。六岗小计、人事下调、12 月彩排里各岗位的交接顺序和外部付费商户数都有据可查。",
   "publication_basis": "pinned",
-  "released": "2026-11-28",
-  "duration": "1:11",
+  "released": "2026-12-11",
+  "duration": "1:27",
   "resolution": "1280x720@30",
-  "style": "dual-polarity optical glass · workflow counts, role audit and rehearsal timing",
+  "style": "dual-polarity optical glass · workflow counts, role audit and the December rehearsal flow",
   "narration": {
     "language": "en",
     "engine": "local-neural-tts",
