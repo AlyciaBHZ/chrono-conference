@@ -7982,7 +7982,7 @@ export const COLUMNS = [
 const NUMERIC = new Set(['followers', 'price_usd', 'ordinary_views', 'quote_views', 'quote_likes', 'quote_reposts', 'quote_n', 'case_views', 'case_likes', 'case_reposts', 'ordinary_n']);
 const absent = v => v === null || v === undefined || v === '';
 export function compareRows(a, b, key, direction = 'asc', lang = 'zh') {
-  const value = r => typeof r[key] === 'object' && r[key] !== null ? r[key][lang] : r[key];
+  const value = r => (key==='formal'||key==='axiom') && r[key]!==true ? null : typeof r[key] === 'object' && r[key] !== null ? r[key][lang] : r[key];
   const av = value(a), bv = value(b);
   // Missing metrics always follow known values in both directions.
   if (absent(av) !== absent(bv)) return absent(av) ? 1 : -1;

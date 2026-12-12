@@ -11,6 +11,7 @@ const fixture = [
 test('numeric sorting preserves zero and puts missing values last in either direction', () => {
   assert.deepEqual([...fixture].sort((a,b)=>compareRows(a,b,'price_usd','asc')).map(r=>r.handle),['zero','two','ten','unknown']);
   assert.deepEqual([...fixture].sort((a,b)=>compareRows(a,b,'price_usd','desc')).map(r=>r.handle),['ten','two','zero','unknown']);
+  for(const direction of ['asc','desc'])assert.equal([...fixture].sort((a,b)=>compareRows(a,b,'formal',direction))[0].handle,'ten');
 });
 test('price limits exclude prices with unknown currencies, and zero is a real limit', () => {
   assert.deepEqual(filterRows(fixture,{maxPrice:2}).map(r=>r.handle),['two','zero']);
