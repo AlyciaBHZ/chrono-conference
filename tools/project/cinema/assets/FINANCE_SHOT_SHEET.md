@@ -19,11 +19,11 @@
 
 ---
 
-## Hero Centerpiece Film (`16:9` · `1920×1080` · 45s Voiced + Official NyxID Brand + Bilingual Subtitles)
+## Hero Centerpiece Film (`16:9` · `1920×1080` · 45s Voiced + Official NyxID Brand + Stage-EN Subtitles)
 
 | # | Filename | Duration | Size | Loudness / Peak | SHA-256 | Editorial Role |
 |---|---|---:|---:|---|---|---|
-| 0 | `fin00_finance_hero_cinema.mp4` (+ `.srt`) | `45.00s` | `25,436,685 B` (`24.26 MB`) | `-14.26 LUFS` / `-1.38 dBTP` | `3e5d39d26e1a00e171a70e8a7fd7c4675fabb787c6e1cdb3fe61828c25acf896` | Flagship 45s 3D Cinema Hero Film fusing all 8 verified Finance milestones + real sanitized live UI (`fin05` & `fin04`): 0–10s one-message Finance Team (`09:12` / `11:17`) + 6-stage autonomous 3D gyroscope (`Plan → Execute → Verify → Audit → Recover → Deliver`) + official NyxID branding & `nyxid.ai/assistant` CTA, 10–32s arrival scan / 3-min PDF / cloud `$0.00` variance / live UI / `58/60` / NyxID `403` spark shatter, 32–45s silky violet-to-white bloom → `Drafts only. You pay.` → `09:12 / 08:30 / $0` → rock-solid `nyxid.ai/assistant` finale. |
+| 0 | `fin00_finance_hero_cinema.mp4` (+ `.srt`) | `45.00s` | `74,765,138 B` (`71.30 MiB`) | `-14.6 LUFS` / `-1.8 dBTP` | `87a42e6e98fe76b3aac3aee15426353718e6f78d8f1f8ad452c4ec26b90399b5` | Stage-EN 45s 3D Hero Film (V21.5, unified single-voice English narration, burned single-line English subtitle pill + synced bilingual `.srt`): 0–10s one-message Finance Team → 3D role badges (`Payables` / `Bookkeeping` / `Daily checks`) → `08:30` mechanical watch → proactive unpaid-bill & bank-statement morning check (`You start the team. It starts the day.`), 10–21.6s `PDF or photo. No typing.` (`…104`, `Full Access demo`, `1 min 42 sec`) → ledger verification → `One message. Six files.` (`+3 more`) & 3 flagged payment checks held on screen, 21.6–33.2s `ANOTHER INVOICE / ENTRY #127` bank-switch refusal (`NyxBot says, "Don't pay yet."` / call supplier's usual number) → `NyxID Gateway` cross-shop `403` crystal shatter (`One shop asks to see another's books.` → `Access denied.`), 33.2–45s pause-bars-to-`N` morph → `NyxBot drafts payments. You send them.` → mobile morning update → `nyxid.ai` finale. |
 
 ---
 
