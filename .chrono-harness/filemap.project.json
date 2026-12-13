@@ -253,6 +253,8 @@
     {"path": "books/lean4human-launch-campaign/zh/ch05-pr-newswire-layout-preview.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/lean4human-launch-campaign/en/ch05-pr-newswire-layout-preview.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/lean4human-launch-campaign/assets/media-kit/pr-newswire/prnewswire-hero-1920x1080.jpg", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
-    {"path": "books/lean4human-launch-campaign/assets/media-kit/pr-newswire/prnewswire-logo-lean4human-lightbg.png", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}}
+    {"path": "books/lean4human-launch-campaign/assets/media-kit/pr-newswire/prnewswire-logo-lean4human-lightbg.png", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/lean4human-launch-campaign/zh/ch05-media-pitch-emails.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/lean4human-launch-campaign/en/ch05-media-pitch-emails.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}}
   ]
 }

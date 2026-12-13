@@ -88,7 +88,7 @@
 | | TechCrunch 赞助包：12-11 交赞助文章和图片 |
 | | 给 X 账号发私信询价（报价、12-17 新加坡 22:00 后 60 分钟内能不能发、肯不肯挂 Paid Partnership 标签）：所有能询价的号全部问（约 100 个单号，加 Chesny 20 人包），买多少个等报价回来再定；名单见附录 D |
 | | 联系合作过的学者来试用 `lean4Human`；内部先准备好，确保他们进来能拿到赠送的 token 试用平台（内部支持：Lim Kai Wei、Wang Shining） |
-| | 给历史上写过 Axiom 的 Wired、MIT Technology Review 记者递线索，看能不能争取到报道，纯碰运气 |
+| | 给历史上写过 Axiom 的 Wired、MIT Technology Review 记者递线索，看能不能争取到报道，纯碰运气（Will Knight、Grace Huckins、Will Douglas Heaven 三套定制外联邮件与渠道礼仪见 [5.3 英文科技媒体记者外联邮件](ch05-media-pitch-emails.md)） |
 | | 等 Passionfroot Amplify 回复分阶段方案（先 X、后 YouTube 视频）：找哪些创作者、预期效果、多久能上线 |
 | | 量子位单推次条采购确认，签协议走流程，12月17号发布；新智元 12-17 没档期，已取消、不采购 |
 | 12-11–13 内容 | 准备 brief：给 X 引用帖博主、Collabstr、Passionfroot 创作者用（宣言、不能说的话、付费标注） |

@@ -88,7 +88,7 @@ The table follows the countdown on the team's promotion page: December 11–13 a
 | | TechCrunch sponsored package: sponsored article and images delivered December 11 |
 | | DM X accounts for quotes (price, whether they can post within 60 minutes after 22:00 Singapore on December 17, whether they will add the Paid Partnership label): ask every account that can be asked (about 100 individual accounts plus the Chesny 20-account bundle); decide how many to buy when quotes return; lists in Appendix D |
 | | Invite collaborating scholars to try `lean4Human`; prepare internally so they receive free tokens to use the platform (internal support: Lim Kai Wei, Wang Shining) |
-| | Send tips to the Wired and MIT Technology Review reporters who covered Axiom before; a long shot |
+| | Send tips to the Wired and MIT Technology Review reporters who covered Axiom before; a long shot (three tailored outreach emails and channel etiquette for Will Knight, Grace Huckins, and Will Douglas Heaven in [5.3 English Media Pitch Emails](ch05-media-pitch-emails.md)) |
 | | Wait for Passionfroot Amplify's phased proposal (X first, YouTube video later): which creators, expected results, time to launch |
 | | QbitAI solo second slot purchase confirmed; agreement goes through the usual process; publishing December 17. Xinzhiyuan has no December 17 slot and is cancelled, no purchase |
 | 12-11–13 Content | Briefs for X quote accounts, Collabstr, and Passionfroot creators (manifesto, things not to say, paid disclosure) |

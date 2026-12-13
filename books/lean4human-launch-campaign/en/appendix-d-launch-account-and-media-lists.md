@@ -290,8 +290,8 @@ Two groups. Group 1 covered Axiom around its October 27 CFSG and November 4 Stac
 
 | Outlet | Date and event | What we can do | When |
 | --- | --- | --- | --- |
-| Wired | 02-04, four unsolved problems (Will Knight) | Tip Will Knight (X account unverified) | 12-12 |
-| MIT Technology Review | 03-25, the free Axplorer tool (Will Douglas Heaven) | Tip Will Douglas Heaven (X account unverified) | 12-12 |
+| Wired | 02-04, four unsolved problems (Will Knight); 12-04 AI-generated math verification piece (colleague Isabella Ward) | Pitch Senior AI Writer Will Knight (`will.knight@wired.com`, Bluesky `@willknight.bsky.social`; no Signal PR pitches); tailored email in [5.3 English Media Pitch Emails](ch05-media-pitch-emails.md) | 12-12–14 |
+| MIT Technology Review | 03-25, the free Axplorer tool (Will Douglas Heaven); Sept 2026 AI math controversy piece and EmTech AI 2027 speaker overlap (Grace Huckins) | Start with beat reporter Grace Huckins (`gracehuckins.wordpress.com` form or Signal `gracehuckins.11`, `<100`-word icebreaker), then coordinate with Senior Editor Will Douglas Heaven (`william.heaven@gmail.com`); tailored copy in [5.3 English Media Pitch Emails](ch05-media-pitch-emails.md) | 12-12–14 |
 | Axios (AI+) | 05-26, a proof accepted by a peer-reviewed journal (Ina Fried exclusive) | Tip Ina Fried with a data point no one else has | 12-18 or 12-19 |
 | New Scientist | About 05-28, industry piece | Tip a reporter; author and route unverified | 12-19 with data |
 | Quanta Magazine | 04-13, "the AI revolution in math" feature | Konstantin Kakaes as a long-term lead | After 12-19 |

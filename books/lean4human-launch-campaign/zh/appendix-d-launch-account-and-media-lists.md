@@ -290,8 +290,8 @@ Collabstr 公开页上找到 46 位候选，按「英语受众、题材贴、单
 
 | 媒体 | 报道日期和事件 | 我们能做的 | 什么时候 |
 | --- | --- | --- | --- |
-| Wired | 02-04，4 个未解问题（Will Knight） | 找记者 Will Knight（X 账号没核） | 12-12 |
-| MIT Technology Review | 03-25，免费工具 Axplorer（Will Douglas Heaven） | 找记者 Will Douglas Heaven（X 账号没核） | 12-12 |
+| Wired | 02-04，4 个未解问题（Will Knight）；12-04 AI 数学核验问题报道（同事 Isabella Ward） | 找资深 AI 记者 Will Knight（工作邮箱 `will.knight@wired.com`、Bluesky `@willknight.bsky.social`，严禁 Signal 发推销）；定制邮件见 [5.3 外联邮件](ch05-media-pitch-emails.md) | 12-12–14 |
+| MIT Technology Review | 03-25，免费工具 Axplorer（Will Douglas Heaven）；2026-09 AI 数学评测争议专文及 EmTech AI 2027 同场嘉宾（Grace Huckins） | 优先先找对口记者 Grace Huckins（个人站联系表单或 Signal `gracehuckins.11` 发百词内破冰），再视编辑台协同找高级编辑 Will Douglas Heaven（`william.heaven@gmail.com`）；定制邮件见 [5.3 外联邮件](ch05-media-pitch-emails.md) | 12-12–14 |
 | Axios（AI+ 栏目） | 05-26，证明进同行评审期刊（Ina Fried 独家） | 找 Ina Fried，要给一个别家没有的数据点 | 12-18 或 12-19 |
 | New Scientist | 约 05-28，行业稿 | 找记者，作者和入口没核到 | 12-19 带数据 |
 | Quanta Magazine | 04-13，「AI 数学革命」行业大稿 | 找 Konstantin Kakaes 当长期线索 | 12-19 后 |
