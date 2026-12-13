@@ -27,7 +27,7 @@ A channel roster of 19 accounts with banded rates. Custom combinations are offer
 | [@ZaraQuinnTech](https://x.com/ZaraQuinnTech) |  |  |  |  |  |
 | [@Noortech0](https://x.com/Noortech0) |  |  |  |  |  |
 | [@Novatechinfo](https://x.com/Novatechinfo) |  |  |  |  |  |
-| [@Razaaitech](https://x.com/Razaaitech) | 64,914 |  |  |  |  |
+| [@Razaaitech](https://x.com/Razaaitech) | 64,914 | \$80 | Dec 17 first hour ok | ok | Direct graphic/photo quote rate |
 | [@alessiatechai](https://x.com/alessiatechai) |  |  |  |  |  |
 | [@EllaTech0](https://x.com/EllaTech0) |  |  |  |  |  |
 | [@AliceInfoAi](https://x.com/AliceInfoAi) | 30,103 | \$80 | Dec 17 first hour ok | ok | Own single quote-post rate |

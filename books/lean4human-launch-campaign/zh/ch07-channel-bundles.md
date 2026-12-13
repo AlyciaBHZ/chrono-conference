@@ -15,3 +15,4 @@
 | [Avi 与 Akshay 双账号套餐](ch07-channel-daily-dose.md) | 两号各一条引用帖 | \$2,500 | ok |  |
 | [Noor 创作者账号](ch07-channel-noor.md) | 2 个账号分别报价 | \$50 / 账号；无套餐价 | 本人 12/17 首小时 ok | 本人 ok |
 | [Alice 创作者网络](ch07-channel-alice.md) | 19 个账号；分档报价 | 3–4 万粉 \$70–80；4 万粉以上 > \$100 |  |  |
+| [Unfair 发布服务](ch07-channel-unfair.md) | 全托管或自助 | 通常每场 \$12,000–13,000 起 |  |  |

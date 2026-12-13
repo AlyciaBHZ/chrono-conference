@@ -27,6 +27,7 @@
     - [Avi and Akshay two-account package](ch07-channel-daily-dose.md)
     - [Noor creator accounts](ch07-channel-noor.md)
     - [Alice creator network](ch07-channel-alice.md)
+    - [Unfair launch services](ch07-channel-unfair.md)
 - [Appendix A Dedicated Social Playbook, Agency Filter Questions, and Video Scripts](appendix-a-social-kol-and-video-scripts.md)
 - [Appendix B December 9 Strategy Ledger, Pitfall Triage, and Compliance Redlines](appendix-b-meeting-decisions-and-redlines.md)
 - [Appendix C External Media Adaptations, Press Releases, and Visual Asset Specs](appendix-c-media-adaptations-and-asset-specs.md)

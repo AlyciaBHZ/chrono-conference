@@ -15,3 +15,4 @@
 | [Avi and Akshay two-account package](ch07-channel-daily-dose.md) | One quote-post per account | \$2,500 | ok |  |
 | [Noor creator accounts](ch07-channel-noor.md) | Separate rates for two accounts | \$50 per account; no package price | Noor: Dec 17 first hour ok | Noor: ok |
 | [Alice creator network](ch07-channel-alice.md) | 19 accounts; banded rates | 30–40k followers: \$70–80; 40k+: > \$100 |  |  |
+| [Unfair launch services](ch07-channel-unfair.md) | Managed or self-service | Typically \$12,000–13,000 to start |  |  |

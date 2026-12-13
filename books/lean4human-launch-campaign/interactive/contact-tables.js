@@ -1,6 +1,6 @@
 // Shared by the Chinese and English editions. Public campaign fields only.
 export const DATA = /* CONTACT_DATA */ {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "rows": [
     {
       "handle": "Math_files",
@@ -346,16 +346,16 @@ export const DATA = /* CONTACT_DATA */ {
       "source": "Doomers",
       "price_usd": null,
       "price_text": {
-        "zh": "",
-        "en": ""
+        "zh": "$300",
+        "en": "$300"
       },
-      "has_price": false,
+      "has_price": true,
       "availability": {
-        "zh": "",
-        "en": ""
+        "zh": "ok",
+        "en": "ok"
       },
       "label": "",
-      "contact": "replied",
+      "contact": "quoted",
       "axiom": true,
       "formal": false,
       "ordinary_views": null,
@@ -370,8 +370,8 @@ export const DATA = /* CONTACT_DATA */ {
       "case_reposts": 6,
       "case_date": "2026-10-27",
       "notes": {
-        "zh": "AI agents；AISC",
-        "en": "AI / technology creator"
+        "zh": "AI agents，AISC。$300 为可商议报价。",
+        "en": "AI agents, AISC. Indicative rate of $300."
       },
       "links": [
         {
@@ -1706,16 +1706,16 @@ export const DATA = /* CONTACT_DATA */ {
       "source": "GrowthMatrix",
       "price_usd": null,
       "price_text": {
-        "zh": "",
-        "en": ""
+        "zh": "$400",
+        "en": "$400"
       },
-      "has_price": false,
+      "has_price": true,
       "availability": {
-        "zh": "",
-        "en": ""
+        "zh": "ok",
+        "en": "ok"
       },
-      "label": "",
-      "contact": "sent",
+      "label": "ok",
+      "contact": "quoted",
       "axiom": null,
       "formal": false,
       "ordinary_views": null,
@@ -1730,8 +1730,8 @@ export const DATA = /* CONTACT_DATA */ {
       "case_reposts": null,
       "case_date": "",
       "notes": {
-        "zh": "AI 工具与实用教程",
-        "en": "AI / technology creator"
+        "zh": "AI 工具与实用教程。12/17 可发。",
+        "en": "AI tools and tutorials. Available Dec 17."
       },
       "links": [
         {
@@ -3993,16 +3993,16 @@ export const DATA = /* CONTACT_DATA */ {
       "source": "Independent / 独立拓展",
       "price_usd": null,
       "price_text": {
-        "zh": "",
-        "en": ""
+        "zh": "$80",
+        "en": "$80"
       },
-      "has_price": false,
+      "has_price": true,
       "availability": {
-        "zh": "",
-        "en": ""
+        "zh": "ok",
+        "en": "ok"
       },
-      "label": "",
-      "contact": "sent",
+      "label": "ok",
+      "contact": "quoted",
       "axiom": null,
       "formal": false,
       "ordinary_views": 22801,
@@ -4017,8 +4017,8 @@ export const DATA = /* CONTACT_DATA */ {
       "case_reposts": null,
       "case_date": "",
       "notes": {
-        "zh": "AI / SaaS 工具评测与 demo；简介公开接推广",
-        "en": "AI / technology creator"
+        "zh": "12/17 首小时可发。图文引用帖 $80，原创 $100，视频 $160，串帖 $250。",
+        "en": "Dec 17 first hour confirmed. Graphic/photo quote $80, original $100, video $160, thread $250."
       },
       "links": []
     },
@@ -4030,16 +4030,16 @@ export const DATA = /* CONTACT_DATA */ {
       "source": "Independent / 独立拓展",
       "price_usd": null,
       "price_text": {
-        "zh": "",
-        "en": ""
+        "zh": "$300",
+        "en": "$300"
       },
-      "has_price": false,
+      "has_price": true,
       "availability": {
-        "zh": "",
-        "en": ""
+        "zh": "ok",
+        "en": "ok"
       },
       "label": "",
-      "contact": "sent",
+      "contact": "quoted",
       "axiom": null,
       "formal": false,
       "ordinary_views": 11294,
@@ -4054,8 +4054,8 @@ export const DATA = /* CONTACT_DATA */ {
       "case_reposts": null,
       "case_date": "",
       "notes": {
-        "zh": "AI 工具更新和实用教程；简介公开接推广",
-        "en": "AI / technology creator"
+        "zh": "含引用帖置顶 48 小时、转发、点赞、收藏及评论。",
+        "en": "Includes a 48-hour pin, repost, like, bookmark and comment."
       },
       "links": []
     },
@@ -4368,16 +4368,16 @@ export const DATA = /* CONTACT_DATA */ {
       "source": "Independent / 独立拓展",
       "price_usd": null,
       "price_text": {
-        "zh": "",
-        "en": ""
+        "zh": "$350",
+        "en": "$350"
       },
-      "has_price": false,
+      "has_price": true,
       "availability": {
-        "zh": "",
-        "en": ""
+        "zh": "ok",
+        "en": "ok"
       },
       "label": "",
-      "contact": "sent",
+      "contact": "quoted",
       "axiom": null,
       "formal": false,
       "ordinary_views": 18991,
@@ -4392,8 +4392,8 @@ export const DATA = /* CONTACT_DATA */ {
       "case_reposts": null,
       "case_date": "",
       "notes": {
-        "zh": "简介以学习和分享为主；近期内容与商务入口需核",
-        "en": "AI / technology creator"
+        "zh": "单条引用帖。",
+        "en": "One quote post."
       },
       "links": []
     },
@@ -4525,7 +4525,7 @@ export const DATA = /* CONTACT_DATA */ {
         "en": ""
       },
       "label": "",
-      "contact": "sent",
+      "contact": "replied",
       "axiom": null,
       "formal": false,
       "ordinary_views": 7817,

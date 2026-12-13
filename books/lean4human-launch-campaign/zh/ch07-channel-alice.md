@@ -27,7 +27,7 @@
 | [@ZaraQuinnTech](https://x.com/ZaraQuinnTech) |  |  |  |  |  |
 | [@Noortech0](https://x.com/Noortech0) |  |  |  |  |  |
 | [@Novatechinfo](https://x.com/Novatechinfo) |  |  |  |  |  |
-| [@Razaaitech](https://x.com/Razaaitech) | 64,914 |  |  |  |  |
+| [@Razaaitech](https://x.com/Razaaitech) | 64,914 | \$80 | 12/17 首小时 ok | ok | 本人图文引用帖报价 |
 | [@alessiatechai](https://x.com/alessiatechai) |  |  |  |  |  |
 | [@EllaTech0](https://x.com/EllaTech0) |  |  |  |  |  |
 | [@AliceInfoAi](https://x.com/AliceInfoAi) | 30,103 | \$80 | 12/17 首小时 ok | ok | 本人单条引用帖报价 |
