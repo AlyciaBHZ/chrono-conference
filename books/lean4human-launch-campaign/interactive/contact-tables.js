@@ -1,6 +1,6 @@
 // Shared by the Chinese and English editions. Public campaign fields only.
 export const DATA = /* CONTACT_DATA */ {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "rows": [
     {
       "handle": "Math_files",
@@ -1860,8 +1860,8 @@ export const DATA = /* CONTACT_DATA */ {
       "case_reposts": 6,
       "case_date": "2026-11-04",
       "notes": {
-        "zh": "AI 视频与工具",
-        "en": "AI video and tools; Example"
+        "zh": "AI 视频与工具。另有原创录屏演示 $100，含剪辑、配文和在本人 X 账号发布。",
+        "en": "AI video and tools. An original screen-recorded demo costs $100 including editing, a caption and publishing on her X account."
       },
       "links": [
         {
@@ -3991,7 +3991,7 @@ export const DATA = /* CONTACT_DATA */ {
       "group": "cooperation",
       "followers": 64914,
       "source": "Independent / 独立拓展",
-      "price_usd": null,
+      "price_usd": 80,
       "price_text": {
         "zh": "$80",
         "en": "$80"
@@ -4017,8 +4017,8 @@ export const DATA = /* CONTACT_DATA */ {
       "case_reposts": null,
       "case_date": "",
       "notes": {
-        "zh": "12/17 首小时可发。图文引用帖 $80，原创 $100，视频 $160，串帖 $250。",
-        "en": "Dec 17 first hour confirmed. Graphic/photo quote $80, original $100, video $160, thread $250."
+        "zh": "12/17 首小时可发。图文引用帖 $80，原创帖 $100，素材改编或反应视频 $160，串帖 $250。",
+        "en": "Dec 17 first hour confirmed. Graphic/photo quote $80, original post $100, repurposed or reaction video $160, thread $250."
       },
       "links": []
     },
