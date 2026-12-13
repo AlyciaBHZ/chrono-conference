@@ -17,17 +17,18 @@
 ## 邮件 1：WIRED — Will Knight（资深 AI 记者 / *AI Lab* 主理）
 
 - **发送渠道：** 直发 `will.knight@wired.com`（**严禁**走 Signal）。
-- **核心切入（源自 `5.1` 版本 A）：** 呼应 Will Knight 今年 2 月对 AI 攻克开放数学题的报道与 WIRED 12 月 4 日对“AI 数学稿件核验错位”的关注（准确归属 WIRED 报道，不误写为 Will 本人署名）；以版本 A 的 10 月 6 日“PDF 声称证出、代码仅证缩水界”行业事件引出 **Lean4Human“一题一锁死仓库 + CI 离线 Lean 4 内核”** 机制，前 3 行直接抛 `2,700+` 题解、*Physical Review A* `2.00034… > 2` 与 *Physics Letters A* 26 年纠缠极值，提供 12 月 17 日美东早 8 点前的解禁预看与采访档期。
+- **核心切入（源自 `5.1` 版本 A）：** 呼应 Will Knight 今年 2 月对 AI 攻克开放数学题的报道与 WIRED 12 月 4 日对“AI 数学稿件核验错位”的关注（准确归属 WIRED 报道，不误写为 Will 本人署名）；以版本 A 的 10 月 6 日“PDF 声称证出、代码仅证缩水界”行业事件引出 **Lean4Human“一题一锁死仓库 + CI 离线 Lean 4 内核”** 机制，前 3 行直接抛 `2,700+` 题解、*Physical Review A* `2.00034… > 2` 与 *Physics Letters A* 26 年纠缠极值，结尾友好询问是否有兴趣报道，并邀请体验演示或约时间介绍平台。
 - **解禁时间：** 2026 年 12 月 17 日（周四）**美东时间 08:00**（美西 05:00 / 新加坡 21:00）。
 
 ### 发信正文（直发工作邮箱，英文原稿）
 
 > **To:** `will.knight@wired.com`
+> **Cc:** `[Lexa's email]` *(Lexa, core team member)*
 > **Subject:** `Embargoed Dec 17: Open-source Lean 4 GitHub platform after agents check 2,700+ math & quantum physics results`
 >
 > Hi Will,
 >
-> Following your coverage of AI taking on open mathematical problems—and WIRED's recent reporting on verification mismatches in AI-generated math—I wanted to share an embargoed preview ahead of our **December 17 (8:00 a.m. ET)** open-source launch of **Lean4Human** ([lean4human.org](https://lean4human.org/)).
+> Following your coverage of AI taking on open mathematical problems—and WIRED's recent reporting on verification mismatches in AI-generated math—I wanted to share a quick heads-up ahead of our **December 17 (8:00 a.m. ET)** open-source launch of **Lean4Human** ([lean4human.org](https://lean4human.org/)).
 >
 > Over the past three months, **The Omega Institute** (an independent research lab built atop **ChronoAI**'s complete-vehicle agent infrastructure) has logged **2,700+ kernel-checked resolutions** from published literature in [`the-omega-institute/trureturing`](https://github.com/the-omega-institute/trureturing)—including **1,800+ proofs** and nearly **900 counterexamples** (127 open over a decade, up to 47 years). The work has already moved past pure math into quantum physics: exact rational matrices split a 2025 *Physical Review A* four-qubit entanglement conjecture at the fourth decimal place (`2.00034… > 2`), and a 26-year multiparticle entanglement extremum from *Physics Letters A* now has a formal proof. Across 40+ countries, **220+ university mathematicians** have audited the public repositories and co-authored **20+ preprints, journal, and conference papers**.
 >
@@ -35,7 +36,7 @@
 >
 > On December 17, we are turning GitHub into an open 24/7 automated research platform *(Analogy)*: **5,100+ propositions** (**1,900+ still open**) across mathematics, quantum physics, and theoretical computer science. Every problem sits in a statement-locked public repo; every attempt is a pull request checked in CI by the offline Lean 4 kernel. Anyone can run an overnight agent with [`$lean4human-prove`](https://github.com/the-omega-institute/lean4human-agent-skills) to record a verified discovery and co-author a formal paper, or open the hood to inspect and tune the harness.
 >
-> Would you be interested in an embargoed walkthrough, repo preview, or brief interview on December 14–16 ahead of the 8:00 a.m. ET Dec 17 lift?
+> Would this be something you'd be interested in covering? If so, we'd love to invite you to a quick demo—and if you have a few minutes, it would be great to set up a time to introduce the platform. I've cc'd Lexa, a core member of our team, who can also help coordinate or answer any questions.
 >
 > Best,
 > `[Your Name]`
@@ -54,9 +55,9 @@
 
 > Hi Grace,
 >
-> I follow your reporting on AI in mathematics and science and your focus on giving more people a say in that future. On December 17 (5:00 a.m. PT), The Omega Institute is open-sourcing Lean4Human: a GitHub-based research platform where every problem statement is locked and every pull request is checked by the offline Lean 4 kernel, following 2,700+ kernel-checked math and quantum physics results co-reviewed with 220+ university mathematicians.
+> I follow your reporting on AI in mathematics and science and giving more people a say in that future. On Dec 17 (5:00 a.m. PT), The Omega Institute is open-sourcing Lean4Human on GitHub—every problem statement locked, every pull request checked by the offline Lean 4 kernel—after 2,700+ math and quantum physics results co-reviewed with 220+ university mathematicians.
 >
-> May I send our embargoed technical briefing and GitHub preview to your MIT Technology Review email?
+> If this is something you might be interested in covering, I'd love to share full details via your MIT Technology Review email or show you a quick demo.
 >
 > Best,
 > `[Your Name]`
@@ -65,6 +66,7 @@
 ### 第二步：索得工作邮箱后的完整跟进邮件（英文原稿）
 
 > **To:** `[Grace Huckins's MIT Technology Review email]`
+> **Cc:** `[Lexa's email]` *(Lexa, core team member)*
 > **Subject:** `Embargoed technical briefing (Dec 17, 5:00 a.m. PT): Lean4Human — open, Lean-checked research on GitHub`
 >
 > Hi Grace,
@@ -77,7 +79,7 @@
 >
 > **How Lean4Human works on Dec 17:** Every one of **5,100+ propositions** (**1,900+ open problems** across math, quantum physics, and theoretical CS) lives in a statement-locked public GitHub repository. Each attempt is a standard pull request checked in CI by the offline Lean 4 kernel—no title gatekeeping, no hidden edits to the target statement. Contributors can run an overnight agent via [`$lean4human-prove`](https://github.com/the-omega-institute/lean4human-agent-skills) to record verified discoveries and co-author formal papers, or open the hood to audit proofs and tune the public harness.
 >
-> Happy to share embargoed walkthrough access or connect you with the research team and collaborating mathematicians on December 14–16.
+> Would this be something you'd be interested in covering? If so, we'd love to invite you to a live demo—and if you're open to it, we'd be glad to find a quick time to introduce the platform and the people behind it. I've cc'd Lexa, a core member of our team, who can help coordinate or share more details anytime.
 >
 > Best,
 > `[Your Name]`
@@ -95,6 +97,7 @@
 ### 发信正文（直发邮箱，英文原稿）
 
 > **To:** `william.heaven@gmail.com`
+> **Cc:** `[Lexa's email]` *(Lexa, core team member)*
 > **Subject:** `Embargoed news tip (Dec 17): Turning GitHub into an open, Lean-checked AI research platform`
 >
 > Hi Will,
@@ -107,7 +110,7 @@
 >
 > **Why December 17 matters:** Rather than keeping this deterministic agent harness behind a closed lab wall, Lean4Human opens **5,100+ propositions** (**1,900+ still open**) across mathematics, quantum physics, and theoretical computer science. Anyone with a GitHub account can run an overnight agent via [`$lean4human-prove`](https://github.com/the-omega-institute/lean4human-agent-skills)—earning permanent attribution and a verified co-authored paper on the first merged proof—or inspect and tune the public harness themselves. *Bring your AI. Bring your why.*
 >
-> *(Note: I also reached out briefly to Grace Huckins given their coverage of AI and mathematics, and I'm glad to coordinate with whichever reporter on your desk is the best fit.)* Would you or your team like embargoed walkthrough access or an interview slot on December 14–16?
+> Would this be something you or your team might be interested in covering? If so, we'd love to invite you to a quick demo, or find a convenient time to introduce the platform. I've cc'd Lexa, a core member of our team, who can also help coordinate or answer any questions. *(I also sent a brief note to Grace Huckins given their coverage of AI and math, and I'm happy to connect with whoever on your desk is the best fit.)*
 >
 > Best,
 > `[Your Name]`
@@ -120,6 +123,6 @@
 
 1. **剥离仓库边界标注：** 发信前删除正文里的 `*(Analogy)*` 与 `*(Stance)*`。
 2. **发信当天核对站内实时题数：** 若在 12 月 13 日之后发出，重拉一次 `https://lean4human.org/api/v1/problems/overview`，确保邮件里的总命题数与开放题数与记者点开 `lean4human.org` 看到的实时数字一致。
-3. **补全署名且不泄露隐私：** 将 `[Your Name]` 替换为发信人真实姓名，统一保留 `contact@chrono-ai.fun` 作为回信联络口，不附内部预算或个人手机号。
+3. **补全署名与抄送、不泄露隐私：** 将 `[Your Name]` 替换为发信人真实姓名并在抄送栏填入 Lexa 邮箱，统一保留 `contact@chrono-ai.fun` 作为回信联络口，不附内部预算或个人手机号。
 4. **严守渠道礼仪、避免同媒体盲撞：** 严禁用 Signal 联系 Will Knight；联系 Grace Huckins 先发 100 词以内的第一步破冰消息；联系 Will Douglas Heaven 时保留与 Grace 沟通的透明说明。
 5. **守住红线底线：** 临时润色时切勿加入任何竞品名称、商业大模型厂商或型号名、融资金额，或禁词（`SOLVED`、`MACHINE-VERIFIED`、`world's first`、`AI replacing mathematicians`）。
