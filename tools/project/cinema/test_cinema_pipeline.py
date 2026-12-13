@@ -327,7 +327,7 @@ class PipelineTests(unittest.TestCase):
         report = json.loads(output.getvalue())
         self.assertEqual(report['camera_input'],
                          'Checked-in read-only online venue share (tools/project/cinema/specs/venue.json)')
-        self.assertEqual(report['video_count'], 37)
+        self.assertEqual(report['video_count'], 28)
         self.assertEqual({film['id'] for film in report['book_films']}, {
             'never-hand-a-key', 'next-friday', 'the-second-reply', 'six-ai-employees', 'build-for-what-comes-next',
             'from-flower-to-seat', 'virtual-launch-2026', 'ratchet-of-logic',
@@ -351,11 +351,8 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue((common.REPO/chapter['renderer']).is_file())
         self.assertEqual(len(set(chapter['external_stills'])), 19)
         self.assertTrue({'before.png', 'after.png'}.issubset(chapter['external_stills']))
-        finance = report['prebuilt_asset_videos']
-        self.assertEqual([Path(row['file']).name.split('_')[0] for row in finance],
-                         [f'fin{i:02d}' for i in range(9)])
-        self.assertEqual({row['status'] for row in finance}, {'prebuilt_binary_missing_generator'})
-        self.assertEqual(len(report['archival_clips']) + len(finance), len(list((HERE/'assets').glob('*.mp4'))))
+        self.assertEqual(report['prebuilt_asset_videos'], [])
+        self.assertEqual(len(report['archival_clips']), len(list((HERE/'assets').glob('*.mp4'))))
 
     def test_redesign_forwards_options_and_defaults(self):
         with TemporaryDirectory() as temp, patch.object(pipeline.subprocess, 'run') as cli:

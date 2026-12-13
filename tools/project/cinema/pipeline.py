@@ -458,6 +458,8 @@ def catalog(as_json):
     )
     for title, key in sections:
         rows = report[key]
+        if key == 'prebuilt_asset_videos' and not rows:
+            continue
         print(f'{title} ({len(rows)})')
         for row in rows:
             if isinstance(row, str):

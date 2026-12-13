@@ -4,7 +4,7 @@ Use a dedicated work directory per shoot. The default is `.cache/cinema`.
 
 ## Catalog
 
-Run `python tools/project/cinema/pipeline.py catalog` or add `--json` for paths, commands, and input requirements. The catalog inventories 37 published film, cinema output, and checked-in video entries, plus one unpublished example film. It lists the two checked-in music inputs separately.
+Run `python tools/project/cinema/pipeline.py catalog` or add `--json` for paths, commands, and input requirements. The catalog inventories 28 published film, cinema output, and archival video entries, plus one unpublished example film. It lists the two checked-in music inputs separately.
 
 | Category | Reproduction |
 | --- | --- |
@@ -12,7 +12,6 @@ Run `python tools/project/cinema/pipeline.py catalog` or add `--json` for paths,
 | 14 widescreen masters | `python tools/project/cinema/pipeline.py build` produces Feature 1080p and 720p, Teaser 1080p and 720p, and M01–M10. The camera uses the read-only online venue share in [specs/venue.json](specs/venue.json). |
 | 1 M03 NyxID redesign | `python tools/project/cinema/pipeline.py redesign` uses the bundled CDP renderer. The 19 sanitized staging PNGs must be supplied separately. [Redesign instructions](redesign/README.md) |
 | 5 archival clips | `c02`, `c04`, `c05`, `p1`, and `ui05` are checked-in footage used as source inputs. |
-| 9 prebuilt Finance clips | `fin00`–`fin08` are checked-in MP4s. Their generators are missing, so the MP4s are the available source. [Shot sheet](assets/FINANCE_SHOT_SHEET.md) · [Batch 2 shot sheet](assets/FINANCE_SHOT_SHEET_BATCH2.md) |
 | 2 scores | `books/launch-keynote/films/virtual-launch-2026/music/score.mp3` and `tools/project/cinema/assets/trailer_score.mp3` are checked-in audio inputs. |
 | 1 unpublished example film | The site hides `example-monograph / golden-deficit`. The current publishing configuration excludes it from `tbook build`. |
 
