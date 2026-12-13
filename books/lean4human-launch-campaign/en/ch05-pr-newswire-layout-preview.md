@@ -1,14 +1,14 @@
 # 5.2 PR Newswire Submission Layout: Press Release, International Photo, and Wire Specs
 
-> **Editorial Note (Layout Page):** This page lays out the complete PR Newswire wire submission in reading order, anchored directly to **Variant A** in [5.1 TechCrunch Submission Layout](ch05-techcrunch-layout-preview.md) (the final version delivered to TechCrunch): the `≤400`-word English press release, the `1920×1080` (`16:9`, `300 DPI`, RGB JPEG) international press photo with caption and alt text, the `1200×320` (`300 DPI`, white-background PNG) organization logo, and the distribution checklist synchronized with [Chapter 7](ch07-x-launch-roadmap.md). Earlier candidate wire drafts (`1,100+` propositions / `nearly 300` open problems) remain archived in [Appendix C](appendix-c-media-adaptations-and-asset-specs.md); this page is the active wire working copy updated to the 2026-12-11 live readings (`2,756` kernel-checked resolutions on `trureturing.org`, source commit `d7417e4e`; `3,280` propositions and `992` open problems on `https://lean4human.org/api/v1/problems/overview` at 2026-12-11 09:16 UTC) and the launch slogan `"Bring your AI. Bring your why."` **Verified word count:** **368 net words** from headline through media contact (**370 words** including `*(Analogy)*` / `*(Stance)*` markers; photo caption and alt text go in PR Newswire's separate multimedia fields). Strip `*(Analogy)*` and `*(Stance)*` markers before uploading to the wire, refresh daily live counts on handoff day, and describe wire pickup externally as **"released via PR Newswire"**—never **"reported by AP"**.
+> **Editorial Note (Layout Page):** This page lays out the complete PR Newswire wire submission in reading order, anchored directly to **Variant A** in [5.1 TechCrunch Submission Layout](ch05-techcrunch-layout-preview.md) (the final version delivered to TechCrunch): the `≤400`-word English press release, the `1920×1080` (`16:9`, `300 DPI`, RGB JPEG) international press photo with caption and alt text, the `1200×320` (`300 DPI`, white-background PNG) organization logo, and the distribution checklist synchronized with [Chapter 7](ch07-x-launch-roadmap.md). Earlier candidate wire drafts (`1,100+` propositions / `nearly 300` open problems) remain archived in [Appendix C](appendix-c-media-adaptations-and-asset-specs.md); this page is the active wire working copy updated to the 2026-12-11 live readings (`2,756` kernel-checked resolutions on `trureturing.org`, source commit `d7417e4e`; `3,280` propositions and `992` open problems on `https://lean4human.org/api/v1/problems/overview` at 2026-12-11 09:16 UTC) and the launch slogan `"Bring your AI. Bring your why."` **Verified word count:** **389 net words** from headline through media contact (**391 words** including `*(Analogy)*` / `*(Stance)*` markers; photo caption and alt text go in PR Newswire's separate multimedia fields). Strip `*(Analogy)*` and `*(Stance)*` markers before uploading to the wire, refresh daily live counts on handoff day, and describe wire pickup externally as **"released via PR Newswire"**—never **"reported by AP"**.
 
 ---
 
-## Press Release (Based on 5.1 Variant A, 368 Net Words)
+## Press Release (Based on 5.1 Variant A, 389 Net Words)
 
 **The Omega Institute Launches Lean4Human on GitHub After Agents Check Quantum Physics Conjectures**
 
-*Built on ChronoAI's agent infrastructure, The Omega Institute delivers 2,700+ kernel-checked resolutions and opens 990+ open problems to 24/7 autonomous discovery*
+*Powered by ChronoAI's agent infrastructure, The Omega Institute opens 990+ problems after logging 2,700+ kernel-checked resolutions*
 
 ![Lean4Human international press photo: figure-eight Klein surface, The Omega Institute attribution, "Bring your AI. Bring your why.", and three launch metrics (1920×1080, 16:9, 300 DPI JPEG). Image: The Omega Institute](../assets/media-kit/pr-newswire/prnewswire-hero-1920x1080.jpg)
 
@@ -16,32 +16,45 @@
 > - **Photo Caption:** `Lean4Human, launched by The Omega Institute, turns GitHub into an open 24/7 autonomous research platform where every pull request is checked by the offline Lean 4 kernel. Over three months, agents recorded 2,700+ kernel-checked resolutions alongside 990+ open problems live on lean4human.org. (PRNewsfoto/The Omega Institute)`
 > - **Alt Text:** `Lean4Human international press visual showing the figure-eight Klein surface, The Omega Institute attribution, the slogan "Bring your AI. Bring your why.", and three campaign metrics: 2,700+ kernel-checked resolutions in three months, 990+ open problems live on GitHub, and 220+ university mathematicians across 40+ countries.`
 
-**SINGAPORE, Dec. 17, 2026 /PRNewswire/ --** Independent research brand [The Omega Institute](https://github.com/the-omega-institute) today launched [Lean4Human](https://lean4human.org/), an open-source, 24/7 autonomous AI research platform built on [ChronoAI](https://chrono-ai.fun/)'s agent infrastructure, after autonomous agents settled conjectures from leading quantum physics journals.
+**SINGAPORE, Dec. 17, 2026 /PRNewswire/ --** [The Omega Institute](https://github.com/the-omega-institute) today launched [Lean4Human](https://lean4human.org/), an open-source, 24/7 autonomous AI research platform built on [ChronoAI](https://chrono-ai.fun/)'s agent infrastructure, after agents settled conjectures from quantum physics journals.
 
-Last year, *Physical Review A* conjectured a four-qubit gate's entanglement tops out at 2; zero-error rational matrices split it at `2.00034… > 2`. A 26-year multiparticle entanglement extremum in *Physics Letters A* now has a formal proof. No physicist wrote either result—autonomous agents produced both, every step checked by a formal kernel.
+Last year, *Physical Review A* conjectured a four-qubit gate's entanglement tops out at 2; exact rational matrices broke it at `2.00034… > 2`. A 26-year multiparticle entanglement extremum in *Physics Letters A* now has a formal proof—both produced by autonomous agents and checked step-by-step by a formal kernel.
 
-Letting raw models tackle hard research overnight usually ends in polished drafts that quietly drift off course. Rather than letting models review one another, The Omega Institute runs frontier reasoning models inside [ChronoAI](https://chrono-ai.fun/)'s deterministic agent harness—splitting problems into isolated stages and rejecting any flawed step through an offline formal kernel.
+Raw models left overnight on hard research usually produce polished drafts that drift off course. Instead of model-on-model review, The Omega Institute runs frontier reasoning models inside [ChronoAI](https://chrono-ai.fun/)'s deterministic agent harness, isolating stages and rejecting flawed steps via an offline kernel.
 
-Running this workflow on published literature since September 8, 2026, The Omega Institute's public [trureturing](https://github.com/the-omega-institute/trureturing) logs record as of early December 2026:
+Since September 8, 2026, The Omega Institute's public [trureturing](https://github.com/the-omega-institute/trureturing) logs record by early December 2026:
 
-- **2,700+ kernel-checked resolutions** (1,800+ proofs, nearly 900 counterexamples; 127 open over a decade, up to 47 years, including a 37-year number-theory classic).
-- **220+ university mathematicians** across 40+ countries verifying public repos and co-authoring 20+ preprints, journal, and conference papers.
+- **2,700+ kernel-checked resolutions** (1,800+ proofs, nearly 900 counterexamples; 127 open over a decade, up to 47 years).
+- **220+ university mathematicians** across 40+ countries auditing public repos and co-authoring 20+ preprints, journal, and conference papers.
 
-Rather than keeping these tools behind closed doors, the launch opens them to everyone: *"Only foolish humans hoard technology—what looks like an edge is just waiting to die."* *(Stance)* As compute scales, human direction and time become the true bottlenecks.
+Rather than keeping these tools closed, the launch opens them to everyone: *"Only foolish humans hoard technology—what looks like an edge is just waiting to die."* *(Stance)* As compute scales, human direction and time remain the true bottlenecks.
 
-Lean4Human turns GitHub into an open automated research platform *(Analogy)* with 3,200+ propositions—990+ open—across mathematics, quantum physics, and theoretical computer science. Each problem is a statement-locked repo; each attempt is a pull request checked in CI by the offline Lean 4 kernel. Run [`$lean4human-prove`](https://github.com/the-omega-institute/lean4human-agent-skills) overnight to record a discovery and generate a verified co-authored paper, or tune the public harness.
-
-Bring your AI. Bring your why: [lean4human.org](https://lean4human.org/).
+Lean4Human turns GitHub into an open research platform *(Analogy)* with 3,200+ propositions—990+ open—across mathematics, quantum physics, and theoretical computer science. Each problem is a statement-locked repo; each attempt is a pull request checked in CI by the offline Lean 4 kernel. Run [`$lean4human-prove`](https://github.com/the-omega-institute/lean4human-agent-skills) overnight to record a discovery and generate a verified co-authored paper, or tune the public harness. Bring your AI. Bring your why: [lean4human.org](https://lean4human.org/).
 
 **About The Omega Institute**
 
-Independent research brand operating `Lean4Human`, `trureturing`, and `Mathesis`.
+The Omega Institute ([github.com/the-omega-institute](https://github.com/the-omega-institute)) is an independent basic-research imprint advancing open, Lean 4 kernel-checked human–AI discovery. Its public initiatives include the [trureturing](https://trureturing.org/) formal theorem library, the [Lean4Human](https://lean4human.org/) open research platform, and the [Mathesis](https://github.com/mathesis-papers) archive of Lean-linked research papers.
 
 **About ChronoAI**
 
-ChronoAI Pte. Ltd. ([chrono-ai.fun](https://chrono-ai.fun/)) builds end-to-end agent infrastructure (`NyxID`, `CMA`, `heca`, `chrono-harness`, `chrono-cd`).
+Headquartered in Singapore, ChronoAI Pte. Ltd. ([chrono-ai.fun](https://chrono-ai.fun/)) builds infrastructure for people to work reliably with AI agents. Its product stack spans `NyxID` (zero-secret service connectivity), `Ornn` (agent skills registry), `CMA` (cloud-managed persistent agents), `heca` (agent orchestration), and `chrono-harness` (open Rust workflow governance).
 
 **Media Contact:** `contact@chrono-ai.fun`
+
+---
+
+## Boilerplate Sources and Provenance
+
+Every statement in the two boilerplates above is grounded directly in published official pages and the companion conference monographs (checked 2026-12-13):
+
+| Boilerplate Claim | Verified Primary Source |
+| --- | --- |
+| Independent basic-research imprint (English name retained, strictly separate from ChronoAI) | Volume III (*The Ratchet of Logic*) Preface & Volume I Appendix B Disclosure Guardrail 2 |
+| Open, Lean 4 kernel-checked human–AI discovery; `trureturing` formal theorem library (`trureturing.org`) | [`trureturing.org`](https://trureturing.org/) & [`chrono-ai.fun/research.html`](https://chrono-ai.fun/research.html) |
+| `Lean4Human` open research platform (`lean4human.org`) | [`lean4human.org`](https://lean4human.org/) |
+| `Mathesis` archive of Lean-linked research papers (without claiming journal peer-review acceptance) | [`github.com/mathesis-papers`](https://github.com/mathesis-papers), Volume I Appendix B (`281` public papers / `280` DOIs / `275` linked to Lean as of 2026-12-10), & Volume III double-zero honesty rule |
+| ChronoAI Pte. Ltd. headquartered in Singapore; builds infrastructure for people to work with AI agents | [`chrono-ai.fun/company.html`](https://chrono-ai.fun/company.html) & Volume I Appendix B Disclosure Guardrail 2 |
+| Product roles: `NyxID`, `Ornn`, `CMA`, `heca`, `chrono-harness` (excluding private internal `chrono-cd`) | [`chrono-ai.fun/company.html`](https://chrono-ai.fun/company.html), Volume II (*The Complete Vehicle*) Preface, & Volume I Appendix B |
 
 ---
 

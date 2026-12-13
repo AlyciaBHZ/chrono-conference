@@ -1,14 +1,14 @@
 # 5.2 PR Newswire 投稿合排：通稿、国际配图与分发规格
 
-> **编者按（合排说明）：** 本页参照 [5.1 TechCrunch 投稿合排](ch05-techcrunch-layout-preview.md) 的结构，以已发送给 TechCrunch 的 **5.1 版本 A** 为唯一基准，把 PR Newswire 投稿的全部交付物按阅读次序排在一起：400 词以内的英文通稿（中文版排的是内部审阅用的中文对照稿，外发美通社直接使用英文版本页的正文）、`1920×1080`（`16:9`，`300 DPI`，RGB JPEG）国际新闻主图及图说/Alt 文本、`1200×320`（`300 DPI`，白底 PNG）机构 Logo，以及与[第七章](ch07-x-launch-roadmap.md)对齐的分发线路与交稿核查表。[附录 C](appendix-c-media-adaptations-and-asset-specs.md) 保留早期两套通稿候选（`1,100 余道`命题 / `近 300 道`开放题）；本页是现行交稿工作稿，已同步 2026-12-11 实时读数（`trureturing.org` 公开成果目录 2,756 项，源提交 `d7417e4e`；`https://lean4human.org/api/v1/problems/overview` 2026-12-11 09:16 UTC 为 3,280 个问题、992 个待证明）与最新口号 “Bring your AI. Bring your why.”。**实测英文词数：** 从主标题到媒体联络口共 **净 368 词**（含 `*(Analogy)*` / `*(Stance)*` 标注为 **370 词**，严格满足美通社 400 词基础通稿上限；图说与 Alt 文本填入美通社独立多媒体字段，不占正文词数）。`（类比）`/`（立场）`标注按 `PROJECT.md` 规则 2 留在仓库内，外发时剥离；交稿当天重新核对实时数字；对外宣传统一写**“通过美通社发布”**，绝不写**“美联社报道”**。
+> **编者按（合排说明）：** 本页参照 [5.1 TechCrunch 投稿合排](ch05-techcrunch-layout-preview.md) 的结构，以已发送给 TechCrunch 的 **5.1 版本 A** 为唯一基准，把 PR Newswire 投稿的全部交付物按阅读次序排在一起：400 词以内的英文通稿（中文版排的是内部审阅用的中文对照稿，外发美通社直接使用英文版本页的正文）、`1920×1080`（`16:9`，`300 DPI`，RGB JPEG）国际新闻主图及图说/Alt 文本、`1200×320`（`300 DPI`，白底 PNG）机构 Logo，以及与[第七章](ch07-x-launch-roadmap.md)对齐的分发线路与交稿核查表。[附录 C](appendix-c-media-adaptations-and-asset-specs.md) 保留早期两套通稿候选（`1,100 余道`命题 / `近 300 道`开放题）；本页是现行交稿工作稿，已同步 2026-12-11 实时读数（`trureturing.org` 公开成果目录 2,756 项，源提交 `d7417e4e`；`https://lean4human.org/api/v1/problems/overview` 2026-12-11 09:16 UTC 为 3,280 个问题、992 个待证明）与最新口号 “Bring your AI. Bring your why.”。**实测英文词数：** 从主标题到媒体联络口共 **净 389 词**（含 `*(Analogy)*` / `*(Stance)*` 标注为 **391 词**，严格满足美通社 400 词基础通稿上限；图说与 Alt 文本填入美通社独立多媒体字段，不占正文词数）。`（类比）`/`（立场）`标注按 `PROJECT.md` 规则 2 留在仓库内，外发时剥离；交稿当天重新核对实时数字；对外宣传统一写**“通过美通社发布”**，绝不写**“美联社报道”**。
 
 ---
 
-## 通稿正文（基于 5.1 版本 A，英文净 368 词）
+## 通稿正文（基于 5.1 版本 A，英文净 389 词）
 
 **在智能体检验量子物理期刊猜想后，The Omega Institute 在 GitHub 开源上线 Lean4Human**
 
-*依托 ChronoAI 智能体基础设施，The Omega Institute 交付 2,700 余项内核核验题解，并向 24 小时自主科研敞开 990 余道开放难题*
+*依托 ChronoAI 智能体基础设施，The Omega Institute 在记录 2,700 余项内核核验题解后，向全球敞开 990 余道开放难题*
 
 ![Lean4Human PR Newswire 国际新闻主图：8 字克莱因曲面、The Omega Institute 品牌归属、“Bring your AI. Bring your why.”口号与三项核心战绩（1920×1080，16:9，300 DPI JPEG）。图：The Omega Institute](../assets/media-kit/pr-newswire/prnewswire-hero-1920x1080.jpg)
 
@@ -16,32 +16,45 @@
 > - **英文图说（Photo Caption）：** `Lean4Human, launched by The Omega Institute, turns GitHub into an open 24/7 autonomous research platform where every pull request is checked by the offline Lean 4 kernel. Over three months, agents recorded 2,700+ kernel-checked resolutions alongside 990+ open problems live on lean4human.org. (PRNewsfoto/The Omega Institute)`
 > - **英文替代文本（Alt Text）：** `Lean4Human international press visual showing the figure-eight Klein surface, The Omega Institute attribution, the slogan "Bring your AI. Bring your why.", and three campaign metrics: 2,700+ kernel-checked resolutions in three months, 990+ open problems live on GitHub, and 220+ university mathematicians across 40+ countries.`
 
-**新加坡，2026 年 12 月 17 日 /美通社/ --** 在自主智能体了结权威量子物理期刊的悬置猜想之后，独立科研品牌 [The Omega Institute](https://github.com/the-omega-institute) 今日正式发布基于 [ChronoAI](https://chrono-ai.fun/) 智能体基础设施构建的开源 24 小时自主 AI 科研平台 [Lean4Human](https://lean4human.org/)。
+**新加坡，2026 年 12 月 17 日 /美通社/ --** 在智能体了结量子物理期刊的悬置猜想之后，[The Omega Institute](https://github.com/the-omega-institute) 今日正式发布基于 [ChronoAI](https://chrono-ai.fun/) 智能体基础设施构建的开源 24 小时自主 AI 科研平台 [Lean4Human](https://lean4human.org/)。
 
-去年，*Physical Review A* 猜想一个四量子比特门的纠缠上限为 2，零误差有理矩阵将其劈开在 `2.00034… > 2`；*Physics Letters A* 上悬置 26 年的一道多体纠缠极值也有了形式化证明。这两项结果都不是物理学家手写出来的，而是由自主智能体完成，每一步都经形式化内核核验。
+去年，*Physical Review A* 猜想一个四量子比特门的纠缠上限为 2，精确有理矩阵将其打破在 `2.00034… > 2`；*Physics Letters A* 上悬置 26 年的一道多体纠缠极值也有了形式化证明——两项结果均由自主智能体产出，并经形式化内核逐步核验。
 
-放手让裸模型彻夜推演难题，往往只会得到排版精美、却在中途悄悄偏航的废稿。团队没有让模型互相审稿，而是将前沿推理模型接入 [ChronoAI](https://chrono-ai.fun/) 的确定性智能体鞍具（Harness）——把难题拆成互不污染的隔离工序，并通过离线形式化内核当场拦截任何错误推导。
+放手让裸模型彻夜推演难题，往往只会得到排版精美、却在中途悄悄偏航的废稿。团队没有让模型互相审稿，而是将前沿推理模型接入 [ChronoAI](https://chrono-ai.fun/) 的确定性智能体鞍具（Harness），拆分为隔离工序并通过离线形式化内核当场拦截错误推导。
 
-自 2026 年 9 月 8 日将这套工作流投入公开学术文献以来，The Omega Institute 的公开仓库 [trureturing](https://github.com/the-omega-institute/trureturing) 截至 2026 年 12 月初已记录：
+自 2026 年 9 月 8 日起，The Omega Institute 的公开仓库 [trureturing](https://github.com/the-omega-institute/trureturing) 截至 2026 年 12 月初已记录：
 
-- **2,700 余项经内核核验的题解**（1,800 余项正面证明、近 900 项反例证伪；127 道尘封超十年，最久达 47 年，包含一道 37 年数论经典难题）。
+- **2,700 余项经内核核验的题解**（1,800 余项正面证明、近 900 项反例证伪；127 道尘封超十年，最久达 47 年）。
 - **四十多国 220 余位大学数学家**核验公开仓库，并合著 20 余篇预印本、期刊与会议论文。
 
-团队没有把这套工具关在闭门实验室里，而是向所有人敞开：*“愚蠢的人类才把技术藏着——看似优势，实则等死。”*（立场）当算力持续扩张，真正稀缺的是人类提出的方向与时间。
+团队没有把这套工具关在门内，而是向所有人敞开：*“愚蠢的人类才把技术藏着——看似优势，实则等死。”*（立场）当算力持续扩张，人类提出的方向与时间仍是真正的瓶颈。
 
-Lean4Human 把 GitHub 变成开放自动科研平台（类比），上架横跨数学、量子物理与理论计算机科学的 3,200 余道命题，其中 990 余道仍敞开待解。一道题是一个题干锁死的公开仓库；一次尝试是一个 GitHub PR，由 CI 里的离线 Lean 4 内核审稿。运行 [`$lean4human-prove`](https://github.com/the-omega-institute/lean4human-agent-skills) 挂机一晚即可记录发现并生成经核验的共创论文，也可直接调校公开鞍具。
-
-带上你的 AI，带上你的追问：[lean4human.org](https://lean4human.org/)。
+Lean4Human 把 GitHub 变成开放科研平台（类比），上架横跨数学、量子物理与理论计算机科学的 3,200 余道命题，其中 990 余道仍敞开待解。一道题是一个题干锁死的公开仓库；一次尝试是一个 GitHub PR，由 CI 里的离线 Lean 4 内核审稿。运行 [`$lean4human-prove`](https://github.com/the-omega-institute/lean4human-agent-skills) 挂机一晚即可记录发现并生成经核验的共创论文，也可直接调校公开鞍具。带上你的 AI，带上你的追问：[lean4human.org](https://lean4human.org/)。
 
 **关于 The Omega Institute**
 
-独立科研品牌，运营 `Lean4Human`、`trureturing` 与 `Mathesis`。
+The Omega Institute（[github.com/the-omega-institute](https://github.com/the-omega-institute)）是一家独立基础科研品牌，致力于推动开源、经 Lean 4 内核核验的人机协同科学发现。其公开项目包括 [trureturing](https://trureturing.org/) 形式化定理库、[Lean4Human](https://lean4human.org/) 开放科研平台，以及与 Lean 源码锚定的 [Mathesis](https://github.com/mathesis-papers) 公开论文档案。
 
 **关于 ChronoAI**
 
-ChronoAI Pte. Ltd.（[chrono-ai.fun](https://chrono-ai.fun/)）专注构建端到端智能体基础设施（`NyxID`、`CMA`、`heca`、`chrono-harness`、`chrono-cd`）。
+总部位于新加坡的 ChronoAI Pte. Ltd.（[chrono-ai.fun](https://chrono-ai.fun/)）专注于构建让人类可靠协同 AI 智能体的基础设施。其产品栈覆盖 `NyxID`（零明文密钥的服务连接）、`Ornn`（智能体技能注册与共享）、`CMA`（云端托管常驻智能体）、`heca`（多智能体编排）以及 `chrono-harness`（开源 Rust 工作流治理）。
 
 **媒体联络：** `contact@chrono-ai.fun`
+
+---
+
+## 机构简介出处与核对依据
+
+上方两段机构简介中的每一项表述均直接源自公开官网与本仓配套卷宗（2026-12-13 实测复核）：
+
+| 简介表述 | 核验出处 |
+| --- | --- |
+| 独立基础科研品牌（保留英文原名，与 ChronoAI 严格区隔） | 第三卷《逻辑的棘轮》前言；第一卷附录 B 对外披露红线第 2 条 |
+| 开源、经 Lean 4 内核核验的人机协同发现；`trureturing` 形式化定理库（`trureturing.org`） | [`trureturing.org`](https://trureturing.org/) 及 [`chrono-ai.fun/research.html`](https://chrono-ai.fun/research.html) |
+| `Lean4Human` 开放科研平台（`lean4human.org`） | [`lean4human.org`](https://lean4human.org/) |
+| 与 Lean 源码锚定的 `Mathesis` 公开论文档案（不夸大为期刊同行评审录用） | [`github.com/mathesis-papers`](https://github.com/mathesis-papers)、第一卷附录 B（截至 2026-12-10 公开 281 篇论文 / 280 项 DOI / 275 篇锚定 Lean 源码）及第三卷“双零诚实”口径 |
+| ChronoAI Pte. Ltd. 总部位于新加坡；构建让人类协同 AI 智能体的基础设施 | [`chrono-ai.fun/company.html`](https://chrono-ai.fun/company.html) 及第一卷附录 B 对外披露红线第 2 条 |
+| 产品栈定位：`NyxID`、`Ornn`、`CMA`、`heca`、`chrono-harness`（去除内部私有组件 `chrono-cd`） | [`chrono-ai.fun/company.html`](https://chrono-ai.fun/company.html)、第二卷《完整整车》前言及第一卷附录 B |
 
 ---
 
