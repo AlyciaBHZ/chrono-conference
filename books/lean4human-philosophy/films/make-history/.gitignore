@@ -1,0 +1,10 @@
+# Made by ./make.sh: dependencies, generated page inputs, narration audio and renders.
+node_modules/
+bundle.js
+fonts.js
+logo.js
+nodes.js
+tl.js
+tex/
+vo/
+out/

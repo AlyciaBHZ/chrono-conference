@@ -1,0 +1,25 @@
+{
+ "title": "Lean4Human · Make History",
+ "title_zh": "创造历史",
+ "summary": "Score and mix settings of the Lean4Human promo film; read by theme/film/music.py and mix.py.",
+ "summary_zh": "Lean4Human 宣传片的配乐与混音设置，供 theme/film/music.py 和 mix.py 读取。",
+ "subject": "https://lean4human.org",
+ "publication_basis": "pinned",
+ "released": "2026-12-15",
+ "duration": "1:16",
+ "resolution": "1920x1080@30",
+ "narration": {
+  "language": "en",
+  "engine": "local-neural-tts",
+  "voice": "af_heart"
+ },
+ "subtitles": [
+  "zh",
+  "en"
+ ],
+ "lean": [],
+ "outputs": {
+  "narrated": "lean4human-make-history-1080p.mp4",
+  "narrated_720p": "lean4human-make-history-720p.mp4"
+ }
+}

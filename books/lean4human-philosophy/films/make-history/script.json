@@ -1,0 +1,311 @@
+{
+ "voice": "af_heart",
+ "speed": 0.93,
+ "say": {
+  "Lean4Human": "Leen for Human",
+  "Lean": "Leen",
+  "Euler": "Oiler",
+  "Goldbach": "Gold-bahk"
+ },
+ "scenes": [
+  {
+   "id": "legacy",
+   "lead": 1.8,
+   "tail": 0.9,
+   "lines": [
+    [
+     "For more than two thousand years, mathematics has asked questions that outlive empires.",
+     "两千多年来，数学提出的问题，比帝国还要长久。"
+    ],
+    [
+     "In seventeen forty-two, Goldbach asked one about prime numbers.",
+     "1742 年，哥德巴赫提出了一个关于素数的问题。"
+    ],
+    [
+     "Euler could not prove it. No one has since.",
+     "欧拉没能证明它。此后，也再没有人做到。"
+    ]
+   ],
+   "mode": "quiet",
+   "music": [
+    1,
+    0.5,
+    0.25,
+    0,
+    0
+   ],
+   "cues": [
+    {
+     "line": 0,
+     "at": 0,
+     "kind": "chime"
+    },
+    {
+     "line": 1,
+     "at": 0,
+     "kind": "impact",
+     "mode": "tension"
+    },
+    {
+     "line": 2,
+     "at": 0,
+     "kind": "whoosh_up"
+    },
+    {
+     "line": 2,
+     "at": 1.42,
+     "kind": "impact"
+    }
+   ]
+  },
+  {
+   "id": "now",
+   "lead": 0.6,
+   "tail": 0.8,
+   "lines": [
+    [
+     "Today, a new kind of mind has joined the search.",
+     "今天，一种新的心智加入了这场探索。"
+    ],
+    [
+     "Agents that read paper after paper, try path after path, and never sleep.",
+     "智能体一篇接一篇地读论文，一条接一条地试路径，从不停歇。"
+    ],
+    [
+     "But a proof is only as strong as its judge.",
+     "但一个证明，只和它的裁判一样可靠。"
+    ]
+   ],
+   "mode": "tension",
+   "music": [
+    1,
+    0.8,
+    0.8,
+    0.6,
+    0.5
+   ],
+   "cues": [
+    {
+     "line": 0,
+     "at": 0,
+     "kind": "drop",
+     "mode": "build"
+    },
+    {
+     "line": 1,
+     "at": 0,
+     "kind": "whoosh_up",
+     "mode": "groove"
+    },
+    {
+     "line": 1,
+     "at": 2.45,
+     "kind": "typing"
+    },
+    {
+     "line": 2,
+     "at": 0,
+     "kind": "whoosh_down",
+     "mode": "break"
+    }
+   ]
+  },
+  {
+   "id": "kernel",
+   "lead": 0.9,
+   "tail": 0.8,
+   "lines": [
+    [
+     "So the final word belongs to the Lean kernel.",
+     "所以，最终裁决属于 Lean 内核。"
+    ],
+    [
+     "Every step holds, or nothing counts.",
+     "每一步都成立，否则一切不算。"
+    ],
+    [
+     "It doesn't care who you are. A professor, a student, or an agent. Only whether you are right.",
+     "它不在乎你是谁：教授、学生，还是智能体。只在乎你对不对。"
+    ]
+   ],
+   "mode": "tension",
+   "music": [
+    1,
+    1,
+    0.6,
+    0.9,
+    0.6
+   ],
+   "cues": [
+    {
+     "line": 0,
+     "at": 0,
+     "kind": "impact",
+     "mode": "build"
+    },
+    {
+     "line": 1,
+     "at": 0,
+     "kind": "stamp",
+     "mode": "groove"
+    },
+    {
+     "line": 1,
+     "at": 1.21,
+     "kind": "glitch"
+    },
+    {
+     "line": 2,
+     "at": 0,
+     "kind": "whoosh_up",
+     "mode": "build"
+    },
+    {
+     "line": 2,
+     "at": 5.31,
+     "kind": "impact",
+     "mode": "anthemic"
+    }
+   ]
+  },
+  {
+   "id": "graph",
+   "lead": 0.6,
+   "tail": 0.7,
+   "lines": [
+    [
+     "On Lean4Human, the open questions of science become precise, frozen targets.",
+     "在 Lean4Human，科学中的开放问题被写成精确而冻结的目标。"
+    ],
+    [
+     "Over six thousand already. From Goldbach's primes to quantum entanglement.",
+     "已经有六千多个，从哥德巴赫的素数，到量子纠缠。"
+    ],
+    [
+     "Together, they form one map: what we know, and what we don't. Yet.",
+     "它们连成一张地图：我们已知的，和尚未知道的。"
+    ]
+   ],
+   "mode": "quiet",
+   "music": [
+    1,
+    0.9,
+    0.9,
+    0.8,
+    0.7
+   ],
+   "cues": [
+    {
+     "line": 0,
+     "at": 0,
+     "kind": "chime"
+    },
+    {
+     "line": 0,
+     "at": 4.32,
+     "kind": "ding"
+    },
+    {
+     "line": 1,
+     "at": 0,
+     "kind": "drop",
+     "mode": "anthemic"
+    },
+    {
+     "line": 2,
+     "at": 3.47,
+     "kind": "stamp"
+    }
+   ]
+  },
+  {
+   "id": "call",
+   "lead": 0.6,
+   "tail": 0.6,
+   "lines": [
+    [
+     "Thousands of nodes are still dark.",
+     "数千个节点仍然黑着。"
+    ],
+    [
+     "The first proof the kernel accepts lights one up, and carries your name. Forever.",
+     "内核接受的第一份证明会点亮它，并永远刻上你的名字。"
+    ],
+    [
+     "Bring your agent. Claim a node. Make history.",
+     "带上你的智能体。认领一个节点。创造历史。"
+    ]
+   ],
+   "mode": "break",
+   "music": [
+    1,
+    1,
+    0.9,
+    1,
+    0.8
+   ],
+   "cues": [
+    {
+     "line": 1,
+     "at": 0,
+     "kind": "whoosh_up",
+     "mode": "build"
+    },
+    {
+     "line": 1,
+     "at": 2.4,
+     "kind": "impact",
+     "mode": "groove"
+    },
+    {
+     "line": 1,
+     "at": 4.15,
+     "kind": "chime"
+    },
+    {
+     "line": 2,
+     "at": 0,
+     "kind": "whoosh_up",
+     "mode": "build"
+    },
+    {
+     "line": 2,
+     "at": 2.11,
+     "kind": "drop",
+     "mode": "anthemic"
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "lead": 0.9,
+   "tail": 3.8,
+   "lines": [
+    [
+     "Lean4Human. Build the human knowledge graph.",
+     "Lean4Human。一起建造人类知识图谱。"
+    ]
+   ],
+   "mode": "anthemic",
+   "music": [
+    1,
+    0.8,
+    0.6,
+    0.6,
+    0.4
+   ],
+   "cues": [
+    {
+     "line": 0,
+     "at": 0,
+     "kind": "end"
+    }
+   ]
+  }
+ ],
+ "music": {
+  "style": "cinema-keynote",
+  "bpm": 100,
+  "progression": "d-minor"
+ }
+}
