@@ -1,0 +1,6 @@
+# working files: frames, voice, mix and videos (see README)
+/out
+# third-party paper page fetched at build time (see README)
+assets/page1.png
+assets/page9.png
+assets/*.pdf

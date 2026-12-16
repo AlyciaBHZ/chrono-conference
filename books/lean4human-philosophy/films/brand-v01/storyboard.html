@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean4Human 品牌宣言片</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0c0f;--panel:#13151a;--raised:#1b1e25;--line:#292d38;--ink:#f5f2eb;--muted:#aca89e;--gold:#d4a24c;--gold2:#e7c278;--green:#7dc49e;--red:#ffb8ad}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,"Noto Sans SC",sans-serif;line-height:1.08;margin:0;color:var(--ink)}
+h1{font-size:clamp(34px,5.4vw,54px);font-weight:600;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:600;margin-bottom:14px}
+h3{font-size:20px;font-weight:600;margin:26px 0 8px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--gold2)}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em}
+code{overflow-wrap:anywhere;color:var(--gold2)}
+.kick{color:var(--muted);font-size:15px;margin-bottom:10px}
+.lede{font-size:18px;color:#ded9cf;max-width:70ch;margin-top:14px}
+.lede b{color:var(--gold2);font-weight:600}
+.stagebox{margin-top:22px}
+#stage{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:10px;overflow:hidden;outline:none}
+#stage.v{aspect-ratio:9/16;max-width:min(100%,400px);margin-inline:auto}
+#stage:focus-visible{border-color:var(--gold)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid var(--gold);background:rgba(11,12,15,.72);color:var(--ink);font:600 17px/1 Inter,"Noto Sans SC",sans-serif;padding:16px 22px;border-radius:999px;cursor:pointer;min-height:48px}
+#big[hidden]{display:none}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+button.b{background:var(--raised);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;font:500 15px Inter,"Noto Sans SC",sans-serif;cursor:pointer}
+button.b[aria-pressed=true]{border-color:var(--gold);color:var(--gold2)}
+button.b:focus-visible,#big:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+#play{min-width:88px;background:var(--gold);color:#0b0c0f;border-color:var(--gold);font-weight:600}
+#time{font:500 15px "JetBrains Mono",monospace;color:var(--muted);min-width:96px}
+#scrub{flex:1 1 220px;accent-color:var(--gold);height:44px}
+.acts{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+.acts button{flex:none;text-align:left;line-height:1.25;padding:8px 12px}
+.acts small{display:block;color:var(--muted);font-size:13px}
+.acts button.on{border-color:var(--gold);background:#1d1a12}
+.note{color:var(--muted);font-size:14px;margin-top:10px}
+.toc{display:flex;gap:18px;overflow-x:auto;padding:14px max(5vw,16px);border-block:1px solid var(--line);background:#0e1014}
+.toc a{flex:none;color:var(--muted);text-decoration:none;font-size:15px}
+.toc a:hover{color:var(--gold2)}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:5}}
+.dec{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:18px}
+.dec div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.dec b{display:block;font-family:"Inter Tight",Inter,"Noto Sans SC",sans-serif;font-size:19px;color:var(--gold2);margin-bottom:6px;line-height:1.25}
+.dec p{margin:0;color:#d6d1c7;font-size:15.5px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:500;font-size:14px;white-space:nowrap}
+td em{font-style:normal;color:var(--gold2)}
+td .tag{display:inline-block;font-size:12.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin:2px 4px 2px 0;white-space:nowrap}
+td .tag.r{border-color:#4b6b58;color:var(--green)}
+td .tag.i{border-color:#6b5730;color:var(--gold2)}
+.act{margin-top:30px;padding-top:6px;border-top:1px solid var(--line)}
+.act h3{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.act h3 span{font:500 15px "JetBrains Mono",monospace;color:var(--gold)}
+.vo{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 18px 10px;margin-top:14px}
+.vo ol{margin:0;padding-left:22px}
+.vo li{padding:8px 0;border-bottom:1px solid var(--line)}
+.vo li:last-child{border-bottom:0}
+.vo .en{font-family:"Inter Tight",Inter,sans-serif;font-size:18px;color:var(--ink)}
+.vo .zh{color:var(--muted);font-size:14.5px}
+.vo .tc{font:500 13px "JetBrains Mono",monospace;color:var(--gold);margin-right:8px}
+.copyrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+pre{background:#08090b;border:1px solid var(--line);border-radius:10px;padding:16px;font:13.5px/1.5 "JetBrains Mono",monospace;color:#d8d3c8;overflow-x:auto;margin:12px 0}
+.pal{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}
+.pal span{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.pal i{width:28px;height:28px;border-radius:6px;border:1px solid var(--line);display:inline-block}
+.steps{display:grid;gap:8px;margin-top:12px}
+.steps div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.steps b{color:var(--gold2);font-weight:600;font-size:15px}
+.steps p{margin:0;font-size:15.5px}
+.warn{border-left:3px solid var(--gold);padding:10px 14px;background:#15130d;border-radius:0 8px 8px 0;margin:14px 0;max-width:80ch}
+footer{color:var(--muted);font-size:14px}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--muted);font-size:12.5px}.stack td:empty{display:none}.steps div{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<div class="kick">Lean4Human 品牌宣言片 · 设计稿 v1 · 2026-12-16 · 75 秒 · 英文为主</div>
+<h1>What is your AI doing tonight?</h1>
+<p class="lede">全片只发生一个变化：<b>同一个人、同一台电脑、同一个输入框</b>，把 “Summarize this paper.” 改成了 “Can we find a counterexample?”。中间四幕，都发生在光标闪一下的工夫里。下面是可播放的动态分镜，用来定节奏、定画面；第五幕的产品画面在成片里换成真实录屏。</p>
+
+<div class="stagebox">
+<div id="stage" tabindex="0" aria-label="动态分镜播放器，空格键播放或暂停">
+<canvas id="cv" aria-hidden="true"></canvas>
+<button id="big" type="button">▶ 播放 75 秒动态分镜</button>
+</div>
+<div class="ctrl">
+<button class="b" id="play" type="button">播放</button>
+<span id="time">00:34 / 01:15</span>
+<input id="scrub" type="range" min="0" max="75" step="0.01" value="34" aria-label="时间轴">
+<button class="b" id="snd" type="button" aria-pressed="true">声音：开</button>
+<button class="b" id="asp" type="button" aria-pressed="false">竖版 9:16</button>
+</div>
+<div class="acts" id="acts"></div>
+<p class="note">动态分镜只用来定节奏、定画面。声音是浏览器现场合成的打字机声和铃声；旁白以字幕显示。第五幕的产品界面是按站点真实文案重画的示意。</p>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="章节">
+<a href="#decide">要拍板的 5 件事</a><a href="#diff">相对初稿的改动</a><a href="#shots">分镜表</a><a href="#vo">旁白与字幕</a><a href="#look">视听规范</a><a href="#truth">真值与红线</a><a href="#ship">投放与版本</a><a href="#plan">48 小时排期</a><a href="#refs">参考与出处</a>
+</nav>
+
+<main>
+<section class="band" id="decide">
+<div class="wrap">
+<h2>先拍板这 5 件事，片子就能开工</h2>
+<p>离 12-17 22:00（新加坡时间）发 X 主帖还有约 46 小时。下面每一条都附了推荐和理由；不拍板的话，默认按推荐执行。</p>
+<div class="dec">
+<div><b>1. 这支片子放进 22:00 的 X 主帖</b><p>第七章原计划是主帖配 3 分钟横版演示片。建议主帖改放这支 75 秒宣言片，演示片挪到第 2 条自回复（“怎么参与，三步”）。主帖文字是宣言，本身没有新结果；片子第三幕补上一条可核验的硬结果（2.00034… &gt; 2），刚好补这个短板。演示片讲“怎么做”，放在点进来想动手的人会看的位置。</p></div>
+<div><b>2. 第二幕字幕换成 “The frontier is open.”</b><p>“Civilization’s singularity just got real.” 是没法验证的断言，出现在第 19 秒，正是怀疑者决定要不要信后面内容的时刻。第七章的风险表也写了：数学圈对“AI 做数学”的反弹很密。“The frontier is open.” 是产品能兑现的承诺：画面上那片空心节点，就是站上真实的开放题。原句可以留作付费引用里的 A/B 版本。</p></div>
+<div><b>3. 第三幕结尾改成 “That was our AI.”</b><p>Fredkin 反例是 The Omega Institute 的研究管线找到的，不是观众的 AI 找到的。“Your AI can now research quantum physics.” 会被读成事实陈述。把 “your AI” 挪到第五幕，作为邀请说出口；第三幕只说“那是我们的 AI”，第五幕再说“下一个可能是你的”。</p></div>
+<div><b>4. 12-17 版本走“屏幕原生、零摄影机”</b><p>真实办公桌、自然光加电影级三维科技树，48 小时内拍不完也渲不完。12-17 版本全部用代码动效加真实录屏，画面始终在屏幕里，和 X 信息流的观看方式一致。书库现成的确定性 Canvas 影片流水线（<code>theme/film/</code>）可以直接复用。真人实拍加三维升级版留到 12-20 之后，用于创始人帖或付费加热。</p></div>
+<div><b>5. 录屏前处理两处产品画面</b><p>首页 agent 面板写着两款编程 agent 的产品名；会话面板会显示模型家族列表。按发布红线，官方素材不能出现任何模型厂商或型号名。二选一：把面板文案改成 “Paste it into your coding agent.”（顺带更贴合 “Bring your AI”），或者录屏时裁掉这两处。</p></div>
+</div>
+<div class="warn">初稿想让观众“下意识地打开自己电脑上的 AI 编程助手”。这个效果保留，但画面里不出现任何品牌。片中输入框是原创的通用样式，观众会自己代入手边那个 AI。这样既守住红线，也更贴近 “your AI” 的意思：用什么 AI 都行。</div>
+</div>
+</section>
+
+<section class="band" id="diff" style="background:#0e1014">
+<div class="wrap">
+<h2>保留了初稿的骨架，改了 9 处细节</h2>
+<p>首尾呼应、黑金风格、“Is 2 really the limit?”、开放立场和落版标语全部保留。下面是改动和原因。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>位置</th><th>初稿</th><th>本稿</th><th>为什么</th></tr></thead>
+<tbody>
+<tr><td>首尾呼应</td><td>结尾表里写 “Summarize this paper.” → “Can we find a counterexample?”</td><td>第一幕最后打出 “Summarize this paper.”，<em>不按回车</em>，光标一直闪；第五幕回到这个未发送的输入框，逐字删掉重打</td><td>初稿第一幕的 Prompt 列表里没有这句。不先埋下，结尾的回扣就不成立；“全片发生在一次光标闪烁里”也让结构更紧</td></tr>
+<tr><td>第一幕笑点</td><td>“Shorter.” 后接全屏字幕</td><td>AI 对 “Shorter.” 只回一个词：“Ok.”，然后镜头拉远</td><td>把“被冒犯”先变成会心一笑，再接那句挑衅</td></tr>
+<tr><td>科技树</td><td>原创科技树，间隔越来越短</td><td>节点标真实年份（约 1440 → 1712 → 1882 → 1945 → 1983 → 2010s），左上角年份计数器越跳越快；树的末端直接换成 Lean4Human 首页“人类知识图谱”的开放节点</td><td>加速用年份算出来，观众一眼能核实。最后一帧就是产品本身。外观避开任何策略游戏科技树的样子（六边形图标、羊皮纸、时代分栏）</td></tr>
+<tr><td>第二幕字幕</td><td>Civilization’s singularity just got real.</td><td>The frontier is open.</td><td>见拍板第 2 条。“open” 一词同时预告第四幕的“开放”</td></tr>
+<tr><td>第三幕证据</td><td>真实论文页面，放大猜想</td><td>用 arXiv 开放页面（不用期刊排版页），高亮原句 “Further we conjecture that K<sub>AD:BC</sub>(F<sub>4</sub>) ≤ 2 by numerical results.”；旁白 “The numbers said two. Exact arithmetic said otherwise.”</td><td>我从 arXiv 源文件核对过：作者证明了这个值落在 [2, log₂5 ≈ 2.32]，再凭数值结果猜它等于 2。所以“数值说 2，精确计算说不是”这句话既更硬，也更准确</td></tr>
+<tr><td>越线镜头</td><td>数值逐渐接近金线后越过</td><td>坐标先放在 1.8–2.4 看全局，虚线标出已证明的上限 2.32；越线前一刻把坐标轴放大到 1.9995–2.0005，2.00034 才看得出在线上方</td><td>按原来的尺度画，2.00034 和 2 会重合在一起。坐标轴这一放大，就是“小数点后第四位”的视觉化</td></tr>
+<tr><td>第三幕收尾</td><td>Your AI can now research quantum physics.</td><td>旁白 “That was our AI.”，小字 “Exact maximum: still unknown — between 2.00034… and 2.32.”</td><td>见拍板第 3 条。“精确最大值仍未知”本身就是给协作者的钩子：还有一段没人走过的区间</td></tr>
+<tr><td>开放与门槛</td><td>Science shouldn’t have an entrance exam. So we’re opening it up.</td><td>保留两句；第五幕产品画面上加一句 “Anyone can try. Only proofs get in.”</td><td>回答“开放了会不会全是垃圾”：门槛从入口挪到出口，出口是 Lean 内核</td></tr>
+<tr><td>画幅与声音</td><td>未定</td><td>前四幕 2.35:1 遮幅，到 “So we’re opening it up.” 那一拍遮幅收起，画面撑满。打字机铃声是贯穿动机：第一幕是滑稽的“叮”，第三幕越线变成同音高的长音，片尾最后一次回车是“叮”加低音</td><td>“开放”变成画面动作，成本几乎为零；一个声音讲完人物的变化</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="shots">
+<div class="wrap">
+<h2>分镜表：六幕，75 秒</h2>
+<p>标签说明：<span class="mono" style="color:var(--green)">真实</span> 指成片必须用真实文件、真实录屏或真实运行记录；<span class="mono" style="color:var(--gold2)">示意</span> 指动效可视化，画面角上标 “visualization”。</p>
+
+<div class="act"><h3>第一幕 · 打字机 <span>00:00–00:09</span></h3>
+<div class="scroll"><table class="stack"><thead><tr><th>时间</th><th>画面</th><th>字幕 / 旁白</th><th>声音</th><th>素材</th></tr></thead><tbody>
+<tr><td>0:00</td><td>第一帧就有字在打：通用聊天输入框占满画面，金色光标。不黑场等待，静音刷到也能看到动作</td><td>Rewrite this email.</td><td>单个打字机按键声，回车时滑架声加“叮”</td><td><span class="tag i">示意</span>原创输入框，无任何品牌</td></tr>
+<tr><td>0:01–0:04</td><td>Prompt 一条比一条快：Summarize this meeting. / Make this sound more professional. / Make it shorter. / Shorter.</td><td>AI 回：“Ok.”</td><td>按键越来越密，每次回车一个“叮”</td><td><span class="tag i">示意</span></td></tr>
+<tr><td>0:05–0:06</td><td>镜头拉远：聊天记录像打字纸一样从屏幕顶上吐出来，键盘是圆形打字机键。同时打下 “Summarize this paper.”，不按回车</td><td>—</td><td>声音在 0:06.4 突然全停</td><td><span class="tag i">示意</span>成片可做三维，或二维剪影</td></tr>
+<tr><td>0:07–0:09</td><td>压暗，全屏字幕，句尾金色光标闪</td><td><em>Still using AI as a typewriter?</em></td><td>静音</td><td>—</td></tr>
+</tbody></table></div></div>
+
+<div class="act"><h3>第二幕 · 科技树 <span>00:09–00:23</span></h3>
+<div class="scroll"><table class="stack"><thead><tr><th>时间</th><th>画面</th><th>字幕 / 旁白</th><th>声音</th><th>素材</th></tr></thead><tbody>
+<tr><td>0:09</td><td>刚才打出的字母散成金色光点，落成一条主干，开始分枝生长。风格是刻在黑石上的细金线，不是游戏界面</td><td>VO：For thousands of years, we’ve been unlocking the technology tree.</td><td>低频长音进入，节拍器式的机械节奏</td><td><span class="tag i">示意</span>全片最值得投入制作成本的镜头</td></tr>
+<tr><td>0:10–0:18</td><td>镜头沿主干加速推进，经过带年份的节点：Printing press c.1440 · Steam engine 1712 · Electric power grid 1882 · Electronic computer 1945 · Internet 1983 · AI 2010s。左上年份计数器越跳越快</td><td>VO：Then we unlocked something that can help us unlock the rest.</td><td>节奏加快，弦乐进入</td><td><span class="tag i">示意</span>年份为公认的大致时间</td></tr>
+<tr><td>0:18–0:23</td><td>整棵树同时点亮，镜头拉远越过最后一个节点，进入暗处：空心节点不断冒出来，比光能照到的还快</td><td><em>The frontier is open.</em></td><td>管弦和电子推到高点后收住</td><td><span class="tag r">真实</span>空心节点数量取自站点实时数据（12-15 为 2,300 道开放题），角标注日期</td></tr>
+</tbody></table></div></div>
+
+<div class="act"><h3>第三幕 · 那条线 <span>00:23–00:39</span></h3>
+<div class="scroll"><table class="stack"><thead><tr><th>时间</th><th>画面</th><th>字幕 / 旁白</th><th>声音</th><th>素材</th></tr></thead><tbody>
+<tr><td>0:23</td><td>镜头钻进一个空心节点：QUANTUM PHYSICS → Entangling power · four-qubit Fredkin gate</td><td>—</td><td>音乐骤减，只剩一个持续音</td><td><span class="tag i">示意</span></td></tr>
+<tr><td>0:24–0:27</td><td>论文页：标题、作者，高亮扫过原句</td><td>原文：Further we conjecture that K<sub>AD:BC</sub>(F<sub>4</sub>) ≤ 2 by numerical results.<br>角标：Qiu, Song, Chen · Phys. Rev. A 111, 022407 (2025) · arXiv:2410.15253</td><td>纸页翻动声</td><td><span class="tag r">真实</span>arXiv 开放页面，只截这一句</td></tr>
+<tr><td>0:27–0:29</td><td>全屏问题</td><td><em>Is 2 really the limit?</em></td><td>—</td><td>—</td></tr>
+<tr><td>0:29–0:33</td><td>金线标 “2 · conjectured”，上方虚线标 “≤ 2.32 · proven ceiling (log₂5)”。金色粒子往上搜，挤在线下；右上 “best so far” 卡在 1.999…</td><td>VO：The numbers said two.</td><td>粒子声细密上行</td><td><span class="tag i">示意</span>角标 visualization</td></tr>
+<tr><td>0:32–0:34</td><td>数字从浮点噪声变成分数，坐标轴放大到小数点后第四位，一颗金点穿过金线，线上裂开一道光，读数锁定</td><td><em>2.00034…</em><br>VO：Exact arithmetic said otherwise.</td><td>第一幕的“叮”变成同音高的长音</td><td><span class="tag r">真实</span>数值取自冻结定理</td></tr>
+<tr><td>0:34–0:36</td><td>读数停住</td><td><em>One counterexample was enough.</em></td><td>余音</td><td>—</td></tr>
+<tr><td>0:36–0:39</td><td>三张快切证据卡：Lean 源码 <code>theorem result : ¬ claim</code>、<code>#print axioms</code> 输出、内核检查通过</td><td>VO：That was our AI.<br>小字：Exact maximum: still unknown — between 2.00034… and 2.32.</td><td>—</td><td><span class="tag r">真实</span><code>FredkinEntanglingPowerRefutation.lean</code>，trureturing 所钉提交</td></tr>
+</tbody></table></div></div>
+
+<div class="act"><h3>第四幕 · 那扇门 <span>00:39–00:53</span></h3>
+<div class="scroll"><table class="stack"><thead><tr><th>时间</th><th>画面</th><th>字幕 / 旁白</th><th>声音</th><th>素材</th></tr></thead><tbody>
+<tr><td>0:39–0:46</td><td>镜头从 Fredkin 节点拉远：它只是巨大网络里的一点。成千上万个光点在工作，但所有连线都回到中间一个封闭的八边形</td><td>VO：Imagine a million AI scientists. / All working on questions chosen by a handful of people.</td><td>音乐突然安静，只剩心跳般的低音</td><td><span class="tag i">示意</span></td></tr>
+<tr><td>0:46–0:49</td><td>三成光点熄灭成空心圈：被错过的发现</td><td>VO：How many discoveries would we miss?</td><td>静</td><td><span class="tag i">示意</span></td></tr>
+<tr><td>0:49–0:53</td><td>中间的八边形拆开、变成品牌标识里的 ⊢；连线改成点对点的网，四周亮起新的问题源；遮幅在第二句时收起，画面撑满</td><td><em>Science shouldn’t have an entrance exam.</em><br><em>So we’re opening it up.</em>（字幕加旁白）</td><td>管弦与电子重新进入</td><td><span class="tag i">示意</span>八边形取自品牌标识</td></tr>
+</tbody></table></div></div>
+
+<div class="act"><h3>第五幕 · 轮到你了 <span>00:53–01:08</span></h3>
+<div class="scroll"><table class="stack"><thead><tr><th>时间</th><th>画面</th><th>字幕 / 旁白</th><th>声音</th><th>素材</th></tr></thead><tbody>
+<tr><td>0:53–0:57</td><td>回到第一幕那个输入框，“Summarize this paper.” 还在，光标还在闪。逐字删掉，重打 “Can we find a counterexample?”，回车</td><td>—</td><td>按键慢而确定；回车是那个长音</td><td><span class="tag i">示意</span>升级版换成真人同一张桌子</td></tr>
+<tr><td>0:57–1:01</td><td>lean4human.org → “Contribute to research with an agent” → 选 “Solve open problem” → 点 “Copy goal” → 提示 “Copied. Paste it into your coding agent to start.” → 粘进一个通用终端智能体 → PR → 检查：Lean kernel ✓ NanoDa ✓</td><td>—</td><td>界面点击声</td><td><span class="tag r">真实</span>站点录屏。裁掉或改掉含厂商名的文案和模型家族面板</td></tr>
+<tr><td>1:01–1:03</td><td>题页铭牌：Lean disproved this statement · Inscribed · First verified disprover · Commit · PR · Original CI run</td><td><em>Anyone can try. Only proofs get in.</em></td><td>—</td><td><span class="tag r">真实</span>用站外用户的铭牌须本人同意；否则用团队账号</td></tr>
+<tr><td>1:03–1:08</td><td>画面一分四、四分十六、十六分六十四：宿舍、厨房、办公室、夜车，每格一个不同的问题</td><td>VO：The next great question might never occur to us. / But it might occur to you.</td><td>音乐推到最高</td><td><span class="tag r">真实</span>升级版用征得同意的真人桌面；12-17 版用真实提问文本</td></tr>
+</tbody></table></div></div>
+
+<div class="act"><h3>第六幕 · 落版 <span>01:08–01:15</span></h3>
+<div class="scroll"><table class="stack"><thead><tr><th>时间</th><th>画面</th><th>字幕 / 旁白</th><th>声音</th><th>素材</th></tr></thead><tbody>
+<tr><td>1:08–1:10</td><td>所有格子的光点飞向中心，画出品牌标识：八边形（冻结的命题）→ ⊢（Lean 推出目标）→ 试金后的菱形最后落下</td><td>—</td><td>音乐收束</td><td><span class="tag r">真实</span>站点 BrandMark 原几何</td></tr>
+<tr><td>1:10–1:12</td><td>黑底，金色光标，一个字一个字打出来</td><td><em>What is your AI doing tonight?</em></td><td>打字机声回来，很慢</td><td>—</td></tr>
+<tr><td>1:12–1:15</td><td>最后一次回车，落版：标识、Lean4Human、标语、网址、署名</td><td><em>Bring your AI. Bring your why.</em>（旁白念）<br>lean4human.org · The Omega Institute</td><td>“叮”加一记低音，然后静</td><td>不与 ChronoAI 联合署名</td></tr>
+</tbody></table></div></div>
+</div>
+</section>
+
+<section class="band" id="vo" style="background:#0e1014">
+<div class="wrap">
+<h2>旁白一共 12 句，约 80 个英文词</h2>
+<p>按每分钟约 150 词，念完约 32 秒，75 秒里一半以上时间留给画面。语气冷静、自信，带一点傲气；不加速。</p>
+<div class="vo">
+<div class="copyrow"><span class="kick" style="margin:8px 0 0">英文为成片台词，中文为字幕参考</span><button class="b" id="copyvo" type="button">复制旁白</button></div>
+<ol id="volist"></ol>
+</div>
+<h3>全屏字幕（静音也能看懂）</h3>
+<p class="mono" style="color:var(--gold2);line-height:1.9">Still using AI as a typewriter? · The frontier is open. · Is 2 really the limit? · 2.00034… · One counterexample was enough. · Science shouldn’t have an entrance exam. · So we’re opening it up. · Anyone can try. Only proofs get in. · What is your AI doing tonight? · Bring your AI. Bring your why.</p>
+</div>
+</section>
+
+<section class="band" id="look">
+<div class="wrap">
+<h2>黑底、刻金、骨白纸，三种颜色讲完全片</h2>
+<div class="pal">
+<span><i style="background:#0b0c0f"></i>曜黑 #0b0c0f 底</span>
+<span><i style="background:#d4a24c"></i>刻金 #d4a24c 线</span>
+<span><i style="background:#e7c278"></i>亮金 #e7c278 字</span>
+<span><i style="background:#f5f2eb"></i>骨白 #f5f2eb 纸与正文</span>
+<span><i style="background:#7dc49e"></i>验证绿 #7dc49e 只给 Lean ✓</span>
+</div>
+<p>颜色直接取站点主题（<code>web/src/theme.css</code>）。金色要像刻在黑石上的细线，不要金属反光、金币或赌场质感；站点品牌文档已经明确拒绝加密货币和赌场镀金。全片只有越线那一刻用最亮的金。</p>
+<h3>真实与示意分开画</h3>
+<p>真实证据（论文、Lean 源码、内核检查、站点录屏）一律用骨白“文件框”呈现，角上标来源；搜索过程这类示意画面用金色粒子，角上标 “visualization”。这条视觉规则本身就是品牌态度：故事归故事，证据归证据。</p>
+<h3>字体与画幅</h3>
+<p>大字幕 Inter Tight，小字 Inter，输入框和代码 JetBrains Mono，与站点一致。主版 1920×1080（16:9），前四幕 2.35:1 遮幅，第四幕结尾打开。竖版 1080×1920，遮幅改成 4:5，同一拍打开。字幕按竖版安全区排，横竖两版共用文字层。</p>
+<h3>声音</h3>
+<p>机械节奏开场，逐步进入管弦与电子，第四幕骤停，第五幕再起，片尾回到键盘声。贯穿动机是打字机的铃声，见上文。成片响度 −14 LUFS，真峰值低于 −1 dBTP。旁白优先请真人；来不及就用书库影片流水线里的英文语音合成。音频和视频的元数据里都不写任何模型名。</p>
+</div>
+</section>
+
+<section class="band" id="truth" style="background:#0e1014">
+<div class="wrap">
+<h2>片中每一句可核实的话，都有出处</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>片中说法</th><th>出处</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>Phys. Rev. A 上有一条猜想：上限是 2</td><td>arXiv:2410.15253 v1 源文件第 V 节：“Further we conjecture that K<sub>AD:BC</sub>(F<sub>4</sub>) ≤ 2 by numerical results”，随后是 Conjecture 21：“The entanglement generation K<sub>AD:BC</sub>(F<sub>4</sub>) = 2”。期刊：DOI 10.1103/PhysRevA.111.022407</td><td>已核对原文</td></tr>
+<tr><td>已证明的上限是 log₂5 ≈ 2.32</td><td>同一文献摘要：“that of four-qubit Fredkin gate is in two to log₂5 ebits”</td><td>已核对原文</td></tr>
+<tr><td>2.00034… &gt; 2，一个反例推翻猜想</td><td>trureturing 冻结声明 <code>D5/S3/Quantum/Entanglement/FredkinEntanglingPowerRefutation.result</code>（<code>theorem result : ¬ claim</code>），已在书库锁文件里解析；第三卷第四章与发布会讲稿有同一条</td><td>Lean 已验证</td></tr>
+<tr><td>精确最大值仍未知，在 2.00034… 与 2.32 之间</td><td>上面两条合起来：下界来自反例见证，上界来自原文</td><td>成立；不要说“新上限是 2.00034”</td></tr>
+<tr><td>That was our AI.</td><td>首发主文章（第五章）：“动手的不是物理学家，是一队昼夜不停的智能体”</td><td>请研究团队再确认一次</td></tr>
+<tr><td>Anyone can try. Only proofs get in.</td><td>站点首页：离线 Lean 内核与 NanoDa 拒绝 sorry、新增公理和改题；首个合入的证明或否证才铭刻</td><td>与产品一致</td></tr>
+<tr><td>开放节点数量</td><td><code>GET /api/v1/problems/overview</code>，2026-12-15 16:00 UTC：6,039 题，开放 2,300，证明 2,577，否证 1,162，已铭刻发现者 15 人</td><td>渲染当天重拉，角标写日期</td></tr>
+<tr><td>科技树年份</td><td>印刷术约 1440、纽科门蒸汽机 1712、珍珠街电站 1882、ENIAC 1945、TCP/IP 1983、AI 写 2010s 不写具体年</td><td>公认年份，画面写 c. 或年代</td></tr>
+</tbody></table></div>
+<h3>发布红线逐条对照</h3>
+<div class="steps">
+<div><b>零厂商与型号名</b><p>画面、字幕、旁白、元数据都不出现。输入框和终端用原创通用样式；产品录屏处理两处文案（拍板第 5 条）。</p></div>
+<div><b>零融资与预算数字</b><p>全片没有任何金额。</p></div>
+<div><b>品牌边界</b><p>落版署名 The Omega Institute，不出现 ChronoAI 联合署名。ChronoAI 白天的发布会与这支片子互不引用。</p></div>
+<div><b>不夸大</b><p>不说 solved、first、singularity（第二幕的替换就是为这条）。“Is 2 really the limit?” 是问句，答案是有出处的反例，不说“发现了新上限”。</p></div>
+<div><b>尊重原作者</b><p>画面不嘲讽原论文。作者明确写的是“凭数值结果猜测”，这正是值得检验的好问题。建议发布前给三位作者发一封礼节邮件，附 Lean 源码链接。</p></div>
+<div><b>付费标注</b><p>付费号转发或剪用这支片子，一律挂 Paid Partnership 标签，写进合作条件（第七章）。</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="ship">
+<div class="wrap">
+<h2>一份母版，剪出 5 个版本，全部指向 lean4human.org</h2>
+<pre>
+ 母版 75s 16:9（本设计）
+   │
+   ├─► @lean4human 主帖 · 12-17 22:00 SGT · 原生上传，正文不放链接
+   │      ├─ 自回复 1：网站 + GitHub + 技术长文链接
+   │      ├─ 自回复 2：3 分钟演示片（怎么参与，三步）
+   │      ├─ 自回复 3：Fredkin 反例的 Lean 源码 + 原论文链接 ──► 懂行的人自己核对
+   │      └─ 自回复 4：三种加入方式（见下）
+   │
+   ├─► Omega X 号、创始人号 · 22:02 引用主帖（不重新上传）
+   │
+   ├─► 9:16 60s 竖版 ──► 付费号、短视频、AI builder（挂 Paid Partnership）
+   │
+   ├─► 30s 版：第一幕 6s + 第三幕 12s + 第五幕 8s + 落版 4s ──► 付费加热备用
+   │
+   ├─► 15s 版：“Is 2 really the limit?” → 2.00034… → 落版 ──► 12-18 / 12-19 跟进帖
+   │
+   └─► 中文字幕版 ──► 量子位次条（同一条片子，标“广告”）
+
+ 观众 ──看完──► lean4human.org ──► Copy goal ──► 自己的 AI ──► PR ──► Lean 内核
+                                                         │
+                                       通过 ◄────────────┴──────────► 不通过
+                                         │                              │
+                                  铭牌 + 题仓维护权              留在验证历史，可再试
+</pre>
+<h3>“call for collaborators” 落到产品里真实存在的三种加入方式</h3>
+<div class="steps">
+<div><b>Bring your AI</b><p>证明者与否证者：挑一道开放题，让自己的 AI 去证或找反例。首个通过并合入的人，名字刻在题上，成为题仓维护者。</p></div>
+<div><b>Bring your why</b><p>文献测绘与公开纠错：把一篇论文里的开放问题整理成节点，带出新问题。研究者最该被邀请的就是这一条。</p></div>
+<div><b>Bring your judgment</b><p>匿名独立评审：核对论文清点的来源、假设和 Target.lean 字节。评审身份不公开，只记私有积分。</p></div>
+</div>
+<p class="note">三种角色和描述取自站点故事页的 “Four roles”（第四种是维护者与版主，不对外招募）。</p>
+</div>
+</section>
+
+<section class="band" id="plan" style="background:#0e1014">
+<div class="wrap">
+<h2>46 小时排期：12-17 18:00 交片</h2>
+<div class="steps">
+<div><b>12-16 上午</b><p>拍板 5 件事；锁定旁白；请研究团队确认 “That was our AI.”；决定是否给论文作者发礼节邮件。</p></div>
+<div><b>12-16 白天</b><p>产品录屏：先改或裁含厂商名的面板文案；铭牌用团队账号，或征得站外用户同意。同时开做第一、二、三、四、六幕动效（可从本页分镜代码和书库 <code>theme/film/</code> 流水线起步）。</p></div>
+<div><b>12-16 晚上</b><p>旁白录制（真人优先）；配乐和音效；拉一次站点实时数据用于第二幕角标。</p></div>
+<div><b>12-17 08:00–09:30</b><p>粗剪审片。团队 10:00 起在 ChronoAI 发布会，审片要放在这之前或 13:00 之后。只报真实错误：事实、错位、穿帮、红线。</p></div>
+<div><b>12-17 下午</b><p>定剪；导出 16:9 主版、9:16 60s、30s、15s；英文烧录字幕版和中文字幕版。</p></div>
+<div><b>12-17 18:00</b><p>交付 @lean4human 与付费号 brief；21:30 最后检查网站、提示词、交叉审核；22:00 发主帖。</p></div>
+<div><b>12-20 以后</b><p>升级版：真人同一张桌子加自然光、三维科技树；用于创始人 “为什么做 Lean4Human” 帖和付费加热。</p></div>
+</div>
+<div class="warn">依赖：第七章写明，12-15 全员测试不过关，主帖、付费号、短视频一起改期。片子可以照常做，发布时间跟着主帖走。</div>
+</div>
+</section>
+
+<section class="band" id="refs">
+<div class="wrap">
+<h2>近期 launch 给这支片子的 4 条约束</h2>
+<p>案例数据来自发布策划书第七章（2026-12-08、12-11 用 <code>api.fxtwitter.com</code> 实拉）。</p>
+<div class="steps">
+<div><b>Axiom 10-27</b><p>首帖第一行就是一句可核验的事实，配视频，正文不放链接，最终 378 万播放。我们的主帖是宣言，硬事实得由片子来带，所以 2.00034… 放在片子正中，且能单独剪成 15 秒。</p></div>
+<div><b>Humalike、Zaro</b><p>首帖引用只有 92–135 条，播放却到 750 万–1,880 万，主要靠一两个大号的引用。片子要好引用：第三幕越线那 6 秒能单独截出来，让大号配一句话转发。</p></div>
+<div><b>成功案例的头 3 天</b><p>官号每天 1–3 条“接着讲”的帖。15 秒版和“精确最大值仍未知”留作 12-18、12-19 的跟进素材。</p></div>
+<div><b>12-05 HN 揭 Doomers</b><p>那帖 1,276 分，评论专挑没标付费的帖。片子一旦被付费号使用，必须挂标签。</p></div>
+</div>
+<p class="note">另：多篇 2026 年的短视频文章称前 2–3 秒决定观众是否划走、多数人静音观看。这些数字来自工具厂商博客，没有独立出处，只作参考；本片的做法是第一帧就有动作、关键句全屏。</p>
+<h3>出处</h3>
+<ul>
+<li>发布策划书：chrono-conference 仓库 <code>docs/lean4human-dec14-demo</code> 分支，<code>books/lean4human-launch-campaign/</code>（第一、四、五、六、七章与附录 A、B）</li>
+<li>原论文：<a href="https://arxiv.org/abs/2410.15253">arXiv:2410.15253</a>（v1 源文件核对）</li>
+<li>站点文案与品牌：lean4human 仓库 <code>web/src/messages/en/*.json</code>、<code>web/src/BrandMark.tsx</code>、<code>web/src/theme.css</code>、<code>docs/brand-audit-and-strategy.zh.md</code></li>
+<li>Axiom 公开报道：<a href="https://techcrunch.com/2026/11/05/axiom-math-wants-to-keep-ai-slop-out-of-mathematics/">TechCrunch</a>、<a href="https://spectrum.ieee.org/enormous-theorem-ai">IEEE Spectrum</a></li>
+<li>开头钩子的参考文章：<a href="https://dev.to/bulkdl/hook-engineering-the-science-of-the-first-3-seconds-in-short-form-video-2026-2jp9">Hook Engineering</a>、<a href="https://argil.ai/blog/ai-videos-that-went-viral-58d69">Argil</a>（数字未独立核实）</li>
+</ul>
+<footer style="margin-top:24px">Lean4Human · The Omega Institute · 设计稿 v1，供内部审阅</footer>
+</div>
+</section>
+</main>
+
+<script>
+{
+const VO=[
+ [9.6,13.6,"For thousands of years, we've been unlocking the technology tree.","几千年来，人类一直在解锁科技树。"],
+ [14.0,17.8,"Then we unlocked something that can help us unlock the rest.","直到我们解锁了一项能帮我们解锁其余科技的技术。"],
+ [29.0,31.4,"The numbers said two.","数值计算说：就是 2。"],
+ [33.1,35.3,"Exact arithmetic said otherwise.","精确计算说：不是。"],
+ [36.4,38.6,"That was our AI.","那是我们的 AI。"],
+ [40.0,42.6,"Imagine a million AI scientists.","想象一百万个 AI 科学家。"],
+ [43.0,46.6,"All working on questions chosen by a handful of people.","研究的却全是少数几个人挑出来的问题。"],
+ [46.8,49.2,"How many discoveries would we miss?","人类会因此错过多少发现？"],
+ [49.3,51.2,null,"Science shouldn’t have an entrance exam.（字幕加旁白）科学不该有入学考试。"],
+ [51.3,53.0,null,"So we’re opening it up.（字幕加旁白）所以我们把它打开。"],
+ [63.4,66.4,"The next great question might never occur to us.","下一个伟大的问题，我们或许永远想不到。"],
+ [66.6,68.6,"But it might occur to you.","但你可能会。"],
+ [72.6,74.8,null,"Bring your AI. Bring your why.（落版旁白）带上你的 AI，带上你的为什么。"]
+];
+const ACTS=[[0,'第一幕','打字机'],[9,'第二幕','科技树'],[23,'第三幕','那条线'],[39,'第四幕','那扇门'],[53,'第五幕','轮到你了'],[68,'第六幕','落版']];
+const fmt=s=>{s=Math.max(0,s);const m=Math.floor(s/60),x=Math.floor(s%60);return String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('volist').innerHTML=VO.map(v=>{const en=v[2]||v[3].split('（')[0];const zh=v[2]?v[3]:v[3].replace(/^[^（]*/,'');return `<li><span class="tc">${fmt(v[0])}</span><span class="en">${esc(en)}</span><div class="zh">${esc(zh)}</div></li>`}).join('');
+document.getElementById('acts').innerHTML=ACTS.map((a,i)=>`<button class="b" type="button" data-i="${i}"><small>${fmt(a[0])} · ${a[1]}</small>${a[2]}</button>`).join('');
+
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),stage=document.getElementById('stage');
+const C={bg:'#0b0c0f',gold:'#d4a24c',gold2:'#e7c278',ink:'#f5f2eb',muted:'#aca89e',line:'#292d38',panel:'#13151a',raised:'#1b1e25',paper:'#efe9dc',green:'#7dc49e',term:'#07080a'};
+const F={t:'"Inter Tight", Inter, system-ui, sans-serif',u:'Inter, system-ui, sans-serif',m:'"JetBrains Mono", ui-monospace, monospace'};
+const T=75;
+let W=0,H=0,U=1,dpr=1,vert=false,t=34.2,playing=false,started=false,last=0,prevT=t,sound=true;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const seg=(x,a,b)=>cl((x-a)/(b-a));
+const sm=x=>x*x*(3-2*x);
+const ss=(x,a,b)=>sm(seg(x,a,b));
+const lerp=(a,b,p)=>a+(b-a)*p;
+const win=(x,a,b,f=.35)=>Math.min(ss(x,a,a+f),1-ss(x,b-f,b));
+function rng(s){s=s>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+
+function tx(s,x,y,o){o=o||{};ctx.save();ctx.globalAlpha*=o.a==null?1:o.a;ctx.font=`${o.w||400} ${o.s||3*U}px ${o.f||F.u}`;ctx.fillStyle=o.c||C.ink;ctx.textAlign=o.al||'center';ctx.textBaseline=o.bl||'middle';ctx.fillText(s,x,y);ctx.restore()}
+function wrap(s,max,font){ctx.font=font;const ws=s.split(' '),out=[];let cur='';for(const w of ws){const n=cur?cur+' '+w:w;if(ctx.measureText(n).width>max&&cur){out.push(cur);cur=w}else cur=n}if(cur)out.push(cur);return out}
+function sup(s,a,o){o=o||{};if(a<=0)return null;const size=o.s||(vert?7.4*U:6.2*U),w=o.w||500,font=`${w} ${size}px ${F.t}`;const lines=wrap(s,W*(vert?.84:.8),font);const lh=size*1.12,y0=(o.y==null?H/2:o.y)-(lines.length-1)*lh/2;ctx.font=font;const mw=Math.max(...lines.map(l=>ctx.measureText(l).width));ctx.save();ctx.globalAlpha=a*.72;ctx.fillStyle=C.bg;ctx.shadowColor=C.bg;ctx.shadowBlur=size*1.4;ctx.fillRect(W/2-mw/2-size*.3,y0-lh*.55,mw+size*.6,lines.length*lh+lh*.1);ctx.restore();lines.forEach((l,i)=>tx(l,W/2,y0+i*lh,{s:size,w,f:F.t,c:o.c||C.ink,a}));ctx.font=font;const lw=ctx.measureText(lines[lines.length-1]).width;return{x:W/2+lw/2,y:y0+(lines.length-1)*lh,s:size}}
+function caret(x,y,h,a){ctx.save();ctx.globalAlpha*=a;ctx.fillStyle=C.gold2;ctx.fillRect(x,y-h/2,h*.42,h);ctx.restore()}
+const blink=x=>(Math.floor(x*2.2)%2===0)?1:0;
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
+function tag(s,x,y,a,col){tx(s,x,y,{s:1.55*U,f:F.m,c:col||C.muted,a,al:'left'})}
+
+/* ---------- Act 1: typewriter ---------- */
+const P1=[['Rewrite this email.',.25,1.05,1.2,"Sure! Here's a more polished version of your email…"],['Summarize this meeting.',1.35,2.05,2.2,'Key points: 1) Timeline 2) Owners 3) Next steps'],['Make this sound more professional.',2.35,3.0,3.12,'Certainly. Here is a refined, professional version…'],['Make it shorter.',3.25,3.62,3.74,"Here's a shorter version."],['Shorter.',3.86,4.1,4.22,'Ok.']];
+const D1=['Summarize this paper.',4.7,5.7];
+function typed(s,a,b,x){return s.slice(0,Math.round(s.length*seg(x,a,b)))}
+function chatScreen(x,y,w,h,tt,mode){
+ ctx.save();rr(x,y,w,h,U*1.2);ctx.fillStyle='#101217';ctx.fill();ctx.strokeStyle=C.line;ctx.lineWidth=Math.max(1,U*.15);ctx.stroke();ctx.clip();
+ const fs=(vert?3.1:2.9)*U,ih=fs*2.5,ix=x+w*.05,iw=w*.9,iy=y+h-ih-h*.06;
+ let input='',slide=0;
+ if(mode===1){
+  const msgs=[];for(const p of P1){if(tt>=p[3])msgs.push(['u',p[0]]);if(tt>=p[3]+.12)msgs.push(['a',p[4]])}
+  let yy=iy-fs*1.4;
+  for(let i=msgs.length-1;i>=0&&yy>y;i--){const [r,s]=msgs[i];
+   if(r==='u'){ctx.font=`500 ${fs}px ${F.m}`;const tw=Math.min(ctx.measureText(s).width,w*.7);rr(x+w*.95-tw-fs*1.2,yy-fs*.95,tw+fs*1.2,fs*1.9,fs*.5);ctx.fillStyle='#1d1a12';ctx.fill();tx(s,x+w*.95-fs*.6,yy,{s:fs,f:F.m,c:C.gold2,al:'right',w:500})}
+   else{const ls=wrap(s,w*.72,`400 ${fs}px ${F.u}`);for(let j=ls.length-1;j>=0;j--){tx(ls[j],x+w*.05,yy,{s:fs,c:C.muted,al:'left'});if(j>0)yy-=fs*1.35}}
+   yy-=fs*2.5}
+  for(const p of P1){if(tt>=p[1]&&tt<p[3])input=typed(p[0],p[1],p[2],tt);if(tt>=p[3]&&tt<p[3]+.16){input=p[0];slide=seg(tt,p[3],p[3]+.16)}}
+  if(tt>=D1[1])input=typed(D1[0],D1[1],D1[2],tt);
+ }else{input=mode}
+ rr(ix,iy,iw,ih,ih*.3);ctx.fillStyle='#16181e';ctx.fill();ctx.strokeStyle='#3a3320';ctx.stroke();
+ ctx.save();ctx.globalAlpha=1-slide;const ox=-slide*iw*.9;
+ tx(input,ix+fs*1.1+ox,iy+ih/2,{s:fs*1.08,f:F.m,al:'left',w:500});
+ ctx.font=`500 ${fs*1.08}px ${F.m}`;const cw=ctx.measureText(input).width;ctx.restore();
+ if(slide===0)caret(ix+fs*1.15+cw,iy+ih/2,fs*1.3,blink(tt)||(tt%1<.5?1:0));
+ if(!input&&slide===0&&mode===1)tx('Message your AI…',ix+fs*1.1,iy+ih/2,{s:fs,c:'#55524c',al:'left'});
+ ctx.restore()
+}
+function act1(tt){
+ const p=ss(tt,4.85,6.05),fade=ss(tt,6.35,6.85);
+ ctx.save();ctx.globalAlpha=1-fade*.9;
+ const bar0=Math.max(0,(H-W/(vert?.8:2.35))/2),s=lerp(1,vert?.6:.5,p),cx=W/2,cy=lerp(H/2,H*(vert?.5:.54),p);
+ const bw=W*(vert?.9:.8),bh=(H-2*bar0)*.9;
+ const sw=bw*s,sh=bh*s,sx=cx-sw/2,sy=cy-sh/2;
+ if(p>0){
+  const ph=Math.max(0,sy-bar0-U)*p,pw=sw*.72,px=cx-pw/2;
+  ctx.save();ctx.globalAlpha*=p;const g=ctx.createLinearGradient(0,sy-ph,0,sy);g.addColorStop(0,'#cfc8b8');g.addColorStop(1,C.paper);ctx.fillStyle=g;ctx.fillRect(px,sy-ph,pw,ph);
+  const lines=P1.map(q=>'> '+q[0]).concat(P1.map(q=>q[4]));
+  for(let i=0;i<lines.length;i++){const ly=sy-U*2.2-i*U*2.3;if(ly<sy-ph+U)break;tx(lines[lines.length-1-i],px+U*1.5,ly,{s:U*1.25,f:F.m,c:'#3b382f',al:'left'})}
+  ctx.restore();
+  ctx.save();ctx.globalAlpha*=p;ctx.fillStyle='#16181d';ctx.beginPath();const by=sy+sh+U*.6,bt=sw*1.04,bb=sw*1.22,bhh=sh*.42;ctx.moveTo(cx-bt/2,by);ctx.lineTo(cx+bt/2,by);ctx.lineTo(cx+bb/2,by+bhh);ctx.lineTo(cx-bb/2,by+bhh);ctx.closePath();ctx.fill();ctx.strokeStyle=C.line;ctx.stroke();
+  const rows=4,cols=11;for(let r=0;r<rows;r++)for(let c=0;c<cols-(r%2);c++){const f=(r+.6)/rows,rowW=lerp(bt,bb,f)*.86,kx=cx-rowW/2+(c+.5+(r%2)*.5)*rowW/cols,ky=by+bhh*f*.92,kr=rowW/cols*.3;ctx.beginPath();ctx.arc(kx,ky,kr,0,7);ctx.fillStyle='#0b0c0f';ctx.fill();ctx.strokeStyle='#5c5240';ctx.stroke()}
+  ctx.restore()
+ }
+ ctx.translate(sx,sy);ctx.scale(s,s);chatScreen(0,0,bw,bh,tt,1);
+ ctx.restore();
+ const a=ss(tt,6.75,7.05);if(a>0){const r=sup('Still using AI as a typewriter?',a);if(r)caret(r.x+r.s*.2,r.y,r.s*.95,a*blink(tt))}
+}
+
+/* ---------- Act 2: the tree ---------- */
+const MS=[[1440,'Printing press','c. 1440'],[1712,'Steam engine','1712'],[1882,'Electric power grid','1882'],[1945,'Electronic computer','1945'],[1983,'Internet','1983'],[2017,'AI','2010s']];
+const yx=y=>80+(y-1440)/(2017-1440)*780;
+const ty=x=>18*Math.sin(x/90)+8*Math.sin(x/37);
+const TREE=(()=>{const R=rng(11),br=[];
+ const walk=(x,y,ang,n,step)=>{const pts=[[x,y]];for(let i=0;i<n;i++){ang+=(R()-.5)*.5;x+=Math.cos(ang)*step;y+=Math.sin(ang)*step;pts.push([x,y]);step*=.85}return pts};
+ for(let i=0;i<150;i++){const x0=10+R()*860,d=R()<.5?-1:1,ang=d*(.45+R()*.8),main=walk(x0,ty(x0),ang,4+Math.floor(R()*3),10+R()*14);const subs=[];
+  for(let j=1;j<main.length-1;j++)if(R()<.55){const q=main[j];subs.push(walk(q[0],q[1],ang+(R()<.5?-1:1)*(.5+R()*.5),2+Math.floor(R()*2),7+R()*7))}
+  br.push({x0,pts:main,subs})}
+ const fr=[];for(let i=0;i<260;i++){const x=900+Math.pow(R(),.8)*620,y=(R()-.5)*700*(.35+(x-880)/700);fr.push({x,y,a:10+R()*3.6,r:2+R()*3})}return{br,fr}})();
+const TOPICS=['entanglement','prime gaps','Ramsey bounds','spin glasses','Bell inequalities','graph colouring','quantum channels','Hamiltonian spectra','sphere packing','random matrices'];
+function act2(tt){
+ const u=tt-9;
+ const pc=Math.pow(seg(u,0,9.3),1.55),z=ss(u,9.3,11.8);
+ const kOut=W/(U*(vert?1700:1600));
+ const kk=lerp(vert?.8:.62,kOut,z),k=U*kk;
+ let cx=lerp(-40,885,pc);cx=lerp(cx,vert?760:720,z);
+ const hx=lerp(W*(vert?.5:.36),W/2,z),hy=H*.53;
+ const X=x=>(x-cx)*k+hx,Y=y=>hy+y*k;
+ const reveal=u<9.3?cx+12:2000,lit=ss(u,9.2,10.2),intro=ss(u,0,.9);
+ ctx.save();ctx.globalAlpha=intro;
+ ctx.lineCap='round';
+ for(const b of TREE.br){if(b.x0>reveal)continue;const age=cl((reveal-b.x0)/60);
+  ctx.strokeStyle=C.gold;ctx.globalAlpha=intro*(.28+.5*lit)*age;
+  const line=(pts,w)=>{ctx.lineWidth=w;ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(X(q[0]),Y(q[1])):ctx.moveTo(X(q[0]),Y(q[1])));ctx.stroke()};
+  line(b.pts,Math.max(.7,k*1.1));b.subs.forEach(q=>line(q,Math.max(.5,k*.6)));
+  ctx.fillStyle=C.gold2;const e=b.pts[b.pts.length-1];ctx.beginPath();ctx.arc(X(e[0]),Y(e[1]),Math.max(1.2,k*1.7),0,7);ctx.fill();
+  b.subs.forEach(q=>{const f=q[q.length-1];ctx.beginPath();ctx.arc(X(f[0]),Y(f[1]),Math.max(.9,k*1.1),0,7);ctx.fill()})}
+ ctx.globalAlpha=intro;ctx.strokeStyle=C.gold2;ctx.lineWidth=Math.max(1.2,k*2.2);ctx.beginPath();
+ const end=Math.min(reveal,880);for(let x=0;x<=end;x+=4){x===0?ctx.moveTo(X(x),Y(ty(x))):ctx.lineTo(X(x),Y(ty(x)))}ctx.stroke();
+ if(u<9.3){const g=ctx.createRadialGradient(X(end),Y(ty(end)),0,X(end),Y(ty(end)),U*5);g.addColorStop(0,'rgba(231,194,120,.9)');g.addColorStop(1,'rgba(231,194,120,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(X(end),Y(ty(end)),U*5,0,7);ctx.fill()}
+ for(const m of MS){const x=yx(m[0]);if(x>reveal+2)continue;const px=X(x),py=Y(ty(x)),near=1-cl(Math.abs(x-cx)/90);
+  const rad=z>0?Math.max(3,k*4):U*(1.1+near*.9);ctx.beginPath();ctx.arc(px,py,rad,0,7);ctx.fillStyle=C.bg;ctx.fill();ctx.strokeStyle=C.gold2;ctx.lineWidth=Math.max(1.2,k*1.2);ctx.stroke();
+  const la=z>0?.85:(.35+.65*near);const up=(MS.indexOf(m)%2?-1:1);
+  tx(m[2],px,py+up*(rad+U*(z>0?2:4)),{s:U*(z>0?1.8:4.4),f:F.t,w:500,c:C.gold2,a:la});
+  tx(m[1],px,py+up*(rad+U*(z>0?4.2:8.2)),{s:U*(z>0?1.4:2.2),c:C.ink,a:la*.85})}
+ ctx.restore();
+ const yr=Math.round(cl(1440+(cx-80)/780*577,1440,2026));
+ tx(z>.5?'now':String(yr),W*.06,H*.17,{s:U*(vert?6:5),f:F.t,w:300,c:C.gold2,al:'left',a:intro*(1-ss(u,9.8,10.6))});
+ if(u>9.6){for(const n of TREE.fr){const a=ss(u,n.a,n.a+.5);if(a<=0)continue;ctx.globalAlpha=a*.8;ctx.strokeStyle=C.gold2;ctx.lineWidth=1;ctx.beginPath();ctx.arc(X(n.x),Y(n.y),n.r*U*.28+1,0,7);ctx.stroke()}
+  ctx.globalAlpha=1;ctx.setLineDash([U*.6,U*.8]);ctx.strokeStyle='rgba(212,162,76,.35)';TREE.fr.slice(0,40).forEach((n,i)=>{const a=ss(u,n.a,n.a+.5);if(a<=0)return;ctx.globalAlpha=a*.5;ctx.beginPath();ctx.moveTo(X(870),Y(ty(870)));ctx.lineTo(X(n.x),Y(n.y));ctx.stroke()});ctx.setLineDash([]);ctx.globalAlpha=1;
+  TREE.fr.slice(40,50).forEach((n,i)=>tx(TOPICS[i],X(n.x)+U*1.2,Y(n.y),{s:U*1.35,c:C.muted,al:'left',a:ss(u,n.a+.3,n.a+.9)*.8}))}
+ const sa=win(tt,19.4,23,.4);if(sa>0){ctx.fillStyle=`rgba(11,12,15,${.55*sa})`;ctx.fillRect(0,H*.36,W,H*.28);sup('The frontier is open.',sa)}
+}
+
+/* ---------- Act 3: the line ---------- */
+const PART=(()=>{const R=rng(5),a=[];for(let i=0;i<170;i++)a.push({x:.04+R()*.92,d:R()*2.2,top:1.80+.199*Math.pow(R(),.35),sp:.8+R()*.8});return a})();
+function act3(tt){
+ const u=tt-23;
+ if(u<1.6){const g=ss(u,0,1.2),r=lerp(U*2,Math.max(W,H)*.75,g*g);ctx.strokeStyle=C.gold2;ctx.lineWidth=U*.3;ctx.globalAlpha=1-ss(u,1.1,1.6);ctx.beginPath();ctx.arc(W/2,H/2,r,0,7);ctx.stroke();ctx.globalAlpha=1;
+  tx('QUANTUM PHYSICS',W/2,H/2-U*2.5,{s:U*(vert?5:4.4),f:F.t,w:600,c:C.gold2,a:win(u,.15,1.6,.3)});
+  tx('Entangling power · four-qubit Fredkin gate',W/2,H/2+U*3,{s:U*2.2,c:C.ink,a:win(u,.4,1.6,.3)})}
+ if(u>=1.3&&u<5.8){const a=win(u,1.4,5.8,.4),z=lerp(1,vert?1.12:1.04,ss(u,2,5.5)),dim=1-.7*ss(u,3.9,4.3);
+  const pw=W*(vert?.86:.5),ph=H*(vert?.56:.6);ctx.save();ctx.globalAlpha=a*dim;ctx.translate(W/2,H/2);ctx.scale(z,z);ctx.translate(-pw/2,-ph/2);
+  ctx.fillStyle=C.paper;rr(0,0,pw,ph,U*.6);ctx.fill();
+  const m=pw*.07;tx('Multipartite entangling power by von Neumann entropy',pw/2,ph*.09,{s:U*(vert?2.1:1.9),f:'Georgia, serif',w:600,c:'#1b1a17'});
+  tx('Xinyu Qiu, Zhiwei Song, Lin Chen',pw/2,ph*.15,{s:U*1.4,c:'#4a463d'});
+  ctx.fillStyle='#cfc8b8';for(let i=0;i<11;i++){const y=ph*(.24+i*.06);if(i===6)continue;ctx.fillRect(m,y,(pw-2*m)*(i%4===3?.7:1),U*.55)}
+  const hy=ph*(.24+6*.06),hl=ss(u,2.3,3.2);
+  const q='Further we conjecture that K_AD:BC(F4) ≤ 2 by numerical results.',qs=U*(vert?1.9:1.8);const ql=wrap(q,pw-2*m,`500 ${qs}px ${F.u}`);
+  const hh=ql.length*qs*1.25+U*.9;ctx.fillStyle='rgba(231,194,120,.75)';ctx.fillRect(m-U*.4,hy-(ql.length-1)*qs*.62-hh/2,(pw-2*m+U*.8)*hl,hh);
+  ql.forEach((l,i)=>tx(l,m,hy+i*qs*1.25-(ql.length-1)*qs*.62,{s:qs,w:500,c:'#1b1a17',al:'left'}));
+  ctx.restore();
+  tag('Source · arXiv:2410.15253 · Phys. Rev. A 111, 022407 (2025)',W*.05,H*(vert?.84:.84),a*dim,C.ink)}
+ const qa=win(u,4.0,5.6,.3);if(qa>0)sup('Is 2 really the limit?',qa,{s:U*(vert?8.5:7.4)});
+ if(u>=5.4&&u<12.8){const a=win(u,5.5,12.8,.5);
+  const L=W*(vert?.16:.14),R=W*(vert?.92:.86),Tp=H*(vert?.24:.2),B=H*(vert?.76:.8);
+  const z=ss(u,8.9,9.9),span=Math.exp(lerp(Math.log(.6),Math.log(.0012),z)),cen=lerp(2.1,2.0001,z),lo=cen-span/2,hi=cen+span/2;
+  const py=v=>B-(v-lo)/(hi-lo)*(B-Tp);
+  ctx.save();ctx.globalAlpha=a;ctx.beginPath();ctx.rect(L-U*8,Tp-U*2,R-L+U*16,B-Tp+U*4);ctx.clip();
+  ctx.strokeStyle=C.line;ctx.lineWidth=1;const dec=span>.1?2:4,step=span>.1?.1:.0002;
+  for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step){const y=py(v);ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(R,y);ctx.stroke();tx(v.toFixed(dec),L-U*1,y,{s:U*1.4,f:F.m,c:C.muted,al:'right'})}
+  const y2=py(Math.log2(5));if(y2>Tp-U){ctx.setLineDash([U,U]);ctx.strokeStyle=C.muted;ctx.beginPath();ctx.moveTo(L,y2);ctx.lineTo(R,y2);ctx.stroke();ctx.setLineDash([]);tx('≤ 2.32 · proven ceiling (log₂5)',R,y2-U*1.6,{s:U*1.5,c:C.muted,al:'right'})}
+  const cross=ss(u,9.9,10.3),gy=py(2);
+  ctx.strokeStyle=C.gold2;ctx.lineWidth=U*.35;const hxp=lerp(L,R,.62);
+  if(cross<1||u<10.1){ctx.beginPath();ctx.moveTo(L,gy);ctx.lineTo(R,gy);ctx.stroke()}else{ctx.beginPath();ctx.moveTo(L,gy);ctx.lineTo(hxp-U*1.2,gy);ctx.moveTo(hxp+U*1.2,gy);ctx.lineTo(R,gy);ctx.stroke()}
+  tx('2 · conjectured',L+U,gy+U*2.2,{s:U*1.7,w:600,c:C.gold2,al:'left'});
+  const fr=ss(u,8.7,9.3);
+  for(const p of PART){const k=ss(u,5.6+p.d,9+p.d*.4),v=lerp(1.78,Math.min(p.top,1.9993),k);const x=lerp(L,R,p.x),y=py(v);if(y>B+U)continue;ctx.fillStyle=fr>0?`rgba(245,242,235,${.35+.4*(1-fr)})`:'rgba(212,162,76,.75)';ctx.beginPath();ctx.arc(x,y,U*.32,0,7);ctx.fill()}
+  const hv=u<9.6?lerp(1.78,1.9991,ss(u,6.5,9.4)):lerp(1.9991,2.00034,ss(u,9.6,10.4)),hy2=py(hv);
+  ctx.fillStyle=C.gold2;ctx.beginPath();ctx.arc(hxp,hy2,U*.9,0,7);ctx.fill();
+  if(u>10.1){const f=seg(u,10.1,11.2);ctx.strokeStyle=`rgba(231,194,120,${1-f})`;ctx.lineWidth=U*.3;ctx.beginPath();ctx.arc(hxp,hy2,U*(1+f*12),0,7);ctx.stroke()}
+  if(fr>0&&u<10.6){ctx.globalAlpha=a*win(u,8.8,10.6,.3);['3/2','17/9','1024/513','85/43'].forEach((s,i)=>tx(s,lerp(L,R,.2+i*.18),py(lerp(lo,hi,.3+i*.1)),{s:U*1.4,f:F.m,c:C.ink}));ctx.globalAlpha=a}
+  ctx.restore();
+  ctx.save();ctx.globalAlpha=a;
+  const best=u<10.2?Math.min(1.9993,1.9+.0993*ss(u,5.8,9.2)):2.00034;const lock=u>=10.2;
+  tx(lock?'':'best so far',R,Tp-U*4.4,{s:U*1.4,c:C.muted,al:'right'});
+  tx(best.toFixed(lock?5:4)+'…',R,Tp-U*(lock?3.6:2),{s:U*(lock?(vert?7:6):3),f:F.t,w:lock?600:400,c:lock?C.gold2:C.ink,al:'right'});
+  if(u<10.2)tag('visualization',L,Tp-U*3.6,1);
+  ctx.restore();
+  const oa=win(u,10.8,12.7,.3);if(oa>0){ctx.fillStyle=`rgba(11,12,15,${.6*oa})`;ctx.fillRect(0,H*.38,W,H*.24);sup('One counterexample was enough.',oa)}}
+ if(u>=12.6){const a=win(u,12.7,16,.3),cw=W*(vert?.88:.5),ch=H*(vert?.34:.48),x=vert?W*.06:W*.08,y=vert?H*.2:H*.22;
+  ctx.save();ctx.globalAlpha=a;rr(x,y,cw,ch,U*.8);ctx.fillStyle=C.term;ctx.fill();ctx.strokeStyle=C.line;ctx.stroke();
+  const L=['-- FredkinEntanglingPowerRefutation.lean','theorem result : ¬ claim := by','  -- exact rational matrices Nq, Vq','  -- kernel-certified spectrum, entropy > 2','','#print axioms result','-- [propext, Classical.choice, Quot.sound]'];
+  L.forEach((l,i)=>tx(l,x+U*2,y+U*3+i*ch/8,{s:U*(vert?1.5:1.45),f:F.m,c:i===1?C.gold2:(l.startsWith('--')?'#7c786f':C.ink),al:'left',a:ss(u,12.8+i*.18,13.1+i*.18)}));
+  const bx=vert?W*.5:x+cw+W*.06,by=vert?y+ch+H*.08:y+ch*.3,bw=U*(vert?30:28),bh=U*6.4;
+  ctx.globalAlpha=a*ss(u,13.6,14);rr(bx-(vert?bw/2:0),by,bw,bh,bh/2);ctx.strokeStyle=C.green;ctx.lineWidth=U*.3;ctx.stroke();
+  tx('LEAN ✓  kernel-checked',bx+(vert?0:bw/2),by+bh/2,{s:U*1.9,w:600,c:C.green});
+  tx('Exact maximum: still unknown —',vert?W/2:bx,by+bh+U*5,{s:U*1.8,c:C.ink,al:vert?'center':'left',a:ss(u,14.2,14.7)});
+  tx('between 2.00034… and 2.32.',vert?W/2:bx,by+bh+U*8,{s:U*1.8,c:C.gold2,al:vert?'center':'left',a:ss(u,14.2,14.7)});
+  ctx.restore();tag('trureturing · Lean 4 · frozen declaration',x,y+ch+U*2.6,a)}
+}
+
+/* ---------- Act 4: the gate ---------- */
+const NET=(()=>{const R=rng(23),n=[];for(let i=0;i<260;i++){const a=R()*Math.PI*2,r=.2+Math.pow(R(),.7)*.8;n.push({a,r,ph:R(),miss:R()<.3,nb:[]})}
+ n.forEach((p,i)=>{const d=n.map((q,j)=>[j,(Math.cos(p.a)*p.r-Math.cos(q.a)*q.r)**2+(Math.sin(p.a)*p.r-Math.sin(q.a)*q.r)**2]).sort((a,b)=>a[1]-b[1]);p.nb=[d[1][0],d[2][0]]});return n})();
+const OCT='M9.5 1.5h13l8 8v13l-8 8h-13l-8-8v-13z',TS='M8.6 9.5v13M8.6 16H17',DIA='M21 12.2l3.8 3.8-3.8 3.8-3.8-3.8z';
+const pOCT=new Path2D(OCT),pTS=new Path2D(TS),pDIA=new Path2D(DIA),pIN=new Path2D('M10.6 4.6h10.8l6 6v10.8l-6 6H10.6l-6-6V10.6z');
+function seal(x,y,size,o){o=o||{};ctx.save();ctx.translate(x-size/2,y-size/2);ctx.scale(size/32,size/32);ctx.lineWidth=o.lw||2;
+ ctx.globalAlpha*=o.a==null?1:o.a;
+ if(o.oct!=null){ctx.setLineDash([97*o.oct,200]);ctx.strokeStyle=C.gold;ctx.stroke(pOCT);ctx.setLineDash([]);ctx.strokeStyle='rgba(231,194,120,.28)';ctx.lineWidth=.75;ctx.globalAlpha*=o.oct;ctx.stroke(pIN);ctx.globalAlpha/=o.oct||1}
+ if(o.ts){ctx.lineWidth=2.6;ctx.lineCap='square';ctx.setLineDash([21.5*o.ts,40]);ctx.strokeStyle=C.gold2;ctx.stroke(pTS);ctx.setLineDash([])}
+ if(o.dia){ctx.translate(21,16);ctx.scale(o.dia,o.dia);ctx.translate(-21,-16);ctx.fillStyle=C.gold2;ctx.fill(pDIA)}
+ ctx.restore()}
+function act4(tt){
+ const u=tt-39,open=ss(u,10,11.6),miss=ss(u,7.6,8.6)*(1-ss(u,11,12.4));
+ const rx=W*(vert?.46:.44),ry=H*(vert?.4:.42),cx=W/2,cy=H/2;
+ const P=NET.map(n=>[cx+Math.cos(n.a+u*.012)*n.r*rx,cy+Math.sin(n.a+u*.012)*n.r*ry]);
+ const f=NET[17],fx=P[17][0],fy=P[17][1],pb=ss(u,0,2.4),sc=lerp(4,1,pb);
+ ctx.save();ctx.translate(cx,cy);ctx.scale(sc,sc);ctx.translate(-lerp(fx,cx,pb),-lerp(fy,cy,pb));
+ ctx.lineWidth=1/sc;
+ if(open<1){ctx.strokeStyle=`rgba(212,162,76,${.12*(1-open)})`;ctx.beginPath();P.forEach(p=>{ctx.moveTo(cx,cy);ctx.lineTo(p[0],p[1])});ctx.stroke();
+  ctx.fillStyle=C.gold2;NET.forEach((n,i)=>{const k=(u*.45+n.ph)%1;ctx.globalAlpha=(1-open)*.8;ctx.beginPath();ctx.arc(lerp(cx,P[i][0],k),lerp(cy,P[i][1],k),U*.18,0,7);ctx.fill()});ctx.globalAlpha=1}
+ if(open>0){ctx.strokeStyle=`rgba(212,162,76,${.3*open})`;ctx.beginPath();NET.forEach((n,i)=>n.nb.forEach(j=>{ctx.moveTo(P[i][0],P[i][1]);ctx.lineTo(P[j][0],P[j][1])}));ctx.stroke();
+  ctx.fillStyle=C.ink;NET.forEach((n,i)=>{const j=n.nb[0],k=(u*.6+n.ph)%1;ctx.globalAlpha=open*.8;ctx.beginPath();ctx.arc(lerp(P[i][0],P[j][0],k),lerp(P[i][1],P[j][1],k),U*.16,0,7);ctx.fill()});ctx.globalAlpha=1}
+ NET.forEach((n,i)=>{const m=n.miss?miss:0,isF=i===17;ctx.beginPath();ctx.arc(P[i][0],P[i][1],U*(isF?.8:.42),0,7);
+  if(m>.5){ctx.strokeStyle=`rgba(172,168,158,${.6*(1-m*.4)})`;ctx.stroke()}else{ctx.fillStyle=isF?C.gold2:C.gold;ctx.globalAlpha=1-m;ctx.fill();ctx.globalAlpha=1}});
+ if(open>0){const R2=rng(3);for(let i=0;i<14;i++){const a=R2()*7,r=.95+R2()*.08,px=cx+Math.cos(a)*r*rx,py=cy+Math.sin(a)*r*ry;ctx.globalAlpha=open*(.5+.5*Math.sin(u*4+i));ctx.fillStyle=C.gold2;ctx.beginPath();ctx.arc(px,py,U*.6,0,7);ctx.fill()}ctx.globalAlpha=1}
+ ctx.restore();
+ const ss2=U*(vert?14:13);
+ if(open<1){ctx.save();ctx.globalAlpha=1-open;seal(cx,cy,ss2*(1+open*1.6),{oct:1,lw:2.4});ctx.restore()}
+ if(open>0){ctx.save();ctx.globalAlpha=open;seal(cx,cy,ss2*lerp(.6,1,open),{ts:1,dia:open});ctx.restore()}
+ const a1=win(tt,49.3,51.25,.3),a2=ss(tt,51.3,51.6);
+ if(a1>0||a2>0){ctx.fillStyle=`rgba(11,12,15,${.6*Math.max(a1,a2)})`;ctx.fillRect(0,H*.66,W,H*.2)}
+ sup("Science shouldn't have an entrance exam.",a1,{y:H*.76,s:U*(vert?5.6:4.6)});
+ sup("So we're opening it up.",a2,{y:H*.76,s:U*(vert?6.4:5.4)});
+}
+
+/* ---------- Act 5: your turn ---------- */
+const QS=['Can we find a counterexample?','Is this bound tight?','Does it hold for n = 5?','What if we add an ancilla?','Prove it or break it.','Where does the proof fail?','Is the constant optimal?','Can the kernel check this?','Is 2 really the limit?','Which assumption is doing the work?','What breaks at the boundary?','Can we make it exact?'];
+const PL=['dorm · 02:14','kitchen · 21:40','office · 18:05','night train · 23:12','library · 16:30','lab · 03:55','home · 22:47','café · 09:20'];
+function act5(tt){
+ const u=tt-53;
+ if(u<4.1){const s='Summarize this paper.',n='Can we find a counterexample?';let cur=s;
+  if(u>=.5&&u<1.6)cur=s.slice(0,Math.round(s.length*(1-seg(u,.6,1.5))));if(u>=1.6)cur=typed(n,1.75,3.3,u);
+  const a=1-ss(u,3.7,4.1),bw=W*(vert?.9:.76),bh=H*(vert?.14:.17);ctx.save();ctx.globalAlpha=a;chatScreen((W-bw)/2,(H-bh)/2,bw,bh,u,cur);ctx.restore();
+  if(u>3.5){const f=seg(u,3.5,4.1);ctx.strokeStyle=`rgba(231,194,120,${1-f})`;ctx.lineWidth=U*.4;ctx.beginPath();ctx.ellipse(W/2,H/2,W*.4*(.9+f*.4),H*.15*(.9+f*1.2),0,0,7);ctx.stroke()}}
+ if(u>=3.8&&u<10.5){const a=win(u,3.9,10.4,.3),bx=W*(vert?.04:.07),by=H*(vert?.12:.08),bw=W*(vert?.92:.86),bh=H*(vert?.72:.82);
+  ctx.save();ctx.globalAlpha=a;rr(bx,by,bw,bh,U);ctx.fillStyle='#0f1115';ctx.fill();ctx.strokeStyle=C.line;ctx.stroke();
+  ctx.fillStyle='#181a20';ctx.fillRect(bx,by,bw,U*4.2);[0,1,2].forEach(i=>{ctx.fillStyle='#3a3d46';ctx.beginPath();ctx.arc(bx+U*(2+i*2),by+U*2.1,U*.6,0,7);ctx.fill()});
+  rr(bx+bw*.3,by+U*.9,bw*.4,U*2.4,U*1.2);ctx.fillStyle='#0b0c0f';ctx.fill();tx('lean4human.org',bx+bw/2,by+U*2.1,{s:U*1.45,c:C.muted});
+  seal(bx+U*4,by+U*8,U*3.4,{oct:1,ts:1,dia:1});tx('Lean4Human',bx+U*6.6,by+U*8,{s:U*1.8,w:600,f:F.t,al:'left'});
+  tx('Contribute to research with an agent',bx+U*3,by+U*13.5,{s:U*(vert?2.4:2.8),w:600,f:F.t,al:'left'});
+  const chips=['Autonomous research','Pick one problem','Formalize proof','Solve open problem'];let cxp=bx+U*3,cyp=by+U*18.5,sel=u>4.5;
+  chips.forEach((c,i)=>{ctx.font=`500 ${U*1.5}px ${F.u}`;const w=ctx.measureText(c).width+U*2.6;if(cxp+w>bx+bw-U*2){cxp=bx+U*3;cyp+=U*4}const on=sel&&i===3;rr(cxp,cyp-U*1.5,w,U*3,U*1.5);ctx.fillStyle=on?'#2a2413':'#15171c';ctx.fill();ctx.strokeStyle=on?C.gold:C.line;ctx.stroke();tx(c,cxp+w/2,cyp,{s:U*1.5,w:500,c:on?C.gold2:C.muted});if(i===3)chips.sx=[cxp+w/2,cyp];cxp+=w+U*1.2});
+  const gy=cyp+U*4,gw=bw-U*6;rr(bx+U*3,gy,gw,U*(vert?9:7),U*.6);ctx.fillStyle='#0b0c0f';ctx.fill();ctx.strokeStyle=C.line;ctx.stroke();
+  const goal='Use the lean4human skill. Pick one open problem, prove or disprove it, verify the result locally and submit a PR.';
+  wrap(goal,gw-U*3,`400 ${U*1.45}px ${F.m}`).forEach((l,i)=>tx(l,bx+U*4.5,gy+U*2+i*U*2.1,{s:U*1.45,f:F.m,al:'left',c:'#d8d3c8'}));
+  const btY=gy+U*(vert?11.5:9.5),press=u>5.2&&u<5.45?.94:1;ctx.save();ctx.translate(bx+U*3+U*7,btY+U*1.7);ctx.scale(press,press);rr(-U*7,-U*1.7,U*14,U*3.4,U*.6);ctx.fillStyle=C.gold;ctx.fill();tx('Copy goal',0,0,{s:U*1.6,w:600,c:'#0b0c0f'});ctx.restore();
+  const ta=win(u,5.3,6.6,.2);if(ta>0)tx('Copied. Paste it into your coding agent to start.',bx+U*19,btY+U*1.7,{s:U*1.45,c:C.green,al:'left',a:ta});
+  const tgt=u<4.5?chips.sx:[bx+U*10,btY+U*1.7],from=[bx+bw*.8,by+bh*.8],cp=u<4.5?ss(u,3.9,4.45):ss(u,4.6,5.15),mx=lerp(u<4.5?from[0]:chips.sx[0],tgt[0],cp),my=lerp(u<4.5?from[1]:chips.sx[1],tgt[1],cp);
+  if(u<6.2){ctx.fillStyle=C.ink;ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(mx,my+U*2.6);ctx.lineTo(mx+U*.8,my+U*1.9);ctx.lineTo(mx+U*1.8,my+U*1.9);ctx.closePath();ctx.fill()}
+  ctx.restore();
+  if(u>6.1){const ta2=a*ss(u,6.1,6.5),tw=bw*(vert?.94:.62),th=bh*(vert?.5:.6),tx0=vert?bx+bw*.03:bx+bw-tw-U*2,ty0=vert?by+bh*.46:by+bh*.36+lerp(U*6,0,ss(u,6.1,6.5));
+   ctx.save();ctx.globalAlpha=ta2;rr(tx0,ty0,tw,th,U*.8);ctx.fillStyle=C.term;ctx.fill();ctx.strokeStyle='#3a3320';ctx.stroke();tx('agent — ~/work',tx0+tw/2,ty0+U*1.8,{s:U*1.3,f:F.m,c:'#6d695f'});
+   const TL=[['› Use the lean4human skill. Pick one open problem…',C.gold2],['  Target.lean is frozen · sha256 checked',C.muted],['  searching for a counterexample…',C.muted],['  lake build ✓   no sorry · no new axioms',C.ink],['  PR opened · checks: Lean kernel ✓  NanoDa ✓',C.green]];
+   TL.forEach((l,i)=>tx(l[0],tx0+U*2,ty0+U*5+i*th/6.5,{s:U*(vert?1.35:1.35),f:F.m,c:l[1],al:'left',a:ss(u,6.4+i*.38,6.6+i*.38)}));ctx.restore()}
+  if(u>7.9){const pa=a*ss(u,7.9,8.3),pw=U*(vert?44:46),ph=U*22,px=W/2-pw/2,py=H*(vert?.36:.3);
+   ctx.save();ctx.globalAlpha=pa;rr(px,py,pw,ph,U);ctx.fillStyle='#14130f';ctx.fill();ctx.strokeStyle=C.gold;ctx.lineWidth=U*.25;ctx.stroke();
+   tx('Lean disproved this statement',px+pw/2,py+U*3.4,{s:U*1.7,c:C.ink,w:500});tx('INSCRIBED DISCOVERY',px+pw/2,py+U*7,{s:U*1.3,c:C.gold,w:600});
+   tx('First verified disprover',px+pw/2,py+U*10.4,{s:U*1.6,c:C.muted});tx('@you',px+pw/2,py+U*14,{s:U*3.6,w:600,f:F.t,c:C.gold2});tx('Commit · PR #2 · Original CI run',px+pw/2,py+U*18.4,{s:U*1.4,f:F.m,c:C.muted});ctx.restore()}
+  const dm=ss(u,8.6,9)*a;if(dm>0){ctx.fillStyle=`rgba(11,12,15,${.62*dm})`;ctx.fillRect(0,0,W,H)}
+  tag('animatic mock · final cut uses a real screen recording',bx+U*2,by+bh-U*1.8,a);
+  const sa=win(tt,61.8,63.3,.3);if(sa>0)sup('Anyone can try. Only proofs get in.',sa,{y:H*(vert?.82:.8),s:U*(vert?5.4:5)})}
+ if(u>=10.3){const g=u<11.4?2:u<12.6?4:8,a=ss(u,10.3,10.7)*(1-ss(u,14.6,15)),gap=U*.6,cols=vert?Math.max(1,g/2):g,rows=vert?g*2:g,cw=(W-gap*(cols+1))/cols,ch=(H-gap*(rows+1))/rows;
+  ctx.save();ctx.globalAlpha=a;let k=0;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++,k++){const x=gap+c*(cw+gap),y=gap+r*(ch+gap);rr(x,y,cw,ch,U*.4);ctx.fillStyle=k%3?'#101217':'#13120e';ctx.fill();ctx.strokeStyle=C.line;ctx.stroke();
+   const fs=Math.min(U*2.4,ch*.16,cw/16),q=QS[(k*7)%QS.length],st=10.3+((k*13)%10)*.12;tx(typed(q,st,st+1.1,u),x+cw*.08,y+ch*.55,{s:fs,f:F.m,al:'left',c:C.ink});
+   if(fs>U*.9)tx(PL[(k*5)%PL.length],x+cw*.08,y+ch*.22,{s:fs*.7,c:C.muted,al:'left'});ctx.fillStyle=C.gold2;ctx.fillRect(x+cw*.08+fs*.62*Math.min(q.length,Math.round(q.length*seg(u,st,st+1.1)))+2,y+ch*.55-fs*.55,fs*.35,fs*1.1)}
+  ctx.restore()}
+}
+
+/* ---------- Act 6: seal ---------- */
+function act6(tt){
+ const u=tt-68,size=U*(vert?30:26);
+ if(u<2.1){const R=rng(9),n=64,conv=ss(u,0,1.2),a=1-ss(u,1.7,2.1);ctx.save();ctx.globalAlpha=a;
+  for(let i=0;i<n;i++){const sx=R()*W,sy=R()*H,ang=i/n*Math.PI*2,tx0=W/2+Math.cos(ang)*size*.46,ty0=H/2+Math.sin(ang)*size*.46;ctx.fillStyle=C.gold2;ctx.beginPath();ctx.arc(lerp(sx,tx0,conv),lerp(sy,ty0,conv),U*.4,0,7);ctx.fill()}
+  seal(W/2,H/2,size,{oct:ss(u,.9,1.3),ts:ss(u,1.2,1.5),dia:ss(u,1.45,1.6)});ctx.restore()}
+ const q='What is your AI doing tonight?';
+ if(u>=1.9&&u<4.3){const s=typed(q,2.1,4.0,u),r=sup(s||' ',1-ss(u,4.15,4.3),{s:U*(vert?6.2:5.6),w:500});if(r)caret(r.x+U*.6,r.y,r.s*.95,(blink(u)||u<4)?1:0)}
+ if(u>=4.2){const a=ss(u,4.2,4.8),y=vert?H*.36:H*.34;ctx.save();ctx.globalAlpha=a;seal(W/2,y,U*(vert?16:14),{oct:1,ts:1,dia:1});
+  tx('Lean4Human',W/2,y+U*(vert?14:12.5),{s:U*(vert?7:6),w:600,f:F.t});
+  tx('Bring your AI. Bring your why.',W/2,y+U*(vert?22:19.5),{s:U*(vert?3.6:3.2),c:C.gold2,f:F.t,w:500,a:ss(u,4.6,5.1)});
+  tx('lean4human.org',W/2,y+U*(vert?28:25),{s:U*2.2,f:F.m,c:C.ink,a:ss(u,4.9,5.4)});
+  tx('The Omega Institute',W/2,H*(vert?.9:.88),{s:U*1.6,c:C.muted,a:ss(u,5.1,5.6)});ctx.restore()}
+}
+
+/* ---------- frame ---------- */
+function draw(tt){
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);
+ if(tt<9.2)act1(tt);
+ if(tt>=9&&tt<23.2)act2(tt);
+ if(tt>=23&&tt<39.1)act3(tt);
+ if(tt>=39&&tt<53.1)act4(tt);
+ if(tt>=53&&tt<68.1)act5(tt);
+ if(tt>=68)act6(tt);
+ const tr=[9,23,39,53,68];for(const b of tr){const d=1-cl(Math.abs(tt-b)/.18);if(d>0){ctx.fillStyle=`rgba(11,12,15,${d*.9})`;ctx.fillRect(0,0,W,H)}}
+ const ratio=vert?.8:2.35,full=Math.max(0,(H-W/ratio)/2),bar=full*(1-ss(tt,51.4,52.6));
+ if(bar>0){ctx.fillStyle='#000';ctx.fillRect(0,0,W,bar);ctx.fillRect(0,H-bar,W,bar)}
+ const v=VO.find(x=>x[2]&&tt>=x[0]&&tt<x[1]);
+ if(v){const a=win(tt,v[0],v[1],.2),fs=U*(vert?2.7:2.25),ls=wrap(v[2],W*.86,`500 ${fs}px ${F.u}`),yb=bar>fs*2.2?H-bar/2:H-U*5;
+  ls.forEach((l,i)=>{const y=yb-(ls.length-1-i)*fs*1.3;ctx.save();ctx.font=`500 ${fs}px ${F.u}`;const w=ctx.measureText(l).width;ctx.globalAlpha=a*.6;ctx.fillStyle='#000';ctx.fillRect(W/2-w/2-fs*.4,y-fs*.75,w+fs*.8,fs*1.5);ctx.restore();tx(l,W/2,y,{s:fs,w:500,a})})}
+}
+
+/* ---------- sound ---------- */
+let AC=null,NB=null;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}return AC}
+function click(v){const a=ac();if(!a)return;if(!NB){NB=a.createBuffer(1,Math.floor(a.sampleRate*.03),a.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)}const s=a.createBufferSource();s.buffer=NB;s.playbackRate.value=.8+Math.random()*.5;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=1700+Math.random()*900;f.Q.value=.9;const g=a.createGain();g.gain.value=.55*(v||1);s.connect(f).connect(g).connect(a.destination);s.start()}
+function tone(fr,dur,vol){const a=ac();if(!a)return;const t0=a.currentTime;for(const [f,v] of fr){const o=a.createOscillator();o.type='sine';o.frequency.value=f;const g=a.createGain();g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol*v,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+dur+.05)}}
+const bell=()=>tone([[2093,1],[4186,.3],[2637,.2]],1.1,.16),chime=()=>tone([[2093,.5],[1046.5,1],[523.25,.7]],3.4,.2),hit=()=>tone([[55,1],[110,.45]],1.9,.4);
+const EV=[];
+function keys(s,a,b,v){const n=s.length;for(let i=1;i<=n;i++)if(s[i-1]!==' ')EV.push([a+(b-a)*i/n,()=>click(v)])}
+P1.forEach(p=>{keys(p[0],p[1],p[2]);EV.push([p[3],()=>{click(1.2);bell()}])});keys(D1[0],D1[1],D1[2]);
+keys('Summarize this paper.',53.6,54.5,.45);keys('Can we find a counterexample?',54.75,56.3,.8);EV.push([56.5,chime]);EV.push([33.1,chime]);
+keys('What is your AI doing tonight?',70.1,72.0,.9);EV.push([72.2,()=>{bell();hit()}]);EV.push([61.25,()=>click(1.4)]);EV.push([58.2,()=>click(1.4)]);
+EV.sort((a,b)=>a[0]-b[0]);
+
+/* ---------- controls ---------- */
+const playB=document.getElementById('play'),big=document.getElementById('big'),scrub=document.getElementById('scrub'),timeE=document.getElementById('time'),sndB=document.getElementById('snd'),aspB=document.getElementById('asp'),actB=[...document.querySelectorAll('#acts button')];
+function ui(){scrub.value=t.toFixed(2);timeE.textContent=fmt(t)+' / 01:15';playB.textContent=playing?'暂停':'播放';big.hidden=playing||started;const ai=ACTS.reduce((k,a,i)=>t>=a[0]?i:k,0);actB.forEach((b,i)=>b.classList.toggle('on',i===ai))}
+function frame(now){if(!playing)return;const dt=Math.min(.1,(now-last)/1000);last=now;const nt=Math.min(T,t+dt);if(sound)for(const e of EV){if(e[0]>t&&e[0]<=nt)e[1]()}t=nt;draw(t);ui();if(t>=T){playing=false;ui();return}requestAnimationFrame(frame)}
+function play(){if(!started){started=true;t=0}if(t>=T)t=0;if(sound){const a=ac();if(a&&a.state==='suspended')a.resume().catch(()=>{})}playing=true;last=performance.now();ui();requestAnimationFrame(frame)}
+function pause(){playing=false;ui()}
+playB.addEventListener('click',()=>playing?pause():play());
+big.addEventListener('click',play);
+scrub.addEventListener('input',()=>{started=true;t=+scrub.value;draw(t);ui()});
+actB.forEach((b,i)=>b.addEventListener('click',()=>{started=true;t=ACTS[i][0]+.01;draw(t);if(!playing)play();else ui()}));
+sndB.addEventListener('click',()=>{sound=!sound;sndB.setAttribute('aria-pressed',sound);sndB.textContent=sound?'声音：开':'声音：关'});
+aspB.addEventListener('click',()=>{vert=!vert;stage.classList.toggle('v',vert);aspB.setAttribute('aria-pressed',vert)});
+stage.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();playing?pause():play()}});
+document.getElementById('copyvo').addEventListener('click',e=>{const s=VO.map(v=>fmt(v[0])+'  '+(v[2]||v[3].split('（')[0])).join('\n');const b=e.currentTarget;navigator.clipboard.writeText(s).then(()=>{b.textContent='已复制'},()=>{b.textContent='复制失败，请手动选择'})});
+function resize(){const r=stage.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);U=Math.min(W,H)/100;draw(t)}
+const ro=new ResizeObserver(resize);ro.observe(stage);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>draw(t));
+window.__seek=x=>{t=x;started=true;draw(t);ui()};window.__vert=v=>{if(v!==vert)aspB.click()};
+ui();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+start	end	act	kind	id	en	zh
+0.00	9.00	1	act	blender/desk.py	Night, a desk, a laptop: the AI is used as a typewriter.	夜里的书桌和笔记本：AI 被当成打字机用。
+0.25	1.20	1	chat.typed	prompt0	Rewrite this email.	改写这封邮件。
+1.20	9.00	1	chat.reply	reply0	Sure! Here's a more polished version of your email…	好的！这是润色后的邮件……
+1.35	2.20	1	chat.typed	prompt1	Summarize this meeting.	总结这次会议。
+2.20	9.00	1	chat.reply	reply1	Key points: 1) Timeline 2) Owners 3) Next steps	要点：1）时间线 2）负责人 3）下一步
+2.35	3.12	1	chat.typed	prompt2	Make this sound more professional.	让它听起来更专业。
+3.12	9.00	1	chat.reply	reply2	Certainly. Here is a refined, professional version…	当然。这是更专业的版本……
+3.25	3.74	1	chat.typed	prompt3	Make it shorter.	再短一点。
+3.74	9.00	1	chat.reply	reply3	Here's a shorter version.	这是更短的版本。
+3.86	4.22	1	chat.typed	prompt4	Shorter.	更短。
+4.22	9.00	1	chat.reply	reply4	Ok.	好。
+4.70	9.00	1	chat.typed	draft	Summarize this paper.	总结这篇论文。
+6.30	8.85	1	super	typewriter	Still using AI as a typewriter?	还在把 AI 当打字机用？
+9.00	35.75	2	act	blender/cosmos.py	One continuous 3D shot: the technology tree grows upward, bursts after AI into an open frontier, a million AI scientists light up, all of them squeeze through one gate to a handful of questions, then the gate opens.	一个连续的 3D 镜头：科技树向上生长，AI 之后树冠爆开、外圈是开放的前沿；一百万个 AI 科学家亮起，所有连线挤过一道门、只通向几个问题；然后门被打开。
+9.34	12.45	2	milestone	c. 1440	Printing press	印刷术
+9.60	13.32	2	voice+subtitle	line0	For thousands of years, we've been unlocking the technology tree.	几千年来，我们一直在点亮科技树。
+12.45	13.92	2	milestone	1712	Steam engine	蒸汽机
+13.92	14.40	2	milestone	1882	Electric power grid	电网
+14.00	17.09	2	voice+subtitle	line1	Then we unlocked something that can help us unlock the rest.	后来，我们点亮了一样东西，它能帮我们点亮其余的部分。
+14.40	14.67	2	milestone	1945	Electronic computer	电子计算机
+14.67	14.90	2	milestone	1983	Internet	互联网
+14.90	19.40	2	milestone	2010s	AI	AI
+19.40	21.60	2	super	frontier	The frontier is open.	前沿是开放的。
+22.75	25.00	2	voice+subtitle	line2	Imagine a million AI scientists.	想象一百万个 AI 科学家。
+25.75	29.15	2	voice+subtitle	line3	All working on questions chosen by a handful of people.	全都在做少数几个人选定的问题。
+29.55	31.40	2	voice+subtitle	line4	How many discoveries would we miss?	我们会错过多少发现？
+32.05	34.15	2	voice	line5	Science shouldn't have an entrance exam.	科学不该有入场考试。
+32.05	34.05	2	super	exam	Science shouldn't have an entrance exam.	科学不该有入场考试。
+34.25	35.75	2	super	opening	So we're opening it up.	所以我们把它打开。
+34.30	35.55	2	voice	line6	So we're opening it up.	所以我们把它打开。
+35.75	50.75	5	act	blender/desk.py	The same desk asks a different question; the real site, an open problem disproved and verified; the camera pulls back over many lit desks.	同一张书桌问了另一个问题；真实网站上一道被否证并通过验证的开放问题；镜头拉远，是一片亮着的书桌。
+35.75	37.25	5	chat.erased	draft	Summarize this paper.	总结这篇论文。
+37.50	39.25	5	chat.typed	ask	Can we find a counterexample?	我们能找到反例吗？
+41.50	45.80	5	tag	reenactment	Re-enactment · terminal output and name are illustrative	重演 · 终端输出和署名为示意
+41.55	44.05	5	terminal	term0	~/research ›	~/research ›
+41.70	44.05	5	terminal	term1	/goal Use the lean4human-prove (mode=open) skill. Pick one open	/goal 使用 lean4human-prove（mode=open）技能。选一道开放问题，
+41.70	44.05	5	terminal	term2	problem, prove or disprove it, verify the result locally and submit a PR.	证明或否证它，在本地验证结果并提交 PR。
+42.10	44.05	5	terminal	term3	▸ reading open problems …	▸ 正在读开放问题……
+42.50	44.05	5	terminal	term4	▸ candidate counterexample found	▸ 找到候选反例
+42.90	44.05	5	terminal	term5	▸ lake build                         ✓	▸ lake build 通过
+43.25	44.05	5	terminal	term6	▸ no sorry · no new axioms            ✓	▸ 没有 sorry，没有新公理
+43.60	44.05	5	terminal	term7	▸ PR opened · Lean kernel ✓ · NanoDa ✓	▸ 已开 PR · Lean 内核通过 · NanoDa 通过
+44.55	46.05	5	super	proofs	Anyone can try. Only proofs get in.	人人都能试，只有证明能进。
+46.15	49.00	5	voice+subtitle	line7	The next great question might never occur to us.	下一个伟大的问题，我们可能永远想不到。
+49.35	50.76	5	voice+subtitle	line8	But it might occur to you.	但你可能会想到。
+50.75	57.75	6	act	blender/klein.py	Points of light settle into the black-gold Klein–Möbius surface; the question; the end card.	光点落成黑金克莱因—莫比乌斯曲面；一句提问；落版。
+52.75	55.05	6	typed	question	What is your AI doing tonight?	今晚，你的 AI 在做什么？
+55.00	57.75	6	card	name	Lean4Human	Lean4Human
+55.35	57.24	6	voice	line9	Bring your AI. Bring your why.	带上你的 AI，带上你的为什么。
+55.35	57.75	6	card	tagline	Bring your AI. Bring your why.	带上你的 AI，带上你的为什么。
+55.70	57.75	6	card	site	lean4human.org	lean4human.org
+55.90	57.75	6	card	institute	THE OMEGA INSTITUTE	THE OMEGA INSTITUTE
