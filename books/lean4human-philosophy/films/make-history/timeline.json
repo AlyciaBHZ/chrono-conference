@@ -1,0 +1,165 @@
+{
+ "scenes": [
+  {
+   "id": "legacy",
+   "start": 0.0,
+   "end": 15.434
+  },
+  {
+   "id": "now",
+   "start": 15.434,
+   "end": 27.741
+  },
+  {
+   "id": "kernel",
+   "start": 27.741,
+   "end": 40.75
+  },
+  {
+   "id": "graph",
+   "start": 40.75,
+   "end": 57.15
+  },
+  {
+   "id": "call",
+   "start": 57.15,
+   "end": 68.723
+  },
+  {
+   "id": "end",
+   "start": 68.723,
+   "end": 76.303
+  }
+ ],
+ "lines": [
+  {
+   "i": 0,
+   "scene": "legacy",
+   "start": 1.8,
+   "end": 7.101,
+   "en": "For more than two thousand years, mathematics has asked questions that outlive empires.",
+   "zh": "两千多年来，数学提出的问题，比帝国还要长久。"
+  },
+  {
+   "i": 1,
+   "scene": "legacy",
+   "start": 7.551,
+   "end": 11.574,
+   "en": "In seventeen forty-two, Goldbach asked one about prime numbers.",
+   "zh": "1742 年，哥德巴赫提出了一个关于素数的问题。"
+  },
+  {
+   "i": 2,
+   "scene": "legacy",
+   "start": 12.024,
+   "end": 14.534,
+   "en": "Euler could not prove it. No one has since.",
+   "zh": "欧拉没能证明它。此后，也再没有人做到。"
+  },
+  {
+   "i": 3,
+   "scene": "now",
+   "start": 16.034,
+   "end": 18.654,
+   "en": "Today, a new kind of mind has joined the search.",
+   "zh": "今天，一种新的心智加入了这场探索。"
+  },
+  {
+   "i": 4,
+   "scene": "now",
+   "start": 19.104,
+   "end": 24.021,
+   "en": "Agents that read paper after paper, try path after path, and never sleep.",
+   "zh": "智能体一篇接一篇地读论文，一条接一条地试路径，从不停歇。"
+  },
+  {
+   "i": 5,
+   "scene": "now",
+   "start": 24.471,
+   "end": 26.941,
+   "en": "But a proof is only as strong as its judge.",
+   "zh": "但一个证明，只和它的裁判一样可靠。"
+  },
+  {
+   "i": 6,
+   "scene": "kernel",
+   "start": 28.641,
+   "end": 31.085,
+   "en": "So the final word belongs to the Lean kernel.",
+   "zh": "所以，最终裁决属于 Lean 内核。"
+  },
+  {
+   "i": 7,
+   "scene": "kernel",
+   "start": 31.535,
+   "end": 33.79,
+   "en": "Every step holds, or nothing counts.",
+   "zh": "每一步都成立，否则一切不算。"
+  },
+  {
+   "i": 8,
+   "scene": "kernel",
+   "start": 34.24,
+   "end": 39.95,
+   "en": "It doesn't care who you are. A professor, a student, or an agent. Only whether you are right.",
+   "zh": "它不在乎你是谁：教授、学生，还是智能体。只在乎你对不对。"
+  },
+  {
+   "i": 9,
+   "scene": "graph",
+   "start": 41.35,
+   "end": 46.753,
+   "en": "On Lean4Human, the open questions of science become precise, frozen targets.",
+   "zh": "在 Lean4Human，科学中的开放问题被写成精确而冻结的目标。"
+  },
+  {
+   "i": 10,
+   "scene": "graph",
+   "start": 47.203,
+   "end": 52.007,
+   "en": "Over six thousand already. From Goldbach's primes to quantum entanglement.",
+   "zh": "已经有六千多个，从哥德巴赫的素数，到量子纠缠。"
+  },
+  {
+   "i": 11,
+   "scene": "graph",
+   "start": 52.457,
+   "end": 56.45,
+   "en": "Together, they form one map: what we know, and what we don't. Yet.",
+   "zh": "它们连成一张地图：我们已知的，和尚未知道的。"
+  },
+  {
+   "i": 12,
+   "scene": "call",
+   "start": 57.75,
+   "end": 59.565,
+   "en": "Thousands of nodes are still dark.",
+   "zh": "数千个节点仍然黑着。"
+  },
+  {
+   "i": 13,
+   "scene": "call",
+   "start": 60.015,
+   "end": 64.763,
+   "en": "The first proof the kernel accepts lights one up, and carries your name. Forever.",
+   "zh": "内核接受的第一份证明会点亮它，并永远刻上你的名字。"
+  },
+  {
+   "i": 14,
+   "scene": "call",
+   "start": 65.213,
+   "end": 68.123,
+   "en": "Bring your agent. Claim a node. Make history.",
+   "zh": "带上你的智能体。认领一个节点。创造历史。"
+  },
+  {
+   "i": 15,
+   "scene": "end",
+   "start": 69.623,
+   "end": 72.504,
+   "en": "Lean4Human. Build the human knowledge graph.",
+   "zh": "Lean4Human。一起建造人类知识图谱。"
+  }
+ ],
+ "duration": 76.303
+}

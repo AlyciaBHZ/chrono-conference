@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lean4Human · Make History</title>
+<style>
+@font-face { font-family: 'Inter Variable'; font-weight: 100 900; src: url(node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight Variable'; font-weight: 100 900; src: url(node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2) format('woff2'); }
+@font-face { font-family: 'JBM'; font-weight: 400; src: url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'JBM'; font-weight: 500; src: url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'JBM'; font-weight: 700; src: url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2) format('woff2'); }
+:root { --gold: #e7c278; --accent: #d4a24c; --fg: #f5f2eb; --muted: #aca89e; --subtle: #87837a; --positive: #6cd4a0; --ice: #a9e4f5;
+  --font: 'Inter Variable', 'Noto Sans CJK SC', sans-serif; --heading: 'Inter Tight Variable', 'Noto Sans CJK SC', sans-serif; --zh: 'Noto Sans CJK SC', sans-serif; --mono: 'JBM', 'DejaVu Sans Mono', monospace; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #000; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; color: var(--fg); font-family: var(--font); }
+canvas { position: absolute; left: 0; top: 0; }
+.abs { position: absolute; }
+.lab { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; opacity: 0; }
+.tag { font: 650 26px/1 var(--font); letter-spacing: .32em; text-transform: uppercase; color: var(--fg); text-shadow: 0 0 18px rgba(0,0,0,.9), 0 0 30px currentColor; }
+.big { font: 200 260px/1 var(--heading); letter-spacing: -.02em; color: var(--gold); text-shadow: 0 0 80px rgba(231,194,120,.45); font-variant-numeric: tabular-nums; }
+.bigs { font: 600 28px/1 var(--font); letter-spacing: .34em; text-transform: uppercase; color: var(--fg); text-align: center; margin-top: 18px; opacity: .85; }
+.you { transform: translate(-50%, -50%) !important; font: 600 52px/1 var(--mono); color: #f3dfb4; letter-spacing: .04em; text-shadow: 0 0 18px rgba(231,194,120,.35); }
+#gl { width: 1920px; height: 1080px; opacity: 0; -webkit-mask-image: radial-gradient(ellipse 34% 46% at 50% 50%, #000 50%, transparent 100%); mask-image: radial-gradient(ellipse 34% 46% at 50% 50%, #000 50%, transparent 100%); }
+#end { position: absolute; inset: 0; opacity: 0; }
+.wm { position: absolute; left: 0; right: 0; text-align: center; }
+.brand { display: inline-flex; align-items: center; gap: 26px; font: 640 104px/1 var(--heading); letter-spacing: -.025em; color: var(--fg); }
+.tagl { font: 500 40px/1.3 var(--font); color: #e9e4d8; letter-spacing: .005em; }
+.tagz { font: 500 30px/1.3 var(--zh); color: var(--muted); letter-spacing: .08em; margin-top: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 12px; padding: 16px 30px; border-radius: 8px; font: 650 30px var(--font); background: linear-gradient(180deg, #e7c278, #d4a24c); color: #1a140a; }
+.eyebrow { font: 650 21px/1 var(--font); letter-spacing: .3em; text-transform: uppercase; color: var(--subtle); }
+#sub { position: absolute; left: 0; right: 0; bottom: 50px; text-align: center; pointer-events: none; }
+#sub .en { display: inline-block; font: 520 36px/1.3 var(--font); color: #f5f2eb; text-shadow: 0 2px 4px rgba(0,0,0,.9), 0 0 24px rgba(0,0,0,.85); }
+#sub .zh { margin-top: 8px; font: 500 28px/1.3 var(--zh); color: #d2ccbf; text-shadow: 0 2px 4px rgba(0,0,0,.9), 0 0 20px rgba(0,0,0,.85); letter-spacing: .04em; }
+#subbg { position: absolute; left: 0; right: 0; bottom: 0; height: 240px; background: linear-gradient(180deg, transparent, rgba(0,0,0,.5)); pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c3" width="1920" height="1080"></canvas>
+  <canvas id="gl" width="1920" height="1080"></canvas>
+  <div id="labs"></div>
+  <div id="end">
+    <div class="wm" style="top:612px"><div class="brand"><svg width="92" height="92" viewBox="0 0 32 32"><path d="M9.5 1.5h13l8 8v13l-8 8h-13l-8-8v-13z" fill="#0b0c0f" stroke="#d4a24c" stroke-width="2"/><path d="M10.6 4.6h10.8l6 6v10.8l-6 6H10.6l-6-6V10.6z" fill="none" stroke="#e7c278" stroke-opacity=".28" stroke-width=".75"/><path d="M8.6 9.5v13M8.6 16H17" fill="none" stroke="#e7c278" stroke-width="2.6" stroke-linecap="square"/><path d="M21 12.2l3.8 3.8-3.8 3.8-3.8-3.8z" fill="#e7c278"/></svg>Lean4Human</div></div>
+    <div class="wm" id="etag" style="top:752px"><div class="tagl">Build the human <span style="color:var(--gold)">knowledge graph</span>.</div><div class="tagz">一起建造人类知识图谱</div></div>
+    <div class="wm" id="eurl" style="top:880px"><span class="btn">lean4human.org →</span></div>
+    <div class="wm eyebrow" id="eo" style="top:1000px">The Omega Institute</div>
+  </div>
+  <div id="subbg"></div>
+  <div id="sub"><div class="en" id="sen"></div><div class="zh" id="szh"></div></div>
+</div>
+<script src="tl.js"></script><script src="fonts.js"></script>
+<script src="nodes.js"></script>
+<script src="logo.js"></script>
+<script src="bundle.js"></script>
+</body>
+</html>
